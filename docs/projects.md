@@ -95,6 +95,22 @@ gate checks with `3` of
 from; the vendored snapshot is pinned by `harness/vendor/SHA256SUMS` and the docs gate regenerates the page from it.
 <!-- END GENERATED: gate5-entry -->
 
+## 7. CFS Gate 6 &mdash; Voyager 1 Positive Control (`guppi_gate6`)
+
+*Full receipt page: [cfs-g6.html](cfs-g6.html). Berkeley's BLP23 Voyager 2020 set, `84` raw files &mdash; one scan
+tracking the spacecraft, one pointed away, same receiver, same frequency.*
+
+* **The positive control:** Gate 5 proved the detector could honestly say "nothing"; Gate 6 points it at a signal
+we already know is real. The carrier lands at `8419.542736` MHz, drifting `0.614721` Hz every second, at
+`z3 = 952.54` against an OFF-only noise floor of `30.11` &mdash; `31.6&times;` above it.
+* **Persistence, not a lucky block:** the line holds in `16/16` ON blocks and `0/16` OFF ones, and a transient that
+lit `4/16` OFF blocks was counted as interference and never promoted to carrier.
+* **The null is re-verified too:** the neighbouring `8493` MHz file still answers "nothing", and that answer is
+checked &mdash; a planted tone in it is recovered at `1383.15`, an intermittent one is rejected.
+* **Governance under load:** `14/14` checks on the committed receipt, and the Law-2 four-arm gate runs `5/5` &mdash;
+a byte-deterministic baseline plus `3` mutants that must trip. Every numeral is read from
+`harness/vendor/guppi_gate6/run/` by `src/tools/g6_docs_gen.py`, so the page cannot drift from the receipt.
+
 
 ---
 

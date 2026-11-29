@@ -1367,16 +1367,16 @@ G5_CARD = f'''<section>
 ({gnum("derived.slice_bytes_all_gib", 2)} GiB): a threshold of <code>{gnum("g05_zcrit_calibration:zcrit", 3)}</code>
 fitted on the null's own {gnum("g05_zcrit_calibration:pool/n_draws", 0)} draws,
 {gnum("g05_veto_base:n_vetoed", 0)} of {gnum("g05_veto_base:n_on_locks", 0)} locks vetoed against matched blank-sky
-windows, and a planted beacon that still survives at
-<code>{gnum("g05_beacon_probe:summary/min_z_delta_on", 4)}</code>. One published control failed
+windows, and a planted beacon that still survives at <code>{gnum("g05_beacon_probe:summary/min_z_delta_on", 4)}</code>.
+One published control failed
 (<code>{gnum("g05_zcrit_calibration:surrogate/zcrit_surrogate_fit", 4)}</code> against the
 <code>{gnum("g05_zcrit_calibration:surrogate/zcrit_bar_1p10", 4)}</code> bar) and the failure is kept.</p>
     </div>
     <div class="card pos">
       <h3><a href="cfs-g5.html" style="color: var(--accent)">How This Card Stays True</a></h3>
       <p>Every number on this card is read from <code>guppi_gate5/run/receipts.json</code> by the same page
-generator that writes the HTML, from a snapshot pinned in <code>harness/vendor/SHA256SUMS</code>. The seam holds
-<code>{fmt(G5["n_rows"], 0)}</code> rows, one per numeral, each naming the receipt it was sliced from, and the
+generator that writes the HTML, from a snapshot pinned in <code>harness/vendor/SHA256SUMS</code>. The seam holds <code>{fmt(G5["n_rows"], 0)}</code>
+rows, one per numeral, each naming the receipt it was sliced from, and the
 docs gate regenerates the page and fails on any drift.</p>
     </div>
   </div>

@@ -155,16 +155,16 @@
 (12.07 GiB): a threshold of <code>7.392</code>
 fitted on the null's own 1,200 draws,
 63 of 63 locks vetoed against matched blank-sky
-windows, and a planted beacon that still survives at
-<code>116.7043</code>. One published control failed
+windows, and a planted beacon that still survives at <code>116.7043</code>.
+One published control failed
 (<code>9.6962</code> against the
 <code>8.1312</code> bar) and the failure is kept.</p>
     </div>
     <div class="card pos">
       <h3><a href="cfs-g5.html" style="color: var(--accent)">How This Card Stays True</a></h3>
       <p>Every number on this card is read from <code>guppi_gate5/run/receipts.json</code> by the same page
-generator that writes the HTML, from a snapshot pinned in <code>harness/vendor/SHA256SUMS</code>. The seam holds
-<code>2,427</code> rows, one per numeral, each naming the receipt it was sliced from, and the
+generator that writes the HTML, from a snapshot pinned in <code>harness/vendor/SHA256SUMS</code>. The seam holds <code>2,427</code>
+rows, one per numeral, each naming the receipt it was sliced from, and the
 docs gate regenerates the page and fails on any drift.</p>
     </div>
   </div>
@@ -178,8 +178,8 @@ docs gate regenerates the page and fails on any drift.</p>
       <p>Gate 5 proved the detector could honestly say "nothing". Gate 6 points it at a signal
 we already know is real: Berkeley's BLP23 Voyager 2020 set, <code>84</code> raw files, one scan
 tracking the spacecraft and one pointed away, same receiver, same frequency. The carrier
-lands at <code>8419.542736</code> MHz, drifting <code>0.614721</code> Hz every second, persisting in
-<code>16/16</code> ON blocks and <code>0/16</code> OFF ones &mdash; <code>31.6&times;</code> above the floor measured
+lands at <code>8419.542736</code> MHz, drifting <code>0.614721</code> Hz every second, persisting in <code>16/16</code>
+ON blocks and <code>0/16</code> OFF ones &mdash; <code>31.6&times;</code> above the floor measured
 from the OFF blocks alone.</p>
       <img src="assets/g6_voyager1_waterfall.png" alt="Voyager 1 GUPPI spectra: the ON scan holds a narrow drifting line, the OFF scan holds nothing" style="width:100%;margin-top:10px;border-radius:8px">
     </div>
@@ -189,8 +189,7 @@ from the OFF blocks alone.</p>
 re-derives to the frozen anchor digit for digit. The Law-2 four-arm gate runs <code>5/5</code>: the
 baseline is byte-deterministic across runs and <code>3</code> mutants must trip &mdash; a sign-flipped
 drift, a block shuffle a power-only check would pass, and the naive <code>OR</code> state rule. Every
-numeral is read from <code>harness/vendor/guppi_gate6/run/</code> by
-<code>src/tools/g6_docs_gen.py</code>.</p>
+numeral is read from <code>harness/vendor/guppi_gate6/run/</code> by <code>src/tools/g6_docs_gen.py</code>.</p>
     </div>
   </div>
 </section>

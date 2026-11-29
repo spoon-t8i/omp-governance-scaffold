@@ -91,7 +91,7 @@ def build(run):
           '## Part 1 &mdash; what happened, in plain language', '',
           '![The detector looking at Voyager 1: one narrow drifting line in the ON scan, '
           'nothing at all in the OFF scan](assets/g6_voyager1_waterfall.png)', '',
-          f'*Figure. Every panel is the same {n(leaf(CM, "zoom.AA_BB.df_hz"), 2)} Hz-wide '
+          f'*Figure. Every panel is the same {n(leaf(CM, "zoom.AA_BB.df_hz"), 2)} Hz-per-bin '
           f'spectrum of channel {FZ["ch"]}, one row per staged block, stacked in time. '
           f'**Top pair**: the ON scan (left) holds a single bright line that walks across the '
           f'band as the received frequency falls at {n(FZ["drift_hz_s"], 4)} Hz/s, while the '

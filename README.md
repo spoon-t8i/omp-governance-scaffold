@@ -30,7 +30,9 @@ code. Three pieces do the work:
 
 Real-world proof: tested on `12.07 GiB` of real Breakthrough Listen radio-astronomy data, where the same gates
 caught and filtered out all `63` terrestrial radio-interference signals with zero false alarms — live results
-on the [CFS-G5 page](https://spoon-t8i.github.io/omp-governance-scaffold/cfs-g5.html).
+on the [CFS-G5 page](https://spoon-t8i.github.io/omp-governance-scaffold/cfs-g5.html) — and locked onto
+Voyager 1's un-injected radio carrier
+([`CFS-G6`](https://spoon-t8i.github.io/omp-governance-scaffold/cfs-g6.html)).
 
 ### 10-second local quickstart (no GPU, no API keys)
 
@@ -106,7 +108,7 @@ recovered at `1383.15`, an intermittent one is rejected.
 
 ![Voyager 1 seen by the detector: a narrow drifting line in the ON scan, nothing in the OFF scan](docs/assets/g6_voyager1_waterfall.png)
 
-*Each row is the same `2.79` Hz-wide spectrum of channel `6`, one per staged block, stacked in time:
+*Each row is the same `2.79` Hz-per-bin spectrum of channel `6`, one per staged block, stacked in time:
 the ON scan holds a line that walks across the band as the received frequency falls `0.6147` Hz each
 second, the OFF scan holds none. The middle band shows that line is one bin wide across the full
 `187.5` kHz cursor, with a second ON-only line `22.657` kHz away; the bottom pair reads the identical
