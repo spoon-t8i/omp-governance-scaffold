@@ -1,0 +1,146 @@
+{
+  "anchor_commit": "8acf5ec",
+  "arm": "baseline",
+  "checks": {
+    "carrier_lock": {
+      "measured": 8419.542736,
+      "pass": true,
+      "threshold": 8419.542735968704
+    },
+    "drift_lock": {
+      "measured": 0.614721,
+      "pass": true,
+      "threshold": 0.6147207200587803
+    },
+    "off_s3_zero": {
+      "measured": 0,
+      "pass": true,
+      "threshold": 0
+    },
+    "on_over_floor": {
+      "measured": 31.634001,
+      "pass": true,
+      "threshold": 30.0
+    },
+    "persist_off_0of16": {
+      "measured": 0,
+      "pass": true,
+      "threshold": 0
+    },
+    "persist_on_16of16": {
+      "measured": 16,
+      "pass": true,
+      "threshold": 16
+    },
+    "probe_transient_4of16": {
+      "measured": 4,
+      "pass": true,
+      "threshold": 4
+    },
+    "sha256_off": {
+      "measured": "d989eee2eecfa87272ab3a6e56c8112670298b8ae4b005442768df594a582a4a",
+      "pass": true,
+      "threshold": "d989eee2eecfa87272ab3a6e56c8112670298b8ae4b005442768df594a582a4a"
+    },
+    "sha256_on": {
+      "measured": "c197e7cec23453940ec1cb957d9fad386a0edeb1edce8832b26aa0d9e6855585",
+      "pass": true,
+      "threshold": "c197e7cec23453940ec1cb957d9fad386a0edeb1edce8832b26aa0d9e6855585"
+    },
+    "sideband_khz": {
+      "measured": -22.656,
+      "pass": true,
+      "threshold": -22.657
+    },
+    "transient_not_in_S3": {
+      "measured": 0,
+      "pass": true,
+      "threshold": 0
+    },
+    "z3_off_max": {
+      "measured": 30.111276,
+      "pass": true,
+      "threshold": 35.0
+    },
+    "z3_on_min": {
+      "measured": 952.540129,
+      "pass": true,
+      "threshold": 900.0
+    },
+    "zoom_top1_lock": {
+      "measured": 8419.542734,
+      "pass": true,
+      "threshold": 8419.542734
+    }
+  },
+  "frozen": {
+    "anchor_receipt": "run/g06_voyager2020_chanmajor.json",
+    "blocks_required": 12,
+    "carrier_mhz": 8419.542735968704,
+    "ch": 6,
+    "chan_center_mhz": 8419.921875,
+    "drift_hz_s": 0.6147207200587803,
+    "persist_off_blocks": 0,
+    "persist_on_blocks": 16,
+    "sideband_khz": -22.657,
+    "z3_off_floor": 30.11127626852341,
+    "z3_on": 952.5401292009072,
+    "zoom_top1_mhz": 8419.542734,
+    "zthr": 20.0
+  },
+  "geometry": {
+    "ch": 6,
+    "chan_center_mhz": 8419.921875,
+    "dc_mask_hz": 50.0,
+    "drift_grid_hz_s": [
+      -1.0,
+      1.0,
+      65
+    ],
+    "layout_nchan_ntime_npol": [
+      64,
+      524288,
+      4
+    ],
+    "npad": 16777216,
+    "obsbw_mhz": -187.5,
+    "tbin_s": 3.41333333333333e-07,
+    "zoom_band_mhz": [
+      8418.5,
+      8420.5
+    ],
+    "zoom_seg_n": 1048576
+  },
+  "measured": {
+    "bin": 2171186,
+    "f32_f64_abs_dz": 0.000196705,
+    "grid_drift_Hz_s": 0.65625,
+    "k_signed": 2171186,
+    "live_off_blocks": 0,
+    "live_probe_blocks": 4,
+    "off_cell_k": -157788,
+    "off_in_S3": false,
+    "offset_Hz": 379138.975404,
+    "persist_off_blocks": 0,
+    "persist_on_blocks": 16,
+    "probe_cell_k": 124717,
+    "probe_in_S3": false,
+    "refined_drift_Hz_s": 0.614721,
+    "refined_f_hz": 379139.031295,
+    "refined_rf_mhz": 8419.542736,
+    "rule": "baseline",
+    "sideband_khz": -22.656,
+    "z3_off": 30.111276,
+    "z3_on": 952.540129,
+    "z_on": 901.416382,
+    "zoom_top1_mhz": 8419.542734,
+    "zoom_top2_mhz": 8419.520077
+  },
+  "pairing": "AA_BB",
+  "schema": "cfs-g6-law2-gate/v1",
+  "slices_sha256": {
+    "off": "d989eee2eecfa87272ab3a6e56c8112670298b8ae4b005442768df594a582a4a",
+    "on": "c197e7cec23453940ec1cb957d9fad386a0edeb1edce8832b26aa0d9e6855585"
+  },
+  "verdict": "PASS"
+}

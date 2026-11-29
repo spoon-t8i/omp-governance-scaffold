@@ -55,7 +55,7 @@ Instead of bloating system prompts with fragile prose rules that erode during co
 
 - **Tiny Position-Zero Spine.** The injected constitution is a Merkle-folded, append-only state ledger (`src/gates/merkle_compactor.py`, `src/spine/`): `1,704` frozen tokens measured against the `IDEAL_TOKENS = 1800` budget in `src/gates/spine_check.py`, so a `65,536`-token local KV cache keeps its `98.7%` prefix-cache hit rate instead of re-reading a prompt that grows every turn.
 - **Non-vacuous mutant gates.** Every verification gate ships sabotage mutants that must exit `rc=1` — a silent no-op flag, a numeral the receipt does not carry, a prose leak. Measured on this commit: `harness/seam_gate.sh --gate` **18/0**, `harness/docs_gate.sh --gate` **23/0**, `src/gates/surprise_check.py --self-test` **29/29 mutants** (16 must wake, 13 must stay dormant), `src/tools/session_telemetry.py --self-test` **26/26**.
-- **Battle-tested on real science.** Verified end-to-end on published Breakthrough Listen GUPPI radio-astronomy volumes: `CFS-G4` (`34.1 GB`, pre-registered `z_crit = 6.0`, `0` false-positive locks) and `CFS-G5` (`12.07 GiB` across 7 slices, blind ON-vs-blank-sky cadence: `63/63` terrestrial RFI locks vetoed, `0` standing false positives, fitted `z_crit = 7.392`, `2,427` deterministic receipt rows — one per numeral, each carrying the receipt path it was sliced from). Live showcase: [spoon-t8i.github.io/omp-governance-scaffold](https://spoon-t8i.github.io/omp-governance-scaffold/) · [`cfs-g5.html`](https://spoon-t8i.github.io/omp-governance-scaffold/cfs-g5.html).
+- **Battle-tested on real science.** Verified end-to-end on published Breakthrough Listen GUPPI radio-astronomy volumes: `CFS-G4` (`34.1 GB`, pre-registered `z_crit = 6.0`, `0` false-positive locks) and `CFS-G5` (`12.07 GiB` across 7 slices, blind ON-vs-blank-sky cadence: `63/63` terrestrial RFI locks vetoed, `0` standing false positives, fitted `z_crit = 7.392`, `2,427` deterministic receipt rows — one per numeral, each carrying the receipt path it was sliced from) and `CFS-G6` (Voyager 1 positive control: carrier at `8419.542736` MHz, `z3 = 952.54` against an OFF-only floor of `30.11`, persistence `16/16` ON vs `0/16` OFF, `14/14` receipt checks, Law-2 four-arm gate `5/5` with `3` mutants tripping). Live showcase: [spoon-t8i.github.io/omp-governance-scaffold](https://spoon-t8i.github.io/omp-governance-scaffold/) · [`cfs-g5.html`](https://spoon-t8i.github.io/omp-governance-scaffold/cfs-g5.html) · [`cfs-g6.html`](https://spoon-t8i.github.io/omp-governance-scaffold/cfs-g6.html).
 
 ---
 
@@ -88,6 +88,37 @@ Measured across multi-hour autonomous engineering runs (3D WebGL2 engines, bit-e
 
 ---
 
+## CFS-G6: Voyager 1 As the Detector's Positive Control (Nov 2026)
+
+### In plain English
+
+Gate 5 proved the detector could honestly say "nothing" about terrestrial radio noise. A null is only
+worth anything if the same detector says "something" when something really is there &mdash; so Gate 6 points it
+at Voyager 1, a spacecraft whose radio downlink near `8419.3` MHz we already know is real. Berkeley's
+BLP23 Voyager 2020 set holds `84` raw files; scan `0011` tracked the spacecraft (ON), scan `0012`
+pointed away (OFF), same receiver, same frequency. Both were staged with byte-range requests only &mdash; no
+bulk download &mdash; and both passed all `12` staging checks. The carrier appears at `8419.542736` MHz,
+drifting `0.614721` Hz every second, at significance `952.54` against a noise floor of `30.11` measured
+from the OFF blocks alone, and it persists in `16/16` ON blocks and `0/16` OFF ones. A burst that lit up
+`4/16` OFF blocks was counted as interference and never promoted to carrier. A second file near
+`8493.75` MHz still says "nothing", and that answer is checked too: a planted tone in the same file is
+recovered at `1383.15`, an intermittent one is rejected.
+
+### Engineering
+
+`14/14` checks pass on the committed receipt (`harness/vendor/guppi_gate6/run/`), whose OFF-only floor
+re-derives to `30.111276` &mdash; the value the frozen anchor `30.11127626852341` rounds to &mdash; so the
+channel-major `(NCHAN, NTIME, NPOL)` view reproduces the anchor exactly. The layout is proven, not
+assumed: per-channel PFB band-edge roll-off and coarse per-channel structure must both appear on ON and
+OFF. The Law-2 four-arm gate runs `5/5`: the baseline is byte-deterministic across runs (sorted keys,
+rounded floats, no timestamps) and `3` mutants must trip &mdash; sign-flipped drift, block shuffle (which a
+power-only check passes, while the kinematic and coherence checks do not), and the naive
+`S3 = z3 >= 20 OR persist` rule, which promotes an RFI transient. Full page:
+[`cfs-g6.md`](docs/cfs-g6.md) ·
+[generated page](https://spoon-t8i.github.io/omp-governance-scaffold/cfs-g6.html).
+
+---
+
 ## Inspect the Sieve and Spine Gates Directly
 
 You do not need a multi-GPU workstation to inspect or run the deterministic governance gates and compaction sieve locally (`Python 3.10+`, zero external pip dependencies):
@@ -109,8 +140,8 @@ Every guide on the [GitHub Pages site](https://spoon-t8i.github.io/omp-governanc
 | [`src/spine/`](src/spine/) | Frozen Position-Zero constitution (`AGENTS.md`, `CORE.md`, `STATE.template.md`, `surprise_policy.json`). |
 | [`src/hooks/`](src/hooks/) | `S1–S4` Pre-Compaction Sieve (`pre_compact_sieve.py`) hooked into the OMP `before_compact` lifecycle event. |
 | [`src/gates/`](src/gates/) | 10 standalone `RC=0` verification gates (`spine_check.py`, `entail_check.py`, `plan_check.py`, `fact_store.py`, `regime_sensor.py`, `surprise_check.py`, `merkle_compactor.py`, `gate_exec.py`, `gate_freeze.py`, `checkpoint.sh`). |
-| [`src/tools/`](src/tools/) | Line-bounded surgical editor (`edit_file.py`), static impact analyzer, token probe, and session telemetry utilities. |
-| [`docs/`](docs/) | Jekyll GitHub Pages source (`architecture`, `compaction-sieve`, `attractors`, `omp-governance`, `cfs-gate4`, `cfs-g5`, `chemgym-v2`, `workstation`, `projects`, `theory`, `influences`, `llms.txt`, `llms-full.txt` &mdash; the campaign pages are generated from receipts by `src/tools/make_docs_pages.py`, the bundle by `src/tools/bundle_docs.py`). |
+| [`src/tools/`](src/tools/) | Line-bounded surgical editor (`edit_file.py`), static impact analyzer, token probe, session telemetry utilities, and the Gate 6 page generator (`g6_docs_gen.py`). |
+| [`docs/`](docs/) | Jekyll GitHub Pages source (`architecture`, `compaction-sieve`, `attractors`, `omp-governance`, `cfs-gate4`, `cfs-g5`, `chemgym-v2`, `cfs-g6`, `workstation`, `projects`, `theory`, `influences`, `llms.txt`, `llms-full.txt` &mdash; the campaign pages are generated from receipts by `src/tools/make_docs_pages.py` (`cfs-g6.md` by `src/tools/g6_docs_gen.py`, over `harness/vendor/guppi_gate6/run`), the bundle by `src/tools/bundle_docs.py`). |
 | [`harness/`](harness/) | `docs_gate.sh`: the generated pages and `llms-full.txt` can never rot - rebuilds into a scratch copy from vendored `guppi_gate4`, `guppi_gate5` and `chemgym-v2` receipts snapshots and refuses any difference, with mutant arms that must bite. `seam_gate.sh`: the promotion seam (`spine_check.py --check-seam`) grades a throwaway spine fixture under `$TMPDIR` - a numeral the receipt does not carry and a token the project falsified must each exit 1, an entailed row must exit 0 - plus the gate CLIs' `--help`/unknown-flag contract, with mutant arms that must bite. |
 | [`AGENTS.md`](AGENTS.md) | Root repository navigation contract for autonomous CLI coding agents. |
 

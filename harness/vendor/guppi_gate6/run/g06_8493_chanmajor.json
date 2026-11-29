@@ -1,0 +1,297 @@
+{
+ "file": "data/voyager1_xband_8493p75_32blk.raw",
+ "geometry": {
+  "hdr": 6400,
+  "blk": 132251648,
+  "stride": 132258048,
+  "row": 256,
+  "nchan": 64,
+  "npol": 4,
+  "tbin_s": 3.413333333333333e-07,
+  "n_blocks": 32,
+  "rows_per_block": 516608,
+  "overlap_header": 512,
+  "obsbw_mhz": 187.5,
+  "axis": "ascending (OBSBW>0)",
+  "passband_mhz": [
+   8400.0,
+   8587.5
+  ],
+  "channel": 6,
+  "chan_center_mhz": 8419.04296875,
+  "predicted_carrier_mhz": 8419.923
+ },
+ "layout": {
+  "coarse_max_over_min": 1.7795795299133252,
+  "coarse_argmax_channel": 12,
+  "pfb_ch0": {
+   "edge_over_center": 0.5322687029838562
+  },
+  "pfb_ch6": {
+   "edge_over_center": 0.5322241187095642
+  },
+  "lag1_ch6_AA_BB": 0.0657111331820488,
+  "verdict": {
+   "pfb_rolloff_present": true,
+   "coarse_channel_structure": true
+  },
+  "blp23_calibration": {
+   "edge_over_center": 0.5237,
+   "lag1": 0.067,
+   "coarse_max_over_min": 1.491,
+   "receipt": "run/g06_voyager2020_chanmajor.json"
+  },
+  "note": "channel-major signature, calibrated on the proven channel-major BLP23 file: per-channel PFB band-edge roll-off (edge/center ~0.5) plus coarse per-channel structure; a time-major misread gives edge/center ~1.0 and flat coarse"
+ },
+ "zoom_scan": {
+  "4": {
+   "center_mhz": 8413.18359375,
+   "top_bin_hz": -112705.86401224136,
+   "top_z": 6.301142711712133,
+   "z_at_pred": null
+  },
+  "5": {
+   "center_mhz": 8416.11328125,
+   "top_bin_hz": -997312.3669624329,
+   "top_z": 7.704989261967734,
+   "z_at_pred": null
+  },
+  "6": {
+   "center_mhz": 8419.04296875,
+   "top_bin_hz": 773146.7485427856,
+   "top_z": 6.0674454139682545,
+   "z_at_pred": -0.8114957762648073
+  },
+  "7": {
+   "center_mhz": 8421.97265625,
+   "top_bin_hz": 982727.8554439545,
+   "top_z": 6.138495976366284,
+   "z_at_pred": null
+  },
+  "8": {
+   "center_mhz": 8424.90234375,
+   "top_bin_hz": 329081.9004178047,
+   "top_z": 6.436636218587129,
+   "z_at_pred": null
+  }
+ },
+ "best_zoom_channel": 5,
+ "coherent": {
+  "AA_BB": {
+   "best": {
+    "z3": 21.91280303408579,
+    "bin": 15666092,
+    "drift": 0.25
+   },
+   "refined": {
+    "f_hz": -194027.8244040207,
+    "drift_Hz_s": 0.1962582676226567,
+    "grid_f_hz": -194027.8270744467,
+    "grid_drift_Hz_s": 0.19540000000000002
+   },
+   "floor_z3": 20.855778580056107,
+   "z3_at_predicted": 7.93134911981348,
+   "pred_bin": 5039607,
+   "drift_profile_top": [
+    [
+     0.25,
+     21.91280303408579
+    ],
+    [
+     0.28125,
+     21.13398069409147
+    ],
+    [
+     0.3125,
+     20.68803138246501
+    ],
+    [
+     0.21875,
+     20.51159052144884
+    ],
+    [
+     0.1875,
+     20.497372597780398
+    ]
+   ]
+  },
+  "CR_CI": {
+   "best": {
+    "z3": 20.604488274083792,
+    "bin": 2628336,
+    "drift": 1.0
+   },
+   "refined": {
+    "f_hz": 458967.7519639778,
+    "drift_Hz_s": 1.0455712561318584,
+    "grid_f_hz": 458967.7519639778,
+    "grid_drift_Hz_s": 1.0468
+   },
+   "floor_z3": 18.440468823671353,
+   "z3_at_predicted": 6.005186821130182,
+   "pred_bin": 5039607,
+   "drift_profile_top": [
+    [
+     1.0,
+     20.604488274083792
+    ],
+    [
+     0.9375,
+     20.583086915629604
+    ],
+    [
+     0.4375,
+     20.40707570209351
+    ],
+    [
+     0.25,
+     20.320631580321148
+    ],
+    [
+     0.1875,
+     20.09828084866595
+    ]
+   ]
+  }
+ },
+ "tone_control": {
+  "best": {
+   "z3": 1383.1530194530376,
+   "bin": 5039607,
+   "drift": -0.53125
+  },
+  "refined": {
+   "f_hz": 880031.2490687184,
+   "drift_Hz_s": -0.5303442843500855,
+   "grid_f_hz": 880031.2461794103,
+   "grid_drift_Hz_s": -0.53125
+  },
+  "floor_z3": 16.333639258647548,
+  "z3_at_predicted": 1383.1530194530376,
+  "pred_bin": 5039607,
+  "drift_profile_top": [
+   [
+    -0.53125,
+    1383.1530194530376
+   ],
+   [
+    -0.5625,
+    1349.7512067802274
+   ],
+   [
+    -0.59375,
+    1348.3709234037067
+   ],
+   [
+    -0.5,
+    1345.4434992427373
+   ],
+   [
+    -0.46875,
+    1342.1681772284537
+   ]
+  ]
+ },
+ "intermittent_control": {
+  "best": {
+   "z3": 101.19039274835974,
+   "bin": 5039608,
+   "drift": -0.59375
+  },
+  "refined": {
+   "f_hz": 880031.260802393,
+   "drift_Hz_s": -0.5370332473460828,
+   "grid_f_hz": 880031.260802393,
+   "grid_drift_Hz_s": -0.53915
+  },
+  "floor_z3": 16.717211210372216,
+  "z3_at_predicted": 101.19039274835974,
+  "pred_bin": 5039607,
+  "drift_profile_top": [
+   [
+    -0.59375,
+    101.19039274835974
+   ],
+   [
+    -0.65625,
+    100.56625443372116
+   ],
+   [
+    -0.53125,
+    96.27476824006602
+   ],
+   [
+    -0.5,
+    92.431801745364
+   ],
+   [
+    -0.5625,
+    89.58394535370613
+   ]
+  ]
+ },
+ "tone_on_zeros_selfcheck": {
+  "f_err_hz": 0.0006448703352361917,
+  "drift_err_Hz_s": 0.0012414241851167462,
+  "z3": 122430648044099.03
+ },
+ "best_pairing": "AA_BB",
+ "carrier_mhz": 8418.848940925596,
+ "drift_Hz_s": 0.1962582676226567,
+ "grid_drift_Hz_s": 0.25,
+ "z3_best": 21.91280303408579,
+ "floor_z3": 20.855778580056107,
+ "z3_at_predicted": 7.93134911981348,
+ "persistence": {
+  "z_req": 20.0,
+  "n_blocks": 32,
+  "counts": {
+   "best_cell": 0,
+   "predicted": 0
+  },
+  "pass_rule": {
+   "best_cell": false,
+   "predicted": false
+  }
+ },
+ "persistence_tone": {
+  "z_req": 20.0,
+  "n_blocks": 32,
+  "counts": {
+   "tone": 32
+  },
+  "pass_rule": {
+   "tone": true
+  }
+ },
+ "persistence_intermittent": {
+  "z_req": 20.0,
+  "n_blocks": 32,
+  "counts": {
+   "tone": 8
+  },
+  "pass_rule": {
+   "tone": false
+  }
+ },
+ "zoom_snr": {
+  "df_hz": 2.7939677238464355,
+  "snr": 3.4984270712933268,
+  "cell_hz": -194027.8244040207
+ },
+ "f32_f64_parity_absdz": 1.240261656931807e-06,
+ "orthogonal": {
+  "AA_BB_at_CR_CI_best": -0.9410283833451412,
+  "CR_CI_at_AA_BB_best": 1.6592483188187024
+ },
+ "prior_time_major_null": {
+  "z_at_predicted": 7.14,
+  "threshold": 29.42,
+  "receipt": "run/g06_voyager_coherent.json"
+ },
+ "resources": {
+  "vmhwm_kib": 2488956,
+  "runtime_s": 703.0
+ },
+ "workers": 12
+}

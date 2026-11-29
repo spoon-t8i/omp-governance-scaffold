@@ -60,6 +60,7 @@
         <a href="cfs-gate4.html">Gate 4</a>
         <a href="chemgym-v2.html">ChemGym</a>
         <a href="cfs-g5.html">Gate 5</a>
+        <a href="cfs-g6.html">Gate 6</a>
         <a href="theory.html">Theory</a>
         <a href="influences.html">Influences</a>
         <a href="llms.txt">llms.txt</a>
@@ -169,6 +170,29 @@ docs gate regenerates the page and fails on any drift.</p>
   </div>
 </section>
 <!-- END GENERATED: gate5-card -->
+<section>
+  <h2>Gate 6: A Positive Control From Voyager 1, Where "Nothing" Is Not an Acceptable Answer</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3><a href="cfs-g6.html" style="color: var(--accent)">Gate 6: Voyager 1 Carrier, <code>952.54</code> Against a <code>30.11</code> Floor</a></h3>
+      <p>Gate 5 proved the detector could honestly say "nothing". Gate 6 points it at a signal
+we already know is real: Berkeley's BLP23 Voyager 2020 set, <code>84</code> raw files, one scan
+tracking the spacecraft and one pointed away, same receiver, same frequency. The carrier
+lands at <code>8419.542736</code> MHz, drifting <code>0.614721</code> Hz every second, persisting in
+<code>16/16</code> ON blocks and <code>0/16</code> OFF ones &mdash; <code>31.6&times;</code> above the floor measured
+from the OFF blocks alone.</p>
+    </div>
+    <div class="card pos">
+      <h3><a href="cfs-g6.html" style="color: var(--accent)">How This Card Stays True</a></h3>
+      <p><code>14/14</code> checks pass on the committed receipt, and its OFF-only noise floor
+re-derives to the frozen anchor digit for digit. The Law-2 four-arm gate runs <code>5/5</code>: the
+baseline is byte-deterministic across runs and <code>3</code> mutants must trip &mdash; a sign-flipped
+drift, a block shuffle a power-only check would pass, and the naive <code>OR</code> state rule. Every
+numeral is read from <code>harness/vendor/guppi_gate6/run/</code> by
+<code>src/tools/g6_docs_gen.py</code>.</p>
+    </div>
+  </div>
+</section>
 
     <section>
       <h2>Why Signal-to-Noise Ratio Beats Giant Context Windows</h2>

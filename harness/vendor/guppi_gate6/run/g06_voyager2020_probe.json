@@ -1,0 +1,1487 @@
+{
+  "cadence_extra_probes": [
+    {
+      "cards": {
+        "BACKEND": "GUPPI",
+        "BLOCSIZE": 134217728,
+        "DIRECTIO": 1,
+        "NBITS": 8,
+        "NPOL": 4,
+        "OBSBW": -187.5,
+        "OBSFREQ": 8345.21484375,
+        "OBSNCHAN": 64,
+        "OVERLAP": 0,
+        "PKTIDX": 0,
+        "SRC_NAME": "VOYAGER-1",
+        "STT_IMJD": 59046,
+        "STT_SMJD": 80672,
+        "TBIN": 3.41333333333333e-07
+      },
+      "head": {
+        "accept_ranges": "bytes",
+        "content_length": 17180721152,
+        "content_type": "application/octet-stream",
+        "last_modified": "Sat, 18 Jul 2020 21:46:46 GMT",
+        "method": "HEAD",
+        "server": "nginx/1.21.0",
+        "status": 200
+      },
+      "header_parsed": true,
+      "range_probe": {
+        "bytes_received": 16384,
+        "content_range": "bytes 0-16383/17180721152",
+        "status": 206
+      },
+      "role": "scan_0013",
+      "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80672_DIAG_VOYAGER-1_0013.0000.raw"
+    },
+    {
+      "cards": {
+        "BACKEND": "GUPPI",
+        "BLOCSIZE": 134217728,
+        "DIRECTIO": 1,
+        "NBITS": 8,
+        "NPOL": 4,
+        "OBSBW": -187.5,
+        "OBSFREQ": 8345.21484375,
+        "OBSNCHAN": 64,
+        "OVERLAP": 0,
+        "PKTIDX": 0,
+        "SRC_NAME": "VOYAGER-1",
+        "STT_IMJD": 59046,
+        "STT_SMJD": 80989,
+        "TBIN": 3.41333333333333e-07
+      },
+      "head": {
+        "accept_ranges": "bytes",
+        "content_length": 17180721152,
+        "content_type": "application/octet-stream",
+        "last_modified": "Sat, 18 Jul 2020 21:54:47 GMT",
+        "method": "HEAD",
+        "server": "nginx/1.21.0",
+        "status": 200
+      },
+      "header_parsed": true,
+      "range_probe": {
+        "bytes_received": 16384,
+        "content_range": "bytes 0-16383/17180721152",
+        "status": 206
+      },
+      "role": "scan_0014",
+      "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80989_DIAG_VOYAGER-1_0014.0000.raw"
+    },
+    {
+      "cards": {
+        "BACKEND": "GUPPI",
+        "BLOCSIZE": 134217728,
+        "DIRECTIO": 1,
+        "NBITS": 8,
+        "NPOL": 4,
+        "OBSBW": -187.5,
+        "OBSFREQ": 8345.21484375,
+        "OBSNCHAN": 64,
+        "OVERLAP": 0,
+        "PKTIDX": 0,
+        "SRC_NAME": "VOYAGER-1",
+        "STT_IMJD": 59046,
+        "STT_SMJD": 81310,
+        "TBIN": 3.41333333333333e-07
+      },
+      "head": {
+        "accept_ranges": "bytes",
+        "content_length": 17180721152,
+        "content_type": "application/octet-stream",
+        "last_modified": "Sat, 18 Jul 2020 22:02:53 GMT",
+        "method": "HEAD",
+        "server": "nginx/1.21.0",
+        "status": 200
+      },
+      "header_parsed": true,
+      "range_probe": {
+        "bytes_received": 16384,
+        "content_range": "bytes 0-16383/17180721152",
+        "status": 206
+      },
+      "role": "scan_0015",
+      "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_81310_DIAG_VOYAGER-1_0015.0000.raw"
+    },
+    {
+      "cards": {
+        "BACKEND": "GUPPI",
+        "BLOCSIZE": 134217728,
+        "DIRECTIO": 1,
+        "NBITS": 8,
+        "NPOL": 4,
+        "OBSBW": -187.5,
+        "OBSFREQ": 8345.21484375,
+        "OBSNCHAN": 64,
+        "OVERLAP": 0,
+        "PKTIDX": 0,
+        "SRC_NAME": "VOYAGER-1",
+        "STT_IMJD": 59046,
+        "STT_SMJD": 81628,
+        "TBIN": 3.41333333333333e-07
+      },
+      "head": {
+        "accept_ranges": "bytes",
+        "content_length": 17180721152,
+        "content_type": "application/octet-stream",
+        "last_modified": "Sat, 18 Jul 2020 22:10:43 GMT",
+        "method": "HEAD",
+        "server": "nginx/1.21.0",
+        "status": 200
+      },
+      "header_parsed": true,
+      "range_probe": {
+        "bytes_received": 16384,
+        "content_range": "bytes 0-16383/17180721152",
+        "status": 206
+      },
+      "role": "scan_0016",
+      "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_81628_DIAG_VOYAGER-1_0016.0000.raw"
+    }
+  ],
+  "listing": {
+    "bytes": 10980,
+    "n_raw_total": 84,
+    "scans": {
+      "0011": {
+        "declared_sizes": [
+          "1.6G",
+          "17G"
+        ],
+        "files": [
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80036_DIAG_VOYAGER-1_0011.0000.raw",
+            "subfile": 0,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80036_DIAG_VOYAGER-1_0011.0000.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80036_DIAG_VOYAGER-1_0011.0001.raw",
+            "subfile": 1,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80036_DIAG_VOYAGER-1_0011.0001.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80036_DIAG_VOYAGER-1_0011.0002.raw",
+            "subfile": 2,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80036_DIAG_VOYAGER-1_0011.0002.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80036_DIAG_VOYAGER-1_0011.0003.raw",
+            "subfile": 3,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80036_DIAG_VOYAGER-1_0011.0003.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80036_DIAG_VOYAGER-1_0011.0004.raw",
+            "subfile": 4,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80036_DIAG_VOYAGER-1_0011.0004.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80036_DIAG_VOYAGER-1_0011.0005.raw",
+            "subfile": 5,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80036_DIAG_VOYAGER-1_0011.0005.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80036_DIAG_VOYAGER-1_0011.0006.raw",
+            "subfile": 6,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80036_DIAG_VOYAGER-1_0011.0006.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80036_DIAG_VOYAGER-1_0011.0007.raw",
+            "subfile": 7,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80036_DIAG_VOYAGER-1_0011.0007.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80036_DIAG_VOYAGER-1_0011.0008.raw",
+            "subfile": 8,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80036_DIAG_VOYAGER-1_0011.0008.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80036_DIAG_VOYAGER-1_0011.0009.raw",
+            "subfile": 9,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80036_DIAG_VOYAGER-1_0011.0009.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80036_DIAG_VOYAGER-1_0011.0010.raw",
+            "subfile": 10,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80036_DIAG_VOYAGER-1_0011.0010.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80036_DIAG_VOYAGER-1_0011.0011.raw",
+            "subfile": 11,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80036_DIAG_VOYAGER-1_0011.0011.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80036_DIAG_VOYAGER-1_0011.0012.raw",
+            "subfile": 12,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80036_DIAG_VOYAGER-1_0011.0012.raw"
+          },
+          {
+            "declared_size": "1.6G",
+            "name": "blc23_guppi_59046_80036_DIAG_VOYAGER-1_0011.0013.raw",
+            "subfile": 13,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80036_DIAG_VOYAGER-1_0011.0013.raw"
+          }
+        ],
+        "first_subfile": "blc23_guppi_59046_80036_DIAG_VOYAGER-1_0011.0000.raw",
+        "first_subfile_url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80036_DIAG_VOYAGER-1_0011.0000.raw",
+        "n_subfiles": 14
+      },
+      "0012": {
+        "declared_sizes": [
+          "1.6G",
+          "17G"
+        ],
+        "files": [
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80354_DIAG_VOYAGER-1_0012.0000.raw",
+            "subfile": 0,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80354_DIAG_VOYAGER-1_0012.0000.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80354_DIAG_VOYAGER-1_0012.0001.raw",
+            "subfile": 1,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80354_DIAG_VOYAGER-1_0012.0001.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80354_DIAG_VOYAGER-1_0012.0002.raw",
+            "subfile": 2,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80354_DIAG_VOYAGER-1_0012.0002.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80354_DIAG_VOYAGER-1_0012.0003.raw",
+            "subfile": 3,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80354_DIAG_VOYAGER-1_0012.0003.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80354_DIAG_VOYAGER-1_0012.0004.raw",
+            "subfile": 4,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80354_DIAG_VOYAGER-1_0012.0004.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80354_DIAG_VOYAGER-1_0012.0005.raw",
+            "subfile": 5,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80354_DIAG_VOYAGER-1_0012.0005.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80354_DIAG_VOYAGER-1_0012.0006.raw",
+            "subfile": 6,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80354_DIAG_VOYAGER-1_0012.0006.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80354_DIAG_VOYAGER-1_0012.0007.raw",
+            "subfile": 7,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80354_DIAG_VOYAGER-1_0012.0007.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80354_DIAG_VOYAGER-1_0012.0008.raw",
+            "subfile": 8,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80354_DIAG_VOYAGER-1_0012.0008.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80354_DIAG_VOYAGER-1_0012.0009.raw",
+            "subfile": 9,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80354_DIAG_VOYAGER-1_0012.0009.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80354_DIAG_VOYAGER-1_0012.0010.raw",
+            "subfile": 10,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80354_DIAG_VOYAGER-1_0012.0010.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80354_DIAG_VOYAGER-1_0012.0011.raw",
+            "subfile": 11,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80354_DIAG_VOYAGER-1_0012.0011.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80354_DIAG_VOYAGER-1_0012.0012.raw",
+            "subfile": 12,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80354_DIAG_VOYAGER-1_0012.0012.raw"
+          },
+          {
+            "declared_size": "1.6G",
+            "name": "blc23_guppi_59046_80354_DIAG_VOYAGER-1_0012.0013.raw",
+            "subfile": 13,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80354_DIAG_VOYAGER-1_0012.0013.raw"
+          }
+        ],
+        "first_subfile": "blc23_guppi_59046_80354_DIAG_VOYAGER-1_0012.0000.raw",
+        "first_subfile_url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80354_DIAG_VOYAGER-1_0012.0000.raw",
+        "n_subfiles": 14
+      },
+      "0013": {
+        "declared_sizes": [
+          "1.6G",
+          "17G"
+        ],
+        "files": [
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80672_DIAG_VOYAGER-1_0013.0000.raw",
+            "subfile": 0,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80672_DIAG_VOYAGER-1_0013.0000.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80672_DIAG_VOYAGER-1_0013.0001.raw",
+            "subfile": 1,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80672_DIAG_VOYAGER-1_0013.0001.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80672_DIAG_VOYAGER-1_0013.0002.raw",
+            "subfile": 2,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80672_DIAG_VOYAGER-1_0013.0002.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80672_DIAG_VOYAGER-1_0013.0003.raw",
+            "subfile": 3,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80672_DIAG_VOYAGER-1_0013.0003.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80672_DIAG_VOYAGER-1_0013.0004.raw",
+            "subfile": 4,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80672_DIAG_VOYAGER-1_0013.0004.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80672_DIAG_VOYAGER-1_0013.0005.raw",
+            "subfile": 5,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80672_DIAG_VOYAGER-1_0013.0005.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80672_DIAG_VOYAGER-1_0013.0006.raw",
+            "subfile": 6,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80672_DIAG_VOYAGER-1_0013.0006.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80672_DIAG_VOYAGER-1_0013.0007.raw",
+            "subfile": 7,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80672_DIAG_VOYAGER-1_0013.0007.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80672_DIAG_VOYAGER-1_0013.0008.raw",
+            "subfile": 8,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80672_DIAG_VOYAGER-1_0013.0008.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80672_DIAG_VOYAGER-1_0013.0009.raw",
+            "subfile": 9,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80672_DIAG_VOYAGER-1_0013.0009.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80672_DIAG_VOYAGER-1_0013.0010.raw",
+            "subfile": 10,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80672_DIAG_VOYAGER-1_0013.0010.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80672_DIAG_VOYAGER-1_0013.0011.raw",
+            "subfile": 11,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80672_DIAG_VOYAGER-1_0013.0011.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80672_DIAG_VOYAGER-1_0013.0012.raw",
+            "subfile": 12,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80672_DIAG_VOYAGER-1_0013.0012.raw"
+          },
+          {
+            "declared_size": "1.6G",
+            "name": "blc23_guppi_59046_80672_DIAG_VOYAGER-1_0013.0013.raw",
+            "subfile": 13,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80672_DIAG_VOYAGER-1_0013.0013.raw"
+          }
+        ],
+        "first_subfile": "blc23_guppi_59046_80672_DIAG_VOYAGER-1_0013.0000.raw",
+        "first_subfile_url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80672_DIAG_VOYAGER-1_0013.0000.raw",
+        "n_subfiles": 14
+      },
+      "0014": {
+        "declared_sizes": [
+          "1.6G",
+          "17G"
+        ],
+        "files": [
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80989_DIAG_VOYAGER-1_0014.0000.raw",
+            "subfile": 0,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80989_DIAG_VOYAGER-1_0014.0000.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80989_DIAG_VOYAGER-1_0014.0001.raw",
+            "subfile": 1,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80989_DIAG_VOYAGER-1_0014.0001.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80989_DIAG_VOYAGER-1_0014.0002.raw",
+            "subfile": 2,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80989_DIAG_VOYAGER-1_0014.0002.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80989_DIAG_VOYAGER-1_0014.0003.raw",
+            "subfile": 3,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80989_DIAG_VOYAGER-1_0014.0003.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80989_DIAG_VOYAGER-1_0014.0004.raw",
+            "subfile": 4,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80989_DIAG_VOYAGER-1_0014.0004.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80989_DIAG_VOYAGER-1_0014.0005.raw",
+            "subfile": 5,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80989_DIAG_VOYAGER-1_0014.0005.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80989_DIAG_VOYAGER-1_0014.0006.raw",
+            "subfile": 6,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80989_DIAG_VOYAGER-1_0014.0006.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80989_DIAG_VOYAGER-1_0014.0007.raw",
+            "subfile": 7,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80989_DIAG_VOYAGER-1_0014.0007.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80989_DIAG_VOYAGER-1_0014.0008.raw",
+            "subfile": 8,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80989_DIAG_VOYAGER-1_0014.0008.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80989_DIAG_VOYAGER-1_0014.0009.raw",
+            "subfile": 9,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80989_DIAG_VOYAGER-1_0014.0009.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80989_DIAG_VOYAGER-1_0014.0010.raw",
+            "subfile": 10,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80989_DIAG_VOYAGER-1_0014.0010.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80989_DIAG_VOYAGER-1_0014.0011.raw",
+            "subfile": 11,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80989_DIAG_VOYAGER-1_0014.0011.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_80989_DIAG_VOYAGER-1_0014.0012.raw",
+            "subfile": 12,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80989_DIAG_VOYAGER-1_0014.0012.raw"
+          },
+          {
+            "declared_size": "1.6G",
+            "name": "blc23_guppi_59046_80989_DIAG_VOYAGER-1_0014.0013.raw",
+            "subfile": 13,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80989_DIAG_VOYAGER-1_0014.0013.raw"
+          }
+        ],
+        "first_subfile": "blc23_guppi_59046_80989_DIAG_VOYAGER-1_0014.0000.raw",
+        "first_subfile_url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80989_DIAG_VOYAGER-1_0014.0000.raw",
+        "n_subfiles": 14
+      },
+      "0015": {
+        "declared_sizes": [
+          "1.6G",
+          "17G"
+        ],
+        "files": [
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_81310_DIAG_VOYAGER-1_0015.0000.raw",
+            "subfile": 0,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_81310_DIAG_VOYAGER-1_0015.0000.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_81310_DIAG_VOYAGER-1_0015.0001.raw",
+            "subfile": 1,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_81310_DIAG_VOYAGER-1_0015.0001.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_81310_DIAG_VOYAGER-1_0015.0002.raw",
+            "subfile": 2,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_81310_DIAG_VOYAGER-1_0015.0002.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_81310_DIAG_VOYAGER-1_0015.0003.raw",
+            "subfile": 3,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_81310_DIAG_VOYAGER-1_0015.0003.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_81310_DIAG_VOYAGER-1_0015.0004.raw",
+            "subfile": 4,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_81310_DIAG_VOYAGER-1_0015.0004.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_81310_DIAG_VOYAGER-1_0015.0005.raw",
+            "subfile": 5,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_81310_DIAG_VOYAGER-1_0015.0005.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_81310_DIAG_VOYAGER-1_0015.0006.raw",
+            "subfile": 6,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_81310_DIAG_VOYAGER-1_0015.0006.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_81310_DIAG_VOYAGER-1_0015.0007.raw",
+            "subfile": 7,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_81310_DIAG_VOYAGER-1_0015.0007.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_81310_DIAG_VOYAGER-1_0015.0008.raw",
+            "subfile": 8,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_81310_DIAG_VOYAGER-1_0015.0008.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_81310_DIAG_VOYAGER-1_0015.0009.raw",
+            "subfile": 9,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_81310_DIAG_VOYAGER-1_0015.0009.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_81310_DIAG_VOYAGER-1_0015.0010.raw",
+            "subfile": 10,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_81310_DIAG_VOYAGER-1_0015.0010.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_81310_DIAG_VOYAGER-1_0015.0011.raw",
+            "subfile": 11,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_81310_DIAG_VOYAGER-1_0015.0011.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_81310_DIAG_VOYAGER-1_0015.0012.raw",
+            "subfile": 12,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_81310_DIAG_VOYAGER-1_0015.0012.raw"
+          },
+          {
+            "declared_size": "1.6G",
+            "name": "blc23_guppi_59046_81310_DIAG_VOYAGER-1_0015.0013.raw",
+            "subfile": 13,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_81310_DIAG_VOYAGER-1_0015.0013.raw"
+          }
+        ],
+        "first_subfile": "blc23_guppi_59046_81310_DIAG_VOYAGER-1_0015.0000.raw",
+        "first_subfile_url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_81310_DIAG_VOYAGER-1_0015.0000.raw",
+        "n_subfiles": 14
+      },
+      "0016": {
+        "declared_sizes": [
+          "1.6G",
+          "17G"
+        ],
+        "files": [
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_81628_DIAG_VOYAGER-1_0016.0000.raw",
+            "subfile": 0,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_81628_DIAG_VOYAGER-1_0016.0000.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_81628_DIAG_VOYAGER-1_0016.0001.raw",
+            "subfile": 1,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_81628_DIAG_VOYAGER-1_0016.0001.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_81628_DIAG_VOYAGER-1_0016.0002.raw",
+            "subfile": 2,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_81628_DIAG_VOYAGER-1_0016.0002.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_81628_DIAG_VOYAGER-1_0016.0003.raw",
+            "subfile": 3,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_81628_DIAG_VOYAGER-1_0016.0003.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_81628_DIAG_VOYAGER-1_0016.0004.raw",
+            "subfile": 4,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_81628_DIAG_VOYAGER-1_0016.0004.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_81628_DIAG_VOYAGER-1_0016.0005.raw",
+            "subfile": 5,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_81628_DIAG_VOYAGER-1_0016.0005.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_81628_DIAG_VOYAGER-1_0016.0006.raw",
+            "subfile": 6,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_81628_DIAG_VOYAGER-1_0016.0006.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_81628_DIAG_VOYAGER-1_0016.0007.raw",
+            "subfile": 7,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_81628_DIAG_VOYAGER-1_0016.0007.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_81628_DIAG_VOYAGER-1_0016.0008.raw",
+            "subfile": 8,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_81628_DIAG_VOYAGER-1_0016.0008.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_81628_DIAG_VOYAGER-1_0016.0009.raw",
+            "subfile": 9,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_81628_DIAG_VOYAGER-1_0016.0009.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_81628_DIAG_VOYAGER-1_0016.0010.raw",
+            "subfile": 10,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_81628_DIAG_VOYAGER-1_0016.0010.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_81628_DIAG_VOYAGER-1_0016.0011.raw",
+            "subfile": 11,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_81628_DIAG_VOYAGER-1_0016.0011.raw"
+          },
+          {
+            "declared_size": "17G",
+            "name": "blc23_guppi_59046_81628_DIAG_VOYAGER-1_0016.0012.raw",
+            "subfile": 12,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_81628_DIAG_VOYAGER-1_0016.0012.raw"
+          },
+          {
+            "declared_size": "1.6G",
+            "name": "blc23_guppi_59046_81628_DIAG_VOYAGER-1_0016.0013.raw",
+            "subfile": 13,
+            "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_81628_DIAG_VOYAGER-1_0016.0013.raw"
+          }
+        ],
+        "first_subfile": "blc23_guppi_59046_81628_DIAG_VOYAGER-1_0016.0000.raw",
+        "first_subfile_url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_81628_DIAG_VOYAGER-1_0016.0000.raw",
+        "n_subfiles": 14
+      }
+    },
+    "status": 200,
+    "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/"
+  },
+  "probes": [
+    {
+      "all_card_keys": [
+        "ACC_LEN",
+        "AZ",
+        "BACKEND",
+        "BANDNUM",
+        "BANKNAM",
+        "BANKNUM",
+        "BASE_BW",
+        "BINDHOST",
+        "BLOCSIZE",
+        "BMAJ",
+        "BMIN",
+        "CAL_DCYC",
+        "CAL_FREQ",
+        "CAL_MODE",
+        "CHAN_BW",
+        "CHAN_DM",
+        "DAQCTRL",
+        "DAQPULSE",
+        "DAQSTATE",
+        "DATADIR",
+        "DATAHOST",
+        "DATAPORT",
+        "DEC",
+        "DEC_STR",
+        "DIRECTIO",
+        "DISKSTAT",
+        "DROPAVG",
+        "DROPBLK",
+        "DROPTOT",
+        "DS_FREQ",
+        "DS_TIME",
+        "FD_POLN",
+        "FFTLEN",
+        "FRONTEND",
+        "LST",
+        "NBIN",
+        "NBITS",
+        "NDROP",
+        "NETBUFST",
+        "NETSTAT",
+        "NPKT",
+        "NPOL",
+        "NRCVR",
+        "OBSBW",
+        "OBSERVER",
+        "OBSFREQ",
+        "OBSNCHAN",
+        "OBS_MODE",
+        "OFFSET0",
+        "OFFSET1",
+        "OFFSET2",
+        "OFFSET3",
+        "ONLY_I",
+        "OVERLAP",
+        "PARFILE",
+        "PFB_OVER",
+        "PKTFMT",
+        "PKTIDX",
+        "PKTSIZE",
+        "PKTSTOP",
+        "POL_TYPE",
+        "PROJID",
+        "RA",
+        "RA_STR",
+        "SCALE0",
+        "SCALE1",
+        "SCALE2",
+        "SCALE3",
+        "SCAN",
+        "SCANLEN",
+        "SCANREM",
+        "SRC_NAME",
+        "STTVALID",
+        "STT_IMJD",
+        "STT_OFFS",
+        "STT_SMJD",
+        "TBIN",
+        "TELESCOP",
+        "TFOLD",
+        "TRK_MODE",
+        "ZA"
+      ],
+      "cards": {
+        "BACKEND": "GUPPI",
+        "BANKNAM": "BLP23",
+        "BANKNUM": 3,
+        "BASE_BW": 1450.0,
+        "BLOCSIZE": 134217728,
+        "CAL_FREQ": 0.0,
+        "CAL_MODE": "OFF",
+        "CHAN_BW": -2.9296875,
+        "DEC": 12.4041,
+        "DEC_STR": "+12:24:14.7600",
+        "DIRECTIO": 1,
+        "FD_POLN": "CIRC",
+        "FRONTEND": "Rcvr8_10",
+        "NBIN": 0,
+        "NBITS": 8,
+        "NPOL": 4,
+        "NRCVR": 2,
+        "OBSBW": -187.5,
+        "OBSERVER": "Steve Croft",
+        "OBSFREQ": 8345.21484375,
+        "OBSNCHAN": 64,
+        "OBS_MODE": "RAW",
+        "OVERLAP": 0,
+        "PKTFMT": "1SFA",
+        "PKTIDX": 0,
+        "PKTSIZE": 8192,
+        "POL_TYPE": "AABBCRCI",
+        "PROJID": "AGBT20A_999_53",
+        "RA": 258.1685,
+        "RA_STR": "17:12:40.4400",
+        "SCAN": 11,
+        "SCANLEN": 300.0,
+        "SCANREM": 0.0,
+        "SRC_NAME": "VOYAGER-1",
+        "STTVALID": 1,
+        "STT_IMJD": 59046,
+        "STT_OFFS": 0,
+        "STT_SMJD": 80036,
+        "TBIN": 3.41333333333333e-07,
+        "TELESCOP": "GBT"
+      },
+      "checks": {
+        "accept_ranges_bytes": true,
+        "backend_guppi": true,
+        "contains_voyager_xband_8419_3": true,
+        "content_length_positive": true,
+        "header_parsed": true,
+        "http_ok": true,
+        "obsbw_negative": true,
+        "range_206": true,
+        "range_bytes_exact": true,
+        "required_cards_complete": true,
+        "required_cards_present": [],
+        "staging_gate_pass": true
+      },
+      "expected": {},
+      "geometry": {
+        "block_seconds": 0.1789569706666665,
+        "blocks_in_payload": 128,
+        "bytes_per_second": 750000000.0000007,
+        "chan_bw_card_mhz": -2.9296875,
+        "channel_bw_matches_chan_bw_card": true,
+        "channel_bw_mhz": 2.9296875,
+        "contains_voyager_xband_8419_3": true,
+        "duration_basis": "rows_per_block * TBIN",
+        "header_bytes": 6656,
+        "header_complete": true,
+        "header_layout": "directio_512/repeated_header",
+        "inputs": {
+          "BLOCSIZE": 134217728,
+          "DIRECTIO": 1,
+          "NBITS": 8,
+          "NCHAN": null,
+          "NPOL": 4,
+          "OBSBW": -187.5,
+          "OBSFREQ": 8345.21484375,
+          "OBSNCHAN": 64,
+          "TBIN": 3.41333333333333e-07
+        },
+        "nchan_source": "OBSNCHAN (no NCHAN card)",
+        "nchan_used": 64,
+        "obsbw_negative": true,
+        "passband_mhz": [
+          8251.46484375,
+          8438.96484375
+        ],
+        "payload_bytes": 17179869184,
+        "payload_rows": 67108864.0,
+        "payload_seconds": 22.90649224533331,
+        "row_bytes": 256.0,
+        "row_bytes_basis": "NCHAN*NPOL*NBITS/8",
+        "row_bytes_nominal_from_cards": 256.0,
+        "rows_per_block": 524288,
+        "rows_per_block_model": "payload_only",
+        "scanlen_implied_blocks": 1676.380634307863,
+        "scanlen_matches_file_blocks": false,
+        "scanlen_note": "SCANLEN=300.0 s implies 1676.381 blocks of 0.178957 s but this file holds 128: either SCANLEN spans the planned scan beyond this file, or the effective row width is not NCHAN*NPOL*NBITS/8. Settle with a one-block spectral decode.",
+        "scanlen_over_block_seconds": 1676.380634307863,
+        "scanlen_over_payload_seconds": 13.096723705530179,
+        "scanlen_per_block_s": 2.34375,
+        "scanlen_s": 300.0,
+        "stride_bytes": 134224384,
+        "tbin_s": 3.41333333333333e-07,
+        "total_blocks": 128,
+        "total_seconds": 22.90649224533331,
+        "voyager_xband_channel_index": 6,
+        "voyager_xband_channel_index_convention": "inverted axis (OBSBW<0): ch = NCHAN-1-idx_from_lo"
+      },
+      "head": {
+        "accept_ranges": "bytes",
+        "content_length": 17180721152,
+        "content_type": "application/octet-stream",
+        "last_modified": "Sat, 18 Jul 2020 21:31:08 GMT",
+        "method": "HEAD",
+        "server": "nginx/1.21.0",
+        "status": 200
+      },
+      "header_bytes_resolution": {
+        "candidates": {
+          "card_80": {
+            "contiguous_payload": {
+              "header_bytes": 6560,
+              "payload_bytes": 17180714592,
+              "payload_over_blocksize": 128.00629878044128
+            },
+            "header_bytes": 6560,
+            "repeated_header": {
+              "exact": false,
+              "stride_bytes": 134224288,
+              "total_blocks": 128
+            },
+            "single_header": {
+              "exact": false,
+              "payload_bytes": 17180714592,
+              "total_blocks": 128
+            }
+          },
+          "directio_512": {
+            "contiguous_payload": {
+              "header_bytes": 6656,
+              "payload_bytes": 17180714496,
+              "payload_over_blocksize": 128.00629806518555
+            },
+            "header_bytes": 6656,
+            "repeated_header": {
+              "exact": true,
+              "stride_bytes": 134224384,
+              "total_blocks": 128
+            },
+            "single_header": {
+              "exact": false,
+              "payload_bytes": 17180714496,
+              "total_blocks": 128
+            }
+          },
+          "fits_2880": {
+            "contiguous_payload": {
+              "header_bytes": 8640,
+              "payload_bytes": 17180712512,
+              "payload_over_blocksize": 128.00628328323364
+            },
+            "header_bytes": 8640,
+            "repeated_header": {
+              "exact": false,
+              "stride_bytes": 134226368,
+              "total_blocks": 127
+            },
+            "single_header": {
+              "exact": false,
+              "payload_bytes": 17180712512,
+              "total_blocks": 128
+            }
+          }
+        },
+        "chosen": "directio_512/repeated_header",
+        "exact": [
+          "directio_512/repeated_header"
+        ],
+        "header_bytes": 6656,
+        "model": "repeated_header",
+        "payload_bytes": 17179869184,
+        "stride_bytes": 134224384,
+        "total_blocks": 128
+      },
+      "header_parse": {
+        "card_granularity_header_bytes": 6560,
+        "directio_header_bytes": 6656,
+        "end_card_end_offset": 6560,
+        "fits_header_bytes": 8640,
+        "n_cards": 81,
+        "ok": true,
+        "starts_with_simple": false
+      },
+      "header_repeats_per_block": true,
+      "layout_evidence": {
+        "any_repeated_header_found": true,
+        "boundaries": {
+          "header_end": {
+            "backend_card_in_window": false,
+            "backend_card_offsets_in_window": [],
+            "first_nonzero_byte_offset": 224,
+            "offset": 6560
+          },
+          "last_block_start": {
+            "backend_card_in_window": false,
+            "backend_card_offsets_in_window": [],
+            "first_nonzero_byte_offset": 0,
+            "offset": 17046503424
+          },
+          "one_blocksize": {
+            "backend_card_in_window": true,
+            "backend_card_offsets_in_window": [
+              6656
+            ],
+            "first_nonzero_byte_offset": 0,
+            "offset": 134217728
+          },
+          "one_blocksize_plus_header": {
+            "backend_card_in_window": true,
+            "backend_card_offsets_in_window": [
+              96
+            ],
+            "first_nonzero_byte_offset": 0,
+            "offset": 134224288
+          },
+          "two_blocksizes": {
+            "backend_card_in_window": false,
+            "backend_card_offsets_in_window": [],
+            "first_nonzero_byte_offset": 0,
+            "offset": 268435456
+          },
+          "two_strides": {
+            "backend_card_in_window": true,
+            "backend_card_offsets_in_window": [
+              192
+            ],
+            "first_nonzero_byte_offset": 0,
+            "offset": 268448576
+          }
+        },
+        "bytes_fetched": 311296,
+        "packing": {
+          "center_mass_at_declared_nbits_8": 0.0,
+          "declared_nbits": 8,
+          "declared_nbits_packing_consistent": true,
+          "distinct_levels": 207,
+          "edge_mass_at_declared_nbits_8": 0.0406,
+          "entropy_at_declared_nbits_8_bits": 6.3811,
+          "entropy_rate_drop_on_grouping_bits_per_bit": null,
+          "flat_chi2_per_dof_scales_with_n": 2737.24,
+          "hi_lo_marginal_max_abs_diff": 0.22772,
+          "hi_nibble_entropy_bits": 2.4643,
+          "limitation": "byte-level level statistics cannot separate 2-bit from 4-bit packing when the data really is coarse; the receipt's duration_cross_check pins the width instead",
+          "lo_nibble_entropy_bits": 3.9953,
+          "marginal_entropy_fraction_of_max": 0.79764,
+          "mean_level_symmetry_offset": 0.0056,
+          "n_samples": 262144,
+          "nibble_entropy_bits": 3.6196,
+          "nibble_reading": "8-bit samples: high nibble Gaussian, low nibble uniform",
+          "reading": "grouping the declared-width samples does not raise the entropy rate: the bytes carry samples of this width",
+          "rho_lag1_within_byte": 0.0238,
+          "rho_lag2_across_byte": 0.0264,
+          "rho_lag_128_nibbles": 0.0235,
+          "sample_offset": 134224288,
+          "wider_reading_available": false,
+          "wider_reading_entropy_fraction_of_max": null
+        }
+      },
+      "range_probe": {
+        "bytes_received": 16384,
+        "content_range": "bytes 0-16383/17180721152",
+        "status": 206
+      },
+      "role": "on_scan_0011",
+      "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80036_DIAG_VOYAGER-1_0011.0000.raw"
+    },
+    {
+      "all_card_keys": [
+        "ACC_LEN",
+        "AZ",
+        "BACKEND",
+        "BANDNUM",
+        "BANKNAM",
+        "BANKNUM",
+        "BASE_BW",
+        "BINDHOST",
+        "BLOCSIZE",
+        "BMAJ",
+        "BMIN",
+        "CAL_DCYC",
+        "CAL_FREQ",
+        "CAL_MODE",
+        "CHAN_BW",
+        "CHAN_DM",
+        "DAQCTRL",
+        "DAQPULSE",
+        "DAQSTATE",
+        "DATADIR",
+        "DATAHOST",
+        "DATAPORT",
+        "DEC",
+        "DEC_STR",
+        "DIRECTIO",
+        "DISKSTAT",
+        "DROPAVG",
+        "DROPBLK",
+        "DROPTOT",
+        "DS_FREQ",
+        "DS_TIME",
+        "FD_POLN",
+        "FFTLEN",
+        "FRONTEND",
+        "LST",
+        "NBIN",
+        "NBITS",
+        "NDROP",
+        "NETBUFST",
+        "NETSTAT",
+        "NPKT",
+        "NPOL",
+        "NRCVR",
+        "OBSBW",
+        "OBSERVER",
+        "OBSFREQ",
+        "OBSNCHAN",
+        "OBS_MODE",
+        "OFFSET0",
+        "OFFSET1",
+        "OFFSET2",
+        "OFFSET3",
+        "ONLY_I",
+        "OVERLAP",
+        "PARFILE",
+        "PFB_OVER",
+        "PKTFMT",
+        "PKTIDX",
+        "PKTSIZE",
+        "PKTSTOP",
+        "POL_TYPE",
+        "PROJID",
+        "RA",
+        "RA_STR",
+        "SCALE0",
+        "SCALE1",
+        "SCALE2",
+        "SCALE3",
+        "SCAN",
+        "SCANLEN",
+        "SCANREM",
+        "SRC_NAME",
+        "STTVALID",
+        "STT_IMJD",
+        "STT_OFFS",
+        "STT_SMJD",
+        "TBIN",
+        "TELESCOP",
+        "TFOLD",
+        "TRK_MODE",
+        "ZA"
+      ],
+      "cards": {
+        "BACKEND": "GUPPI",
+        "BANKNAM": "BLP23",
+        "BANKNUM": 3,
+        "BASE_BW": 1450.0,
+        "BLOCSIZE": 134217728,
+        "CAL_FREQ": 0.0,
+        "CAL_MODE": "OFF",
+        "CHAN_BW": -2.9296875,
+        "DEC": 13.405,
+        "DEC_STR": "+13:24:18.0000",
+        "DIRECTIO": 1,
+        "FD_POLN": "CIRC",
+        "FRONTEND": "Rcvr8_10",
+        "NBIN": 0,
+        "NBITS": 8,
+        "NPOL": 4,
+        "NRCVR": 2,
+        "OBSBW": -187.5,
+        "OBSERVER": "Steve Croft",
+        "OBSFREQ": 8345.21484375,
+        "OBSNCHAN": 64,
+        "OBS_MODE": "RAW",
+        "OVERLAP": 0,
+        "PKTFMT": "1SFA",
+        "PKTIDX": 0,
+        "PKTSIZE": 8192,
+        "POL_TYPE": "AABBCRCI",
+        "PROJID": "AGBT20A_999_53",
+        "RA": 258.167,
+        "RA_STR": "17:12:40.0800",
+        "SCAN": 12,
+        "SCANLEN": 300.0,
+        "SCANREM": 0.0,
+        "SRC_NAME": "VOYAGER-1",
+        "STTVALID": 1,
+        "STT_IMJD": 59046,
+        "STT_OFFS": 0,
+        "STT_SMJD": 80354,
+        "TBIN": 3.41333333333333e-07,
+        "TELESCOP": "GBT"
+      },
+      "checks": {
+        "accept_ranges_bytes": true,
+        "backend_guppi": true,
+        "contains_voyager_xband_8419_3": true,
+        "content_length_positive": true,
+        "header_parsed": true,
+        "http_ok": true,
+        "obsbw_negative": true,
+        "range_206": true,
+        "range_bytes_exact": true,
+        "required_cards_complete": true,
+        "required_cards_present": [],
+        "staging_gate_pass": true
+      },
+      "expected": {},
+      "geometry": {
+        "block_seconds": 0.1789569706666665,
+        "blocks_in_payload": 128,
+        "bytes_per_second": 750000000.0000007,
+        "chan_bw_card_mhz": -2.9296875,
+        "channel_bw_matches_chan_bw_card": true,
+        "channel_bw_mhz": 2.9296875,
+        "contains_voyager_xband_8419_3": true,
+        "duration_basis": "rows_per_block * TBIN",
+        "header_bytes": 6656,
+        "header_complete": true,
+        "header_layout": "directio_512/repeated_header",
+        "inputs": {
+          "BLOCSIZE": 134217728,
+          "DIRECTIO": 1,
+          "NBITS": 8,
+          "NCHAN": null,
+          "NPOL": 4,
+          "OBSBW": -187.5,
+          "OBSFREQ": 8345.21484375,
+          "OBSNCHAN": 64,
+          "TBIN": 3.41333333333333e-07
+        },
+        "nchan_source": "OBSNCHAN (no NCHAN card)",
+        "nchan_used": 64,
+        "obsbw_negative": true,
+        "passband_mhz": [
+          8251.46484375,
+          8438.96484375
+        ],
+        "payload_bytes": 17179869184,
+        "payload_rows": 67108864.0,
+        "payload_seconds": 22.90649224533331,
+        "row_bytes": 256.0,
+        "row_bytes_basis": "NCHAN*NPOL*NBITS/8",
+        "row_bytes_nominal_from_cards": 256.0,
+        "rows_per_block": 524288,
+        "rows_per_block_model": "payload_only",
+        "scanlen_implied_blocks": 1676.380634307863,
+        "scanlen_matches_file_blocks": false,
+        "scanlen_note": "SCANLEN=300.0 s implies 1676.381 blocks of 0.178957 s but this file holds 128: either SCANLEN spans the planned scan beyond this file, or the effective row width is not NCHAN*NPOL*NBITS/8. Settle with a one-block spectral decode.",
+        "scanlen_over_block_seconds": 1676.380634307863,
+        "scanlen_over_payload_seconds": 13.096723705530179,
+        "scanlen_per_block_s": 2.34375,
+        "scanlen_s": 300.0,
+        "stride_bytes": 134224384,
+        "tbin_s": 3.41333333333333e-07,
+        "total_blocks": 128,
+        "total_seconds": 22.90649224533331,
+        "voyager_xband_channel_index": 6,
+        "voyager_xband_channel_index_convention": "inverted axis (OBSBW<0): ch = NCHAN-1-idx_from_lo"
+      },
+      "head": {
+        "accept_ranges": "bytes",
+        "content_length": 17180721152,
+        "content_type": "application/octet-stream",
+        "last_modified": "Sat, 18 Jul 2020 21:38:56 GMT",
+        "method": "HEAD",
+        "server": "nginx/1.21.0",
+        "status": 200
+      },
+      "header_bytes_resolution": {
+        "candidates": {
+          "card_80": {
+            "contiguous_payload": {
+              "header_bytes": 6560,
+              "payload_bytes": 17180714592,
+              "payload_over_blocksize": 128.00629878044128
+            },
+            "header_bytes": 6560,
+            "repeated_header": {
+              "exact": false,
+              "stride_bytes": 134224288,
+              "total_blocks": 128
+            },
+            "single_header": {
+              "exact": false,
+              "payload_bytes": 17180714592,
+              "total_blocks": 128
+            }
+          },
+          "directio_512": {
+            "contiguous_payload": {
+              "header_bytes": 6656,
+              "payload_bytes": 17180714496,
+              "payload_over_blocksize": 128.00629806518555
+            },
+            "header_bytes": 6656,
+            "repeated_header": {
+              "exact": true,
+              "stride_bytes": 134224384,
+              "total_blocks": 128
+            },
+            "single_header": {
+              "exact": false,
+              "payload_bytes": 17180714496,
+              "total_blocks": 128
+            }
+          },
+          "fits_2880": {
+            "contiguous_payload": {
+              "header_bytes": 8640,
+              "payload_bytes": 17180712512,
+              "payload_over_blocksize": 128.00628328323364
+            },
+            "header_bytes": 8640,
+            "repeated_header": {
+              "exact": false,
+              "stride_bytes": 134226368,
+              "total_blocks": 127
+            },
+            "single_header": {
+              "exact": false,
+              "payload_bytes": 17180712512,
+              "total_blocks": 128
+            }
+          }
+        },
+        "chosen": "directio_512/repeated_header",
+        "exact": [
+          "directio_512/repeated_header"
+        ],
+        "header_bytes": 6656,
+        "model": "repeated_header",
+        "payload_bytes": 17179869184,
+        "stride_bytes": 134224384,
+        "total_blocks": 128
+      },
+      "header_parse": {
+        "card_granularity_header_bytes": 6560,
+        "directio_header_bytes": 6656,
+        "end_card_end_offset": 6560,
+        "fits_header_bytes": 8640,
+        "n_cards": 81,
+        "ok": true,
+        "starts_with_simple": false
+      },
+      "header_repeats_per_block": true,
+      "layout_evidence": {
+        "any_repeated_header_found": true,
+        "boundaries": {
+          "header_end": {
+            "backend_card_in_window": false,
+            "backend_card_offsets_in_window": [],
+            "first_nonzero_byte_offset": 224,
+            "offset": 6560
+          },
+          "last_block_start": {
+            "backend_card_in_window": false,
+            "backend_card_offsets_in_window": [],
+            "first_nonzero_byte_offset": 0,
+            "offset": 17046503424
+          },
+          "one_blocksize": {
+            "backend_card_in_window": true,
+            "backend_card_offsets_in_window": [
+              6656
+            ],
+            "first_nonzero_byte_offset": 0,
+            "offset": 134217728
+          },
+          "one_blocksize_plus_header": {
+            "backend_card_in_window": true,
+            "backend_card_offsets_in_window": [
+              96
+            ],
+            "first_nonzero_byte_offset": 0,
+            "offset": 134224288
+          },
+          "two_blocksizes": {
+            "backend_card_in_window": false,
+            "backend_card_offsets_in_window": [],
+            "first_nonzero_byte_offset": 0,
+            "offset": 268435456
+          },
+          "two_strides": {
+            "backend_card_in_window": true,
+            "backend_card_offsets_in_window": [
+              192
+            ],
+            "first_nonzero_byte_offset": 0,
+            "offset": 268448576
+          }
+        },
+        "bytes_fetched": 311296,
+        "packing": {
+          "center_mass_at_declared_nbits_8": 0.0,
+          "declared_nbits": 8,
+          "declared_nbits_packing_consistent": true,
+          "distinct_levels": 213,
+          "edge_mass_at_declared_nbits_8": 0.0386,
+          "entropy_at_declared_nbits_8_bits": 6.4489,
+          "entropy_rate_drop_on_grouping_bits_per_bit": null,
+          "flat_chi2_per_dof_scales_with_n": 2567.745,
+          "hi_lo_marginal_max_abs_diff": 0.21641,
+          "hi_nibble_entropy_bits": 2.5254,
+          "limitation": "byte-level level statistics cannot separate 2-bit from 4-bit packing when the data really is coarse; the receipt's duration_cross_check pins the width instead",
+          "lo_nibble_entropy_bits": 3.9957,
+          "marginal_entropy_fraction_of_max": 0.80611,
+          "mean_level_symmetry_offset": 0.0029,
+          "n_samples": 262144,
+          "nibble_entropy_bits": 3.6384,
+          "nibble_reading": "8-bit samples: high nibble Gaussian, low nibble uniform",
+          "reading": "grouping the declared-width samples does not raise the entropy rate: the bytes carry samples of this width",
+          "rho_lag1_within_byte": 0.0228,
+          "rho_lag2_across_byte": 0.026,
+          "rho_lag_128_nibbles": 0.0233,
+          "sample_offset": 134224288,
+          "wider_reading_available": false,
+          "wider_reading_entropy_fraction_of_max": null
+        }
+      },
+      "range_probe": {
+        "bytes_received": 16384,
+        "content_range": "bytes 0-16383/17180721152",
+        "status": 206
+      },
+      "role": "off_scan_0012",
+      "url": "https://bldata.berkeley.edu/voyager_2020/raw/BLP23/blc23_guppi_59046_80354_DIAG_VOYAGER-1_0012.0000.raw"
+    }
+  ],
+  "task": "CFS-G6 step 1: read-only live probe of the 2020-07-16 Voyager 1 BLP23 ON/OFF cadence",
+  "verdict": {
+    "off_scan": {
+      "checks": {
+        "accept_ranges_bytes": true,
+        "backend_guppi": true,
+        "contains_voyager_xband_8419_3": true,
+        "content_length_positive": true,
+        "header_parsed": true,
+        "http_ok": true,
+        "obsbw_negative": true,
+        "range_206": true,
+        "range_bytes_exact": true,
+        "required_cards_complete": true,
+        "required_cards_present": [],
+        "staging_gate_pass": true
+      },
+      "scan": "0012",
+      "src_name": "VOYAGER-1"
+    },
+    "on_scan": {
+      "checks": {
+        "accept_ranges_bytes": true,
+        "backend_guppi": true,
+        "contains_voyager_xband_8419_3": true,
+        "content_length_positive": true,
+        "header_parsed": true,
+        "http_ok": true,
+        "obsbw_negative": true,
+        "range_206": true,
+        "range_bytes_exact": true,
+        "required_cards_complete": true,
+        "required_cards_present": [],
+        "staging_gate_pass": true
+      },
+      "scan": "0011",
+      "src_name": "VOYAGER-1"
+    },
+    "staging_gate_pass": true
+  },
+  "voyager_xband_mhz": 8419.3
+}
