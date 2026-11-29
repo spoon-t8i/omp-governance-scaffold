@@ -35,6 +35,9 @@
 #   --mutant-stale-bundle (rc=1) : append a line to theory.md - a bundled page the
 #       generator never writes, so only the bundle check can see it - and require
 #       bundle_docs.py --check to reject it with STALE.
+#   --mutant-missing-asset (rc=1): delete an image a page references - no generator
+#       writes or reads image bytes, so no parity check above can see it - and require
+#       the asset check to reject it.
 #   --sync-vendor               : refresh the vendored snapshot from the live campaign
 #       repos and re-pin each SHA256SUMS file. The only arm that writes under harness/, and the
 #       legitimate repair path when the campaign re-runs.
@@ -55,6 +58,7 @@ G5VEND=harness/vendor/guppi_gate5/run
 G5SUMS=harness/vendor/guppi_gate5/SHA256SUMS
 G5LIVE="${GUPPI5_LIVE_RUN:-$HOME/Projects/guppi_gate5/run}"
 G6GEN=src/tools/g6_docs_gen.py
+ASSET=src/tools/check_docs_assets.py
 G6VEND=harness/vendor/guppi_gate6/run
 G6SUMS=harness/vendor/guppi_gate6/SHA256SUMS
 G6LIVE="${GUPPI6_LIVE_RUN:-$HOME/Projects/guppi_gate6/run}"
@@ -77,8 +81,9 @@ case "${1:-}" in
   --gate)                 : ;;
   --mutant-stale-numeral) MODE=numeral ;;
   --mutant-stale-bundle)  MODE=bundle ;;
+  --mutant-missing-asset) MODE=asset ;;
   --sync-vendor)          MODE=sync ;;
-  *) echo "usage: $0 [--gate|--mutant-stale-numeral|--mutant-stale-bundle|--sync-vendor]"
+  *) echo "usage: $0 [--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--sync-vendor]"
      echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2 ;;
 esac
 
@@ -173,10 +178,13 @@ for p in sys.argv[1:]:
 sys.exit(1 if bad else 0)
 PY
 )"
+  # 9b every image a page points at exists: the generators write text only, so a
+  # renamed or uncommitted figure is invisible to every parity check above.
+  yes_ 'every referenced asset exists under docs/' "$(yesrc python3 "$ASSET" --docs "$DOCS")"
   # 10 committed docs untouched by this run.
   yes_ 'gate wrote nothing under docs/' "$([ "$(tree_digest "$DOCS")" = "$DOCS_BEFORE" ] && printf yes || printf no)"
   # 11-13 both mutant arms must bite, and obey F9.
-  for m in --mutant-stale-numeral --mutant-stale-bundle; do
+  for m in --mutant-stale-numeral --mutant-stale-bundle --mutant-missing-asset; do
     out="$TMP/${m#--}.out"; r=0; bash "harness/docs_gate.sh" "$m" >"$out" 2>&1 || r=$?
     chk "mutant arm $m rejects (rc=1)" "$r" 1
     chk "mutant arm $m emits a checks: line" \
@@ -245,6 +253,28 @@ if [ "$MODE" = bundle ]; then
        "$(yesrc python3 "$BUND" --docs "$DOCS" --check)"
 fi
 
+# ------------------------------------------------ mutant: referenced asset missing
+if [ "$MODE" = asset ]; then
+  cp -a "$DOCS" "$TMP/m"
+  ref="$(python3 - "$TMP/m" <<'PY'
+import pathlib, re, sys
+docs = pathlib.Path(sys.argv[1])
+for p in sorted(list(docs.glob('*.md')) + [docs / 'index.html']):
+    for r in re.findall(r'!\[[^\]]*\]\(([^)\s]+)', p.read_text()):
+        if not r.startswith(('http://', 'https://', 'data:')) and (docs / r).exists():
+            print(r); sys.exit(0)
+sys.exit('no local image reference to delete')
+PY
+)" || { echo "asset mutant: nothing to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  rm "$TMP/m/$ref"
+  yes_ 'perturbation deleted the referenced asset' "$([ ! -e "$TMP/m/$ref" ] && printf yes || printf no)"
+  out="$TMP/asset.out"; r=0; python3 "$ASSET" --docs "$TMP/m" >"$out" 2>&1 || r=$?
+  yes_ 'asset check rejects the missing asset' \
+       "$([ "$r" = 1 ] && grep -q "$ref" "$out" && printf yes || printf no)"
+  yes_ 'asset check accepts the committed docs (control is sound)' \
+       "$(yesrc python3 "$ASSET" --docs "$DOCS")"
+fi
+
 # ------------------------------------------------------------- vendor maintenance
 if [ "$MODE" = sync ]; then
   [ -d "$LIVE" ] || { echo "sync-vendor: no live campaign repo at $LIVE"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 1; }
@@ -278,7 +308,7 @@ fi
 
 echo "passed: $PASS failed: $FAIL"
 echo "checks: $N"
-if [ "$MODE" = numeral ] || [ "$MODE" = bundle ]; then
+if [ "$MODE" = numeral ] || [ "$MODE" = bundle ] || [ "$MODE" = asset ]; then
   # A mutant arm exits 1 only when its control fired. A control that did not fire
   # exits 0: a blind control certifies a proof out of nothing, and the positive arm
   # reads rc=0 as "the negative arm did not fail" and refuses to pass.

@@ -104,6 +104,16 @@ from the OFF blocks alone, and it persists in `16/16` ON blocks and `0/16` OFF o
 `8493.75` MHz still says "nothing", and that answer is checked too: a planted tone in the same file is
 recovered at `1383.15`, an intermittent one is rejected.
 
+![Voyager 1 seen by the detector: a narrow drifting line in the ON scan, nothing in the OFF scan](docs/assets/g6_voyager1_waterfall.png)
+
+*Each row is the same `2.79` Hz-wide spectrum of channel `6`, one per staged block, stacked in time:
+the ON scan holds a line that walks across the band as the received frequency falls `0.6147` Hz each
+second, the OFF scan holds none. The middle band shows that line is one bin wide across the full
+`187.5` kHz cursor, with a second ON-only line `22.657` kHz away; the bottom pair reads the identical
+bytes with the axes in the wrong order (left: no line, only a ripple) and the right order (right: the
+line clear of the OFF trace in grey). Drawn by `guppi_gate6/src/g06_voyager2020_figure.py` from the
+slices the gate re-derives.*
+
 ### Engineering
 
 `14/14` checks pass on the committed receipt (`harness/vendor/guppi_gate6/run/`), whose OFF-only floor

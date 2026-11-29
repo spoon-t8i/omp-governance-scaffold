@@ -89,6 +89,22 @@ def build(run):
           f'(schema `{G["schema"]}`, anchor commit `{G["anchor_commit"]}`); the verdict is '
           f'computed from the data, never from prose.*', '',
           '## Part 1 &mdash; what happened, in plain language', '',
+          '![The detector looking at Voyager 1: one narrow drifting line in the ON scan, '
+          'nothing at all in the OFF scan](assets/g6_voyager1_waterfall.png)', '',
+          f'*Figure. Every panel is the same {n(leaf(CM, "zoom.AA_BB.df_hz"), 2)} Hz-wide '
+          f'spectrum of channel {FZ["ch"]}, one row per staged block, stacked in time. '
+          f'**Top pair**: the ON scan (left) holds a single bright line that walks across the '
+          f'band as the received frequency falls at {n(FZ["drift_hz_s"], 4)} Hz/s, while the '
+          f'OFF scan (right) &mdash; same receiver, same bandwidth &mdash; holds no line at all: '
+          f'its best block reaches {n(FZ["z3_off_floor"], 1)} against the ON scan\'s '
+          f'{n(FZ["z3_on"], 1)}. **Middle**: the same channel across the full '
+          f'{n(abs(CM["obsbw_mhz"]), 1)} kHz cursor, where the carrier is one bin wide and '
+          f'ON-only, and a second ON-only line sits {n(abs(FZ["sideband_khz"]), 3)} kHz away '
+          f'&mdash; a transmitter, not broadband interference. **Bottom pair**: the identical '
+          f'bytes read with the axes in the wrong order (left) keep only a ripple; read in the '
+          f'order the format actually uses (right) the line stands clear of the OFF trace '
+          f'(grey). Drawn by `guppi_gate6/src/g06_voyager2020_figure.py` from the same staged '
+          f'slices the gate re-derives.*', '',
           f'- **This page tests the detector, not the universe.** Voyager 1 is a spacecraft '
           f'whose radio downlink near {n(PR["voyager_xband_mhz"], 1)} MHz we already know is '
           f'real. Point a detector at it and a "no signal" answer can only mean the detector '
