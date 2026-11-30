@@ -585,6 +585,7 @@ B('- [CFS Gate 4: the measured null result](cfs-gate4.html) &mdash; every receip
 B('- [Positive & Negative Attractors](attractors.html) &mdash; the failure taxonomy these laws intercept.')
 B('- [Compaction Sieve Armor](compaction-sieve.html) &mdash; the pre-compaction mechanics behind Law 9.')
 B('- [Projects Showcase](projects.html) &mdash; earlier campaigns on the same spine.')
+B('- [Two Reusable Gate Contracts](gate-contracts.html) &mdash; the honest-null exit-code contract and the self-reading closure gate, as a spec.')
 B('')
 B('*This page is a build artifact: `python3 src/tools/make_docs_pages.py --receipts <receipts.json>` regenerates it from the campaign receipts, so edit the generator, not the page.*')
 B('')
