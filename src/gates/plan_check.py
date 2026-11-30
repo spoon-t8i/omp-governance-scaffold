@@ -13,7 +13,7 @@ with three additions that those files lacked:
   "gate":        an exact shell command, run in the project home, that must pass
                  before the node may be called done. Prose "verification" text
                  describes what done means; the gate is what proves it.
-  "gate_negative": an exact shell command that must FAIL. --prove-gate ID runs the gate
+  "gate_negative": an exact shell command that must exit 1. --prove-gate ID runs the gate
                  and this together and records `gate_proof`: a gate that also passes on a
                  folder nobody touched measures nothing, and only the second side shows it.
   "gate_result": recorded by --run-gate: {cmd, exit, at, at_iso, output, commit,
@@ -36,7 +36,7 @@ with three additions that those files lacked:
                  artifacts that both moved deadlock each other (NF-17) and the only way
                  out was importing this module to rewrite artifact.sha256 behind the CLI.
                  --repin re-executes each named node's gate (must exit 0) and its
-                 gate_negative (must exit nonzero) before any pin moves, writes every pin
+                 gate_negative (must exit 1) before any pin moves, writes every pin
                  in one atomic save, and appends an immutable `repin_audit` entry
                  {nodes, old_sha, new_sha, why, at_iso}. An empty --why, or any unnamed
                  node carrying a violation, exits 2 without writing.
@@ -88,7 +88,7 @@ Usage
   tools/plan_check.py --prove-gate ID [--plan DAG.json]
   tools/plan_check.py --repin ID1,ID2 --why "REASON" [--plan DAG.json]
                  run the node's gate AND its gate_negative in the isolation boundary; the
-                 gate must exit 0 and the negative must exit nonzero, else the node is
+                 gate must exit 0 and the negative must exit 1, else the node is
                  refused as vacuous. Records gate_proof. Exit 0 proven, 1 vacuous, 2 nothing
                  proven (no negative declared, blocked, or the gate itself did not pass).
   tools/plan_check.py --log ACTION OUTCOME [--node ID] [--outcome-kind K] [DAG.json]
@@ -369,6 +369,22 @@ def commit_log(home, rev=None, limit=64):
     return entries
 
 
+def tree_moved(home, sha, rel):
+    """True when `rel` differs between the tree a gate ran against and HEAD.
+
+    The rule this file states is tree-to-tree, and an intermediate commit is not a tree the
+    gate ever saw. A path a run dropped and a later commit removed is absent from both
+    endpoints, so it cannot describe older code: amber_ascii 2026-11-25 had a stray redirect
+    write a 7-byte file named `99`, its checkpoint commit added that file, and all 31 closed
+    rows printed STALE for a path no gate ever read - then stayed STALE after the file was
+    deleted, because the per-commit scan still named the churn. Per-path `git diff --quiet`
+    asks the endpoint question; a git error counts as moved, since a check that cannot see
+    must not clear a closure.
+    """
+    _out, rc = git(home, "diff", "--quiet", f"{sha}..HEAD", "--", rel)
+    return rc != 0
+
+
 def staleness_note(nid, node, home, label, history):
     """Why a closed node's evidence no longer describes the tree, or None.
 
@@ -394,7 +410,8 @@ def staleness_note(nid, node, home, label, history):
             return (f"STALE {nid}: gate ran against {recorded[:7]}, which is not an ancestor "
                     f"of HEAD in {label}; the tree the evidence describes is not this tree")
         for later, _when, paths in commit_log(home, f"{sha}..HEAD"):
-            hit = next((p for p in paths if evidence_move(p, own)), None)
+            hit = next((p for p in paths
+                        if evidence_move(p, own) and tree_moved(home, sha, p)), None)
             if hit:
                 return (f"STALE {nid}: gate ran against {recorded[:7]}, and {hit} moved in "
                         f"{later[:7]} after that run - the evidence describes older code, "
@@ -449,6 +466,92 @@ def digest_of(path, start=None, end=None):
         return fact_store.read_pin(path, lo, hi), None
     except fact_store.AnchorError as exc:
         return None, str(exc).split(": ", 1)[-1]
+
+
+# A receipt's scientific content is what a closure vouches for; its telemetry is what this box
+# happened to report while producing it. Two runs of the same code over the same bytes differ in
+# `ran`, peak RSS and elapsed seconds and in nothing else, so a hash over the whole file re-stales
+# a node for the crime of being re-measured (CFS-G7-03 at d4037c4: the closure hash moved on
+# vmhwm_MiB alone while every scientific field was byte-identical). The volatile set is names this
+# fleet's own gates emit, not a guess at other people's telemetry.
+VOLATILE_RECEIPT_KEYS = frozenset({
+    "ran", "timestamp", "utc_ran", "elapsed_s", "wall_s", "vmhwm_MiB", "rss_mib",
+    "peak_rss_mib", "pid", "hostname", "receipt_sha256"})
+
+# Which file a node's closure rests on. surprise_check.py already reads these names as evidence
+# fields, so the DAG vocabulary is reused rather than invented.
+RECEIPT_PATH_KEYS = ("gate_receipt_path", "receipt_path")
+
+
+def canonical_receipt(home, node):
+    """The receipt a node declares as its evidence -> (path, declared text) | (None, None)."""
+    for key in RECEIPT_PATH_KEYS:
+        val = node.get(key)
+        if isinstance(val, dict):
+            val = val.get("path")
+        text = str(val or "").strip()
+        if text:
+            p = pathlib.Path(text)
+            return (p if p.is_absolute() else home / p), text
+    return None, None
+
+
+def _strip_volatile(obj):
+    if isinstance(obj, dict):
+        return {k: _strip_volatile(v) for k, v in obj.items()
+                if str(k) not in VOLATILE_RECEIPT_KEYS}
+    if isinstance(obj, list):
+        return [_strip_volatile(v) for v in obj]
+    return obj
+
+
+def scientific_sha256(path):
+    """SHA-256 of a JSON receipt with runtime telemetry removed -> (hex, error).
+
+    Canonicalized (sorted keys, tight separators) so writer differences in key order and
+    indentation cannot move the digest either. Unreadable or non-JSON is an error the caller
+    reports, never a silent fallback to the raw-bytes hash - a fallback would let a receipt that
+    stopped being JSON keep a green scientific pin.
+    """
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except OSError as exc:
+        return None, f"unreadable ({exc.strerror})"
+    except (ValueError, UnicodeDecodeError) as exc:
+        return None, f"not JSON ({type(exc).__name__})"
+    blob = json.dumps(_strip_volatile(doc), sort_keys=True, separators=(",", ":"),
+                      ensure_ascii=False)
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest(), None
+
+
+# The negative control's exit code IS the verdict, so the accepted value is one integer.
+# CFS-G7-03's registered negative exited 2 - an unimplemented --arm-only flag, read as a stage
+# path - and --prove-gate recorded that as PROVEN, then the campaign froze on it. A control that
+# never ran is not a falsification.
+NEGATIVE_OK_RC = 1
+
+
+def classify_negative(rc):
+    """-> (accepted, category, detail). Only rc == 1 falsifies a gate.
+
+    0            NEGATIVE_PASSED    the control passed: the gate tells a pass from nothing.
+    2            VACUOUS_NEGATIVE   argparse/usage error - the gate was never exercised.
+    126, 127     VACUOUS_NEGATIVE   not executable / not found.
+    <0 or >128   CRASHED_NEGATIVE   terminated by a signal (rc<0 here, 128+N from a shell).
+    other        VACUOUS_NEGATIVE   a code the contract does not define cannot vouch for the
+                                    gate either; the detail names it so the reader sees which.
+    """
+    if rc == NEGATIVE_OK_RC:
+        return True, "NON_VACUOUS_DETECTION", f"rc={rc}"
+    if rc == 0:
+        return False, "NEGATIVE_PASSED", "rc=0: it passed, so the gate discriminates nothing"
+    if rc == 2:
+        return False, "VACUOUS_NEGATIVE", "rc=2: usage/CLI error, the gate was never exercised"
+    if rc in (126, 127):
+        return False, "VACUOUS_NEGATIVE", f"rc={rc}: command not found or not executable"
+    if rc < 0 or rc > 128:
+        return False, "CRASHED_NEGATIVE", f"rc={rc}: terminated by a signal"
+    return False, "VACUOUS_NEGATIVE", f"rc={rc}: not the declared detection failure rc=1"
 
 
 def pin_artifact(path, node_id):
@@ -599,6 +702,17 @@ def repin_nodes(path, ids, why, timeout=None, env_extra=(), fsize_mb=None, user=
             return 2
         neg_exit = None
         if negative:
+            # The same boundary --prove-gate runs: the receipt is hashed on both sides of the
+            # control, and only rc=1 counts as a falsification.
+            receipt, receipt_text = canonical_receipt(path.parent, node)
+            rec_before = None
+            if receipt is not None:
+                rec_before, rec_err = digest_of(receipt)
+                if rec_before is None:
+                    print(f"NOT REPINNED {nid}: its declared receipt {receipt_text} is "
+                          f"{rec_err}, so a clean control cannot be told from one that overwrote "
+                          f"the evidence", file=sys.stderr)
+                    return 2
             started = time.perf_counter()
             nproc, nkind, nleft = gate_exec.run(negative, path.parent, timeout=budget,
                                                 env=tuple(env_extra), uid=uid, gid=gid,
@@ -610,10 +724,19 @@ def repin_nodes(path, ids, why, timeout=None, env_extra=(), fsize_mb=None, user=
                 print(f"NOT REPINNED {nid}: the negative was cut off at {budget:g}s, which "
                       f"proves nothing about the gate", file=sys.stderr)
                 return 2
-            if neg_exit == 0:
-                print(f"NOT REPINNED {nid}: gate_negative exited 0 - a vacuous gate cannot "
-                      f"authorize a freeze break", file=sys.stderr)
+            ok, category, detail = classify_negative(neg_exit)
+            if not ok:
+                print(f"NOT REPINNED {nid}: {category} - gate_negative {detail}; a control that "
+                      f"never detected anything cannot authorize a freeze break", file=sys.stderr)
                 return 2
+            if receipt is not None:
+                rec_after, _ = digest_of(receipt)
+                if rec_after != rec_before:
+                    print(f"NOT REPINNED {nid}: gate_negative rewrote its canonical receipt "
+                          f"{receipt_text} ({rec_before[:12]} -> {(rec_after or 'gone')[:12]}); "
+                          f"a control that destroys the evidence it negates cannot authorize a "
+                          f"freeze break", file=sys.stderr)
+                    return 2
         # Digest AFTER the gate ran: the gate is what re-creates the artifact, and a digest taken
         # beforehand would freeze bytes the run has already overwritten.
         f, start, end = artifact_target(path.parent, art["path"])
@@ -789,10 +912,14 @@ def validate(path):
                                 f"--prove-gate {nid}")
             elif str(proof.get("verdict") or "") != "PROVEN":
                 v = str(proof.get("verdict") or "missing")
+                why = str(proof.get("negative_reason") or "").strip()
                 if v == "INCONCLUSIVE":
                     reason = (f"was cut off after {proof.get('negative_timeout_s', '?')}s, so it "
                               f"neither passed nor failed")
+                elif why:
+                    reason = f"{why}, so the gate was never shown able to fail"
                 else:
+                    # rows proved before the exit-code contract named a reason
                     reason = (f"exited {proof.get('negative_exit')}, so this gate passes on a "
                               f"folder nobody touched")
                 problems.append(f"{nid}: gate_proof verdict is {v!r} - the negative "
@@ -838,8 +965,11 @@ def validate(path):
     actions = plan.get("actions") or []
     # Gate records are machine evidence, not reasoning attempts: a node's declared gate is
     # legitimately re-run every time the tree moves under it. The loop detector watches the
-    # agent's own --log entries.
-    acts = [a for a in actions if not str(a.get("action", "")).startswith("gate ")]
+    # agent's own --log entries. prove-gate records belong to the same class: a stale
+    # gate_proof is cleared only by re-running --prove-gate, so the third ordered re-prove of
+    # a node whose tree keeps moving must not brick every other gate in the plan.
+    acts = [a for a in actions
+            if not str(a.get("action", "")).startswith(("gate ", "prove-gate "))]
     seen = {}
     for act in acts:
         # The kind belongs in the signature: a run cut off at the timeout and a run that got a
@@ -1272,11 +1402,20 @@ def prove_gate(path, node_id, timeout=None, env_extra=(), fsize_mb=None, user=""
     because last week's run left out.png, and the node closed on a command that cannot tell a
     pass from a nothing.
 
-    --prove-gate runs the gate (must exit 0) and the node's gate_negative (must exit nonzero)
-    in the same isolation boundary and records `gate_proof`. A negative that exits 0 is a
-    vacuous gate: no PROVEN is written, the attempt is recorded with verdict VACUOUS, and
-    validate reports the node as a violation until the negative is fixed - the same contract
-    as gate_attempts, where a failing run is kept as evidence rather than erased.
+    --prove-gate runs the gate (must exit 0) and the node's gate_negative (must exit exactly 1)
+    in the same isolation boundary and records `gate_proof`. The negative's exit code is the
+    verdict, so only rc=1 counts as a detection failure: rc=0 is VACUOUS, rc=2/126/127 (usage
+    error, command not found) is VACUOUS_NEGATIVE, a signal is CRASHED_NEGATIVE. No PROVEN is
+    written for any of them, the attempt is recorded with that verdict, and validate reports the
+    node as a violation until the negative is fixed - the same contract as gate_attempts, where a
+    failing run is kept as evidence rather than erased.
+
+    Isolation: when the node declares `gate_receipt_path`/`receipt_path`, that file is hashed
+    after the positive gate and again after the negative. A control that overwrites the receipt
+    its own campaign cites is RECEIPT_CLOBBERED (CFS-G7-03: the --arm-only control rewrote
+    run/receipts/g03_law2_gate.json, the file the positive proof points at), and the proof stamps
+    the receipt's raw and telemetry-stripped digests so a later re-run can tell a re-measurement
+    from a changed result.
 
     Both sides run in the same boundary as --run-gate: one --gate-timeout budget each,
     --env, --max-fsize-mb and --user applied to both, so a negative that hangs is a
@@ -1285,8 +1424,10 @@ def prove_gate(path, node_id, timeout=None, env_extra=(), fsize_mb=None, user=""
     A negative that is cut off by the budget is neither: the verdict is INCONCLUSIVE, exit 2,
     and validate keeps the node a violation until it is re-proved.
 
-    Exit codes: 0 = proven, 1 = proven false (vacuous), 2 = nothing proven (no gate_negative,
-    blocked dependencies, the gate itself did not pass, or the negative timed out).
+    Exit codes: 0 = proven, 1 = proven false (the control ran and answered wrong: rc=0, or it
+    clobbered its own receipt), 2 = nothing proven (no gate_negative, blocked dependencies, the
+    gate itself did not pass, the negative timed out, or it exited a code that never exercised
+    the gate).
     """
     problems, _, summary, plan, nodes = validate(path)
     blockers = [p for p in problems if not p.startswith(f"{node_id}:")]
@@ -1336,6 +1477,39 @@ def prove_gate(path, node_id, timeout=None, env_extra=(), fsize_mb=None, user=""
         print(f"NOT PROVEN {node_id}: the gate itself exited {proc.returncode}, so there is "
               f"nothing yet to falsify - fix the gate, then prove it", file=sys.stderr)
         return 2
+    # The prove ran this node's own gate and it passed at this commit, so the closing row has
+    # to say so. Only --run-gate used to write gate_result, which left a node PROVEN minutes
+    # ago still reporting "gate ran against <old commit>" (amber_ascii MOV1/MOV6 at b33cb7a,
+    # 2026-11-25) - and re-running the gate afterwards would re-stale the fresh proof, so no
+    # ordering of the two commands could clear the note.
+    tail = gate_summary(proc.stdout, proc.stderr)
+    node["gate_result"] = {"cmd": gate, "exit": proc.returncode, "outcome_kind": kind,
+                           "at": TODAY, "at_iso": NOW_UTC, "output": tail[:400],
+                           "commit": commit}
+    if gate_rec:
+        node["gate_result"]["receipt"] = gate_rec["coord"]
+    # Hash the canonical receipt the moment the positive gate has passed: the second hash, after
+    # the negative, is then the difference between "the control changed nothing" and "the control
+    # overwrote the evidence it was supposed to negate".
+    receipt, receipt_text = canonical_receipt(path.parent, node)
+    rec_before = sci_digest = None
+    if receipt is not None:
+        rec_before, rec_err = digest_of(receipt)
+        if rec_before is None:
+            print(f"NOT PROVEN {node_id}: its declared receipt {receipt_text} is {rec_err}, so "
+                  f"neither side of the proof can be bound to it - fix the node's "
+                  f"{RECEIPT_PATH_KEYS[0]!r} or the gate that writes it", file=sys.stderr)
+            return 2
+        # Both digests are stamped from the text the positive gate left, before the control runs:
+        # hashing the file again afterwards would let a control that rewrites it move the
+        # scientific pin it is supposed to leave alone.
+        if receipt.suffix == ".json":
+            sci_digest, sci_err = scientific_sha256(receipt)
+            if sci_digest is None:
+                print(f"NOT PROVEN {node_id}: its receipt {receipt_text} is {sci_err}, so its "
+                      f"scientific digest cannot be stamped and the closure would silently "
+                      f"re-stale on every re-measurement", file=sys.stderr)
+                return 2
     started = time.perf_counter()
     nproc, nkind, nleft = gate_exec.run(negative, path.parent, timeout=budget,
                                         env=tuple(env_extra), uid=uid, gid=gid,
@@ -1351,13 +1525,47 @@ def prove_gate(path, node_id, timeout=None, env_extra=(), fsize_mb=None, user=""
         # can fail", so the verdict is INCONCLUSIVE and the node stays a violation until the
         # negative is fixed or the budget is raised - the honest third state beside
         # PROVEN/VACUOUS, and the one kbench's two-sided check has no answer for.
-        verdict = "INCONCLUSIVE"
+        verdict, reason = "INCONCLUSIVE", ""
     else:
-        verdict = "PROVEN" if nproc.returncode != 0 else "VACUOUS"
+        ok, category, detail = classify_negative(nproc.returncode)
+        receipt_status = "NO_CANONICAL_RECEIPT"
+        if receipt is not None:
+            rec_after, rec_err = digest_of(receipt)
+            rec_show = rec_after if rec_after is not None else f"<{rec_err}>"
+            receipt_status = ("CANONICAL_RECEIPT_UNTOUCHED" if rec_after == rec_before
+                              else "RECEIPT_CLOBBERED")
+            if receipt_status == "RECEIPT_CLOBBERED":
+                # Evidence integrity outranks the exit code: a control that rewrote the receipt
+                # the positive proof cites has invalidated the run whatever it exited.
+                category = "RECEIPT_CLOBBERED"
+                detail = (f"rc={nproc.returncode} rewrote its own canonical receipt "
+                          f"{receipt_text} ({rec_before[:12]} -> {rec_show[:12]})")
+        if category == "RECEIPT_CLOBBERED":
+            # Evidence integrity outranks the exit code even when the control failed as declared:
+            # a run whose own control overwrote the receipt the proof cites has proven nothing.
+            # This is the row CFS-G7-03 recorded as PROVEN while its control rewrote
+            # run/receipts/g03_law2_gate.json between the two hashes.
+            verdict = "RECEIPT_CLOBBERED"
+            reason = f"RECEIPT_CLOBBERED ({detail}, {receipt_status})"
+        elif ok:
+            verdict, reason = "PROVEN", f"NON_VACUOUS_DETECTION (rc=1, {receipt_status})"
+        else:
+            verdict = "VACUOUS" if category == "NEGATIVE_PASSED" else category
+            reason = f"{category} ({detail}, {receipt_status})"
     proof = {"at": TODAY, "at_iso": NOW_UTC, "commit": commit,
              "gate": gate, "gate_exit": proc.returncode, "gate_kind": kind,
              "negative": negative, "negative_exit": nproc.returncode,
-             "negative_kind": nkind, "verdict": verdict}
+             "negative_kind": nkind, "verdict": verdict,
+             # negative_exit is the field validate() and the harnesses already read; negative_rc
+             # is the same integer under the name the exit-code contract speaks by.
+             "negative_rc": nproc.returncode, "negative_reason": reason}
+    if receipt is not None and verdict not in ("INCONCLUSIVE", "RECEIPT_CLOBBERED"):
+        # The raw digest catches any rewrite of the file; the scientific one survives a
+        # re-measurement that only moved telemetry. A clobbered receipt gets neither stamped.
+        proof["receipt_path"] = receipt_text
+        proof["receipt_file_sha256"] = rec_before
+        if sci_digest is not None:
+            proof["receipt_scientific_sha256"] = sci_digest
     if nkind == "timeout":
         proof["negative_timeout_s"] = round(budget, 1)
     if gate_rec:
@@ -1384,10 +1592,20 @@ def prove_gate(path, node_id, timeout=None, env_extra=(), fsize_mb=None, user=""
               f"so it neither passed nor failed - nothing is proven; raise --gate-timeout or "
               f"fix the negative, then re-run --prove-gate {node_id}", file=sys.stderr)
         return 2
-    print(f"  VACUOUS {node_id}: the negative {negative!r} also exited 0 - this gate passes on "
-          f"a folder nobody touched. Nothing is recorded as proven; plan_check reports the node "
-          f"as a violation until the negative is fixed")
-    return 1
+    if verdict == "VACUOUS":
+        print(f"  VACUOUS {node_id}: the negative {negative!r} also exited 0 - this gate passes "
+              f"on a folder nobody touched. Nothing is recorded as proven; plan_check reports "
+              f"the node as a violation until the negative is fixed")
+        return 1
+    # VACUOUS_NEGATIVE / CRASHED_NEGATIVE: the control never reached a verdict, so nothing about
+    # the gate was shown either way (exit 2). RECEIPT_CLOBBERED: it reached one and destroyed the
+    # evidence while doing it (exit 1). The fix in both cases: point the negative at a scratch
+    # copy, or give it an output path of its own, so only the positive gate writes the receipt.
+    print(f"NOT PROVEN {node_id}: {verdict} - the negative {negative!r} {detail}. A control that "
+          f"does not fail exactly as declared cannot show this gate is able to fail; nothing is "
+          f"recorded as proven, and plan_check reports the node as a violation until the "
+          f"negative is fixed", file=sys.stderr)
+    return 1 if verdict == "RECEIPT_CLOBBERED" else 2
 
 
 def log_action(path, node_id, action, outcome, outcome_kind=""):
@@ -1628,11 +1846,11 @@ def main():
     ap.add_argument("--node", default="", help="node for --log")
     ap.add_argument("--prove-gate", metavar="ID",
                     help="run that node's gate AND its gate_negative: the gate must exit 0 and "
-                         "the negative must exit nonzero, else the node is refused as vacuous; "
+                         "the negative must exit 1, else the node is refused as vacuous; "
                          "records gate_proof")
     ap.add_argument("--repin", metavar="ID1[,ID2...]",
                     help="the authorized break of a broken freeze: re-execute each named node's "
-                         "gate (must exit 0) and its gate_negative (must exit nonzero), re-pin "
+                         "gate (must exit 0) and its gate_negative (must exit 1), re-pin "
                          "every named artifact from the bytes the gate left, and append a "
                          "repin_audit entry. Required with --why; refuses (exit 2) when --why "
                          "is empty or any unnamed node carries a violation")
