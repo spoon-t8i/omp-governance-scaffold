@@ -254,13 +254,13 @@ One arm needs reading, because a clean tally and a nonzero exit look contradicto
 
 | auditor command | rc | verdict |
 |---|---|---|
-| `python3 -W ignore /home/snoop/.omp/agent/tools/entail_check.py REPORT.md --root . --evidence run/receipts.json --json` | 0 | entailed=66, contradicted=0, unbound=0 |
-| `python3 -W ignore /home/snoop/.omp/agent/tools/entail_check.py perm-record.md --root . --evidence run/receipts.json --json` | 0 | entailed=15, contradicted=0, unbound=0 |
+| `python3 -W ignore <operator-gate-home>/tools/entail_check.py REPORT.md --root . --evidence run/receipts.json --json` | 0 | entailed=66, contradicted=0, unbound=0 |
+| `python3 -W ignore <operator-gate-home>/tools/entail_check.py perm-record.md --root . --evidence run/receipts.json --json` | 0 | entailed=15, contradicted=0, unbound=0 |
 | `python3 -W ignore src/verify_rows.py` | 0 | formula=0, stale=0, unbound=0 |
-| `python3 -W ignore /home/snoop/.omp/agent/tools/plan_check.py --plan DAG.json` | 0 | done=5, nodes=5, stale=0, violation=0 |
-| `python3 -W ignore /home/snoop/.omp/agent/tools/spine_check.py --check-seam` | 0 | violations=0 |
-| `python3 -W ignore src/verify_rows.py --report <empty.md> --perm <empty.md> --state /home/snoop/.omp/agent/STATE.md --state-glob CFS-G4` | 0 | unbound=0 |
-| `python3 -W ignore src/verify_rows.py --report <empty.md> --perm <empty.md> --state /home/snoop/.omp/agent/PERM.md --state-glob CFS-G4` | 0 | unbound=0 |
+| `python3 -W ignore <operator-gate-home>/tools/plan_check.py --plan DAG.json` | 0 | done=5, nodes=5, stale=0, violation=0 |
+| `python3 -W ignore <operator-gate-home>/tools/spine_check.py --check-seam` | 0 | violations=0 |
+| `python3 -W ignore src/verify_rows.py --report <empty.md> --perm <empty.md> --state <operator-gate-home>/STATE.md --state-glob CFS-G4` | 0 | unbound=0 |
+| `python3 -W ignore src/verify_rows.py --report <empty.md> --perm <empty.md> --state <operator-gate-home>/PERM.md --state-glob CFS-G4` | 0 | unbound=0 |
 
 ### 12 Receipt index
 

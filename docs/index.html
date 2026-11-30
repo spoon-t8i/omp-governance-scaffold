@@ -57,6 +57,7 @@
         <a href="attractors.html">Attractors</a>
         <a href="projects.html">Projects</a>
         <a href="omp-governance.html">Laws</a>
+        <a href="gate-contracts.html">Gate Contracts</a>
         <a href="cfs-gate4.html">Gate 4</a>
         <a href="chemgym-v2.html">ChemGym</a>
         <a href="cfs-g5.html">Gate 5</a>
@@ -190,6 +191,40 @@ re-derives to the frozen anchor digit for digit. The Law-2 four-arm gate runs <c
 baseline is byte-deterministic across runs and <code>3</code> mutants must trip &mdash; a sign-flipped
 drift, a block shuffle a power-only check would pass, and the naive <code>OR</code> state rule. Every
 numeral is read from <code>harness/vendor/guppi_gate6/run/</code> by <code>src/tools/g6_docs_gen.py</code>.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Two Harvested Gate Laws: Honest Nulls and Self-Reading Checks</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3><a href="gate-contracts.html" style="color: var(--accent)">The Plain-English Version: Why These Laws Exist</a></h3>
+      <p>A safety check has to be able to say <strong>"no"</strong> before its "yes" means anything, so
+every check ships with a deliberately broken input &mdash; a <em>negative control</em> &mdash; and it is
+trusted only if it rejects that input with the <strong>one</strong> exit code that means "I found the
+fault." A <code>2</code> (a flag nobody implemented), a <code>127</code> (a command that is not
+installed) or a killed process means the check never looked at anything, and a check that never
+looked at anything proves nothing at all. A genuine zero is a result, not a failure to produce one:
+a campaign may close cleanly on an honest "we found nothing" &mdash; but only after the detector has
+proved it can still find a signal it knows is real, and that nobody moved a threshold. And a checker
+that reads the report its own last run wrote must judge those old bytes only by what they declare,
+never re-hash them under today's wider rules, or it locks itself out of the one run that could fix
+it.</p>
+    </div>
+    <div class="card pos">
+      <h3><a href="gate-contracts.html" style="color: var(--accent)">The Engineering Specification: Exit Codes, Invariants, Digests</a></h3>
+      <p><code>rc == 1</code> is the sole valid falsification. <code>rc &isin; {2, 126, 127}</code> is
+<code>VACUOUS_NEGATIVE</code>, <code>rc == 0</code> is <code>NEGATIVE_PASSED</code>, a signal
+termination is <code>CRASHED_NEGATIVE</code>, and a declared <code>gate_receipt_path</code> must stay
+byte-identical (<code>CANONICAL_RECEIPT_UNTOUCHED</code>) or the run is <code>RECEIPT_CLOBBERED</code>
+&mdash; which outranks the exit code even at <code>rc = 1</code>. A null closes as
+<code>NEGATIVE_PROVEN</code> only when all three non-vacuity invariants hold:
+<code>bars_match_preregistration</code>, <code>synthetic_reachability_s4</code>,
+<code>negative_diagnosis_reproduces</code>. Content-only digests (<code>scientific_sha256</code> over
+<code>VOLATILE_RECEIPT_KEYS</code>) are verified only against the receipt this run just wrote, never
+against stored bytes. Enforced in this repo: <code>prove_gate_harness.py</code> <code>47/47</code>,
+<code>docs_gate.sh</code> <code>31/0</code>, <code>seam_gate.sh</code> <code>18/0</code>.</p>
     </div>
   </div>
 </section>

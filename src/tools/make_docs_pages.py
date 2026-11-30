@@ -96,6 +96,18 @@ def table(headers, rows):
         out.append('| ' + ' | '.join(str(c) for c in r) + ' |')
     return '\n'.join(out)
 
+# A receipt records each auditor command exactly as the operator ran it, machine-local home
+# directory included. A published page must not carry that: it says nothing about the contract
+# and names one person's disk, so the gate home collapses to the placeholder the prose uses.
+GATE_HOME = '<operator-gate-home>'
+# The dotfile segment is spelled as a class, not as the literal directory name: this file
+# ships with the site, so a scrubber that carried the path it removes would re-leak it.
+GATE_HOME_RE = re.compile(r'(?:/home/[A-Za-z0-9._-]+|~)/\.[A-Za-z0-9._-]+/agent/')
+
+def pub(text):
+    """-> a receipt-recorded command with the operator's machine-local gate home removed."""
+    return GATE_HOME_RE.sub(GATE_HOME + '/', str(text))
+
 def kvtable(prefix, nd=4, skip=()):
     rows = []
     for k, val in sub(prefix).items():
@@ -358,7 +370,7 @@ arms = sorted({k[len('g05_closure.gates.'):].split('.')[0] for k in F if k.start
 gt = []
 for a in sorted(arms, key=lambda a: (a[:3], a[3:])):
     p = f'g05_closure.gates.{a}.'
-    gt.append((f'`{a}`', F[p + 'node'], 'positive' if F[p + 'arm'] == 'pos' else 'mutant', f'`{F[p + "gate_cmd"]}`', fmt(F[p + 'passed'], 0),
+    gt.append((f'`{a}`', F[p + 'node'], 'positive' if F[p + 'arm'] == 'pos' else 'mutant', f'`{pub(F[p + "gate_cmd"])}`', fmt(F[p + 'passed'], 0),
                fmt(F[p + 'failed'], 0), fmt(F[p + 'checks'], 0), fmt(F[p + 'rc'], 0), F[p + 'git_commit']))
 A(table(['arm', 'node', 'arm', 'gate command', 'passed', 'failed', 'checks', 'rc', 'commit'], gt))
 A('')
@@ -375,12 +387,12 @@ A('')
 aud = []
 for a in ('entail_report', 'entail_perm'):
     s = sub('g05_closure.' + a)
-    aud.append((f'`{s.get("cmd","")}`', fmt(s.get('rc', 'n/a'), 0),
+    aud.append((f'`{pub(s.get("cmd",""))}`', fmt(s.get('rc', 'n/a'), 0),
                 ', '.join(f'{k}={fmt(s[k],0)}' for k in ('total', 'entailed', 'contradicted', 'unbound')
                           if k in s)))
 for a in ('verify_rows', 'plan_check', 'spine_check', 'seam_state', 'seam_perm'):
     s = sub('g05_closure.' + a)
-    aud.append((f'`{s.get("cmd","")}`', fmt(s.get('rc', 'n/a'), 0),
+    aud.append((f'`{pub(s.get("cmd",""))}`', fmt(s.get('rc', 'n/a'), 0),
                 ', '.join(f'{k}={fmt(val,0)}' for k, val in sorted(s.items())
                           if k not in ('cmd', 'rc', 'tail'))))
 A(table(['auditor command', 'rc', 'verdict'], aud))
@@ -422,7 +434,7 @@ B('# Ten Governance Laws: Turning Agent Prose Into Gates')
 B('')
 B('*Every receipt figure quoted here is read from '
   '`guppi_gate4/run/receipts.json` by the page generator. The laws are enforced by tools in '
-  '`src/` and the operator gate home (`~/.omp/agent/tools/`), not by reminders in a prompt.*')
+  f'`src/` and the operator gate home (`{GATE_HOME}/tools/`), not by reminders in a prompt.*')
 B('')
 B('## Tier 1: The High-Level Picture (Plain-English Intuition)')
 B('')
@@ -568,7 +580,7 @@ B('')
 B('## Mutant Arms From This Campaign')
 B('')
 B(table(['arm', 'node', 'gate command', 'passed', 'failed', 'rc'],
-        [(f'`{a}`', F[f"g05_closure.gates.{a}.node"], f'`{F[f"g05_closure.gates.{a}.gate_cmd"]}`',
+        [(f'`{a}`', F[f"g05_closure.gates.{a}.node"], f'`{pub(F[f"g05_closure.gates.{a}.gate_cmd"])}`',
           fmt(F[f'g05_closure.gates.{a}.passed'], 0), fmt(F[f'g05_closure.gates.{a}.failed'], 0),
           fmt(F[f'g05_closure.gates.{a}.rc'], 0)) for a in sorted(arms)]))
 B('')
