@@ -12,3 +12,8 @@ This repository publishes the **Oh-My-Pi (OMP) Governance Scaffold** (`spoon-t8i
 ## Conventions
 - Never commit local session databases (`*.db`), personal home paths (`/home/...`), or credentials.
 - All documentation pages in `docs/*.md` use `layout: default` and are mirrored into `docs/llms-full.txt`.
+
+## Tooling Circuit Breakers
+- **No Yak-Shaving:** Never launch browsers or write custom protocol clients (CDP/WebSocket) for minor CSS/doc/config edits; use repo gates or static checks.
+- **2-Strike Abort (Aux Only):** Abort any `/tmp` diagnostic after 2 failures—never debug throwaway scripts. (Never applies to core gates: `cargo test`, `docs_gate.sh`, `seam_gate.sh`.)
+- **Escape Hatch:** When `[A]` proof needs heavy external tooling, ship the static-verified fix and flag the visual/runtime check `[C/E]`.
