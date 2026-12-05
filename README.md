@@ -43,6 +43,10 @@ bash harness/docs_gate.sh --gate                    # generated docs can never r
 python3 src/gates/surprise_check.py --self-test     # 29 two-sided loop/wake mutants
 ```
 
+**Companion Local Runtime.** The governance loop above steers a local agent runtime:
+[`spoon-t8i/spoon-omp`](https://github.com/spoon-t8i/spoon-omp) — a std-only Rust fork of `oh-my-pi`
+with zero external crates, `#![forbid(unsafe_code)]`, and a frozen three-tool surface (`read`/`bash`/`write`).
+
 ---
 
 ## Core Innovation: The Merkle Pre-Compaction Sieve
