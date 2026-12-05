@@ -99,6 +99,28 @@
         <div style="background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 1rem 1.25rem; margin: 1.5rem 0;">
       <strong>Two-Tier Progressive Structure:</strong> Every guide on this site opens with <strong>Tier 1 (Plain-English Intuition)</strong> for rapid 12th-grade conceptual clarity, followed immediately by <strong>Tier 2 (Systems Engineering &amp; Control Theory)</strong> with exact invariants, state-space mechanics, and links to runnable code in <code>src/</code>.
     </div>
+        <div style="background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 1.15rem 1.25rem; margin: 1.5rem 0;">
+      <strong style="font-size:1.05rem;">Core Innovation: The Merkle Pre-Compaction Sieve</strong>
+      <p style="margin:0.6rem 0 0.7rem;">
+        Compaction (<code>55K &rarr; 34K</code> tokens) is a lossy filter: it keeps an agent's
+        <em>intention</em> and discards the exact bytes the next edit depends on &mdash; the hyphen in
+        <code>--self-test</code>, the read-only lock on a receipts directory, the retry tripwire. The
+        sieve replaces recall with <strong>deterministic <code>S1&ndash;S4</code> extraction</strong> at
+        <code>before_compact</code>, reading files and databases that already exist rather than the
+        transcript, for <strong><code>0 B</code> idle / <code>&le; 137</code> tokens active</strong>.
+        Keeping armor bounded holds the frozen spine at <strong><code>1,704</code> Position-Zero
+        tokens</strong>, which is what preserves the <strong><code>98.7%</code></strong> prefix-cache hit
+        rate across a <strong><code>~43,000</code>-token</strong> runway. Closed milestones then fold into
+        a tamper-evident <strong>Merkle chain</strong> &mdash; lossless by construction, since
+        <code>verify_rollup</code> re-derives the 12-hex root from vaulted children and reports an edited
+        or reordered child as <code>MERKLE_MISMATCH</code>.
+      </p>
+      <p style="margin:0.6rem 0 0;">
+        <a href="compaction-sieve.html" style="color: var(--accent); font-weight:600;">Read the full Sieve guide &rarr;</a>
+        &nbsp;&middot;&nbsp; <a href="https://github.com/spoon-t8i/omp-governance-scaffold/blob/main/src/hooks/pre_compact_sieve.py" style="color: var(--accent)"><code>src/hooks/pre_compact_sieve.py</code></a>
+        &nbsp;&middot;&nbsp; <a href="https://github.com/spoon-t8i/omp-governance-scaffold/blob/main/src/gates/merkle_compactor.py" style="color: var(--accent)"><code>src/gates/merkle_compactor.py</code></a>
+      </p>
+    </div>
   </section>
 
 <!-- BEGIN GENERATED: gate4-card -->

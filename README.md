@@ -45,6 +45,66 @@ python3 src/gates/surprise_check.py --self-test     # 29 two-sided loop/wake mut
 
 ---
 
+## Core Innovation: The Merkle Pre-Compaction Sieve
+
+If you read one thing on this page, read this. Everything else on the repo — the gates, the
+laws, the astronomy campaigns — is downstream of one idea: **the moment an agent's memory is
+compressed is the moment it lies most confidently**, and that moment can be defended
+deterministically instead of hoped about.
+
+Context compaction (`55K -> 34K` tokens) is a lossy low-pass filter. An LLM summarizer keeps
+the *intention* and drops the *exact bytes* — and the bytes are where the danger lives: the
+hyphen in `--self-test`, the read-only mount lock on a vendored receipts directory, the
+retry tripwire that says "this probe has already failed four times." Paraphrase those and the
+agent doesn't notice; it just edits the wrong file with total confidence.
+
+The sieve is the fix, and it has three parts that only work together:
+
+1. **Attention-Drift Immunity.** At `before_compact`, `src/hooks/pre_compact_sieve.py` runs
+   deterministic `S1–S4` extraction — `[EVICTED_FILE]`, `[PINNED-ANCHORS]`/`[PINNED-FLAGS]`,
+   `[FALSIFIED_IN_SESSION]`, `[SPIN-LOOP-TRIPWIRE]` — over files and databases that already
+   exist (`git status`, `memory.db`, `stats.db`, the falsification journal), **never** over the
+   transcript. Flags survive hyphen-exact because they are copied, not recalled.
+   Cost: `0 B` on idle turns, `<= 137` tokens on active turns (hard ceiling `<= 140`),
+   enforced by two-sided unit tests that fail both when a guard fires late and when it fires
+   on a quiet witness.
+
+2. **Token & KV-Cache Efficiency.** The armor is bounded, so the injected constitution stays
+   flat: `1,704` frozen Position-Zero tokens against the `IDEAL_TOKENS = 1800` budget in
+   `src/gates/spine_check.py`. A frozen prefix is what makes the cache useful — the `65,536`-token
+   local KV cache holds a `98.7%` median prefix-cache hit rate, which is how a `~43,000`-token
+   working runway sustains hours of coherent work instead of re-reading a growing prompt every
+   turn.
+
+3. **Merkle-Folded Continuity.** `src/gates/merkle_compactor.py` closes out finished work by
+   folding K contiguous `- [x]` bullets under `## Done` into one parent receipt pointer —
+   `[rollup:<sha256_12> | children:<K> | domain:<scope> -> EVENTS.md#L<a>-L<b>]` — and moving
+   the children byte-verbatim into a vault. It is **lossless by construction**: the 12-hex
+   Merkle root (`leaf = sha256("FRCLEAF1\n"+text)`, `node = sha256("FRCNODE1\n"+l+r)`, children
+   hashed in ledger order) lets `verify_rollup` prove the vault still says exactly what
+   `STATE.md` once said. A reordered or edited child is `MERKLE_MISMATCH`, and
+   `spine_check.py` treats that as a hard spine failure — so unbounded state bloat is
+   prevented *and* the compression is tamper-evident, which is the property a plain "summarize
+   the old stuff" scheme cannot offer.
+
+| Measured | Value | Receipt |
+| :--- | :--- | :--- |
+| Compaction event defended | `55K -> 34K` | [`docs/compaction-sieve.md`](docs/compaction-sieve.md) |
+| Sieve overhead, idle turn | `0 B` | `src/hooks/pre_compact_sieve.py` |
+| Sieve armor, active turn | `<= 137` tokens (`<= 140` ceiling) | `pre_compact_sieve.py --max-tokens` |
+| Frozen spine at Position Zero | `1,704` tokens (`IDEAL_TOKENS = 1800`) | `src/gates/spine_check.py` |
+| Median prefix-cache hit rate | `98.7%` | proof strip, below |
+| Working context runway | `~43,000` tokens | proof strip, below |
+| Sieve + hook unit tests | `143` (`106` sieve + `37` hook) | [`docs/compaction-sieve.md`](docs/compaction-sieve.md) |
+| Gate suite on this commit | `seam_gate` `18/18` · `docs_gate` `31/31` | `harness/`, rc=0 |
+
+**Read it interactively:** [Compaction Sieve guide](https://spoon-t8i.github.io/omp-governance-scaffold/compaction-sieve.html)
+· [`src/hooks/pre_compact_sieve.py`](src/hooks/pre_compact_sieve.py)
+· [`src/gates/merkle_compactor.py`](src/gates/merkle_compactor.py)
+
+---
+
+
 ## Technical Architecture & Receipts
 
 **Deterministic control-plane governance for long-horizon local AI coding agents.**
