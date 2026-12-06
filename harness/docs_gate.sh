@@ -63,6 +63,19 @@ G6VEND=harness/vendor/guppi_gate6/run
 G6SUMS=harness/vendor/guppi_gate6/SHA256SUMS
 G6LIVE="${GUPPI6_LIVE_RUN:-$HOME/Projects/guppi_gate6/run}"
 G6FILES="g06_voyager2020_gate_receipt.json g06_voyager2020_chanmajor.json g06_voyager2020_probe.json g06_8493_chanmajor.json"
+G9GEN=src/tools/g9_docs_gen.py
+G9VEND=harness/vendor/guppi_gate9/run
+G9SUMS=harness/vendor/guppi_gate9/SHA256SUMS
+G9LIVE="${GUPPI9_LIVE_RUN:-$HOME/Projects/guppi_gate9/run/receipts}"
+G9FILES="g09_closure.json g09_stage.json g09_stage_gate_negative.json g09_s4_gate.json g09_law2_gate.json g09_law2_gate_arm-only_baseline.json g09_engine_gate.json g09_waterfall.json g09_archive_probe.json REPORT.md"
+# g09_stage_gate.json is deliberately NOT vendored: that sealed receipt embeds an
+# absolute fixture path from the campaign host, and editing it would break the
+# scientific_sha256 that g09_closure.json binds. Shipping a receipt the page never
+# reads is not worth publishing a host path, so it stays out.
+G9ASSET=docs/assets/g09_waterfall.png
+# g9live_path <rel>: the campaign host keeps receipts under run/receipts but its
+# narrative at run/REPORT.md, so resolve each vendored name against both roots.
+g9live_path(){ local f="$1"; if [ -f "$G9LIVE/$f" ]; then printf '%s' "$G9LIVE/$f"; else printf '%s' "${G9LIVE%/receipts}/$f"; fi; }
 N=0; PASS=0; FAIL=0
 chk(){ N=$((N+1)); if [ "$2" = "$3" ]; then PASS=$((PASS+1)); printf 'PASS %s (%s)\n' "$1" "$3"; else FAIL=$((FAIL+1)); printf 'FAIL %s: want %s got %s\n' "$1" "$3" "$2"; fi; }
 yes_(){ chk "$1" "$2" yes; }
@@ -108,6 +121,24 @@ if [ "$MODE" = pos ]; then
   # instead of regenerating into a page that agrees with the forgery.
   yes_ 'vendored guppi6 gate receipt parses' "$([ -s "$G6VEND/g06_voyager2020_gate_receipt.json" ] && parses "$G6VEND/g06_voyager2020_gate_receipt.json")"
   yes_ 'vendored guppi6 snapshot matches SHA256SUMS' "$( (cd "$G6VEND" && yesrc sha256sum -c --status "$REPO/$G6SUMS") )"
+  # 3e the guppi_gate9 receipts parse and match their own pinned hashes. g09_closure.json
+  # re-derives the digests of the other receipts and g9_docs_gen --check recomputes them
+  # again, so a hand-edited receipt fails twice instead of rendering a page that agrees
+  # with the forgery. The dropped stage_gate receipt is asserted absent, not merely
+  # missing, and the pinned figure is bound to the digest recorded in g09_waterfall.json.
+  yes_ 'vendored guppi9 closure receipt parses' "$([ -s "$G9VEND/g09_closure.json" ] && parses "$G9VEND/g09_closure.json")"
+  yes_ 'vendored guppi9 snapshot matches SHA256SUMS' "$( (cd "$G9VEND" && yesrc sha256sum -c --status "$REPO/$G9SUMS") )"
+  yes_ 'vendored guppi9 SHA256SUMS lists exactly the shipped receipts' \
+       "$([ "$(wc -l < "$G9SUMS")" = "$(printf '%s\n' $G9FILES | wc -l)" ] && printf yes || printf no)"
+  yes_ 'leaking guppi9 stage_gate receipt stays unvendored' "$([ ! -e "$G9VEND/g09_stage_gate.json" ] && printf yes || printf no)"
+  yes_ 'gate9 waterfall asset matches the receipt digest' \
+       "$(yesrc python3 - "$G9ASSET" "$G9VEND/g09_waterfall.json" <<'PY'
+import hashlib, json, pathlib, sys
+png = pathlib.Path(sys.argv[1]).read_bytes()
+want = json.load(open(sys.argv[2]))['png_sha256']
+sys.exit(0 if hashlib.sha256(png).hexdigest() == want else 1)
+PY
+)"
   # 4 live parity, when the campaign repo is on disk.
   LIVE_BEFORE=''
   if [ -d "$LIVE" ]; then
@@ -144,6 +175,18 @@ if [ "$MODE" = pos ]; then
   else
     printf 'INFO live guppi_gate6 repo absent: vendored snapshot is authoritative\n'
   fi
+  # G9 live parity. The campaign keeps receipts under run/receipts but its narrative at
+  # run/REPORT.md, so each file is resolved against both roots before it is compared.
+  G9LIVE_BEFORE=''
+  if [ -d "$G9LIVE" ]; then
+    yes_ 'live guppi_gate9 snapshot == vendored snapshot' \
+         "$([ "$(for f in $G9FILES; do sha "$(g9live_path "$f")"; done | sha256sum)" = \
+               "$(for f in $G9FILES; do sha "$G9VEND/$f"; done | sha256sum)" ] && printf yes || printf no)"
+    yes_ 'live guppi9 waterfall asset == vendored asset' \
+         "$([ "$(sha "$G9LIVE/g09_waterfall.png")" = "$(sha "$G9ASSET")" ] && printf yes || printf no)"
+  else
+    printf 'INFO live guppi_gate9 repo absent: vendored snapshot is authoritative\n'
+  fi
   # 5 the gate must not regenerate in place: committed docs byte-stable throughout.
   DOCS_BEFORE="$(tree_digest "$DOCS")"
   # 6 fresh-generation parity: committed docs already equal a fresh build.
@@ -160,6 +203,10 @@ if [ "$MODE" = pos ]; then
   # touches, so fresh-generation parity alone could never see it rot: --check rebuilds
   # the page in memory and refuses any difference against the committed file.
   yes_ 'cfs-g6.md is current (g6_docs_gen --check)' "$(yesrc python3 "$G6GEN" --check)"
+  # 7c same rot class for Gate 9: `gen` never touches cfs-g9.md either, so the only way
+  # a stale numeral, a re-pinned receipt or an edited closure check reaches the page is
+  # for --check to re-derive it from the vendored receipts and refuse the difference.
+  yes_ 'cfs-g9.md is current (g9_docs_gen --check)' "$(yesrc python3 "$G9GEN" --check)"
   # 8 the bundle over the freshly generated pages is current. (No separate
   # "rebuilt bundle == committed bundle" check: the copy's bundle IS the committed
   # bundle, so that comparison could only fail if the generator wrote the bundle,
@@ -167,7 +214,7 @@ if [ "$MODE" = pos ]; then
   yes_ 'bundle_docs --check current on fresh copy' "$(yesrc python3 "$BUND" --docs "$TMP/a" --check)"
   # 9 leak guard, independent of the generator's own assertion.
   yes_ 'generated pages carry no placeholder or null leak' \
-       "$(yesrc python3 - "$TMP/a/cfs-gate4.md" "$TMP/a/omp-governance.md" "$TMP/a/chemgym-v2.md" "$TMP/a/cfs-g5.md" "$TMP/a/cfs-g6.md" <<'PY'
+       "$(yesrc python3 - "$TMP/a/cfs-gate4.md" "$TMP/a/omp-governance.md" "$TMP/a/chemgym-v2.md" "$TMP/a/cfs-g5.md" "$TMP/a/cfs-g6.md" "$TMP/a/cfs-g9.md" <<'PY'
 import pathlib, re, sys
 bad = []
 for p in sys.argv[1:]:
@@ -207,6 +254,10 @@ PY
     yes_ 'guppi_gate6 snapshot untouched' \
          "$([ "$(for f in $G6FILES; do sha "$G6LIVE/$f"; done | sha256sum)" = "$G6LIVE_BEFORE" ] && printf yes || printf no)"
   fi
+  if [ -n "$G9LIVE_BEFORE" ]; then
+    yes_ 'guppi_gate9 snapshot untouched' \
+         "$([ "$(for f in $G9FILES; do sha "$(g9live_path "$f")"; done | sha256sum)" = "$G9LIVE_BEFORE" ] && printf yes || printf no)"
+  fi
 fi
 
 # ------------------------------------------------- mutant: stale generated numeral
@@ -217,7 +268,9 @@ if [ "$MODE" = numeral ]; then
   # generation and certify the perturbation out of nothing: exit 2 instead.
   python3 "$G6GEN" --docs "$TMP/r" >/dev/null \
     || { echo "g6 reference generation crashed"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
-  for page in cfs-gate4.md chemgym-v2.md cfs-g5.md cfs-g6.md; do
+  python3 "$G9GEN" --docs "$TMP/r" >/dev/null \
+    || { echo "g9 reference generation crashed"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  for page in cfs-gate4.md chemgym-v2.md cfs-g5.md cfs-g6.md cfs-g9.md; do
   before="$(sha "$TMP/m/$page")"
   # Value-agnostic perturbation: bump the last digit of the first 4-decimal numeral
   # the generator emitted. Refuses to write a byte-identical file.
@@ -304,6 +357,14 @@ if [ "$MODE" = sync ]; then
   ( cd "$G6VEND" && sha256sum $G6FILES ) > "$G6SUMS"
   yes_ 'synced guppi6 gate receipt parses'    "$(parses "$G6VEND/g06_voyager2020_gate_receipt.json")"
   yes_ 're-pinned guppi6 SHA256SUMS verifies' "$( (cd "$G6VEND" && yesrc sha256sum -c --status "$REPO/$G6SUMS") )"
+  # guppi_gate9 re-pin: G9LIVE is the receipts dir, so the one narrative artifact is
+  # resolved one level up through g9live_path rather than assumed to sit beside them.
+  [ -d "$G9LIVE" ] || { echo "sync-vendor: no live guppi_gate9 receipts at $G9LIVE"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 1; }
+  mkdir -p "$G9VEND"
+  for f in $G9FILES; do cp "$(g9live_path "$f")" "$G9VEND/$f"; done
+  ( cd "$G9VEND" && sha256sum $G9FILES ) > "$G9SUMS"
+  yes_ 'synced guppi9 closure receipt parses'  "$(parses "$G9VEND/g09_closure.json")"
+  yes_ 're-pinned guppi9 SHA256SUMS verifies'  "$( (cd "$G9VEND" && yesrc sha256sum -c --status "$REPO/$G9SUMS") )"
 fi
 
 echo "passed: $PASS failed: $FAIL"

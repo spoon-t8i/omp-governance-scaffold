@@ -62,6 +62,7 @@
         <a href="chemgym-v2.html">ChemGym</a>
         <a href="cfs-g5.html">Gate 5</a>
         <a href="cfs-g6.html">Gate 6</a>
+        <a href="cfs-g9.html">Gate 9</a>
         <a href="theory.html">Theory</a>
         <a href="influences.html">Influences</a>
         <a href="llms.txt">llms.txt</a>
@@ -223,6 +224,32 @@ re-derives to the frozen anchor digit for digit. The Law-2 four-arm gate runs <c
 baseline is byte-deterministic across runs and <code>3</code> mutants must trip &mdash; a sign-flipped
 drift, a block shuffle a power-only check would pass, and the naive <code>OR</code> state rule. Every
 numeral is read from <code>harness/vendor/guppi_gate6/run/</code> by <code>src/tools/g6_docs_gen.py</code>.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Gate 9: Hunting a Real Discovery in 3I/ATLAS &mdash; and Reporting, Honestly, That There Was Nothing</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3><a href="cfs-g9.html" style="color: var(--accent)">Gate 9: Best Real Candidate <code>7.9880</code> SNR Against a Frozen <code>25.0</code> Bar</a></h3>
+      <p>Gate 6 proved the detector could point at something real and say so. Gate 9 points the
+same pipeline at the interstellar object 3I/ATLAS &mdash; <code>368,640,000</code> bytes of
+range-requested GUPPI data staged across <code>12</code> files, <code>0.73728</code> of the
+<code>500,000,000</code> byte budget &mdash; and finds no dispersed technosignature: best real
+candidate <code>7.9880</code> matched-filter SNR against a pre-registered bar of <code>25.0</code>,
+both blind sweeps returning <code>NULL</code>. The outcome is <code>NEGATIVE_PROVEN</code>, because
+the same machinery recovers the synthetic injection at <code>583.0657</code> SNR on the baseline arm.</p>
+      <img src="assets/g09_waterfall.png" alt="Matched-filter waterfall panels: the synthetic positive control reaches 5-panel grade, the real 3I/ATLAS sweeps do not" style="width:100%;margin-top:10px;border-radius:8px">
+    </div>
+    <div class="card pos">
+      <h3><a href="cfs-g9.html" style="color: var(--accent)">How This Card Stays True</a></h3>
+      <p><code>49/49</code> closure checks pass, and the closure record re-binds each gate's own
+<code>scientific_sha256</code>, so a re-pinned receipt breaks the chain rather than the prose. The
+Law-2 gate runs <code>7</code> arms with <code>8 of 8</code> checks green &mdash; a mutant is
+<em>supposed</em> to trip its own check &mdash; and the isolated single-arm run honestly exits
+nonzero. Every numeral is read from <code>harness/vendor/guppi_gate9/run/</code> by
+<code>src/tools/g9_docs_gen.py</code>.</p>
     </div>
   </div>
 </section>

@@ -1,0 +1,288 @@
+{
+ "budget_max_bytes": 500000000,
+ "bytes_staged": 500000001,
+ "campaign": "CFS-G9",
+ "canonical_state": "4660de5dc45e095bba05c998c3b1717813a27b2ed31017f63f0541f5959afa67",
+ "canonical_untouched": true,
+ "checks": [
+  {
+   "detail": "12 staged headers re-parsed",
+   "id": "p01_headers_reparsed_independently",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "id": "p02_campaign_node_labels",
+   "pass": true
+  },
+  {
+   "detail": "d8a12947dbbc865c",
+   "id": "p03_prereg_sha256_binds_disk",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "id": "p04_prereg_sha256_binds_dag",
+   "pass": true
+  },
+  {
+   "detail": "bound at b60077c; lost bar lines: []",
+   "id": "p05_prereg_git_history_binds",
+   "pass": true
+  },
+  {
+   "detail": "e508ed9859d69332",
+   "id": "p06_probe_receipt_sha256_binds",
+   "pass": true
+  },
+  {
+   "detail": "https://bldata.berkeley.edu/ATLAS/PKS_Oct_05_2025",
+   "id": "p07_base_url_binds_doc_tree",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "id": "p08_url_pattern_recomputed",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "id": "p09_header_sha_recomputed_from_disk",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "id": "p10_header_length_matches_doc",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "id": "p11_nchans_nbits_tsamp_match_doc",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "id": "p12_fch1_foff_match_doc_table",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "id": "p13_band_edges_match_doc_table",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "id": "p14_subbands_disjoint_and_ordered",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "id": "p15_full_uwl_span_matches_doc",
+   "pass": true
+  },
+  {
+   "detail": "protected 1340-1730 MHz",
+   "id": "p16_no_staged_band_in_rfi_window",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "id": "p17_subband_edges_identical_across_roles",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "id": "p18_headers_differ_only_in_cadence_keys",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "id": "p19_no_nsamples_key_header_derived_total",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "id": "p20_total_file_size_matches_doc",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "id": "p21_duration_recomputed",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "id": "p22_window_rule_recomputed",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "id": "p23_range_start_recomputed",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "id": "p24_range_len_recomputed",
+   "pass": true
+  },
+  {
+   "detail": "a per-file window would be per-candidate tuning",
+   "id": "p25_window_identical_for_every_file",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "id": "p26_window_duration_recomputed",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "id": "p27_window_start_mjd_recomputed",
+   "pass": true
+  },
+  {
+   "detail": "12 band delays recomputed at DM 1000",
+   "id": "p28_dtau_band_recomputed",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "id": "p29_frozen_fields_match_doc",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "id": "p30_bytes_received_equal_requested",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "id": "p31_http_status_206",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "id": "p32_cumulative_running_sum",
+   "pass": true
+  },
+  {
+   "detail": "500000001",
+   "id": "p33_bytes_staged_sum_and_doc",
+   "pass": false
+  },
+  {
+   "detail": "500000001 <= 500000000",
+   "id": "p34_budget_cap_holds",
+   "pass": false
+  },
+  {
+   "detail": "",
+   "id": "p35_frac_of_cap_recomputed",
+   "pass": false
+  },
+  {
+   "detail": "rc=0 violations=[]",
+   "id": "p36_stage_exit_code_authority",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "id": "p37_staged_count_is_4blc_x_3roles",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "id": "p38_disk_size_and_sha_recomputed",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "id": "p39_payload_sha_recomputed",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "id": "p40_cadence_scans_match_probe",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "id": "p41_cadence_time_order_and_gaps_positive",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "id": "p42_cadence_gaps_recomputed",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "id": "p43_cadence_identical_across_subbands",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "id": "p44_off_beam_offset_dec_only",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "id": "p45_source_tags_S_target_R_reference",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "id": "p46_pointing_matches_doc",
+   "pass": true
+  },
+  {
+   "detail": "",
+   "id": "p47_probe_blcs_and_files_bind_staged_set",
+   "pass": true
+  },
+  {
+   "detail": "['generated_utc', 'peak_rss_mib', 'run_id']",
+   "id": "p48_volatile_fields_declared",
+   "pass": true
+  },
+  {
+   "detail": "8ac03e36a9024390",
+   "id": "p49_scientific_sha_recomputed",
+   "pass": false
+  },
+  {
+   "detail": "",
+   "id": "p50_scientific_sha_changes_on_science_edit",
+   "pass": true
+  }
+ ],
+ "checks_pass": 46,
+ "checks_total": 50,
+ "corrupt": "bad_budget.json",
+ "corruption_caught": true,
+ "failing": [
+  "p33_bytes_staged_sum_and_doc",
+  "p34_budget_cap_holds",
+  "p35_frac_of_cap_recomputed",
+  "p49_scientific_sha_recomputed"
+ ],
+ "frac_of_budget_cap": 0.73728,
+ "gate": "harness/g09_stage_harness.py",
+ "generated_utc": "2026-12-01T17:26:06Z",
+ "node": "CFS-G9-01",
+ "peak_rss_mib": 81.15625,
+ "pre_registration_sha256": "d8a12947dbbc865c50e8c62f7f5aca8d1c8e481a4c956deaf49b4573cd9ae018",
+ "probe_receipt_sha256": "e508ed9859d693328ca691d391533cc029954d9dce8ccb40f019657589663abb",
+ "run_id": "g09-stage-gate-1796145966",
+ "scientific_sha256": "e92cd4399ba303742a3e2d47588ec7324d26098e5fcff312fec71220e0a16728",
+ "selftest_fixtures": 8,
+ "selftest_survivors": [],
+ "stage_exit_code": 0,
+ "stage_scientific_sha256": "8ac03e36a9024390bc9a8b1b667069aa3cca495a704c6444f0257b62d867886e",
+ "staged_count": 12,
+ "volatile_fields": [
+  "generated_utc",
+  "peak_rss_mib",
+  "run_id"
+ ]
+}

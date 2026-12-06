@@ -1,0 +1,342 @@
+{
+ "amendment_a1_sha256": "cdc3d478662df92fcb0e08ba043094d4eb786f65e7b83a8a1755a5f6a73f76c7",
+ "amendment_a2_sha256": "f23ce64fc0a65b523334c825bc6622f298be3e7c7dea1b8e780be32864e5c644",
+ "arms": {
+  "g09_fx_cw_both": {
+   "failed": [
+    "dispersion_required",
+    "roll_null",
+    "subband_coherence",
+    "veto"
+   ],
+   "rc": 1,
+   "receipt": "run/evidence/g09_fx_cw_both.json",
+   "scientific_sha256": "504c6d507aaa36147f62bfb2d2ba6560afe941f4ab74a5fa63d96c9168d084c9",
+   "tripped": "dispersion_required",
+   "verdict": "VETOED",
+   "wall_s": 676.24
+  },
+  "g09_fx_cw_on": {
+   "failed": [
+    "dispersion_required",
+    "roll_null",
+    "subband_coherence"
+   ],
+   "rc": 1,
+   "receipt": "run/evidence/g09_fx_cw_on.json",
+   "scientific_sha256": "5f9c306061eb2cace6ec1733ba782eca426ed040a98d1cf2e6433622844ef7fc",
+   "tripped": "dispersion_required",
+   "verdict": "NULL",
+   "wall_s": 702.88
+  },
+  "g09_fx_mut_off_dm_smear": {
+   "failed": [
+    "dispersion_required",
+    "subband_coherence"
+   ],
+   "rc": 1,
+   "receipt": "run/evidence/g09_fx_mut_off_dm_smear.json",
+   "scientific_sha256": "6ce9243d27262541f18e938d978f55b34ea0877a0027b801095a510396b277cb",
+   "tripped": "dispersion_required",
+   "verdict": "NULL",
+   "wall_s": 668.73
+  },
+  "g09_fx_mut_sign_flipped_dm": {
+   "failed": [
+    "dispersion_required",
+    "subband_coherence"
+   ],
+   "rc": 1,
+   "receipt": "run/evidence/g09_fx_mut_sign_flipped_dm.json",
+   "scientific_sha256": "e57318c6faf3c28e25cc269ed1c92ca10a4bcb2269257ecbbc5e28ecaf865f4f",
+   "tripped": "dispersion_required",
+   "verdict": "NULL",
+   "wall_s": 664.82
+  },
+  "g09_fx_mut_swap_on_off": {
+   "failed": [
+    "dispersion_required",
+    "snr_bar",
+    "subband_coherence"
+   ],
+   "rc": 1,
+   "receipt": "run/evidence/g09_fx_mut_swap_on_off.json",
+   "scientific_sha256": "cda04ca9fb5d95f477374ed634b48c66019740b681a2031a3782139154e154f9",
+   "tripped": "snr_bar",
+   "verdict": "NULL",
+   "wall_s": 647.03
+  },
+  "g09_fx_mut_zero_dm": {
+   "failed": [
+    "dispersion_required",
+    "subband_coherence"
+   ],
+   "rc": 1,
+   "receipt": "run/evidence/g09_fx_mut_zero_dm.json",
+   "scientific_sha256": "7d56f23d69f4d2f1856ba4f454a4b5d2821eb02ee7c0fa4c3f094fa778c95185",
+   "tripped": "dispersion_required",
+   "verdict": "NULL",
+   "wall_s": 652.85
+  },
+  "g09_fx_norss": {
+   "failed": [
+    "rss_ceiling"
+   ],
+   "rc": 1,
+   "receipt": "run/evidence/g09_fx_norss.json",
+   "scientific_sha256": "82484de0d8c1a7bc7a4c81dbb54b706a605f3eb4078d5ba0208bfdfdb33f643d",
+   "tripped": "rss_ceiling",
+   "verdict": "NULL",
+   "wall_s": 661.53
+  },
+  "g09_fx_noveto": {
+   "failed": [],
+   "rc": 0,
+   "receipt": "run/evidence/g09_fx_noveto.json",
+   "scientific_sha256": "0601f6a5fc6a639fba0bab01f8c561e82990493c5bdebbb7a412ceef694a092c",
+   "tripped": null,
+   "verdict": "S4",
+   "wall_s": 651.29
+  },
+  "g09_fx_reach300": {
+   "failed": [],
+   "rc": 0,
+   "receipt": "run/evidence/g09_fx_reach300.json",
+   "scientific_sha256": "d5302f8661d49d31cfa874790b222f617cf01003a4067062b7594cf9dd5340bd",
+   "tripped": null,
+   "verdict": "S4",
+   "wall_s": 658.32
+  },
+  "g09_fx_reach300_b": {
+   "failed": [],
+   "rc": 0,
+   "receipt": "run/evidence/g09_fx_reach300_b.json",
+   "scientific_sha256": "d5302f8661d49d31cfa874790b222f617cf01003a4067062b7594cf9dd5340bd",
+   "tripped": null,
+   "verdict": "S4",
+   "wall_s": 677.51
+  },
+  "g09_fx_under40": {
+   "failed": [
+    "dispersion_required"
+   ],
+   "rc": 1,
+   "receipt": "run/evidence/g09_fx_under40.json",
+   "scientific_sha256": "7b7bd251f486da838fafcd6bd5803353ad05f0fa26121d7f27ac1cc8186d8575",
+   "tripped": "dispersion_required",
+   "verdict": "NULL",
+   "wall_s": 660.33
+  },
+  "g09_fx_veto": {
+   "failed": [
+    "veto"
+   ],
+   "rc": 1,
+   "receipt": "run/evidence/g09_fx_veto.json",
+   "scientific_sha256": "0a47aacd2337ecef71d9854a35d6824b6922c23222037a710a7ed38b8dc51e54",
+   "tripped": "veto",
+   "verdict": "VETOED",
+   "wall_s": 654.62
+  }
+ },
+ "campaign": "CFS-G9",
+ "checks": [
+  {
+   "check": "stage_scientific_sha256_recomputes",
+   "detail": "8ac03e36a9024390 volatile=['generated_utc', 'peak_rss_mib', 'run_id']",
+   "pass": true
+  },
+  {
+   "check": "p06_preregistration_unmoved",
+   "detail": "doc sha d8a12947dbbc865c vs frozen d8a12947dbbc865c",
+   "pass": true
+  },
+  {
+   "check": "budget_cap_held",
+   "detail": "368640000 <= 500000000 (0.737 of cap) exit=0",
+   "pass": true
+  },
+  {
+   "check": "staged_bytes_present",
+   "detail": "12 files",
+   "pass": true
+  },
+  {
+   "check": "staged_sha256_matches_disk",
+   "detail": "all 12 files re-hashed",
+   "pass": true
+  },
+  {
+   "check": "g09_fx_reach300",
+   "detail": "A1 sec 2 reachability: the pinned DM 300 control reaches S4 on the frozen bars | rc=0 want 0 verdict=S4 tripped=None failed=[] checks=8/8 658.32s",
+   "pass": true
+  },
+  {
+   "check": "g09_fx_reach300_b",
+   "detail": "sec 7.3 determinism: same bytes, same flags, same canonical receipt | rc=0 want 0 verdict=S4 tripped=None failed=[] checks=8/8 677.51s",
+   "pass": true
+  },
+  {
+   "check": "g09_fx_under40",
+   "detail": "A2 sec 2 the underdispersed DM 40 control is rejected by the dispersion law, which is what makes DM 300 the base | rc=1 want 1 verdict=NULL tripped=dispersion_required failed=['dispersion_required'] checks=7/8 660.33s",
+   "pass": true
+  },
+  {
+   "check": "g09_fx_veto",
+   "detail": "A1 sec 3 V2 arm: byte-identical RFI in ON and OFF is vetoed | rc=1 want 1 verdict=VETOED tripped=veto failed=['veto'] checks=7/8 654.62s",
+   "pass": true
+  },
+  {
+   "check": "g09_fx_noveto",
+   "detail": "sec 6 veto is load-bearing: --no-veto returns S4 on the same bytes | rc=0 want 0 verdict=S4 tripped=None failed=[] checks=8/8 651.29s",
+   "pass": true
+  },
+  {
+   "check": "g09_fx_cw_both",
+   "detail": "A1 sec 3 sub-threshold CW: V1 cannot see it, V2 vetoes it | rc=1 want 1 verdict=VETOED tripped=dispersion_required failed=['dispersion_required', 'roll_null', 'subband_coherence', 'veto'] checks=4/8 676.24s",
+   "pass": true
+  },
+  {
+   "check": "g09_fx_cw_on",
+   "detail": "sec 4 an ON-only CW is not a lock: the dispersion law rejects it | rc=1 want 1 verdict=NULL tripped=dispersion_required failed=['dispersion_required', 'roll_null', 'subband_coherence'] checks=5/8 702.88s",
+   "pass": true
+  },
+  {
+   "check": "g09_fx_norss",
+   "detail": "RSS ceiling is measured, not assumed | rc=1 want 1 verdict=NULL tripped=rss_ceiling failed=['rss_ceiling'] checks=7/8 661.53s",
+   "pass": true
+  },
+  {
+   "check": "g09_fx_mut_zero_dm",
+   "detail": "sec 6 mutant zero-dm is caught by its pre-registered check | rc=1 want 1 verdict=NULL tripped=dispersion_required failed=['dispersion_required', 'subband_coherence'] checks=6/8 652.85s",
+   "pass": true
+  },
+  {
+   "check": "g09_fx_mut_sign_flipped_dm",
+   "detail": "sec 6 mutant sign-flipped-dm is caught by its pre-registered check | rc=1 want 1 verdict=NULL tripped=dispersion_required failed=['dispersion_required', 'subband_coherence'] checks=6/8 664.82s",
+   "pass": true
+  },
+  {
+   "check": "g09_fx_mut_off_dm_smear",
+   "detail": "sec 6 mutant off-dm-smear is caught by its pre-registered check | rc=1 want 1 verdict=NULL tripped=dispersion_required failed=['dispersion_required', 'subband_coherence'] checks=6/8 668.73s",
+   "pass": true
+  },
+  {
+   "check": "g09_fx_mut_swap_on_off",
+   "detail": "sec 6 mutant swap-on-off is caught by its pre-registered check | rc=1 want 1 verdict=NULL tripped=snr_bar failed=['dispersion_required', 'snr_bar', 'subband_coherence'] checks=5/8 647.03s",
+   "pass": true
+  },
+  {
+   "check": "determinism_scientific_sha256",
+   "detail": "d5302f8661d49d31 vs d5302f8661d49d31",
+   "pass": true
+  },
+  {
+   "check": "e15_underdispersed_control_recorded",
+   "detail": "rc=1 verdict=NULL tripped=dispersion_required sha=7b7bd251f486da83",
+   "pass": true
+  },
+  {
+   "check": "veto_pair_polarity",
+   "detail": "veto=VETOED no-veto=S4",
+   "pass": true
+  },
+  {
+   "check": "engine_bars_match_preregistration",
+   "detail": "21 frozen values",
+   "pass": true
+  },
+  {
+   "check": "engine_declares_its_own_volatile_fields",
+   "detail": "['generated_utc', 'peak_rss_mib', 'run_id', 'wall_s', 'checks.rss_ceiling.observed']",
+   "pass": true
+  },
+  {
+   "check": "engine_binds_the_stage_receipt",
+   "detail": "8ac03e36a9024390",
+   "pass": true
+  },
+  {
+   "check": "v1_shared_channel_mask_observed",
+   "detail": "blc00 v1_shared_channels=61 ON-1 masked_fraction=0.30078125 withheld=True",
+   "pass": true
+  },
+  {
+   "check": "all_four_mutants_exit_1",
+   "detail": "{'zero-dm': ['dispersion_required', 'subband_coherence'], 'sign-flipped-dm': ['dispersion_required', 'subband_coherence'], 'off-dm-smear': ['dispersion_required', 'subband_coherence'], 'swap-on-off': ['dispersion_required', 'snr_bar', 'subband_coherence']}",
+   "pass": true
+  },
+  {
+   "check": "rss_ceiling",
+   "detail": "children peak RSS 1043.60546875 MiB vs ceiling 4096.0",
+   "pass": true
+  }
+ ],
+ "checks_pass": 25,
+ "checks_total": 25,
+ "engine_sha256": "3403e9962d31bff5b7fb9fa5b2f14f905cefa0c74b5ef9fba9bee33f894e1b72",
+ "fixture": {
+  "base_dm_inj": 300.0,
+  "base_reach": "dm=300.0,seed=20261131,n=3,amp=8.0,width_ms=2.0",
+  "cw": "channels=0:8,cw_amp=40.0,cw_frac=0.01,seed=20261131",
+  "injection_scans": [
+   "ON-1",
+   "ON-2"
+  ],
+  "underdispersed": "dm=40.0,seed=20261131,n=3,amp=8.0,width_ms=2.0",
+  "underdispersed_dm_inj": 40.0
+ },
+ "flags": {
+  "arm": null,
+  "jobs": 24,
+  "no_rss": false
+ },
+ "frozen_bars": {
+  "CHAN_CONC_MAX": 0.25,
+  "DISP_RATIO": 3.0,
+  "DM_HI": 1000.0,
+  "DM_LO": 0.0,
+  "DM_STEP": 0.125,
+  "DM_TOL": 10.0,
+  "F2_FORMULA": 1.0,
+  "K_MS": 4148808.0,
+  "MASK_DEGENERATE_FRAC": 0.2,
+  "ROLL_CONTROLS": 200.0,
+  "ROLL_SEED": 20261130.0,
+  "RSS_CEILING_MIB": 4096.0,
+  "SNR_BAR": 25.0,
+  "SUBBAND_MIN": 3.0,
+  "SUBBAND_N": 4.0,
+  "SUBBAND_SNR": 8.0,
+  "VETO_CHAN_COS": 0.5,
+  "W_MS": [
+   1.0,
+   2.0,
+   4.0,
+   8.0,
+   16.0,
+   32.0,
+   64.0,
+   128.0
+  ],
+  "ZAP_BANDPASS_Z": 5.0,
+  "ZAP_NARROW_FRAC": 0.05,
+  "ZAP_NARROW_K": 8.0
+ },
+ "generated_utc": "2026-12-01T20:09:44Z",
+ "node": "CFS-G9-02",
+ "peak_rss_mib": 1043.60546875,
+ "preregistration_sha256": "d8a12947dbbc865c50e8c62f7f5aca8d1c8e481a4c956deaf49b4573cd9ae018",
+ "producer": "harness/g09_engine_harness.py",
+ "run_id": "1e29b78e4f52740a",
+ "scientific_sha256": "6db5e3e349752416459aa579c432e79aab4e500c2ffd812845dd5e974deef6a3",
+ "stage_receipt": "run/receipts/g09_stage.json",
+ "stage_scientific_sha256": "8ac03e36a9024390bc9a8b1b667069aa3cca495a704c6444f0257b62d867886e",
+ "volatile_fields": [
+  "generated_utc",
+  "peak_rss_mib",
+  "run_id",
+  "wall_s"
+ ],
+ "wall_s": 7976.34
+}

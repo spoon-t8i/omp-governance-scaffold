@@ -1,0 +1,37 @@
+{
+ "arm_only": "baseline",
+ "arms": {
+  "baseline": {
+   "blc": "blc32",
+   "checks_pass": 7,
+   "checks_total": 8,
+   "dm_best": 41.125,
+   "off_chan_cos": 0.5752745803131224,
+   "off_snr_matched": 4.679628621104419,
+   "receipt_sha256": "6b2bbe92eee248e4c6ac166ca6c30c28919a2f3c5f6105882938d933f54e72de",
+   "scientific_sha256": "a781d6fdf1249c2325dec305471f718111cb1b8bdec3bff58255ab64355427cd",
+   "snr_max": 556.2805320838787,
+   "stage_scientific_sha256": "8ac03e36a9024390bc9a8b1b667069aa3cca495a704c6444f0257b62d867886e",
+   "tripped": "dispersion_required",
+   "verdict": "NULL",
+   "width_ms": 2.0
+  }
+ },
+ "checks_total": 1,
+ "engine_jobs": 24,
+ "engine_sha256": "3403e9962d31bff5b7fb9fa5b2f14f905cefa0c74b5ef9fba9bee33f894e1b72",
+ "fail": 1,
+ "forced_mutant": null,
+ "gate": "CFS-G9-03 law2-four-arm",
+ "injection": "dm=40.0,seed=20261131,n=3,amp=8.0,width_ms=2.0",
+ "pass": 0,
+ "ran": "2026-12-04T23:48:00-0600",
+ "scientific_sha256": "9abd31c9bdb2c9b03e0809ef31e41a83ab384d1cfa15e6cc7c9ba50bc2788953",
+ "search_role": "ON-1",
+ "stage_file_sha256": "2f5d50b598f2d1547dc6745d4fe20a01115352979d6166dd30b1ea1a1b211b2c",
+ "stage_receipt": "run/receipts/g09_stage.json",
+ "stage_scientific_sha256": "8ac03e36a9024390bc9a8b1b667069aa3cca495a704c6444f0257b62d867886e",
+ "volatile_fields": [
+  "ran"
+ ]
+}

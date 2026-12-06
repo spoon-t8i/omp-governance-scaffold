@@ -1,0 +1,309 @@
+{
+ "campaign": "CFS-G9",
+ "campaign_outcome": "NEGATIVE_PROVEN",
+ "checks": [
+  {
+   "detail": "run/receipts/g09_stage.json",
+   "id": "required_receipt[run/receipts/g09_stage.json]",
+   "pass": true
+  },
+  {
+   "detail": "run/receipts/g09_stage_gate.json",
+   "id": "required_receipt[run/receipts/g09_stage_gate.json]",
+   "pass": true
+  },
+  {
+   "detail": "run/receipts/g09_stage_gate_negative.json",
+   "id": "required_receipt[run/receipts/g09_stage_gate_negative.json]",
+   "pass": true
+  },
+  {
+   "detail": "run/receipts/g09_engine_gate.json",
+   "id": "required_receipt[run/receipts/g09_engine_gate.json]",
+   "pass": true
+  },
+  {
+   "detail": "run/receipts/g09_s4_gate.json",
+   "id": "required_receipt[run/receipts/g09_s4_gate.json]",
+   "pass": true
+  },
+  {
+   "detail": "run/receipts/g09_law2_gate.json",
+   "id": "required_receipt[run/receipts/g09_law2_gate.json]",
+   "pass": true
+  },
+  {
+   "detail": "run/receipts/g09_waterfall.json",
+   "id": "required_receipt[run/receipts/g09_waterfall.json]",
+   "pass": true
+  },
+  {
+   "detail": "run/receipts/g09_waterfall.png",
+   "id": "required_receipt[run/receipts/g09_waterfall.png]",
+   "pass": true
+  },
+  {
+   "detail": "run/REPORT.md",
+   "id": "required_receipt[run/REPORT.md]",
+   "pass": true
+  },
+  {
+   "detail": "docs/PRE_REGISTRATION.md",
+   "id": "required_receipt[docs/PRE_REGISTRATION.md]",
+   "pass": true
+  },
+  {
+   "detail": "docs/AMENDMENT_A1.md",
+   "id": "required_receipt[docs/AMENDMENT_A1.md]",
+   "pass": true
+  },
+  {
+   "detail": "docs/AMENDMENT_A2.md",
+   "id": "required_receipt[docs/AMENDMENT_A2.md]",
+   "pass": true
+  },
+  {
+   "detail": "stored=8ac03e36a9024390 recomputed=8ac03e36a9024390",
+   "id": "stage_digest_recomputes",
+   "pass": true
+  },
+  {
+   "detail": "stored=c8bf0bd71308128c recomputed=c8bf0bd71308128c",
+   "id": "g09_stage_gate_digest_recomputes",
+   "pass": true
+  },
+  {
+   "detail": "stored=6db5e3e349752416 recomputed=6db5e3e349752416",
+   "id": "g09_engine_gate_digest_recomputes",
+   "pass": true
+  },
+  {
+   "detail": "stored=373a95101fad97b0 recomputed=373a95101fad97b0",
+   "id": "g09_s4_gate_digest_recomputes",
+   "pass": true
+  },
+  {
+   "detail": "stored=f5cd464ca5b52d9b recomputed=f5cd464ca5b52d9b",
+   "id": "g09_law2_gate_digest_recomputes",
+   "pass": true
+  },
+  {
+   "detail": "stored=33d0331471b2d5f5 recomputed=33d0331471b2d5f5",
+   "id": "g09_waterfall_digest_recomputes",
+   "pass": true
+  },
+  {
+   "detail": "run/evidence/g09_sweep_on1.json verdict=NULL rc=1 want_rc=1",
+   "id": "blind_sweep[ON-1]",
+   "pass": true
+  },
+  {
+   "detail": "run/evidence/g09_sweep_on2.json verdict=NULL rc=1 want_rc=1",
+   "id": "blind_sweep[ON-2]",
+   "pass": true
+  },
+  {
+   "detail": "rederived=blc20/ON-2/snr=7.9880 stored=blc20/ON-2/snr=7.9879810184140245",
+   "id": "lock_rule_rederived",
+   "pass": true
+  },
+  {
+   "detail": "run/evidence/g09_sweep_ON2_pass2.json tripped=snr_bar pass1=snr_bar",
+   "id": "negative_diagnosis_reproduces",
+   "pass": true
+  },
+  {
+   "detail": "run/evidence/g09_s3_reach.json verdict=S4",
+   "id": "synthetic_reachability_s4",
+   "pass": true
+  },
+  {
+   "detail": "outcome=NEGATIVE_PROVEN invariants={'bars_match_preregistration': True, 'negative_diagnosis_reproduces': True, 'synthetic_reachability_s4': True}",
+   "id": "campaign_outcome_two_sided",
+   "pass": true
+  },
+  {
+   "detail": "n=21 agree=True literals=True in_doc=True",
+   "id": "bars_frozen_and_match_preregistration",
+   "pass": true
+  },
+  {
+   "detail": "7 arms",
+   "id": "law2_arms_expected_verdicts",
+   "pass": true
+  },
+  {
+   "detail": "pass=8 fail=0 total=8",
+   "id": "law2_gate_clean",
+   "pass": true
+  },
+  {
+   "detail": "law2=8ac03e36a9024390 stage=8ac03e36a9024390",
+   "id": "law2_binds_staged_bytes",
+   "pass": true
+  },
+  {
+   "detail": "arm_only_rc=1 arm_only=baseline fail=1 inject=dm=40.0,seed=20261131,n=3,amp=8.0,width_ms=2.0",
+   "id": "law2_isolated_arm_honest_null",
+   "pass": true
+  },
+  {
+   "detail": "gate=0c919a56c38891e0",
+   "id": "law2_script_bound",
+   "pass": true
+  },
+  {
+   "detail": "law2_file=6415889e28659ebc",
+   "id": "law2_file_bound_to_node3",
+   "pass": true
+  },
+  {
+   "detail": "7 arm receipts re-graded",
+   "id": "law2_arm_receipts_durable",
+   "pass": true
+  },
+  {
+   "detail": "3403e9962d31bff5",
+   "id": "engine_sha_consistent",
+   "pass": true
+  },
+  {
+   "detail": "failing=['p33_bytes_staged_sum_and_doc', 'p34_budget_cap_holds', 'p35_frac_of_cap_recomputed', 'p49_scientific_sha_recomputed'] untouched=True",
+   "id": "honest_null_node1_receipt",
+   "pass": true
+  },
+  {
+   "detail": "rc=1 canonical_untouched=True corrupt=bad_budget.json",
+   "id": "honest_null_node1_rerun",
+   "pass": true
+  },
+  {
+   "detail": "run/evidence/g09_engine_negative_control.log",
+   "id": "honest_null_node2_logged",
+   "pass": true
+  },
+  {
+   "detail": "bytes=608960",
+   "id": "waterfall_png_matches_receipt",
+   "pass": true
+  },
+  {
+   "detail": "panels=5 match=5",
+   "id": "waterfall_all_panels_match_gate",
+   "pass": true
+  },
+  {
+   "detail": "5 panels",
+   "id": "waterfall_panels_bound_to_arm_receipts",
+   "pass": true
+  },
+  {
+   "detail": "mut-zero-dm:82baab8d6cc4 veto-pair:00b58b862189",
+   "id": "waterfall_arms_cross_run_determinism",
+   "pass": true
+  },
+  {
+   "detail": "gate=373a95101fad97b0 outcome=NEGATIVE_PROVEN",
+   "id": "waterfall_binds_node3",
+   "pass": true
+  },
+  {
+   "detail": "cites=54 bad=[] uncited_core=[]",
+   "id": "report_citations_recompute",
+   "pass": true
+  },
+  {
+   "detail": "rc=0 entail_check REPORT.md: 11 claim(s) over 71 artifact(s): 11 ENTAILED, 0 CONTRADICTED, 0 UNBOUND, 0 DECLARED",
+   "id": "entail_strict_clean",
+   "pass": true
+  },
+  {
+   "detail": "rc=0 result: PASS (0 violation(s))",
+   "id": "spine_check_clean",
+   "pass": true
+  },
+  {
+   "detail": "done=['CFS-G9-01', 'CFS-G9-02', 'CFS-G9-03'] plan_rc=0 stale=False",
+   "id": "dag_upstream_closed",
+   "pass": true
+  },
+  {
+   "detail": "carried=['generated_utc', 'peak_rss_mib', 'run_id', 'wall_s'] declared=['generated_utc', 'peak_rss_mib', 'run_id', 'wall_s']",
+   "id": "closure_receipt_declaration_only",
+   "pass": true
+  },
+  {
+   "detail": "rc1=0 rc2=0 ",
+   "id": "nested_rerun_clean",
+   "pass": true
+  },
+  {
+   "detail": "stored=953024a8aaef45d3 recomputed=953024a8aaef45d3",
+   "id": "closure_receipt_digest_is_content_only",
+   "pass": true
+  },
+  {
+   "detail": "run1=953024a8aaef45d3 run2=953024a8aaef45d3",
+   "id": "closure_content_reproducible",
+   "pass": true
+  }
+ ],
+ "checks_pass": 49,
+ "checks_total": 49,
+ "closure_sha256": "10025b237cabdec438dcef86521caaa3d3106f2a73b8b1370472f5f14ffb8da8",
+ "engine_sha256": "3403e9962d31bff5b7fb9fa5b2f14f905cefa0c74b5ef9fba9bee33f894e1b72",
+ "frozen_bars": {
+  "CHAN_CONC_MAX": 0.25,
+  "DISP_RATIO": 3.0,
+  "DM_HI": 1000.0,
+  "DM_LO": 0.0,
+  "DM_STEP": 0.125,
+  "DM_TOL": 10.0,
+  "F2_FORMULA": 1.0,
+  "K_MS": 4148808.0,
+  "MASK_DEGENERATE_FRAC": 0.2,
+  "ROLL_CONTROLS": 200.0,
+  "ROLL_SEED": 20261130.0,
+  "RSS_CEILING_MIB": 4096.0,
+  "SNR_BAR": 25.0,
+  "SUBBAND_MIN": 3.0,
+  "SUBBAND_N": 4.0,
+  "SUBBAND_SNR": 8.0,
+  "VETO_CHAN_COS": 0.5,
+  "W_MS": [
+   1.0,
+   2.0,
+   4.0,
+   8.0,
+   16.0,
+   32.0,
+   64.0,
+   128.0
+  ],
+  "ZAP_BANDPASS_Z": 5.0,
+  "ZAP_NARROW_FRAC": 0.05,
+  "ZAP_NARROW_K": 8.0
+ },
+ "generated_utc": "2026-12-05T07:24:40Z",
+ "law2_scientific_sha256": "f5cd464ca5b52d9baa599db4569b996d866bd1535adf1027132db6a8fb48530f",
+ "law2_sha256": "0c919a56c38891e095d0f358ca61d80b36b2edee51ef6c03326373e0210c49d8",
+ "nested": false,
+ "node": "CFS-G9-04",
+ "node2_gate_scientific_sha256": "6db5e3e349752416459aa579c432e79aab4e500c2ffd812845dd5e974deef6a3",
+ "node3_gate_scientific_sha256": "373a95101fad97b0c45423dfa802e6366645bd7c394d92b1a030161083ffb4f1",
+ "peak_rss_mib": 68.609375,
+ "producer": "harness/g09_closure_harness.py",
+ "report_citations": 54,
+ "run_id": "56469b9318970a72",
+ "schema": "cfs-g9-closure/1",
+ "scientific_sha256": "7fded3c71d948eb0fca972c72b1e2c7280d478665d4c86bac53e23fb2458d1a0",
+ "stage_scientific_sha256": "8ac03e36a9024390bc9a8b1b667069aa3cca495a704c6444f0257b62d867886e",
+ "volatile_fields": [
+  "generated_utc",
+  "peak_rss_mib",
+  "run_id",
+  "wall_s"
+ ],
+ "wall_s": 16.33,
+ "waterfall_scientific_sha256": "33d0331471b2d5f51ed54d727076d59673ab2286b3cb3345647033e7fca47c18"
+}

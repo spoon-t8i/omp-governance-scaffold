@@ -23,7 +23,7 @@ import sys
 
 ORDER = ['architecture.md', 'compaction-sieve.md', 'attractors.md', 'workstation.md',
          'projects.md', 'theory.md', 'influences.md', 'omp-governance.md', 'gate-contracts.md',
-         'cfs-gate4.md', 'chemgym-v2.md', 'cfs-g5.md', 'cfs-g6.md']
+         'cfs-gate4.md', 'chemgym-v2.md', 'cfs-g5.md', 'cfs-g6.md', 'cfs-g9.md']
 SEP = '=' * 80
 HEADER = '# OMP Governance Scaffold \u2014 Complete Documentation Bundle (llms-full.txt)\n\n\n'
 
