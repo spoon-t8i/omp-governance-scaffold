@@ -253,4 +253,5 @@ the same bytes twice and cannot be proven.
 ---
 
 *Part of the [OMP Governance Scaffold](index.html). See
-[Ten Governance Laws](omp-governance.html) for the rules these contracts implement.*
+[Ten Governance Laws](omp-governance.html) for the rules these contracts implement, and
+[How Mutant Gates Work](mutant-gates.md) for the end-to-end machinery with receipts.*
