@@ -1,0 +1,63 @@
+{
+ "fig1": {
+  "nscan_on": 12,
+  "rfi_1based": [
+   4,
+   5,
+   6,
+   10,
+   11
+  ],
+  "per_scan_noise_pct": [
+   0.2337,
+   0.135,
+   0.2124,
+   3.9596,
+   6.0571,
+   3.5525,
+   0.0298,
+   0.0284,
+   0.0287,
+   5.7337,
+   2.5652,
+   0.1883
+  ],
+  "median_ratio": 0.998163695922501,
+  "ratio_std": 0.12639475709235437,
+  "span_hours": 4.350138952082489
+ },
+ "fig2_0047": {
+  "n": 279,
+  "sigma_pct": 0.02833907430523303,
+  "sigma_diff_pct": 0.040077503227559444,
+  "excess_kurtosis_diff": -0.13879049194462878,
+  "frac_gt5sigma_pct": 0.0
+ },
+ "radiometer": {
+  "B_MHz": 187.5,
+  "tau_s": 1.073741824,
+  "theory_2BT_pct": 0.004983499639451453,
+  "theory_BT_pct": 0.0070477327781936746,
+  "measured_over_theory_2BT": 5.6865809883659155,
+  "prereg_theory_pct_B_task": 0.0158,
+  "B_needed_for_prereg_MHz": 18.653312261966803,
+  "note": "prereg 0.0158% implies B=18.65 MHz; delivered files carry 187.5 MHz -> prereg derivation dropped one digit; measured/theory(2BT) = 5.69x"
+ },
+ "fig3_wasp18": {
+  "P": 0.941487923423815,
+  "sigma_P": 0.0001673729573161075,
+  "oc_epochs": 28,
+  "window_d": 125.0,
+  "truth_band_at_window_d": 0.004769501408532182,
+  "phase_drift_end_d": 0.0010457417038184096,
+  "dP_sigma": 0.21,
+  "n_cycles": 29.1
+ },
+ "inputs_sha256": {
+  "/home/snoop/tmp/guppi_gate3/data/atlas_beam26_onoff_ratio.npz": "093dfb78a71b3302792e72a109e77068bc8815e34c0846a9b055164c051e315f",
+  "/home/snoop/tmp/guppi_gate3/data/atlas_beam26_totalpower.npz": "28f7b177a3a183fcf0fcb9cf568af9a4e8d673568c1ce57941a805f567c3f9cd",
+  "/home/snoop/tmp/guppi_gate3/data/atlas_beam26_on_lc.fits": "e0c13e799ec6354a0964a956c0b1ba8fa55c0c7a864607188fe4f88b38672e25",
+  "receipts/prefine_wasp18.json": "fa576a757b9c0596aae4bedd568f2134b3478ee699edc6c29bc5c48199277401",
+  "data/target_wasp18_s02.fits": "9e83d10406a7ee0274409cd19f39857abbadfbe907e0a1f033d18c00136b0c7b"
+ }
+}
