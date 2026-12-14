@@ -1,0 +1,69 @@
+{
+ "all_match": true,
+ "analysis_sha256": "74ba4cb141d5d3d7f96511a3b35840d8e325d53cf8a703ac909da88ca15fb77c",
+ "band": "L",
+ "band_receipt_sha256": "c59872a636688d6ae1b9a3320f851cd3a82fcd54ccfc994e4d599abaab9b115c",
+ "download_seconds": 235.0,
+ "fields_updated_utc": "2026-12-14T22:13:19Z",
+ "files": 3,
+ "files_detail": [
+  {
+   "bytes": 242971031,
+   "bytes_live": 242971031,
+   "bytes_ok": true,
+   "bytes_prereg": 242971031,
+   "filename": "spliced_blc4041424344454647_guppi_58844_21471_HIP79971_0061.gpuspec.0002.h5",
+   "ok": true,
+   "recorded_sha256": "0965b6795b0a6f6087ce7996d7f7123a6017e5c91f76a322a662d6064b12e974",
+   "rehash_sha256": "0965b6795b0a6f6087ce7996d7f7123a6017e5c91f76a322a662d6064b12e974",
+   "role": "OFF_after",
+   "seconds": 88.6,
+   "sha256_ok": true,
+   "url": "https://bldata.berkeley.edu/bl_tess/l_band/spliced_blc4041424344454647_guppi_58844_21471_HIP79971_0061.gpuspec.0002.h5"
+  },
+  {
+   "bytes": 242680533,
+   "bytes_live": 242680533,
+   "bytes_ok": true,
+   "bytes_prereg": 242680533,
+   "filename": "spliced_blc4041424344454647_guppi_58844_20834_HIP80099_0059.gpuspec.0002.h5",
+   "ok": true,
+   "recorded_sha256": "947d73482af7394473fc8aa3df6869303d73507ea9d280479c5304bd0d172543",
+   "rehash_sha256": "947d73482af7394473fc8aa3df6869303d73507ea9d280479c5304bd0d172543",
+   "role": "OFF_before",
+   "seconds": 68.6,
+   "sha256_ok": true,
+   "url": "https://bldata.berkeley.edu/bl_tess/l_band/spliced_blc4041424344454647_guppi_58844_20834_HIP80099_0059.gpuspec.0002.h5"
+  },
+  {
+   "bytes": 242438562,
+   "bytes_live": 242438562,
+   "bytes_ok": true,
+   "bytes_prereg": 242438562,
+   "filename": "spliced_blc4041424344454647_guppi_58844_21152_TIC230088370_0060.gpuspec.0002.h5",
+   "ok": true,
+   "recorded_sha256": "3c2a2e221d969d42a6948285f6712e1987e173694496c0e5644c3662cc493de5",
+   "rehash_sha256": "3c2a2e221d969d42a6948285f6712e1987e173694496c0e5644c3662cc493de5",
+   "role": "ON",
+   "seconds": 78.4,
+   "sha256_ok": true,
+   "url": "https://bldata.berkeley.edu/bl_tess/l_band/spliced_blc4041424344454647_guppi_58844_21152_TIC230088370_0060.gpuspec.0002.h5"
+  }
+ ],
+ "files_match": 3,
+ "mode": "head_only_repin",
+ "payload_purged": true,
+ "prereg_sha256": "0f7970b60e3d475479b477fe655ea046c17dfb034a2a17e6e5e3d02db2996b93",
+ "purpose": "payload-level closure of the header-reprobe [C] scope: the three L-band .0002.h5 objects re-downloaded in full and re-hashed, compared against the SHA-256 recorded at first transfer",
+ "repin": {
+  "previous_analysis_sha256": "0ea3d0f0f6a2eb954e7d36e47eac01e4d8b2a0cd850305b575f01ef24fda252f",
+  "previous_mode": null,
+  "previous_tool_sha256": "42f3e69e605ea2cd909f318893565aaf34de9b8b6d4b20925dcf8ae3132cc1fd",
+  "previous_utc": null,
+  "reason": "analysis module edited after the transfer (anchor span derivation, perm-record S14a): binding digests follow the current source, payload verdicts carry over verbatim"
+ },
+ "tool_sha256": "636f9f1b6c724bb9b89f16bed7238ec7123c78da065af636750129c5554e5506",
+ "total_bytes": 728090126,
+ "transfers_reused_from_disk": 0,
+ "utc": "2026-12-14T23:19:20Z"
+}

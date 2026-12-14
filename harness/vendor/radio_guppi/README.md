@@ -24,7 +24,9 @@ Live dataset attrs of subint 0047 `.h5` [A]: `tstart` MJD 61027.318507,
 
 **Correction [A]:** the gate3 S9 transcript records `fch1` = 12376.46 MHz; the live
 attrs say 7313.96 MHz. (12376.46 is the Crab frequency - a mis-transcription.) The
-closed S9 is pinned and not edited; the correction lives here and in perm-record S13.
+closed S9 is pinned and not edited; the correction lives here and in perm-record S13. The delivered
+span of that file is `fch1` down by |foff| x (nchans-1) = 7126.47-7313.96 MHz, centred on 7220.22 MHz,
+not 7220.2-7407.7 (that pair is `fch1` +/- B/2; perm-record S14a).
 
 ## 3. The 4.35 h ON/OFF lightcurve and RFI
 
@@ -137,3 +139,38 @@ line is in gate3 perm-record S9 [B]. Builder: `tools/build_atlas_lc.py` against
 The radio leg is a noise-floor and provenance study, not a comet or planet
 detection [C]. The +/-125 d window is arithmetic on a published sigma_P, not a
 radio observation. Baseband (.raw) slices stay pinned in the gate3 tree [B].
+
+## 11. Multi-band receiver atlas (added 2026-12-14, perm-record §14)
+
+Four Breakthrough Listen GUPPI `gpuspec` `.0002.h5` ON/OFF/OFF scan triples, one per standard GBT
+receiver, pre-registered (`receipts/gbt_multiband_prereg.json`) and header-locked by HTTP Range reads
+(`receipts/gbt_multiband_header_lock.json`) before any payload byte was transferred. Bandpass, RFI
+mask, empirical radiometer floor and Allan variance are computed by `tools_gbt_multiband_rfi.py`; the
+gate is `harness/gbt_multiband_harness.py` (60/60: 50 numerals + 10 figure-bytes).
+
+![L/S/C/X bandpass and RFI mask](assets/gbt_multiband_rfi_atlas.png)
+![empirical vs theoretical radiometer floor and Allan deviation](assets/gbt_multiband_radiometer_efficiency.png)
+
+| band | delivered MHz | f_clean | sigma_emp % | sigma_th % | eta_th | equal-gain bracket |
+|---|---|---|---|---|---|---|
+| C | 3947.8-8201.7 | 0.8004 | 0.024748 | 0.001169 | 21.16 | level yes, OFF noise 3.76x -> no |
+| X | 7797.4-11102.1 | 0.7877 | 0.036579 | 0.001337 | 27.35 | yes (1.04x) |
+| S | 1818.5-2720.8 | 0.7675 | 0.043275 | 0.002593 | 16.69 | yes (1.08x) |
+| L | 1023.9-1926.3 | 0.5499 | 0.20018 | 0.003063 | 65.35 | no (level 0.689, noise 13.26x) |
+| 3I/ATLAS blc26 anchor | 7126.5-7314.0 | 1.0000 | 0.02834 | 0.00498 | 5.69 | n/a (single-beam rawspec) |
+
+[A] All numbers from `receipts/gbt_multiband_{l,s,c,x}.json` + `receipts/gbt_multiband_atlas.json`
+(sidecar-hashed). Only S and X support a cadence-scale gain-drift reading, because only there are the
+two calibrator scans equal in level *and* in noise; the L/S/X `on_minus_off` values are pointing
+contrasts between three different named targets, not detections [C]. The anchor's delivered span is
+*derived* from its pinned attrs (`fch1` is channel 0, `foff` < 0): 7126.47-7313.96 MHz. The prereg's
+`band_MHz_measured` pair [7220.2, 7407.7] is `fch1` +/- B/2, not the delivered span - erratum sealed
+in perm-record S14a, the hash-locked prereg itself stays unedited. Anchor bandwidth stays the pinned
+nominal 187.5 MHz (derived span width 187.498 MHz, a 0.001% effect on sigma_th). Figure hashes:
+`assets/gbt_multiband_figure_hashes.sha256`; full record `~/.omp/agent/notes/2026-12-14_gbt_multiband_rfi.md`.
+
+```
+/home/snoop/venvs/astro-search/bin/python harness/gbt_multiband_harness.py      # 60/60
+/home/snoop/venvs/astro-search/bin/python tools_gbt_multiband_rfi.py --stage3   # atlas + figures, no payload
+(cd docs/radio_guppi/assets && sha256sum -c gbt_multiband_figure_hashes.sha256)  # figures
+```

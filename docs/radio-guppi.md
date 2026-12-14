@@ -127,7 +127,61 @@ hidden. Zero false positives promoted to PLANET_GRADE in either cohort [A].
 | 6 | NEGATIVE CONTROLS | Null A phase-scramble 0 locks; Null B inject/recover | OFF scans as natural null; 0 OFF locks [B S7] |
 | 7 | LOCK -> UNSEAL | sha256 predictions before key; rescore appends | artifact hashes published before claims |
 
-## 9. Reproduce
+## 9. Four-receiver band atlas (L, S, C, X)
+
+![L/S/C/X delivered bandpass with RFI mask](assets/gbt_multiband_rfi_atlas.png)
+![empirical vs theoretical radiometer floor and Allan deviation](assets/gbt_multiband_radiometer_efficiency.png)
+
+The section-4 radiometer recipe, pre-registered and run on four GBT receivers: one Breakthrough
+Listen field-switch triple (one ON scan bracketed by two calibrator scans) per receiver, delivered
+as `*.gpuspec.0002.h5` (bitshuffle, filter 32028), `tsamp` 1.0737418 s, 279 subintegrations per
+scan, 12 files, 243 MB (L) to 1.14 GB (C) [A]. `receipts/gbt_multiband_prereg.json` was hash-locked
+at 2026-12-14T13:51:17Z and the headers were read by HTTP Range before any payload byte; each file
+then records a `prereg_header_agreement` over `fch1, foff, nchans, tsamp, tstart, source_name,
+backend_id, machine_id` - true for 12/12 files [A].
+
+The table is not hand-written. `src/tools/radio_docs_check.py` derives every cell from the vendored
+receipts under `harness/vendor/radio_guppi/receipts/`, and `harness/docs_gate.sh` rebuilds it and
+refuses any difference - including a re-rendered figure, because both PNG digests are quoted inside
+the block and compared against the bytes in `docs/assets/`.
+
+<!-- BEGIN GENERATED: radio-multiband -->
+| receiver | delivered MHz | f_clean | sigma_emp % | sigma_th % | eta_th | Allan 300 s / 1 s | strongest RFI slot | equal-gain bracket |
+|---|---|---|---|---|---|---|---|---|
+| 3I/ATLAS blc26 anchor | 7126.5-7314.0 | 1.0000 | 0.02834 | 0.004980 | 5.69 | n/a | n/a | n/a (single-beam rawspec) |
+| C | 3947.8-8201.7 | 0.8004 | 0.02475 | 0.001169 | 21.16 | 1.12 | 7779.5-7780.1 MHz (1.8 dB) | level yes, OFF noise 3.76x -> no |
+| X | 7797.4-11102.1 | 0.7877 | 0.03658 | 0.001337 | 27.35 | 0.34 | 8892.8-8899.2 MHz (7.0 dB) | yes (1.04x) |
+| S | 1818.5-2720.8 | 0.7675 | 0.04328 | 0.002593 | 16.69 | 0.34 | 2407.1-2415.4 MHz (1.7 dB) | yes (1.08x) |
+| L | 1023.9-1926.3 | 0.5499 | 0.20018 | 0.003063 | 65.35 | 1.91 | 1278.5-1287.9 MHz (21.0 dB) | no (level 0.689, noise 13.26x) |
+<!-- figure sha256 gbt_multiband_rfi_atlas.png d10566e2a99dc903a01941b83a3ab4d08f74ad52b183ffa108f73a151a3efef3 -->
+<!-- figure sha256 gbt_multiband_radiometer_efficiency.png 8a421871c1cab7a9afd312475d91791c680b3122dbe1309950d215f8ea7e3fa9 -->
+<!-- END GENERATED: radio-multiband -->
+
+* **"delivered MHz" is the file header, not the receiver name.** Delivered spans are wider than the
+  nominal receivers on both edges (L 1023.9-1926.3 vs 1100-1900, C 3947.8-8201.7 vs 4000-8000, X
+  7797.4-11102.1 vs 8000-12000) [A], and `f_clean` is a fraction of the delivered span, so ranking on
+  the brochure bandwidth would have been a different ranking [C].
+* **The interference is stationary and narrowband, not transient.** Temporal RFI duty cycle is
+  0.0000 in all four delivered bands while 12 channel spans per band are masked [A]: a light-curve
+  outlier clipper finds nothing here; only a channel mask does.
+* **L-band is the worst receiver, and its noise number is not a noise measurement** - 0.5499 clean,
+  a 21.0 dB slot at 1278.5-1287.9 MHz, `sigma_emp` 0.20018 % = 65.35x thermal, and its two calibrator
+  scans bracket the ON scan in neither level (0.689) nor noise (13.26x) [A]. Its 1.91 Allan ratio
+  therefore cannot be read as 1/f gain drift [C].
+* **Only X and S pass the equal-gain test** (OFF-noise spread 1.04x and 1.08x). There the
+  300 s / 1 s ratio is 0.34, which is above the white-noise value `sqrt(1/279)` = 0.060 [C] -
+  averaging degrades - but it never turns back up: no 1/f divergence inside a single scan.
+* **Long tau is a pointing statistic.** `cadence_allan_at_300s` concatenates three consecutive scans
+  of three *different* named targets, so pointing steps inflate it [B: atlas notes]. C's 1.12 is
+  dominated by scan-to-scan offset (cadence 1 s point 0.00063 vs ON-scan 1 s floor 0.00025, and
+  7.36x excess over white at 300 s [A]), and `gain_on_minus_off_over_on` in the same receipts is a
+  pointing/target contrast, never a source detection [B].
+* **No receiver reaches its radiometer floor.** `eta_th` spans 16.69 (S) to 65.35 (L); the single-beam
+  blc26 anchor at 5.69x is the closest of the five [A]. `sigma_th` is `1/sqrt(2 B_clean tau)` with no
+  polarization factor, so some of the gap is bookkeeping (the delivered product is one summed stream),
+  and its flatness across 1-11 GHz points at instrument and backend rather than sky [C].
+
+## 10. Reproduce
 
 ```
 /home/snoop/venvs/astro-search/bin/python tools_publish_radio.py   # figures + provenance json
@@ -137,8 +191,23 @@ The .0002 files need the bitshuffle HDF5 plugin (filter 32028); the working buil
 line is in gate3 perm-record S9 [B]. Builder: `tools/build_atlas_lc.py` against
 `data/atlas_rawspec/`.
 
-## 10. Limits (non-claims)
+```
+python3 src/tools/radio_docs_check.py --check  # section 9 block == vendored receipts (gate)
+python3 src/tools/radio_docs_check.py --sync   # re-vendor + republish figures, re-pin SHA256SUMS
+```
+Section 9's numbers come from the campaign tree (guppi_probe @ bac3fa6). There, without touching a
+payload byte: `tools_gbt_multiband_rfi.py --stage3` rebuilds the atlas and both figures from the
+saved per-band header locks, `harness/gbt_multiband_harness.py` runs 60/60 (50 numerals + 10
+figure-bytes), and `(cd docs/radio_guppi/assets && sha256sum -c gbt_multiband_figure_hashes.sha256)`
+checks the figures. Vendored digests live in `harness/vendor/radio_guppi/SHA256SUMS`.
+
+## 11. Limits (non-claims)
 
 The radio leg is a noise-floor and provenance study, not a comet or planet
 detection [C]. The +/-125 d window is arithmetic on a published sigma_P, not a
 radio observation. Baseband (.raw) slices stay pinned in the gate3 tree [B].
+Section 9 is an instrument and interference atlas, not a sky survey: no band triple is a detection,
+the three scans of each triple point at three different named targets, and the cadence-scale Allan
+numbers fold pointing steps in with gain drift [C]. The `12.28-12.38 GHz` / `1.8x thermal` pair that
+the campaign task text quoted for the anchor is a retracted mis-transcription; `7126.5-7314.0 MHz`
+and `5.69x` are what the delivered attributes say [A].

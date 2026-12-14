@@ -1,0 +1,472 @@
+{
+ "band": "L",
+ "cadence": {
+  "alternating_run_len": 42,
+  "cadence_note": "README: six 5-min scans over 30 min; scans 1,3,5 on target, 2,4,6 on nearby calibrator",
+  "mjd": 58844,
+  "off_sources": [
+   "HIP80099",
+   "HIP79971"
+  ],
+  "on_source": "TIC230088370",
+  "run_OFF": 21,
+  "run_ON": 21,
+  "scan_length_s": 300.0,
+  "scans": {
+   "OFF_after": 61,
+   "OFF_before": 59,
+   "ON": 60
+  },
+  "scans_per_cadence": 6,
+  "tier": "gpuspec"
+ },
+ "cadence_allan_dev": [
+  0.017857788403264307,
+  0.020245083930430553,
+  0.021873896674763423,
+  0.022541966846186614,
+  0.022233669970634563,
+  0.02188980579289454,
+  0.02135600642712728,
+  0.020677928475937364,
+  0.01928782581769865,
+  0.018250052140235937,
+  0.01723392103058313,
+  0.016156960050714198,
+  0.014802527516327237,
+  0.013454580215898645,
+  0.01226296276960478,
+  0.011185314662408578,
+  0.010106068621631577,
+  0.009532489496070622,
+  0.008832439855644844,
+  0.007923934421846558,
+  0.007311184022731138,
+  0.006795292132618034,
+  0.0064209437176775425,
+  0.006022855280463687,
+  0.005610903640430965,
+  0.0038311214099883283
+ ],
+ "cadence_allan_tau_s": [
+  1.0737418239999998,
+  2.1474836479999997,
+  3.2212254719999995,
+  4.294967295999999,
+  5.368709119999999,
+  6.442450943999999,
+  7.516192767999999,
+  8.589934591999999,
+  10.737418239999998,
+  12.884901887999998,
+  16.10612736,
+  19.327352831999995,
+  23.622320128,
+  28.991029247999997,
+  35.433480192,
+  42.949672959999994,
+  52.613349375999995,
+  63.35076761599999,
+  77.30941132799998,
+  93.41553868799998,
+  113.81663334399998,
+  137.43895347199998,
+  167.50372454399997,
+  202.93720473599998,
+  246.96061951999997,
+  299.57396889599994
+ ],
+ "drift": {
+  "cadence_adev": [
+   0.01993215390532546,
+   0.009687501912515394,
+   0.0038311214099883283
+  ],
+  "cadence_excess_vs_white": [
+   3.406250820477317,
+   4.055177035196097,
+   3.5859888501409896
+  ],
+  "note": "a single scan is ntime*tsamp ~ 299 s, so its 300 s Allan point is undefined; the 300 s figure comes from the OFF/ON/OFF cadence sequence",
+  "on_scan_adev": [
+   0.0018092871115966565,
+   0.0015316933954031733,
+   null
+  ],
+  "on_scan_excess_vs_white": [
+   2.753571499238687,
+   5.710002958045775,
+   null
+  ],
+  "tau_s": [
+   10.0,
+   60.0,
+   300.0
+  ]
+ },
+ "files": {
+  "OFF_after": {
+   "bytes": 242971031,
+   "chunks": [
+    5,
+    1,
+    4928
+   ],
+   "download": {
+    "bytes": 242971031,
+    "reused": false,
+    "seconds": 15.4
+   },
+   "filename": "spliced_blc4041424344454647_guppi_58844_21471_HIP79971_0061.gpuspec.0002.h5",
+   "h5_filter": [
+    "bitshuffle; see https://github.com/kiyo-masui/bitshuffle"
+   ],
+   "header_lock_sha256": "290b40d7ea54a535e05496f642ea3fe9a33c62ce31ef99ce84288814f6780bcd",
+   "header_locked_utc": "2026-12-14T14:47:10Z",
+   "prereg_header_agreement": {
+    "backend_id": true,
+    "fch1": true,
+    "fch1_units": true,
+    "foff": true,
+    "foff_units": true,
+    "machine_id": true,
+    "nchans": true,
+    "source_name": true,
+    "tsamp": true,
+    "tstart": true
+   },
+   "sha256": "0965b6795b0a6f6087ce7996d7f7123a6017e5c91f76a322a662d6064b12e974",
+   "url": "https://bldata.berkeley.edu/bl_tess/l_band/spliced_blc4041424344454647_guppi_58844_21471_HIP79971_0061.gpuspec.0002.h5"
+  },
+  "OFF_before": {
+   "bytes": 242680533,
+   "chunks": [
+    5,
+    1,
+    4928
+   ],
+   "download": {
+    "bytes": 242680533,
+    "reused": false,
+    "seconds": 31.6
+   },
+   "filename": "spliced_blc4041424344454647_guppi_58844_20834_HIP80099_0059.gpuspec.0002.h5",
+   "h5_filter": [
+    "bitshuffle; see https://github.com/kiyo-masui/bitshuffle"
+   ],
+   "header_lock_sha256": "290b40d7ea54a535e05496f642ea3fe9a33c62ce31ef99ce84288814f6780bcd",
+   "header_locked_utc": "2026-12-14T14:47:12Z",
+   "prereg_header_agreement": {
+    "backend_id": true,
+    "fch1": true,
+    "fch1_units": true,
+    "foff": true,
+    "foff_units": true,
+    "machine_id": true,
+    "nchans": true,
+    "source_name": true,
+    "tsamp": true,
+    "tstart": true
+   },
+   "sha256": "947d73482af7394473fc8aa3df6869303d73507ea9d280479c5304bd0d172543",
+   "url": "https://bldata.berkeley.edu/bl_tess/l_band/spliced_blc4041424344454647_guppi_58844_20834_HIP80099_0059.gpuspec.0002.h5"
+  },
+  "ON": {
+   "bytes": 242438562,
+   "chunks": [
+    5,
+    1,
+    4928
+   ],
+   "download": {
+    "bytes": 242438562,
+    "reused": false,
+    "seconds": 13.9
+   },
+   "filename": "spliced_blc4041424344454647_guppi_58844_21152_TIC230088370_0060.gpuspec.0002.h5",
+   "h5_filter": [
+    "bitshuffle; see https://github.com/kiyo-masui/bitshuffle"
+   ],
+   "header_lock_sha256": "290b40d7ea54a535e05496f642ea3fe9a33c62ce31ef99ce84288814f6780bcd",
+   "header_locked_utc": "2026-12-14T14:47:14Z",
+   "prereg_header_agreement": {
+    "backend_id": true,
+    "fch1": true,
+    "fch1_units": true,
+    "foff": true,
+    "foff_units": true,
+    "machine_id": true,
+    "nchans": true,
+    "source_name": true,
+    "tsamp": true,
+    "tstart": true
+   },
+   "sha256": "3c2a2e221d969d42a6948285f6712e1987e173694496c0e5644c3662cc493de5",
+   "url": "https://bldata.berkeley.edu/bl_tess/l_band/spliced_blc4041424344454647_guppi_58844_21152_TIC230088370_0060.gpuspec.0002.h5"
+  }
+ },
+ "gain_stability": {
+  "off_after_over_off_before": 0.6885636056130092,
+  "off_after_over_on": 0.6610945214596524,
+  "off_before_over_on": 0.960106685962727,
+  "on_minus_off_over_on": 0.18939939628881028,
+  "sigma_after_over_before": 13.26022246,
+  "sigma_spread": 13.26022246
+ },
+ "gain_stability_note": "OFF_before and OFF_after differ by 31.1% in mean level: the bracketing calibrators are NOT at equal gain, so the ON/OFF and OFF-after/OFF-before ratios mix receiver gain drift with source/beam effects; the cadence Allan variance, not these ratios, is the gain-stability measurement [sources HIP79971, HIP80099, TIC230088370: the three files are consecutive scans of DIFFERENT named targets, so the OFF pointings are not the same sky as the ON pointing and on_minus_off_over_on is a pointing/target contrast, NOT a source detection]",
+ "hdf5_plugin": {
+  "path": "/home/snoop/venvs/astro-search/lib/python3.14/site-packages/bitshuffle/plugin",
+  "sha256": "c530d2d57ef37fed2667a95fdb322965c95f62c70f15b9d21b8e8227cc28082c"
+ },
+ "header_lock": {
+  "locked_utc": "2026-12-14T14:47:24Z",
+  "method": "[A] HTTP Range reads of the HDF5 superblock + dataset attribute messages through h5py (HttpFile); payload never transferred",
+  "path": "receipts/gbt_multiband_header_lock.json",
+  "pinned": {
+   "OFF_after": {
+    "content_length": 242971031,
+    "fch1_MHz": 1926.26953125,
+    "foff_MHz": -0.00286102294921875,
+    "nchans": 315392,
+    "probed_utc": "2026-12-14T14:47:10Z",
+    "source_name": "HIP79971",
+    "tsamp_s": 1.0737418239999998
+   },
+   "OFF_before": {
+    "content_length": 242680533,
+    "fch1_MHz": 1926.26953125,
+    "foff_MHz": -0.00286102294921875,
+    "nchans": 315392,
+    "probed_utc": "2026-12-14T14:47:12Z",
+    "source_name": "HIP80099",
+    "tsamp_s": 1.0737418239999998
+   },
+   "ON": {
+    "content_length": 242438562,
+    "fch1_MHz": 1926.26953125,
+    "foff_MHz": -0.00286102294921875,
+    "nchans": 315392,
+    "probed_utc": "2026-12-14T14:47:14Z",
+    "source_name": "TIC230088370",
+    "tsamp_s": 1.0737418239999998
+   }
+  },
+  "prereg_sha256": "0f7970b60e3d475479b477fe655ea046c17dfb034a2a17e6e5e3d02db2996b93",
+  "sha256": "290b40d7ea54a535e05496f642ea3fe9a33c62ce31ef99ce84288814f6780bcd"
+ },
+ "locked_prereg_sha256": "0f7970b60e3d475479b477fe655ea046c17dfb034a2a17e6e5e3d02db2996b93",
+ "nominal_receiver_MHz": [
+  1100.0,
+  1900.0
+ ],
+ "npz": "data/gbt_multiband/gbt_l_summary.npz",
+ "npz_sha256": "a177bb14cb58b72a5bc1b985e441ec21adf56dc293c4b920d3ab6259e3a662f2",
+ "off": {
+  "OFF_after": {
+   "bandwidth_MHz": 902.34375,
+   "eta_th": 1207.4135123496512,
+   "f_clean": 0.809373731737013,
+   "level": 166325.60267888795,
+   "sigma_emp": 0.030488112556390428,
+   "source": "HIP79971"
+  },
+  "OFF_before": {
+   "bandwidth_MHz": 902.34375,
+   "eta_th": 76.18318100510922,
+   "f_clean": 0.5665742948457793,
+   "level": 241554.4494699409,
+   "sigma_emp": 0.0022992157669238732,
+   "source": "HIP80099"
+  }
+ },
+ "off_allan_dev": [
+  0.0022992276866556755,
+  0.0019397229775642354,
+  0.001962682487652228,
+  0.001828229646764114,
+  0.0019174868600480733,
+  0.001962678930448578,
+  0.0019654663575548515,
+  0.0019916612893084973,
+  0.0020229379288712215,
+  0.0020332035869445606,
+  0.0021021564132240275,
+  0.0021933748476819933,
+  0.002215769940076333,
+  0.0022084455628054987,
+  0.0021592095264277504,
+  0.0020334093112167276,
+  0.0018706021146410283,
+  0.001648637613605884,
+  0.0015700060229398797,
+  0.0017935829454976036
+ ],
+ "off_allan_tau_s": [
+  1.0737418239999998,
+  2.1474836479999997,
+  3.2212254719999995,
+  4.294967295999999,
+  6.442450943999999,
+  7.516192767999999,
+  9.663676415999998,
+  11.811160064,
+  13.958643711999997,
+  17.179869183999998,
+  21.474836479999997,
+  26.843545599999995,
+  33.28599654399999,
+  40.802189311999996,
+  51.53960755199999,
+  63.35076761599999,
+  78.38315315199999,
+  97.71050598399998,
+  120.25908428799998,
+  149.250113536
+ ],
+ "on": {
+  "allan_dev": [
+   0.002005216163588726,
+   0.001790184309340948,
+   0.0017507046354851437,
+   0.0016100205591388058,
+   0.001683173512606167,
+   0.0017274099779021313,
+   0.0018092871115966565,
+   0.0018416243621311161,
+   0.0018640064315657442,
+   0.001879364494231514,
+   0.001860387871935807,
+   0.001801293180770483,
+   0.0017447623606300536,
+   0.0016971027737825032,
+   0.0016272781326632422,
+   0.0014824541483086455,
+   0.0014700809692297005,
+   0.0015556606347300974,
+   0.0015426471525596696,
+   0.0014745677513753757
+  ],
+  "allan_tau_s": [
+   1.0737418239999998,
+   2.1474836479999997,
+   3.2212254719999995,
+   4.294967295999999,
+   6.442450943999999,
+   7.516192767999999,
+   9.663676415999998,
+   11.811160064,
+   13.958643711999997,
+   17.179869183999998,
+   21.474836479999997,
+   26.843545599999995,
+   33.28599654399999,
+   40.802189311999996,
+   51.53960755199999,
+   63.35076761599999,
+   78.38315315199999,
+   97.71050598399998,
+   120.25908428799998,
+   149.250113536
+  ],
+  "b_clean_MHz": 496.2272644042969,
+  "bandwidth_MHz": 902.34375,
+  "eta_th": 65.34829726765737,
+  "f_clean": 0.5499315137987013,
+  "f_hi_MHz": 1926.26953125,
+  "f_lo_MHz": 1023.9286422729492,
+  "fch1_MHz": 1926.26953125,
+  "flag_delivered_frac": 0.0,
+  "flag_dev_frac": 0.1883402242288961,
+  "flag_kurt_frac": 0.32836279931006496,
+  "foff_MHz": -0.00286102294921875,
+  "nchan": 315392,
+  "npol": 1,
+  "ntime": 279,
+  "rfi_duty_channel_frac": 0.4500684862012987,
+  "rfi_duty_delivered_frac": 0.0,
+  "sigma_emp": 0.0020018384750947133,
+  "sigma_th": 3.063336856193003e-05,
+  "source": "TIC230088370",
+  "top_rfi_spans": [
+   {
+    "f_hi_MHz": 1287.878,
+    "f_lo_MHz": 1278.5311,
+    "nchan": 3268,
+    "peak_excursion_dB": 21.04
+   },
+   {
+    "f_hi_MHz": 1908.9746,
+    "f_lo_MHz": 1899.6391,
+    "nchan": 3264,
+    "peak_excursion_dB": 20.28
+   },
+   {
+    "f_hi_MHz": 1252.7189,
+    "f_lo_MHz": 1243.392,
+    "nchan": 3261,
+    "peak_excursion_dB": 21.21
+   },
+   {
+    "f_hi_MHz": 1065.2161,
+    "f_lo_MHz": 1055.9063,
+    "nchan": 3255,
+    "peak_excursion_dB": 22.91
+   },
+   {
+    "f_hi_MHz": 1100.3551,
+    "f_lo_MHz": 1091.054,
+    "nchan": 3252,
+    "peak_excursion_dB": 22.23
+   },
+   {
+    "f_hi_MHz": 1381.568,
+    "f_lo_MHz": 1372.2725,
+    "nchan": 3250,
+    "peak_excursion_dB": 3.38
+   },
+   {
+    "f_hi_MHz": 1309.0239,
+    "f_lo_MHz": 1301.322,
+    "nchan": 2693,
+    "peak_excursion_dB": 18.79
+   },
+   {
+    "f_hi_MHz": 1153.204,
+    "f_lo_MHz": 1149.6248,
+    "nchan": 1252,
+    "peak_excursion_dB": 6.31
+   },
+   {
+    "f_hi_MHz": 1041.8615,
+    "f_lo_MHz": 1038.3139,
+    "nchan": 1241,
+    "peak_excursion_dB": 23.24
+   },
+   {
+    "f_hi_MHz": 1047.6322,
+    "f_lo_MHz": 1044.096,
+    "nchan": 1237,
+    "peak_excursion_dB": 23.12
+   },
+   {
+    "f_hi_MHz": 1158.9775,
+    "f_lo_MHz": 1155.4527,
+    "nchan": 1233,
+    "peak_excursion_dB": 6.09
+   },
+   {
+    "f_hi_MHz": 1721.4804,
+    "f_lo_MHz": 1717.9728,
+    "nchan": 1227,
+    "peak_excursion_dB": 1.74
+   }
+  ],
+  "tsamp_s": 1.0737418239999998
+ },
+ "params": {
+  "delivered_mask_flag_frac": 0.2,
+  "kurtosis_sigma": 5.0,
+  "rfi_sigma": 5.0,
+  "smooth_kernel_chans": 512
+ }
+}

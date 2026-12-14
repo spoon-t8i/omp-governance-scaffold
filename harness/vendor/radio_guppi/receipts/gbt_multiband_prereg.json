@@ -1,0 +1,276 @@
+{
+ "analysis_lock": {
+  "allan_tau_s": [
+   1.0,
+   10.0,
+   60.0,
+   300.0
+  ],
+  "disk_hygiene": "download one band at a time to /tmp/gbt_multiband/, write npz+receipt, then delete raw .h5",
+  "eta_th_definition": "sigma_emp / sigma_th",
+  "kurtosis_sigma": 5.0,
+  "on_off_gain_stability": "median(OFF_mean/ON_mean) and std over the flanking OFF scans",
+  "rfi_mask": "|P(f) - median_filter(P, 512)| > 5 * MAD(f) OR per-channel temporal kurtosis z-score > 5",
+  "rfi_sigma": 5.0,
+  "sigma_emp_definition": "std(S[t+1]-S[t])/sqrt(2) on the channel-normalized broadband series, fractional units",
+  "sigma_th_definition": "1/sqrt(2 * B_clean_Hz * tau_s * npol_summed)",
+  "smooth_kernel_chans": 512,
+  "tau_s_note": "[A] read tsamp from each file attrs; ATLAS anchor tsamp = 1.073741824 s"
+ },
+ "anchor_3I_ATLAS": {
+  "band_MHz_measured": [
+   7220.2,
+   7407.7
+  ],
+  "bandwidth_MHz": 187.5,
+  "dims": [
+   279,
+   1,
+   65536
+  ],
+  "discrepancy_flag": "[A] campaign task text claims the anchor sits at 12.28-12.38 GHz with 1.8x thermal; live attrs give 7.22-7.41 GHz and the measured ratio is 5.69x. The 12.376 GHz figure is the Crab frequency mis-transcription, retracted in README section 2 / perm S13. This prereg uses the receipt values.",
+  "eta_th": 5.69,
+  "fch1_MHz": 7313.964844,
+  "foff_MHz_per_chan": -0.002861023,
+  "nchans": 65536,
+  "per_scan_noise_pct": [
+   0.234,
+   0.135,
+   0.212,
+   3.96,
+   6.06,
+   3.55,
+   0.0298,
+   0.0284,
+   0.0287,
+   5.73,
+   2.57,
+   0.188
+  ],
+  "provenance": "docs/radio_guppi/README.md:20-46; perm-record.md S13",
+  "sigma_emp_pct": 0.02834,
+  "sigma_th_pct": 0.00498,
+  "source": "3I/ATLAS, GBT blc26 rawspec .0002.h5 subint 0047",
+  "tsamp_s": 1.073741824
+ },
+ "bands": {
+  "C": {
+   "cadence": {
+    "alternating_run_len": 27,
+    "cadence_note": "README: six 5-min scans over 30 min; scans 1,3,5 on target, 2,4,6 on nearby calibrator",
+    "mjd": 58803,
+    "off_sources": [
+     "HIP52496",
+     "HIP52996"
+    ],
+    "on_source": "TIC372757221",
+    "run_OFF": 14,
+    "run_ON": 13,
+    "scan_length_s": 300.0,
+    "scans": {
+     "OFF_after": 16,
+     "OFF_before": 14,
+     "ON": 15
+    },
+    "scans_per_cadence": 6,
+    "tier": "gpuspec"
+   },
+   "files": {
+    "OFF_after": {
+     "accept_ranges": "bytes",
+     "content_length": 1135589660,
+     "filename": "spliced_blc40414243444546o7o0515253545556o7o0616263646566o7o071727374757677_guppi_58803_09696_HIP52996_0016.gpuspec.0002.h5",
+     "head_ok": true,
+     "url": "https://bldata.berkeley.edu/bl_tess/c_band/spliced_blc40414243444546o7o0515253545556o7o0616263646566o7o071727374757677_guppi_58803_09696_HIP52996_0016.gpuspec.0002.h5"
+    },
+    "OFF_before": {
+     "accept_ranges": "bytes",
+     "content_length": 1135223974,
+     "filename": "spliced_blc40414243444546o7o0515253545556o7o0616263646566o7o071727374757677_guppi_58803_09064_HIP52496_0014.gpuspec.0002.h5",
+     "head_ok": true,
+     "url": "https://bldata.berkeley.edu/bl_tess/c_band/spliced_blc40414243444546o7o0515253545556o7o0616263646566o7o071727374757677_guppi_58803_09064_HIP52496_0014.gpuspec.0002.h5"
+    },
+    "ON": {
+     "accept_ranges": "bytes",
+     "content_length": 1134419988,
+     "filename": "spliced_blc40414243444546o7o0515253545556o7o0616263646566o7o071727374757677_guppi_58803_09377_TIC372757221_0015.gpuspec.0002.h5",
+     "head_ok": true,
+     "url": "https://bldata.berkeley.edu/bl_tess/c_band/spliced_blc40414243444546o7o0515253545556o7o0616263646566o7o071727374757677_guppi_58803_09377_TIC372757221_0015.gpuspec.0002.h5"
+    }
+   },
+   "index_dir": "bl_tess/c_band/",
+   "nominal_receiver_MHz": [
+    4000.0,
+    8000.0
+   ]
+  },
+  "L": {
+   "cadence": {
+    "alternating_run_len": 42,
+    "cadence_note": "README: six 5-min scans over 30 min; scans 1,3,5 on target, 2,4,6 on nearby calibrator",
+    "mjd": 58844,
+    "off_sources": [
+     "HIP80099",
+     "HIP79971"
+    ],
+    "on_source": "TIC230088370",
+    "run_OFF": 21,
+    "run_ON": 21,
+    "scan_length_s": 300.0,
+    "scans": {
+     "OFF_after": 61,
+     "OFF_before": 59,
+     "ON": 60
+    },
+    "scans_per_cadence": 6,
+    "tier": "gpuspec"
+   },
+   "files": {
+    "OFF_after": {
+     "accept_ranges": "bytes",
+     "content_length": 242971031,
+     "filename": "spliced_blc4041424344454647_guppi_58844_21471_HIP79971_0061.gpuspec.0002.h5",
+     "head_ok": true,
+     "url": "https://bldata.berkeley.edu/bl_tess/l_band/spliced_blc4041424344454647_guppi_58844_21471_HIP79971_0061.gpuspec.0002.h5"
+    },
+    "OFF_before": {
+     "accept_ranges": "bytes",
+     "content_length": 242680533,
+     "filename": "spliced_blc4041424344454647_guppi_58844_20834_HIP80099_0059.gpuspec.0002.h5",
+     "head_ok": true,
+     "url": "https://bldata.berkeley.edu/bl_tess/l_band/spliced_blc4041424344454647_guppi_58844_20834_HIP80099_0059.gpuspec.0002.h5"
+    },
+    "ON": {
+     "accept_ranges": "bytes",
+     "content_length": 242438562,
+     "filename": "spliced_blc4041424344454647_guppi_58844_21152_TIC230088370_0060.gpuspec.0002.h5",
+     "head_ok": true,
+     "url": "https://bldata.berkeley.edu/bl_tess/l_band/spliced_blc4041424344454647_guppi_58844_21152_TIC230088370_0060.gpuspec.0002.h5"
+    }
+   },
+   "index_dir": "bl_tess/l_band/",
+   "nominal_receiver_MHz": [
+    1100.0,
+    1900.0
+   ]
+  },
+  "S": {
+   "cadence": {
+    "alternating_run_len": 49,
+    "cadence_note": "README: six 5-min scans over 30 min; scans 1,3,5 on target, 2,4,6 on nearby calibrator",
+    "mjd": 58814,
+    "off_sources": [
+     "HIP78656",
+     "HIP80192"
+    ],
+    "on_source": "TIC159510109",
+    "run_OFF": 24,
+    "run_ON": 25,
+    "scan_length_s": 300.0,
+    "scans": {
+     "OFF_after": 78,
+     "OFF_before": 76,
+     "ON": 77
+    },
+    "scans_per_cadence": 6,
+    "tier": "gpuspec"
+   },
+   "files": {
+    "OFF_after": {
+     "accept_ranges": "bytes",
+     "content_length": 242190140,
+     "filename": "spliced_blc7071727374757677_guppi_58814_28007_HIP80192_0078.gpuspec.0002.h5",
+     "head_ok": true,
+     "url": "https://bldata.berkeley.edu/bl_tess/s_band/spliced_blc7071727374757677_guppi_58814_28007_HIP80192_0078.gpuspec.0002.h5"
+    },
+    "OFF_before": {
+     "accept_ranges": "bytes",
+     "content_length": 242250942,
+     "filename": "spliced_blc7071727374757677_guppi_58814_27371_HIP78656_0076.gpuspec.0002.h5",
+     "head_ok": true,
+     "url": "https://bldata.berkeley.edu/bl_tess/s_band/spliced_blc7071727374757677_guppi_58814_27371_HIP78656_0076.gpuspec.0002.h5"
+    },
+    "ON": {
+     "accept_ranges": "bytes",
+     "content_length": 242291771,
+     "filename": "spliced_blc7071727374757677_guppi_58814_27693_TIC159510109_0077.gpuspec.0002.h5",
+     "head_ok": true,
+     "url": "https://bldata.berkeley.edu/bl_tess/s_band/spliced_blc7071727374757677_guppi_58814_27693_TIC159510109_0077.gpuspec.0002.h5"
+    }
+   },
+   "index_dir": "bl_tess/s_band/",
+   "nominal_receiver_MHz": [
+    1800.0,
+    2700.0
+   ]
+  },
+  "X": {
+   "cadence": {
+    "alternating_run_len": 12,
+    "cadence_note": "README: six 5-min scans over 30 min; scans 1,3,5 on target, 2,4,6 on nearby calibrator",
+    "mjd": 58806,
+    "off_sources": [
+     "HIP62908",
+     "HIP59879"
+    ],
+    "on_source": "TIC154872375",
+    "run_OFF": 6,
+    "run_ON": 6,
+    "scan_length_s": 300.0,
+    "scans": {
+     "OFF_after": 27,
+     "OFF_before": 25,
+     "ON": 26
+    },
+    "scans_per_cadence": 6,
+    "tier": "gpuspec"
+   },
+   "files": {
+    "OFF_after": {
+     "accept_ranges": "bytes",
+     "content_length": 881937600,
+     "filename": "spliced_blc00010203040506o7o0111213141516o7o021222324252627_guppi_58806_12701_HIP59879_0027.gpuspec.0002.h5",
+     "head_ok": true,
+     "url": "https://bldata.berkeley.edu/bl_tess/x_band/spliced_blc00010203040506o7o0111213141516o7o021222324252627_guppi_58806_12701_HIP59879_0027.gpuspec.0002.h5"
+    },
+    "OFF_before": {
+     "accept_ranges": "bytes",
+     "content_length": 881793411,
+     "filename": "spliced_blc00010203040506o7o0111213141516o7o021222324252627_guppi_58806_12070_HIP62908_0025.gpuspec.0002.h5",
+     "head_ok": true,
+     "url": "https://bldata.berkeley.edu/bl_tess/x_band/spliced_blc00010203040506o7o0111213141516o7o021222324252627_guppi_58806_12070_HIP62908_0025.gpuspec.0002.h5"
+    },
+    "ON": {
+     "accept_ranges": "bytes",
+     "content_length": 881842926,
+     "filename": "spliced_blc00010203040506o7o0111213141516o7o021222324252627_guppi_58806_12380_TIC154872375_0026.gpuspec.0002.h5",
+     "head_ok": true,
+     "url": "https://bldata.berkeley.edu/bl_tess/x_band/spliced_blc00010203040506o7o0111213141516o7o021222324252627_guppi_58806_12380_TIC154872375_0026.gpuspec.0002.h5"
+    }
+   },
+   "index_dir": "bl_tess/x_band/",
+   "nominal_receiver_MHz": [
+    8000.0,
+    12000.0
+   ]
+  }
+ },
+ "campaign": "gbt_multiband_rfi",
+ "locked_utc": "2026-12-14T13:51:17Z",
+ "prereg_version": 1,
+ "project": "guppi_probe",
+ "stage1_discovery": {
+  "api_base": "https://seti.berkeley.edu/opendata/api",
+  "api_caveat": "[A] query-files truncates at 600 rows and reports only DB-registered files; C-band 4000-8000 MHz returned 0 .0002.h5 rows (only 3.2 GB .0000.h5), so the directory index is authoritative for tier availability",
+  "api_endpoint": "query-files",
+  "directory_indexes": {
+   "C": "https://bldata.berkeley.edu/bl_tess/c_band/",
+   "L": "https://bldata.berkeley.edu/bl_tess/l_band/",
+   "S": "https://bldata.berkeley.edu/bl_tess/s_band/",
+   "X": "https://bldata.berkeley.edu/bl_tess/x_band/"
+  },
+  "readme": "https://bldata.berkeley.edu/bl_tess/README",
+  "readme_claim": "[B] 28 TESS targets, full cadences, L/S/C/X GBT receivers; three products per scan: .0000.h5 fine-frequency, 8.0001.h5 fine-time, .0002.h5 medium resolution",
+  "selection_rule": "longest alternating ON(TIC*)/OFF(HIP*) scan-number run per band; choose a gpuspec ON scan flanked by gpuspec OFF scans on both sides"
+ }
+}

@@ -1,0 +1,439 @@
+{
+ "bands": {
+  "C": {
+   "files": {
+    "OFF_after": {
+     "bytes": 131072,
+     "content_length": 1135589660,
+     "header": {
+      "chunks": [
+       3,
+       1,
+       11616
+      ],
+      "fch1": 8201.66015625,
+      "foff": -0.00286102294921875,
+      "labels": [
+       "time",
+       "feed_id",
+       "frequency"
+      ],
+      "machine_id": 20,
+      "nchans": 1486848,
+      "shape": [
+       279,
+       1,
+       1486848
+      ],
+      "source_name": "HIP52996",
+      "tsamp": 1.0737418239999998,
+      "tstart": 58803.112222222226
+     },
+     "probed_utc": "2026-12-14T14:47:04Z",
+     "ranges": 2,
+     "url": "https://bldata.berkeley.edu/bl_tess/c_band/spliced_blc40414243444546o7o0515253545556o7o0616263646566o7o071727374757677_guppi_58803_09696_HIP52996_0016.gpuspec.0002.h5"
+    },
+    "OFF_before": {
+     "bytes": 131072,
+     "content_length": 1135223974,
+     "header": {
+      "chunks": [
+       3,
+       1,
+       11616
+      ],
+      "fch1": 8201.66015625,
+      "foff": -0.00286102294921875,
+      "labels": [
+       "time",
+       "feed_id",
+       "frequency"
+      ],
+      "machine_id": 20,
+      "nchans": 1486848,
+      "shape": [
+       279,
+       1,
+       1486848
+      ],
+      "source_name": "HIP52496",
+      "tsamp": 1.0737418239999998,
+      "tstart": 58803.10490740741
+     },
+     "probed_utc": "2026-12-14T14:47:05Z",
+     "ranges": 2,
+     "url": "https://bldata.berkeley.edu/bl_tess/c_band/spliced_blc40414243444546o7o0515253545556o7o0616263646566o7o071727374757677_guppi_58803_09064_HIP52496_0014.gpuspec.0002.h5"
+    },
+    "ON": {
+     "bytes": 131072,
+     "content_length": 1134419988,
+     "header": {
+      "chunks": [
+       3,
+       1,
+       11616
+      ],
+      "fch1": 8201.66015625,
+      "foff": -0.00286102294921875,
+      "labels": [
+       "time",
+       "feed_id",
+       "frequency"
+      ],
+      "machine_id": 20,
+      "nchans": 1486848,
+      "shape": [
+       279,
+       1,
+       1486848
+      ],
+      "source_name": "TIC372757221",
+      "tsamp": 1.0737418239999998,
+      "tstart": 58803.10853009259
+     },
+     "probed_utc": "2026-12-14T14:47:07Z",
+     "ranges": 2,
+     "url": "https://bldata.berkeley.edu/bl_tess/c_band/spliced_blc40414243444546o7o0515253545556o7o0616263646566o7o071727374757677_guppi_58803_09377_TIC372757221_0015.gpuspec.0002.h5"
+    }
+   }
+  },
+  "L": {
+   "files": {
+    "OFF_after": {
+     "bytes": 131072,
+     "content_length": 242971031,
+     "header": {
+      "chunks": [
+       5,
+       1,
+       4928
+      ],
+      "fch1": 1926.26953125,
+      "foff": -0.00286102294921875,
+      "labels": [
+       "time",
+       "feed_id",
+       "frequency"
+      ],
+      "machine_id": 20,
+      "nchans": 315392,
+      "shape": [
+       279,
+       1,
+       315392
+      ],
+      "source_name": "HIP79971",
+      "tsamp": 1.0737418239999998,
+      "tstart": 58844.248506944445
+     },
+     "probed_utc": "2026-12-14T14:47:10Z",
+     "ranges": 2,
+     "url": "https://bldata.berkeley.edu/bl_tess/l_band/spliced_blc4041424344454647_guppi_58844_21471_HIP79971_0061.gpuspec.0002.h5"
+    },
+    "OFF_before": {
+     "bytes": 131072,
+     "content_length": 242680533,
+     "header": {
+      "chunks": [
+       5,
+       1,
+       4928
+      ],
+      "fch1": 1926.26953125,
+      "foff": -0.00286102294921875,
+      "labels": [
+       "time",
+       "feed_id",
+       "frequency"
+      ],
+      "machine_id": 20,
+      "nchans": 315392,
+      "shape": [
+       279,
+       1,
+       315392
+      ],
+      "source_name": "HIP80099",
+      "tsamp": 1.0737418239999998,
+      "tstart": 58844.24113425926
+     },
+     "probed_utc": "2026-12-14T14:47:12Z",
+     "ranges": 2,
+     "url": "https://bldata.berkeley.edu/bl_tess/l_band/spliced_blc4041424344454647_guppi_58844_20834_HIP80099_0059.gpuspec.0002.h5"
+    },
+    "ON": {
+     "bytes": 131072,
+     "content_length": 242438562,
+     "header": {
+      "chunks": [
+       5,
+       1,
+       4928
+      ],
+      "fch1": 1926.26953125,
+      "foff": -0.00286102294921875,
+      "labels": [
+       "time",
+       "feed_id",
+       "frequency"
+      ],
+      "machine_id": 20,
+      "nchans": 315392,
+      "shape": [
+       279,
+       1,
+       315392
+      ],
+      "source_name": "TIC230088370",
+      "tsamp": 1.0737418239999998,
+      "tstart": 58844.24481481482
+     },
+     "probed_utc": "2026-12-14T14:47:14Z",
+     "ranges": 2,
+     "url": "https://bldata.berkeley.edu/bl_tess/l_band/spliced_blc4041424344454647_guppi_58844_21152_TIC230088370_0060.gpuspec.0002.h5"
+    }
+   }
+  },
+  "S": {
+   "files": {
+    "OFF_after": {
+     "bytes": 131072,
+     "content_length": 242190140,
+     "header": {
+      "chunks": [
+       5,
+       1,
+       4928
+      ],
+      "fch1": 2720.80078125,
+      "foff": -0.00286102294921875,
+      "labels": [
+       "time",
+       "feed_id",
+       "frequency"
+      ],
+      "machine_id": 20,
+      "nchans": 315392,
+      "shape": [
+       279,
+       1,
+       315392
+      ],
+      "source_name": "HIP80192",
+      "tsamp": 1.0737418239999998,
+      "tstart": 58814.324155092596
+     },
+     "probed_utc": "2026-12-14T14:47:15Z",
+     "ranges": 2,
+     "url": "https://bldata.berkeley.edu/bl_tess/s_band/spliced_blc7071727374757677_guppi_58814_28007_HIP80192_0078.gpuspec.0002.h5"
+    },
+    "OFF_before": {
+     "bytes": 131072,
+     "content_length": 242250942,
+     "header": {
+      "chunks": [
+       5,
+       1,
+       4928
+      ],
+      "fch1": 2720.80078125,
+      "foff": -0.00286102294921875,
+      "labels": [
+       "time",
+       "feed_id",
+       "frequency"
+      ],
+      "machine_id": 20,
+      "nchans": 315392,
+      "shape": [
+       279,
+       1,
+       315392
+      ],
+      "source_name": "HIP78656",
+      "tsamp": 1.0737418239999998,
+      "tstart": 58814.31679398148
+     },
+     "probed_utc": "2026-12-14T14:47:17Z",
+     "ranges": 2,
+     "url": "https://bldata.berkeley.edu/bl_tess/s_band/spliced_blc7071727374757677_guppi_58814_27371_HIP78656_0076.gpuspec.0002.h5"
+    },
+    "ON": {
+     "bytes": 131072,
+     "content_length": 242291771,
+     "header": {
+      "chunks": [
+       5,
+       1,
+       4928
+      ],
+      "fch1": 2720.80078125,
+      "foff": -0.00286102294921875,
+      "labels": [
+       "time",
+       "feed_id",
+       "frequency"
+      ],
+      "machine_id": 20,
+      "nchans": 315392,
+      "shape": [
+       279,
+       1,
+       315392
+      ],
+      "source_name": "TIC159510109",
+      "tsamp": 1.0737418239999998,
+      "tstart": 58814.32052083333
+     },
+     "probed_utc": "2026-12-14T14:47:18Z",
+     "ranges": 2,
+     "url": "https://bldata.berkeley.edu/bl_tess/s_band/spliced_blc7071727374757677_guppi_58814_27693_TIC159510109_0077.gpuspec.0002.h5"
+    }
+   }
+  },
+  "X": {
+   "files": {
+    "OFF_after": {
+     "bytes": 131072,
+     "content_length": 881937600,
+     "header": {
+      "chunks": [
+       3,
+       1,
+       9024
+      ],
+      "fch1": 11102.05078125,
+      "foff": -0.00286102294921875,
+      "labels": [
+       "time",
+       "feed_id",
+       "frequency"
+      ],
+      "machine_id": 20,
+      "nchans": 1155072,
+      "shape": [
+       279,
+       1,
+       1155072
+      ],
+      "source_name": "HIP59879",
+      "tsamp": 1.0737418239999998,
+      "tstart": 58806.147002314814
+     },
+     "probed_utc": "2026-12-14T14:47:20Z",
+     "ranges": 2,
+     "url": "https://bldata.berkeley.edu/bl_tess/x_band/spliced_blc00010203040506o7o0111213141516o7o021222324252627_guppi_58806_12701_HIP59879_0027.gpuspec.0002.h5"
+    },
+    "OFF_before": {
+     "bytes": 131072,
+     "content_length": 881793411,
+     "header": {
+      "chunks": [
+       3,
+       1,
+       9024
+      ],
+      "fch1": 11102.05078125,
+      "foff": -0.00286102294921875,
+      "labels": [
+       "time",
+       "feed_id",
+       "frequency"
+      ],
+      "machine_id": 20,
+      "nchans": 1155072,
+      "shape": [
+       279,
+       1,
+       1155072
+      ],
+      "source_name": "HIP62908",
+      "tsamp": 1.0737418239999998,
+      "tstart": 58806.139699074076
+     },
+     "probed_utc": "2026-12-14T14:47:22Z",
+     "ranges": 2,
+     "url": "https://bldata.berkeley.edu/bl_tess/x_band/spliced_blc00010203040506o7o0111213141516o7o021222324252627_guppi_58806_12070_HIP62908_0025.gpuspec.0002.h5"
+    },
+    "ON": {
+     "bytes": 131072,
+     "content_length": 881842926,
+     "header": {
+      "chunks": [
+       3,
+       1,
+       9024
+      ],
+      "fch1": 11102.05078125,
+      "foff": -0.00286102294921875,
+      "labels": [
+       "time",
+       "feed_id",
+       "frequency"
+      ],
+      "machine_id": 20,
+      "nchans": 1155072,
+      "shape": [
+       279,
+       1,
+       1155072
+      ],
+      "source_name": "TIC154872375",
+      "tsamp": 1.0737418239999998,
+      "tstart": 58806.14328703703
+     },
+     "probed_utc": "2026-12-14T14:47:24Z",
+     "ranges": 2,
+     "url": "https://bldata.berkeley.edu/bl_tess/x_band/spliced_blc00010203040506o7o0111213141516o7o021222324252627_guppi_58806_12380_TIC154872375_0026.gpuspec.0002.h5"
+    }
+   }
+  }
+ },
+ "bytes_per_new_file": [
+  131072,
+  131072,
+  131072,
+  131072,
+  131072,
+  131072,
+  131072,
+  131072,
+  131072,
+  131072,
+  131072,
+  131072
+ ],
+ "extended_utc": null,
+ "files_locked": 12,
+ "files_newly_locked": 12,
+ "keys_locked": [
+  "fch1",
+  "foff",
+  "source_name",
+  "tsamp",
+  "tstart",
+  "nchans",
+  "machine_id",
+  "backend_id",
+  "fch1_units",
+  "foff_units"
+ ],
+ "locked_utc": "2026-12-14T14:47:24Z",
+ "method": "[A] HTTP Range reads of the HDF5 superblock + dataset attribute messages through h5py (HttpFile); payload never transferred",
+ "note": "fch1/foff/nchans/tsamp/source_name/tstart of every target object are pinned here before any payload of this pass is transferred; stage2 refuses to run without this lock and hard-fails if a delivered header contradicts it",
+ "prereg_sha256": "0f7970b60e3d475479b477fe655ea046c17dfb034a2a17e6e5e3d02db2996b93",
+ "ranges_per_new_file": [
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2
+ ]
+}

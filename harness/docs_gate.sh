@@ -38,6 +38,13 @@
 #   --mutant-missing-asset (rc=1): delete an image a page references - no generator
 #       writes or reads image bytes, so no parity check above can see it - and require
 #       the asset check to reject it.
+#   --mutant-stale-radio (rc=1): perturb a numeral inside the generated band-atlas region of
+#       the hand-written radio page and require radio_docs_check.py --check to reject it with
+#       STALE while it still accepts the committed page (the derived region is the only part
+#       of that page a machine can grade; prose is explicitly out of scope).
+#   --sync-radio                : refresh harness/vendor/radio_guppi/ (receipts + figures)
+#       from the live campaign repo, splice the re-derived table into the page, re-pin
+#       SHA256SUMS and SHA256SUMS.assets. The only arm that writes docs/radio-guppi.md.
 #   --sync-vendor               : refresh the vendored snapshot from the live campaign
 #       repos and re-pin each SHA256SUMS file. The only arm that writes under harness/, and the
 #       legitimate repair path when the campaign re-runs.
@@ -76,6 +83,16 @@ G9ASSET=docs/assets/g09_waterfall.png
 # g9live_path <rel>: the campaign host keeps receipts under run/receipts but its
 # narrative at run/REPORT.md, so resolve each vendored name against both roots.
 g9live_path(){ local f="$1"; if [ -f "$G9LIVE/$f" ]; then printf '%s' "$G9LIVE/$f"; else printf '%s' "${G9LIVE%/receipts}/$f"; fi; }
+# The radio leg: docs/radio-guppi.md is hand-written prose, so no generator above can see its
+# numbers rot. The four-band atlas table and its two figures ARE machine-derived, over the
+# receipts vendored under harness/vendor/radio_guppi/, so src/tools/radio_docs_check.py
+# re-derives that block and refuses a byte difference; the prose is declared out of scope.
+RGCHK=src/tools/radio_docs_check.py
+RGVEND=harness/vendor/radio_guppi
+RGSUMS=$RGVEND/SHA256SUMS
+RGASSETS=$RGVEND/SHA256SUMS.assets
+RGLIVE="${GUPI_RADIO_LIVE:-$HOME/Projects/guppi_probe}"
+RGFIGS="gbt_multiband_rfi_atlas.png gbt_multiband_radiometer_efficiency.png"
 N=0; PASS=0; FAIL=0
 chk(){ N=$((N+1)); if [ "$2" = "$3" ]; then PASS=$((PASS+1)); printf 'PASS %s (%s)\n' "$1" "$3"; else FAIL=$((FAIL+1)); printf 'FAIL %s: want %s got %s\n' "$1" "$3" "$2"; fi; }
 yes_(){ chk "$1" "$2" yes; }
@@ -96,7 +113,9 @@ case "${1:-}" in
   --mutant-stale-bundle)  MODE=bundle ;;
   --mutant-missing-asset) MODE=asset ;;
   --sync-vendor)          MODE=sync ;;
-  *) echo "usage: $0 [--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--sync-vendor]"
+  --mutant-stale-radio)   MODE=radio ;;
+  --sync-radio)           MODE=radio-sync ;;
+  *) echo "usage: $0 [--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--sync-vendor|--sync-radio]"
      echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2 ;;
 esac
 
@@ -139,6 +158,18 @@ want = json.load(open(sys.argv[2]))['png_sha256']
 sys.exit(0 if hashlib.sha256(png).hexdigest() == want else 1)
 PY
 )"
+  # 3f the radio leg. The page's prose stays hand-written, but its band-atlas table is
+  # derived from these receipts, so they must be real, complete and hash-matching, and the
+  # bytes published under docs/assets/ must equal the pinned digests - otherwise section 9
+  # could only "agree" because someone edited the numbers in place. An empty receipt is the
+  # truncation failure mode, hence the non-empty test.
+  yes_ 'vendored radio snapshot is complete (radio_docs_check --verify-vendor)' \
+       "$(yesrc python3 "$RGCHK" --verify-vendor)"
+  yes_ 'vendored radio snapshot matches SHA256SUMS' "$( (cd "$RGVEND" && yesrc sha256sum -c --status "$REPO/$RGSUMS") )"
+  yes_ 'vendored radio SHA256SUMS covers every shipped file' \
+       "$([ "$(cd "$RGVEND" && find . -type f ! -name 'SHA256SUMS' | wc -l)" = "$(wc -l < "$RGSUMS")" ] && printf yes || printf no)"
+  yes_ 'published radio figure bytes match SHA256SUMS.assets' \
+       "$( (cd "$REPO" && yesrc sha256sum -c --status "$RGASSETS") )"
   # 4 live parity, when the campaign repo is on disk.
   LIVE_BEFORE=''
   if [ -d "$LIVE" ]; then
@@ -187,6 +218,18 @@ PY
   else
     printf 'INFO live guppi_gate9 repo absent: vendored snapshot is authoritative\n'
   fi
+  # Radio live parity. The campaign repo is read-only to this gate like every other one.
+  RGLIVE_BEFORE=''
+  if [ -d "$RGLIVE/receipts" ]; then
+    RGLIVE_BEFORE="$(for f in "$RGLIVE"/receipts/gbt_multiband_*.json; do sha "$f"; done | sha256sum)"
+    yes_ 'live radio snapshot == vendored snapshot' \
+         "$([ "$RGLIVE_BEFORE" = "$(for f in "$RGVEND"/receipts/gbt_multiband_*.json; do sha "$f"; done | sha256sum)" ] && printf yes || printf no)"
+    yes_ 'live radio figures == published figures' \
+         "$([ "$(for f in $RGFIGS; do sha "$RGLIVE/docs/radio_guppi/assets/$f"; done | sha256sum)" = \
+               "$(for f in $RGFIGS; do sha "docs/assets/$f"; done | sha256sum)" ] && printf yes || printf no)"
+  else
+    printf 'INFO live radio campaign absent: vendored snapshot is authoritative\n'
+  fi
   # 5 the gate must not regenerate in place: committed docs byte-stable throughout.
   DOCS_BEFORE="$(tree_digest "$DOCS")"
   # 6 fresh-generation parity: committed docs already equal a fresh build.
@@ -207,6 +250,10 @@ PY
   # a stale numeral, a re-pinned receipt or an edited closure check reaches the page is
   # for --check to re-derive it from the vendored receipts and refuse the difference.
   yes_ 'cfs-g9.md is current (g9_docs_gen --check)' "$(yesrc python3 "$G9GEN" --check)"
+  # 7d the same rot class on a page no generator owns: --check re-derives the band-atlas
+  # table, the figure list and both PNG digests from the vendored receipts and refuses any
+  # difference, so a hand-tuned efficiency ratio or a figure swapped without re-pinning fails.
+  yes_ 'radio-guppi.md band atlas is current (radio_docs_check --check)' "$(yesrc python3 "$RGCHK" --check)"
   # 8 the bundle over the freshly generated pages is current. (No separate
   # "rebuilt bundle == committed bundle" check: the copy's bundle IS the committed
   # bundle, so that comparison could only fail if the generator wrote the bundle,
@@ -231,7 +278,7 @@ PY
   # 10 committed docs untouched by this run.
   yes_ 'gate wrote nothing under docs/' "$([ "$(tree_digest "$DOCS")" = "$DOCS_BEFORE" ] && printf yes || printf no)"
   # 11-13 both mutant arms must bite, and obey F9.
-  for m in --mutant-stale-numeral --mutant-stale-bundle --mutant-missing-asset; do
+  for m in --mutant-stale-numeral --mutant-stale-bundle --mutant-missing-asset --mutant-stale-radio; do
     out="$TMP/${m#--}.out"; r=0; bash "harness/docs_gate.sh" "$m" >"$out" 2>&1 || r=$?
     chk "mutant arm $m rejects (rc=1)" "$r" 1
     chk "mutant arm $m emits a checks: line" \
@@ -257,6 +304,10 @@ PY
   if [ -n "$G9LIVE_BEFORE" ]; then
     yes_ 'guppi_gate9 snapshot untouched' \
          "$([ "$(for f in $G9FILES; do sha "$(g9live_path "$f")"; done | sha256sum)" = "$G9LIVE_BEFORE" ] && printf yes || printf no)"
+  fi
+  if [ -n "$RGLIVE_BEFORE" ]; then
+    yes_ 'radio campaign snapshot untouched' \
+         "$([ "$(for f in "$RGLIVE"/receipts/gbt_multiband_*.json; do sha "$f"; done | sha256sum)" = "$RGLIVE_BEFORE" ] && printf yes || printf no)"
   fi
 fi
 
@@ -328,6 +379,45 @@ PY
        "$(yesrc python3 "$ASSET" --docs "$DOCS")"
 fi
 
+# ----------------------------------------------- mutant: stale radio derived block
+if [ "$MODE" = radio ]; then
+  mkdir -p "$TMP/r" && cp -a "$DOCS" "$TMP/r/docs"
+  tgt="$TMP/r/docs/radio-guppi.md"
+  r0=0; python3 "$RGCHK" --check >/dev/null 2>&1 || r0=$?
+  python3 - "$tgt" <<'PY' || { echo "radio mutant: nothing to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import pathlib, sys
+p = pathlib.Path(sys.argv[1]); t = p.read_text()
+b = t.index('<!-- BEGIN GENERATED: radio-multiband -->')
+e = t.index('<!-- END GENERATED: radio-multiband -->')
+seg = t[b:e].replace('0.8004', '0.8005', 1)
+if seg == t[b:e]:
+    sys.exit('no numeral perturbed')
+p.write_text(t[:b] + seg + t[e:])
+PY
+  yes_ 'perturbation changed the derived block' "$([ "$(sha "$tgt")" != "$(sha "$DOCS/radio-guppi.md")" ] && printf yes || printf no)"
+  out="$TMP/radio.out"; r=0; python3 "$RGCHK" --docs "$TMP/r/docs" --check >"$out" 2>&1 || r=$?
+  yes_ 'derived-block check rejects the perturbed numeral' \
+       "$([ "$r" = 1 ] && grep -q '^STALE line ' "$out" && printf yes || printf no)"
+  yes_ 'derived-block check accepts the committed page (control is sound)' "$([ "$r0" = 0 ] && printf yes || printf no)"
+fi
+
+# ------------------------------------------------------------- radio maintenance
+if [ "$MODE" = radio-sync ]; then
+  [ -d "$RGLIVE/receipts" ] || { echo "sync-radio: no live radio campaign at $RGLIVE"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 1; }
+  # Re-vendor receipts and figures, splice the re-derived table, then prove the page is
+  # current again. The only arm allowed to write docs/radio-guppi.md and the radio vendor tree.
+  yes_ 'radio sync ran'                             "$(yesrc python3 "$RGCHK" --sync)"
+  yes_ 'synced radio snapshot == live snapshot' \
+       "$([ "$(for f in "$RGLIVE"/receipts/gbt_multiband_*.json; do sha "$f"; done | sha256sum)" = \
+             "$(for f in "$RGVEND"/receipts/gbt_multiband_*.json; do sha "$f"; done | sha256sum)" ] && printf yes || printf no)"
+  yes_ 'published radio figures == live figures' \
+       "$([ "$(for f in $RGFIGS; do sha "$RGLIVE/docs/radio_guppi/assets/$f"; done | sha256sum)" = \
+             "$(for f in $RGFIGS; do sha "docs/assets/$f"; done | sha256sum)" ] && printf yes || printf no)"
+  yes_ 're-pinned radio SHA256SUMS covers every shipped file' \
+       "$([ "$(cd "$RGVEND" && find . -type f ! -name 'SHA256SUMS' | wc -l)" = "$(wc -l < "$RGSUMS")" ] && printf yes || printf no)"
+  yes_ 'radio page current after sync (radio_docs_check --check)' "$(yesrc python3 "$RGCHK" --check)"
+fi
+
 # ------------------------------------------------------------- vendor maintenance
 if [ "$MODE" = sync ]; then
   [ -d "$LIVE" ] || { echo "sync-vendor: no live campaign repo at $LIVE"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 1; }
@@ -369,7 +459,8 @@ fi
 
 echo "passed: $PASS failed: $FAIL"
 echo "checks: $N"
-if [ "$MODE" = numeral ] || [ "$MODE" = bundle ] || [ "$MODE" = asset ]; then
+if [ "$MODE" = numeral ] || [ "$MODE" = bundle ] || [ "$MODE" = asset ] \
+   || [ "$MODE" = radio ]; then
   # A mutant arm exits 1 only when its control fired. A control that did not fire
   # exits 0: a blind control certifies a proof out of nothing, and the positive arm
   # reads rc=0 as "the negative arm did not fail" and refuses to pass.

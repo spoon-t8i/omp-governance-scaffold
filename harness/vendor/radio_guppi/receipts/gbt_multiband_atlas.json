@@ -1,0 +1,217 @@
+{
+ "bands": [
+  {
+   "allan_at_10s": 0.0018143515413102818,
+   "allan_at_1s": 0.002005216163588726,
+   "allan_at_60s": 0.0015235399954367835,
+   "b_clean_MHz": 496.227,
+   "band": "L",
+   "bandwidth_MHz": 902.344,
+   "bracket_sources": "TIC230088370|HIP80099|HIP79971",
+   "cadence_allan_at_300s": 0.0038311214099883283,
+   "eta_th": 65.3483,
+   "f_center_MHz": 1475.1,
+   "f_clean": 0.54993,
+   "f_hi_MHz": 1926.27,
+   "f_lo_MHz": 1023.929,
+   "gain_off_after_over_off_before": 0.68856,
+   "gain_on_minus_off_over_on": 0.189399,
+   "n_rfi_spans": 12,
+   "rfi_duty_delivered": 0.0,
+   "sigma_emp_pct": 0.200184,
+   "sigma_th_pct": 0.003063,
+   "top_rfi_span": {
+    "f_hi_MHz": 1287.878,
+    "f_lo_MHz": 1278.5311,
+    "nchan": 3268,
+    "peak_excursion_dB": 21.04
+   }
+  },
+  {
+   "allan_at_10s": 0.00038827789884190035,
+   "allan_at_1s": 0.00043289716509178753,
+   "allan_at_60s": 0.00030230463647827296,
+   "b_clean_MHz": 692.511,
+   "band": "S",
+   "bandwidth_MHz": 902.344,
+   "bracket_sources": "TIC159510109|HIP78656|HIP80192",
+   "cadence_allan_at_300s": 0.0001481712154933865,
+   "eta_th": 16.6883,
+   "f_center_MHz": 2269.6,
+   "f_clean": 0.76746,
+   "f_hi_MHz": 2720.801,
+   "f_lo_MHz": 1818.46,
+   "gain_off_after_over_off_before": 1.01563,
+   "gain_on_minus_off_over_on": 0.020979,
+   "n_rfi_spans": 12,
+   "rfi_duty_delivered": 0.0,
+   "sigma_emp_pct": 0.043275,
+   "sigma_th_pct": 0.002593,
+   "top_rfi_span": {
+    "f_hi_MHz": 2415.4495,
+    "f_lo_MHz": 2407.0639,
+    "nchan": 2932,
+    "peak_excursion_dB": 1.71
+   }
+  },
+  {
+   "allan_at_10s": 0.0002464423822643589,
+   "allan_at_1s": 0.00024748645816488466,
+   "allan_at_60s": 0.00024256749588869082,
+   "b_clean_MHz": 3404.792,
+   "band": "C",
+   "bandwidth_MHz": 4253.906,
+   "bracket_sources": "TIC372757221|HIP52496|HIP52996",
+   "cadence_allan_at_300s": 0.00027738356066590056,
+   "eta_th": 21.1613,
+   "f_center_MHz": 6074.7,
+   "f_clean": 0.80039,
+   "f_hi_MHz": 8201.66,
+   "f_lo_MHz": 3947.757,
+   "gain_off_after_over_off_before": 0.90524,
+   "gain_on_minus_off_over_on": -0.060566,
+   "n_rfi_spans": 12,
+   "rfi_duty_delivered": 0.0,
+   "sigma_emp_pct": 0.024748,
+   "sigma_th_pct": 0.001169,
+   "top_rfi_span": {
+    "f_hi_MHz": 7780.077,
+    "f_lo_MHz": 7779.4905,
+    "nchan": 206,
+    "peak_excursion_dB": 1.75
+   }
+  },
+  {
+   "allan_at_10s": 0.00029671662349042724,
+   "allan_at_1s": 0.0003661432551438539,
+   "allan_at_60s": 0.0002656721542218788,
+   "b_clean_MHz": 2603.256,
+   "band": "X",
+   "bandwidth_MHz": 3304.688,
+   "bracket_sources": "TIC154872375|HIP62908|HIP59879",
+   "cadence_allan_at_300s": 0.0001235070332287151,
+   "eta_th": 27.3498,
+   "f_center_MHz": 9449.7,
+   "f_clean": 0.78775,
+   "f_hi_MHz": 11102.051,
+   "f_lo_MHz": 7797.366,
+   "gain_off_after_over_off_before": 0.98215,
+   "gain_on_minus_off_over_on": 0.007443,
+   "n_rfi_spans": 12,
+   "rfi_duty_delivered": 0.0,
+   "sigma_emp_pct": 0.036579,
+   "sigma_th_pct": 0.001337,
+   "top_rfi_span": {
+    "f_hi_MHz": 8899.2119,
+    "f_lo_MHz": 8892.7717,
+    "nchan": 2252,
+    "peak_excursion_dB": 7.02
+   }
+  },
+  {
+   "allan_at_10s": null,
+   "allan_at_1s": null,
+   "allan_at_60s": null,
+   "b_clean_MHz": 187.5,
+   "band": "3I/ATLAS-7.3GHz-anchor",
+   "bandwidth_MHz": 187.5,
+   "cadence_allan_at_300s": null,
+   "eta_th": 5.69,
+   "f_center_MHz": 7220.216,
+   "f_clean": 1.0,
+   "f_hi_MHz": 7313.965,
+   "f_lo_MHz": 7126.468,
+   "n_rfi_spans": null,
+   "provenance": "docs/radio_guppi/README.md:20-46; perm-record.md S13",
+   "rfi_duty_delivered": null,
+   "sigma_emp_pct": 0.02834,
+   "sigma_th_pct": 0.00498,
+   "top_rfi_span": null
+  }
+ ],
+ "header_lock_sha256": [
+  "290b40d7ea54a535e05496f642ea3fe9a33c62ce31ef99ce84288814f6780bcd"
+ ],
+ "header_probed_utc": [
+  "2026-12-14T14:47:04Z",
+  "2026-12-14T14:47:05Z",
+  "2026-12-14T14:47:07Z",
+  "2026-12-14T14:47:10Z",
+  "2026-12-14T14:47:12Z",
+  "2026-12-14T14:47:14Z",
+  "2026-12-14T14:47:15Z",
+  "2026-12-14T14:47:17Z",
+  "2026-12-14T14:47:18Z",
+  "2026-12-14T14:47:20Z",
+  "2026-12-14T14:47:22Z",
+  "2026-12-14T14:47:24Z"
+ ],
+ "notes": [
+  "sigma_emp/sigma_th are FRACTIONAL, per-scan median-normalized, successive-difference estimator",
+  "cadence_allan_at_300s mixes OFF/ON pointings (3 scans, ~900 s); pointing steps inflate long tau [INFERENCE]",
+  "every band triple is three consecutive scans of three DIFFERENT named targets (BL field-switch program): gain_on_minus_off_over_on is a pointing/target contrast, NOT a source detection",
+  "anchor row: 3I/ATLAS blc26 rawspec; the delivered span is DERIVED from the pinned attrs (fch1 as channel 0, foff < 0): f_hi = fch1, f_lo = fch1 + foff*(nchans-1)",
+  "anchor span erratum: prereg band_MHz_measured [7220.2, 7407.7] is fch1 +/- bandwidth/2, not the delivered span; the prereg stays sealed (hash-locked pre-registration) and the atlas row is the corrected derivation - perm-record S14a",
+  "anchor bandwidth_MHz stays the prereg-pinned nominal 187.5; the derived span width is |foff|*(nchans-1) = 187.498 MHz, and sigma_th uses the pinned 187.5 (a 0.001% effect on sigma_th)",
+  "task text's 12.28-12.38 GHz / 1.8x remains a retracted mis-transcription (Crab frequency), README section 2 / perm S13"
+ ],
+ "payload_sha256": {
+  "C": {
+   "OFF_after": "b98f821c01e6abe57a2e5c62787779ac2859d2411ae967fa78d628a8a5e96a69",
+   "OFF_before": "af77e5c2befe5c2a15083b4ac925339f8e8c123df0630fbde5d88e1b81641bfa",
+   "ON": "ca58dd2c7eb10d6494397a08df545753646671cff3dcb7d23fd15d710cbecfc7"
+  },
+  "L": {
+   "OFF_after": "0965b6795b0a6f6087ce7996d7f7123a6017e5c91f76a322a662d6064b12e974",
+   "OFF_before": "947d73482af7394473fc8aa3df6869303d73507ea9d280479c5304bd0d172543",
+   "ON": "3c2a2e221d969d42a6948285f6712e1987e173694496c0e5644c3662cc493de5"
+  },
+  "S": {
+   "OFF_after": "f07ef6839a1c415e05adfa3f826e819c40a8167e87aa58b794444fbfc70e082e",
+   "OFF_before": "947e4445e6a90ab03e304038968008040f536d5ada5d6858f45daa42090c276f",
+   "ON": "6d122eb149d289475ed83bf8660b36f3bdc02541b90bc12619d3fa4dbac7f0d6"
+  },
+  "X": {
+   "OFF_after": "46726954641a2c463eb3f14dae0348e754d50224f6bce5a59fa658f18b36f8bb",
+   "OFF_before": "557ad467ba35a5f9cd6f354ce142ee3d2394c3dbaa2a7d72917c1b34c3b7015c",
+   "ON": "6755b3ae14deaf54cc2d5c6eb755ebed954f5a46031b1fd10dc1fbe33f7254c5"
+  }
+ },
+ "per_band_receipts": {
+  "C": "receipts/gbt_multiband_c.json",
+  "L": "receipts/gbt_multiband_l.json",
+  "S": "receipts/gbt_multiband_s.json",
+  "X": "receipts/gbt_multiband_x.json"
+ },
+ "prereg_locked_utc": "2026-12-14T13:51:17Z",
+ "prereg_sha256": "0f7970b60e3d475479b477fe655ea046c17dfb034a2a17e6e5e3d02db2996b93",
+ "ranking": {
+  "eta_th": [
+   "3I/ATLAS-7.3GHz-anchor",
+   "S",
+   "C",
+   "X",
+   "L"
+  ],
+  "f_clean": [
+   "3I/ATLAS-7.3GHz-anchor",
+   "C",
+   "X",
+   "S",
+   "L"
+  ],
+  "sigma_emp": [
+   "C",
+   "3I/ATLAS-7.3GHz-anchor",
+   "X",
+   "S",
+   "L"
+  ]
+ },
+ "receipt_sha256": {
+  "C": "4fb58bcb9281b0fa8ea928f97fabc2050d573e688577aedc8361a5263ca8aa6d",
+  "L": "c59872a636688d6ae1b9a3320f851cd3a82fcd54ccfc994e4d599abaab9b115c",
+  "S": "703642f9f5be867ee3c48995e9d562832492865a65d6315b00b6ef7fbdcde349",
+  "X": "eb687adc29bd2a1a8ba0333dc8acd29982232a381062ae7bba1b477ebdd6073f"
+ }
+}
