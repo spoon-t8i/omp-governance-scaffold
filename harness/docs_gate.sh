@@ -25,7 +25,7 @@
 # always.
 #
 # Arms (causal exit contract, same as the guppi gates)
-#   positive / --gate (rc=0)  : every check below passes and both mutant arms exit 1.
+#   positive / --gate (rc=0)  : every check below passes and every mutant arm exits 1.
 #   --mutant-stale-numeral (rc=1): perturb a generated numeral in each generated
 #       campaign page in a scratch copy; the
 #       arm exits 1 only if the perturbation landed AND fresh-generation parity
@@ -42,6 +42,19 @@
 #       the hand-written radio page and require radio_docs_check.py --check to reject it with
 #       STALE while it still accepts the committed page (the derived region is the only part
 #       of that page a machine can grade; prose is explicitly out of scope).
+#   --mutant-stale-live (rc=1)  : grade a perturbed copy of the radio page as the SERVED page
+#       (radio_docs_check.py --verify-live --live-file) and require LIVE-DRIFT while it still
+#       accepts the committed page. A receipt on disk is not a published fact: the source blob
+#       can lag HEAD and the built page can lag the source, and no offline check sees either.
+#   --mutant-glued-marker (rc=1) : delete the blank line under the BEGIN GENERATED marker, so
+#       the bytes between the markers are identical and every numeral check stays green, and
+#       require --check to refuse the spacing: kramdown publishes a table glued under a marker
+#       as a literal pipe paragraph. That is the defect this leg was written for.
+#   This gate stays network-free. The network arm runs by hand after a push
+#   (`python3 src/tools/radio_docs_check.py --verify-live`): it fetches the published ref, the
+#   source blob at that ref, the rendered table rows and both figure digests, and exits 3
+#   ("not graded": offline, or the published ref is not HEAD yet) which the push step reports
+#   as INFO, never as a FAIL.
 #   --sync-radio                : refresh harness/vendor/radio_guppi/ (receipts + figures)
 #       from the live campaign repo, splice the re-derived table into the page, re-pin
 #       SHA256SUMS and SHA256SUMS.assets. The only arm that writes docs/radio-guppi.md.
@@ -114,8 +127,10 @@ case "${1:-}" in
   --mutant-missing-asset) MODE=asset ;;
   --sync-vendor)          MODE=sync ;;
   --mutant-stale-radio)   MODE=radio ;;
+  --mutant-stale-live)    MODE=live ;;
+  --mutant-glued-marker)  MODE=glue ;;
   --sync-radio)           MODE=radio-sync ;;
-  *) echo "usage: $0 [--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--sync-vendor|--sync-radio]"
+  *) echo "usage: $0 [--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-glued-marker|--sync-vendor|--sync-radio]"
      echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2 ;;
 esac
 
@@ -254,6 +269,14 @@ PY
   # table, the figure list and both PNG digests from the vendored receipts and refuses any
   # difference, so a hand-tuned efficiency ratio or a figure swapped without re-pinning fails.
   yes_ 'radio-guppi.md band atlas is current (radio_docs_check --check)' "$(yesrc python3 "$RGCHK" --check)"
+  # 7e the publish side, graded offline so this gate stays deterministic and network-free:
+  # --verify-live refetches the published page and compares the served source blob at the
+  # published ref, the rendered band-atlas table and both served figure digests against HEAD.
+  # This row proves the arm is wired and that the committed page satisfies it. The network arm
+  # is deliberately not a gate row: it would make this gate depend on the network and on the
+  # Pages rebuild. It runs by hand after a push, where rc=3 ("not graded") is INFO by contract.
+  yes_ 'published-page check accepts the committed page (radio_docs_check --verify-live)' \
+       "$(yesrc python3 "$RGCHK" --verify-live --live-file "$DOCS/radio-guppi.md")"
   # 8 the bundle over the freshly generated pages is current. (No separate
   # "rebuilt bundle == committed bundle" check: the copy's bundle IS the committed
   # bundle, so that comparison could only fail if the generator wrote the bundle,
@@ -278,7 +301,8 @@ PY
   # 10 committed docs untouched by this run.
   yes_ 'gate wrote nothing under docs/' "$([ "$(tree_digest "$DOCS")" = "$DOCS_BEFORE" ] && printf yes || printf no)"
   # 11-13 both mutant arms must bite, and obey F9.
-  for m in --mutant-stale-numeral --mutant-stale-bundle --mutant-missing-asset --mutant-stale-radio; do
+  for m in --mutant-stale-numeral --mutant-stale-bundle --mutant-missing-asset \
+           --mutant-stale-radio --mutant-stale-live --mutant-glued-marker; do
     out="$TMP/${m#--}.out"; r=0; bash "harness/docs_gate.sh" "$m" >"$out" 2>&1 || r=$?
     chk "mutant arm $m rejects (rc=1)" "$r" 1
     chk "mutant arm $m emits a checks: line" \
@@ -401,6 +425,52 @@ PY
   yes_ 'derived-block check accepts the committed page (control is sound)' "$([ "$r0" = 0 ] && printf yes || printf no)"
 fi
 
+# --------------------------------------------- mutant: served page drifted from HEAD
+if [ "$MODE" = live ]; then
+  # The publish side has a rot class nothing offline can see: the source blob can lag HEAD and
+  # the built page can lag the source. Grade a perturbed copy of the page as the served page
+  # and require the live check to refuse it, with the committed page still accepted so the
+  # rejection is attributable to the perturbation and not to a broken reference.
+  cp "$DOCS/radio-guppi.md" "$TMP/served.md"
+  r0=0; python3 "$RGCHK" --verify-live --live-file "$DOCS/radio-guppi.md" >/dev/null 2>&1 || r0=$?
+  python3 - "$TMP/served.md" <<'PE' || { echo "live mutant: nothing to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import pathlib, sys
+p = pathlib.Path(sys.argv[1]); t = p.read_text()
+if '0.8004' not in t:
+    sys.exit('no derived numeral to perturb')
+p.write_text(t.replace('0.8004', '0.8005', 1))
+PE
+  yes_ 'perturbation changed the served-page copy' "$([ "$(sha "$TMP/served.md")" != "$(sha "$DOCS/radio-guppi.md")" ] && printf yes || printf no)"
+  out="$TMP/live.out"; r=0; python3 "$RGCHK" --verify-live --live-file "$TMP/served.md" >"$out" 2>&1 || r=$?
+  yes_ 'published-page check rejects a page that differs from the committed one' \
+       "$([ "$r" = 1 ] && grep -q '^radio_docs_check: LIVE-DRIFT' "$out" && printf yes || printf no)"
+  yes_ 'published-page check accepts the committed page (control is sound)' "$([ "$r0" = 0 ] && printf yes || printf no)"
+fi
+
+# ----------------------------------------- mutant: block glued under its BEGIN marker
+if [ "$MODE" = glue ]; then
+  # The defect this leg was written for: the bytes between the markers stay identical, so every
+  # numeral check is green, yet kramdown publishes the band-atlas table as a literal pipe
+  # paragraph - the numerals reach the page and no reader gets them as a table. --check has to
+  # refuse the wrapping, not only the content.
+  mkdir -p "$TMP/g" && cp -a "$DOCS" "$TMP/g/docs"
+  tgt="$TMP/g/docs/radio-guppi.md"
+  r0=0; python3 "$RGCHK" --check >/dev/null 2>&1 || r0=$?
+  python3 - "$tgt" <<'PE' || { echo "glue mutant: nothing to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import pathlib, sys
+p = pathlib.Path(sys.argv[1]); t = p.read_text()
+old = '<!-- BEGIN GENERATED: radio-multiband -->\n\n'
+if t.count(old) != 1:
+    sys.exit('the block is not wrapped with a blank line, nothing to glue')
+p.write_text(t.replace(old, '<!-- BEGIN GENERATED: radio-multiband -->\n', 1))
+PE
+  yes_ 'gluing the block under its marker changed the page' "$([ "$(sha "$tgt")" != "$(sha "$DOCS/radio-guppi.md")" ] && printf yes || printf no)"
+  out="$TMP/glue.out"; r=0; python3 "$RGCHK" --docs "$TMP/g/docs" --check >"$out" 2>&1 || r=$?
+  yes_ 'the radio check rejects a block glued under its marker' \
+       "$([ "$r" = 1 ] && grep -q '^STALE spacing' "$out" && printf yes || printf no)"
+  yes_ 'the radio check accepts the committed wrapping (control is sound)' "$([ "$r0" = 0 ] && printf yes || printf no)"
+fi
+
 # ------------------------------------------------------------- radio maintenance
 if [ "$MODE" = radio-sync ]; then
   [ -d "$RGLIVE/receipts" ] || { echo "sync-radio: no live radio campaign at $RGLIVE"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 1; }
@@ -460,7 +530,7 @@ fi
 echo "passed: $PASS failed: $FAIL"
 echo "checks: $N"
 if [ "$MODE" = numeral ] || [ "$MODE" = bundle ] || [ "$MODE" = asset ] \
-   || [ "$MODE" = radio ]; then
+   || [ "$MODE" = radio ] || [ "$MODE" = live ] || [ "$MODE" = glue ]; then
   # A mutant arm exits 1 only when its control fired. A control that did not fire
   # exits 0: a blind control certifies a proof out of nothing, and the positive arm
   # reads rc=0 as "the negative arm did not fail" and refuses to pass.

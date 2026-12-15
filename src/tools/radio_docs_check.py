@@ -11,6 +11,15 @@ sigma_emp never reached it (the delivered-header re-hash moved sigma_emp and f_c
 all four bands), a re-rendered figure still quoted under the old digest. This tool
 re-derives the marked block from the vendored receipts and refuses ANY difference.
 
+A receipt on disk is not a published fact. The same page is also served, and the publish step
+has its own silent rot class: the source blob can lag HEAD, the built page can lag the source,
+and a block can be correct as markdown yet fail to publish as a table - the band-atlas table
+glued straight under its BEGIN marker was served as a literal pipe paragraph, every numeral
+visible and none of it a table, while every offline check in this file stayed green. So --check
+grades the marker WRAPPING (kramdown starts no table under a line already in a block), and
+--verify-live refetches the published page and grades it: the source blob at the published ref,
+the rendered table rows, and the two served figure digests.
+
 Contract
   - the block sits between  <!-- BEGIN GENERATED: radio-multiband -->  and
     <!-- END GENERATED: radio-multiband -->, the same marker grammar
@@ -25,25 +34,44 @@ Contract
     OFF scans bracket the ON scan in level (within +/-15 %) and in successive-difference
     noise (spread <= 1.10x) only then does a cadence-scale Allan number read as gain
     drift;
+  - the block sits between blank lines inside its markers exactly as wrap() emits it: that
+    spacing is load-bearing, and --check refuses a block glued under the marker even though
+    its bytes between the markers are identical;
+  - --verify-live never writes: it compares the host against HEAD. rc 0 = published and
+    equal, rc 1 = drift, rc 3 = not graded (no network, or HEAD is not yet the published
+    ref, i.e. a push in flight - INFO, never a FAIL). A ?v=<sha> query defeats the ten-minute
+    Pages CDN cache; a Pages rebuild can still lag a push by a minute, so grade after it;
   - --check writes nothing and exits 1 with STALE lines; --emit prints the block;
     --sync refreshes the vendored snapshot from the live campaign repo, re-pins
     SHA256SUMS and refreshes docs/assets - the only arm that writes.
 
 Modes
   radio_docs_check.py [--docs DIR] [--vendor DIR] [--live DIR]
-                      [--check|--emit|--verify-vendor|--sync]
+                      [--check|--emit|--verify-vendor|--sync|--verify-live]
+                      [--live-file F] [--live-ref SHA] [--live-timeout S]
+
+Self-test (deterministic, no network)
+  --verify-live --live-file docs/radio-guppi.md  -> LIVE-OK  exit 0
+  --verify-live --live-file <perturbed copy>     -> LIVE-DRIFT exit 1
 """
 import argparse
 import hashlib
+import html
+import html.parser
 import json
 import pathlib
 import shutil
+import subprocess
 import sys
+import urllib.request
 
 BEGIN = '<!-- BEGIN GENERATED: radio-multiband -->'
 END = '<!-- END GENERATED: radio-multiband -->'
 BANDS = ('l', 's', 'c', 'x')
 FIGURES = ('gbt_multiband_rfi_atlas.png', 'gbt_multiband_radiometer_efficiency.png')
+PAGE = 'docs/radio-guppi.md'
+RAW = 'https://raw.githubusercontent.com/spoon-t8i/omp-governance-scaffold'
+SITE = 'https://spoon-t8i.github.io/omp-governance-scaffold'
 RECEIPTS = (['gbt_multiband_atlas.json', 'gbt_multiband_prereg.json']
             + [f'gbt_multiband_{b}.json' for b in BANDS]
             # The delivered-header re-hash receipts and the header lock/reprobe pair are the
@@ -118,7 +146,10 @@ def build_block(vendor: pathlib.Path) -> str:
 
 
 def wrap(block: str) -> str:
-    return f'{BEGIN}\n{block}\n{END}'
+    # The blank lines are load-bearing, not cosmetics: kramdown starts no table on a line
+    # directly under one it has already placed in a block, so a block glued to BEGIN publishes
+    # as a literal pipe paragraph. check() grades this exact spacing on the page.
+    return f'{BEGIN}\n\n{block}\n\n{END}'
 
 
 def page_region(page: str) -> str:
@@ -139,6 +170,12 @@ def check(docs: pathlib.Path, vendor: pathlib.Path) -> int:
         if len(have.splitlines()) != len(want.splitlines()):
             bad.append(f'STALE row count: page {len(have.splitlines())} '
                        f'vs receipts {len(want.splitlines())}')
+    elif wrap(want) not in page:
+        # Identical bytes between the markers, glued to the marker: the numerals land on the
+        # page and no reader gets them as a table.
+        bad.append('STALE spacing: the generated block must sit between blank lines inside '
+                   'its markers, exactly as wrap() emits it, or the band-atlas table '
+                   'publishes as a literal pipe paragraph')
     digests = figure_digests(vendor)
     for fig in FIGURES:
         for root, tag in ((vendor / 'assets', 'vendored'), (docs / 'assets', 'published')):
@@ -155,6 +192,147 @@ def check(docs: pathlib.Path, vendor: pathlib.Path) -> int:
         print(f'radio_docs_check: {len(bad)} stale item(s)')
         return 1
     print('radio_docs_check: page section 9 matches the vendored receipts and figures')
+    return 0
+
+
+class _Rows(html.parser.HTMLParser):
+    """Every rendered table row as whitespace-collapsed cell texts. A page that publishes the
+    atlas as a paragraph yields no rows: that is the finding, not a parsing miss."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.rows: list[list[str]] = []
+        self._cells: list[str] = []
+        self._buf: list[str] = []
+        self._in_row = self._in_cell = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'tr':
+            self._in_row, self._cells = True, []
+        elif tag in ('td', 'th') and self._in_row:
+            self._in_cell, self._buf = True, []
+
+    def handle_data(self, data):
+        if self._in_cell:
+            self._buf.append(data)
+
+    def handle_endtag(self, tag):
+        if tag in ('td', 'th') and self._in_cell:
+            self._cells.append(' '.join(''.join(self._buf).split()))
+            self._in_cell = False
+        elif tag == 'tr' and self._in_row:
+            if self._cells:
+                self.rows.append(self._cells)
+            self._in_row = False
+
+
+def expected_rows(vendor: pathlib.Path) -> list[list[str]]:
+    """The derived block as table cells, separator row dropped: every one of these rows must
+    appear in the published page\u2019s <table>, cell for cell."""
+    rows = []
+    for line in build_block(vendor).splitlines():
+        line = line.strip()
+        if not line.startswith('|') or set(line) <= set('|-: '):
+            continue
+        rows.append([c.strip() for c in line.strip('|').split('|')])
+    return rows
+
+
+def _git(root: pathlib.Path, *args: str):
+    """stdout of a git command at root, or None if git itself refuses (no repo, no network)."""
+    try:
+        r = subprocess.run(('git', *args), cwd=root, capture_output=True, timeout=60)
+    except OSError:
+        return None
+    return r.stdout.decode(errors='replace').strip() if r.returncode == 0 else None
+
+
+def _fetch(url: str, timeout: int):
+    """Body bytes at url, or None on any transport or HTTP failure. Unreachable is a skip,
+    never a drift finding - that is what makes this row safe to leave permanently wired."""
+    try:
+        req = urllib.request.Request(url, headers={'User-Agent': 'radio-docs-gate'})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.read() if r.status == 200 else None
+    except Exception:
+        return None
+
+
+def verify_live(docs: pathlib.Path, vendor: pathlib.Path, page_file: str = '',
+                ref: str = '', timeout: int = 30) -> int:
+    """Grade what the host serves, not what the receipts claim: HEAD\u2019s source blob, the
+    published page\u2019s rendered table rows against the rows derived from the vendored
+    receipts, and both served figures against the pinned PNG digests.
+
+    --live-file grades a local copy against the page under --docs instead of the network, so
+    the arm has a deterministic self-test; the network arm compares that page with HEAD\u2019s
+    committed copy first, so a dirty working tree cannot certify a page the host never saw.
+    """
+    page_md = (docs / 'radio-guppi.md').read_bytes()
+    if page_file:
+        if pathlib.Path(page_file).read_bytes() == page_md:
+            print('radio_docs_check: LIVE-OK the served-page copy equals the page under '
+                  'grading')
+            return 0
+        print('radio_docs_check: LIVE-DRIFT the served-page copy differs from the page under '
+              'grading')
+        return 1
+
+    root = docs.resolve().parent
+    head_sha = _git(root, 'rev-parse', 'HEAD')
+    published = (ref or _git(root, 'ls-remote', 'origin', 'refs/heads/main') or '')
+    published = published.split('\t')[0].strip()
+    committed = _git(root, 'show', f'HEAD:{PAGE}')
+    if not head_sha or not published or committed is None:
+        print('radio_docs_check: LIVE-SKIP no HEAD sha, no published ref or no git repo')
+        return 3
+    if committed != page_md.decode():
+        print('radio_docs_check: LIVE-DRIFT the page under grading is not HEAD\u2019s copy '
+              '(grade a clean tree, or commit the repair first)')
+        return 1
+    if published != head_sha:
+        # The host publishes another commit. Grading HEAD\u2019s expectations against that
+        # build would report a FAIL for a push still in flight: INFO, and re-run once it lands.
+        print(f'radio_docs_check: LIVE-PENDING published {published[:8]} != HEAD {head_sha[:8]}')
+        return 3
+
+    bad, skip = [], ''
+    blob = _fetch(f'{RAW}/{published}/{PAGE}', timeout)
+    if blob is None:
+        skip = f'cannot fetch {RAW}/{published}/{PAGE}'
+    elif blob != page_md:
+        bad.append(f'LIVE-DRIFT the source blob at {published[:8]} is not HEAD\u2019s page')
+    body = _fetch(f'{SITE}/radio-guppi.html?v={published}', timeout)
+    if body is None:
+        skip = skip or 'cannot fetch the served page (offline, or the Pages rebuild is behind)'
+    else:
+        rows = _Rows()
+        rows.feed(body.decode(errors='replace'))
+        for want in expected_rows(vendor):
+            if want not in rows.rows:
+                bad.append('LIVE-DRIFT the served page does not render the row '
+                           + ' | '.join(want))
+        if not rows.rows:
+            bad.append('LIVE-DRIFT the served page renders no table rows at all: a generated '
+                       'block glued under its BEGIN marker publishes as a pipe paragraph')
+    digests = figure_digests(vendor)
+    for fig in FIGURES:
+        asset = _fetch(f'{SITE}/assets/{fig}?v={published}', timeout)
+        if asset is None:
+            skip = skip or f'cannot fetch the served figure {fig}'
+        elif hashlib.sha256(asset).hexdigest() != digests[fig]:
+            bad.append(f'LIVE-DRIFT the served {fig} is not the pinned digest '
+                       f'{digests[fig][:12]}')
+    for line in bad:
+        print(f'radio_docs_check: {line}')
+    if bad:
+        print(f'radio_docs_check: {len(bad)} live item(s)')
+        return 1
+    if skip:
+        print(f'radio_docs_check: LIVE-SKIP {skip} -> not graded')
+        return 3
+    print(f'radio_docs_check: LIVE-OK {published[:8]} serves HEAD\u2019s source, the rendered '
+          f'band-atlas table and both pinned figure digests')
     return 0
 
 
@@ -251,6 +429,12 @@ def main() -> int:
     mode.add_argument('--verify-vendor', action='store_true',
                       help='prove the vendored snapshot is complete and non-empty')
     mode.add_argument('--sync', action='store_true', help='refresh vendor + docs/assets')
+    mode.add_argument('--verify-live', action='store_true',
+                      help='refetch the published page and grade it against HEAD')
+    ap.add_argument('--live-file', default='',
+                    help='grade this file as the served page (offline self-test)')
+    ap.add_argument('--live-ref', default='', help='published ref, else git ls-remote origin')
+    ap.add_argument('--live-timeout', type=int, default=30, help='per-fetch budget in seconds')
     a = ap.parse_args()
     docs, vendor = pathlib.Path(a.docs), pathlib.Path(a.vendor)
     if a.sync:
@@ -262,6 +446,8 @@ def main() -> int:
     if a.emit:
         print(wrap(build_block(vendor)))
         return 0
+    if a.verify_live:
+        return verify_live(docs, vendor, a.live_file, a.live_ref, a.live_timeout)
     return check(docs, vendor)
 
 

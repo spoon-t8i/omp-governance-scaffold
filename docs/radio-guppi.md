@@ -146,6 +146,7 @@ refuses any difference - including a re-rendered figure, because both PNG digest
 the block and compared against the bytes in `docs/assets/`.
 
 <!-- BEGIN GENERATED: radio-multiband -->
+
 | receiver | delivered MHz | f_clean | sigma_emp % | sigma_th % | eta_th | Allan 300 s / 1 s | strongest RFI slot | equal-gain bracket |
 |---|---|---|---|---|---|---|---|---|
 | 3I/ATLAS blc26 anchor | 7126.5-7314.0 | 1.0000 | 0.02834 | 0.004980 | 5.69 | n/a | n/a | n/a (single-beam rawspec) |
@@ -155,6 +156,7 @@ the block and compared against the bytes in `docs/assets/`.
 | L | 1023.9-1926.3 | 0.5499 | 0.20018 | 0.003063 | 65.35 | 1.91 | 1278.5-1287.9 MHz (21.0 dB) | no (level 0.689, noise 13.26x) |
 <!-- figure sha256 gbt_multiband_rfi_atlas.png d10566e2a99dc903a01941b83a3ab4d08f74ad52b183ffa108f73a151a3efef3 -->
 <!-- figure sha256 gbt_multiband_radiometer_efficiency.png 8a421871c1cab7a9afd312475d91791c680b3122dbe1309950d215f8ea7e3fa9 -->
+
 <!-- END GENERATED: radio-multiband -->
 
 * **"delivered MHz" is the file header, not the receiver name.** Delivered spans are wider than the
