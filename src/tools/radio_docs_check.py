@@ -15,10 +15,12 @@ A receipt on disk is not a published fact. The same page is also served, and the
 has its own silent rot class: the source blob can lag HEAD, the built page can lag the source,
 and a block can be correct as markdown yet fail to publish as a table - the band-atlas table
 glued straight under its BEGIN marker was served as a literal pipe paragraph, every numeral
-visible and none of it a table, while every offline check in this file stayed green. So --check
-grades the marker WRAPPING (kramdown starts no table under a line already in a block), and
---verify-live refetches the published page and grades it: the source blob at the published ref,
-the rendered table rows, and the two served figure digests.
+visible and none of it a table, while every offline check in this file stayed green. Two
+repairs, both graded: the block is an HTML <table>, which every markdown engine passes through
+verbatim instead of re-parsing, and --check grades the marker WRAPPING, because a raw-HTML
+comment starts no markdown block under itself. --verify-live refetches the published page and
+grades it: the source blob at the published ref, the rendered table rows, and the two served
+figure digests.
 
 Contract
   - the block sits between  <!-- BEGIN GENERATED: radio-multiband -->  and
@@ -34,9 +36,9 @@ Contract
     OFF scans bracket the ON scan in level (within +/-15 %) and in successive-difference
     noise (spread <= 1.10x) only then does a cadence-scale Allan number read as gain
     drift;
-  - the block sits between blank lines inside its markers exactly as wrap() emits it: that
-    spacing is load-bearing, and --check refuses a block glued under the marker even though
-    its bytes between the markers are identical;
+  - the block sits between blank lines inside its markers exactly as wrap() emits it, with a
+    blank line above BEGIN as well: that spacing is load-bearing, and --check refuses a block
+    glued to either marker even though its bytes between the markers are identical;
   - --verify-live never writes: it compares the host against HEAD. rc 0 = published and
     equal, rc 1 = drift, rc 3 = not graded (no network, or HEAD is not yet the published
     ref, i.e. a push in flight - INFO, never a FAIL). A ?v=<sha> query defeats the ten-minute
@@ -51,8 +53,8 @@ Modes
                       [--live-file F] [--live-ref SHA] [--live-timeout S]
 
 Self-test (deterministic, no network)
-  --verify-live --live-file docs/radio-guppi.md  -> LIVE-OK  exit 0
-  --verify-live --live-file <perturbed copy>     -> LIVE-DRIFT exit 1
+  --verify-live --live-file <HTML render of the page's generated block> -> LIVE-OK    exit 0
+  --verify-live --live-file the same with one cell perturbed            -> LIVE-DRIFT exit 1
 """
 import argparse
 import hashlib
@@ -86,6 +88,10 @@ DOCS_FILES = [('README.md', 'README.md'),
               ('artifact_hashes.sha256', 'artifact_hashes.sha256'),
               ('assets/gbt_multiband_figure_hashes.sha256', 'gbt_multiband_figure_hashes.sha256')]
 LABELS = {'3I/ATLAS-7.3GHz-anchor': '3I/ATLAS blc26 anchor'}
+# The nine columns, in published order. One list serves three jobs: the header cells, the
+# rendered-row expectation and the column count every data row must match.
+COLS = ('receiver', 'delivered MHz', 'f_clean', 'sigma_emp %', 'sigma_th %', 'eta_th',
+        'Allan 300 s / 1 s', 'strongest RFI slot', 'equal-gain bracket')
 
 
 def sha256(path: pathlib.Path) -> str:
@@ -117,13 +123,15 @@ def figure_digests(vendor: pathlib.Path) -> dict:
     return out
 
 
-def build_block(vendor: pathlib.Path) -> str:
+def atlas_cells(vendor: pathlib.Path) -> list[list[str]]:
+    """The nine plain-text cells per receiver, ranked by f_clean exactly as the atlas ranks its
+    bands. One derivation for both surfaces: build_block() renders these into the page and
+    expected_rows() grades the published render against them."""
     atlas = json.loads((vendor / 'receipts' / 'gbt_multiband_atlas.json').read_text())
     bands = {}
     for b in BANDS:
         bands[b.upper()] = json.loads(
             (vendor / 'receipts' / f'gbt_multiband_{b}.json').read_text())
-    digests = figure_digests(vendor)
     rows = []
     for name in atlas['ranking']['f_clean']:
         r = next(x for x in atlas['bands'] if x['band'] == name)
@@ -133,22 +141,40 @@ def build_block(vendor: pathlib.Path) -> str:
         slot = ('n/a' if not slot
                 else '%.1f-%.1f MHz (%.1f dB)' % (slot['f_lo_MHz'], slot['f_hi_MHz'],
                                                   slot['peak_excursion_dB']))
-        rows.append('| %s | %.1f-%.1f | %.4f | %.5f | %.6f | %.2f | %s | %s | %s |' % (
-            LABELS.get(name, name), r['f_lo_MHz'], r['f_hi_MHz'], r['f_clean'],
-            r['sigma_emp_pct'], r['sigma_th_pct'], r['eta_th'], ratio, slot,
-            bracket(r, bands.get(name))))
-    lines = ['| receiver | delivered MHz | f_clean | sigma_emp % | sigma_th % | eta_th '
-             '| Allan 300 s / 1 s | strongest RFI slot | equal-gain bracket |',
-             '|---|---|---|---|---|---|---|---|---|'] + rows
-    for fig in FIGURES:
-        lines.append(f'<!-- figure sha256 {fig} {digests[fig]} -->')
+        rows.append([LABELS.get(name, name),
+                     '%.1f-%.1f' % (r['f_lo_MHz'], r['f_hi_MHz']),
+                     '%.4f' % r['f_clean'], '%.5f' % r['sigma_emp_pct'],
+                     '%.6f' % r['sigma_th_pct'], '%.2f' % r['eta_th'],
+                     ratio, slot, bracket(r, bands.get(name))])
+    return rows
+
+
+def build_block(vendor: pathlib.Path) -> str:
+    """The machine-owned region, as an HTML table rather than a markdown pipe table.
+
+    Measured on the served page: a pipe table between the GENERATED markers is published as one
+    literal paragraph - header row, |-|-| separator and all, dashes folded to em dashes - because
+    the block that follows a raw-HTML comment is never re-entered as markdown. Every numeral then
+    reaches the page and none of it is a table, which no offline check can see. Raw HTML is the
+    one form every markdown engine emits verbatim, so the table itself is what renders.
+    """
+    digests = figure_digests(vendor)
+
+    def tr(cols, tag):
+        return ('<tr>' + ''.join(f'<{tag}>{html.escape(c, quote=False)}</{tag}>'
+                                 for c in cols) + '</tr>')
+
+    lines = ['<table>', '<thead>' + tr(COLS, 'th') + '</thead>', '<tbody>']
+    lines += [tr(row, 'td') for row in atlas_cells(vendor)]
+    lines += ['</tbody>', '</table>']
+    lines += [f'<!-- figure sha256 {fig} {digests[fig]} -->' for fig in FIGURES]
     return '\n'.join(lines)
 
 
 def wrap(block: str) -> str:
-    # The blank lines are load-bearing, not cosmetics: kramdown starts no table on a line
-    # directly under one it has already placed in a block, so a block glued to BEGIN publishes
-    # as a literal pipe paragraph. check() grades this exact spacing on the page.
+    # The blank lines are load-bearing, not cosmetics: the block is raw HTML, and raw HTML glued
+    # under a comment or onto a prose line is not guaranteed its own block, so the spacing is
+    # part of what makes the table render. check() grades this exact wrapping on the page.
     return f'{BEGIN}\n\n{block}\n\n{END}'
 
 
@@ -170,12 +196,13 @@ def check(docs: pathlib.Path, vendor: pathlib.Path) -> int:
         if len(have.splitlines()) != len(want.splitlines()):
             bad.append(f'STALE row count: page {len(have.splitlines())} '
                        f'vs receipts {len(want.splitlines())}')
-    elif wrap(want) not in page:
-        # Identical bytes between the markers, glued to the marker: the numerals land on the
-        # page and no reader gets them as a table.
-        bad.append('STALE spacing: the generated block must sit between blank lines inside '
-                   'its markers, exactly as wrap() emits it, or the band-atlas table '
-                   'publishes as a literal pipe paragraph')
+    else:
+        # Identical bytes between the markers: now grade the wrapping, since that is what
+        # decides whether a reader ever sees a table.
+        if not page.split(BEGIN, 1)[0].endswith('\n\n') or wrap(want) not in page:
+            bad.append('STALE spacing: the generated block must sit between blank lines inside '
+                       'its markers, exactly as wrap() emits it, or the band-atlas table is '
+                       'published as a literal paragraph instead of a table')
     digests = figure_digests(vendor)
     for fig in FIGURES:
         for root, tag in ((vendor / 'assets', 'vendored'), (docs / 'assets', 'published')):
@@ -227,15 +254,10 @@ class _Rows(html.parser.HTMLParser):
 
 
 def expected_rows(vendor: pathlib.Path) -> list[list[str]]:
-    """The derived block as table cells, separator row dropped: every one of these rows must
-    appear in the published page\u2019s <table>, cell for cell."""
-    rows = []
-    for line in build_block(vendor).splitlines():
-        line = line.strip()
-        if not line.startswith('|') or set(line) <= set('|-: '):
-            continue
-        rows.append([c.strip() for c in line.strip('|').split('|')])
-    return rows
+    """Header plus data rows as plain-text cells: every one of these must appear in the
+    published page\u2019s rendered <table>, cell for cell. Same derivation as the block, so no
+    hand-written table on the page can satisfy the live arm."""
+    return [list(COLS), *atlas_cells(vendor)]
 
 
 def _git(root: pathlib.Path, *args: str):
@@ -258,6 +280,23 @@ def _fetch(url: str, timeout: int):
         return None
 
 
+def _grade_rows(body: bytes, vendor: pathlib.Path) -> list[str]:
+    """Served bytes -> rendered rows -> compared with the rows derived from the receipts. Zero
+    rows is the loudest finding a page can give: the block reached the host and no markdown
+    engine made a table of it."""
+    parser = _Rows()
+    parser.feed(body.decode(errors='replace'))
+    bad = []
+    for want in expected_rows(vendor):
+        if want not in parser.rows:
+            bad.append('LIVE-DRIFT the served page does not render the row '
+                       + ' | '.join(want))
+    if not parser.rows:
+        bad.append('LIVE-DRIFT the served page renders no table rows at all: the generated '
+                   'block reached the host as text and no markdown engine made a table of it')
+    return bad
+
+
 def verify_live(docs: pathlib.Path, vendor: pathlib.Path, page_file: str = '',
                 ref: str = '', timeout: int = 30) -> int:
     """Grade what the host serves, not what the receipts claim: HEAD\u2019s source blob, the
@@ -270,13 +309,18 @@ def verify_live(docs: pathlib.Path, vendor: pathlib.Path, page_file: str = '',
     """
     page_md = (docs / 'radio-guppi.md').read_bytes()
     if page_file:
-        if pathlib.Path(page_file).read_bytes() == page_md:
-            print('radio_docs_check: LIVE-OK the served-page copy equals the page under '
-                  'grading')
-            return 0
-        print('radio_docs_check: LIVE-DRIFT the served-page copy differs from the page under '
-              'grading')
-        return 1
+        # Offline self-test: grade this file AS the served page. Deliberately not a byte
+        # comparison with the markdown source - the source stays correct in exactly the failure
+        # this arm exists for, so only the rendered rows count.
+        bad = _grade_rows(pathlib.Path(page_file).read_bytes(), vendor)
+        for line in bad:
+            print(f'radio_docs_check: {line}')
+        if bad:
+            print(f'radio_docs_check: {len(bad)} live item(s)')
+            return 1
+        print('radio_docs_check: LIVE-OK the served-page copy renders every band-atlas row '
+              'derived from the vendored receipts')
+        return 0
 
     root = docs.resolve().parent
     head_sha = _git(root, 'rev-parse', 'HEAD')
@@ -306,15 +350,7 @@ def verify_live(docs: pathlib.Path, vendor: pathlib.Path, page_file: str = '',
     if body is None:
         skip = skip or 'cannot fetch the served page (offline, or the Pages rebuild is behind)'
     else:
-        rows = _Rows()
-        rows.feed(body.decode(errors='replace'))
-        for want in expected_rows(vendor):
-            if want not in rows.rows:
-                bad.append('LIVE-DRIFT the served page does not render the row '
-                           + ' | '.join(want))
-        if not rows.rows:
-            bad.append('LIVE-DRIFT the served page renders no table rows at all: a generated '
-                       'block glued under its BEGIN marker publishes as a pipe paragraph')
+        bad += _grade_rows(body, vendor)
     digests = figure_digests(vendor)
     for fig in FIGURES:
         asset = _fetch(f'{SITE}/assets/{fig}?v={published}', timeout)

@@ -2476,13 +2476,16 @@ the block and compared against the bytes in `docs/assets/`.
 
 <!-- BEGIN GENERATED: radio-multiband -->
 
-| receiver | delivered MHz | f_clean | sigma_emp % | sigma_th % | eta_th | Allan 300 s / 1 s | strongest RFI slot | equal-gain bracket |
-|---|---|---|---|---|---|---|---|---|
-| 3I/ATLAS blc26 anchor | 7126.5-7314.0 | 1.0000 | 0.02834 | 0.004980 | 5.69 | n/a | n/a | n/a (single-beam rawspec) |
-| C | 3947.8-8201.7 | 0.8004 | 0.02475 | 0.001169 | 21.16 | 1.12 | 7779.5-7780.1 MHz (1.8 dB) | level yes, OFF noise 3.76x -> no |
-| X | 7797.4-11102.1 | 0.7877 | 0.03658 | 0.001337 | 27.35 | 0.34 | 8892.8-8899.2 MHz (7.0 dB) | yes (1.04x) |
-| S | 1818.5-2720.8 | 0.7675 | 0.04328 | 0.002593 | 16.69 | 0.34 | 2407.1-2415.4 MHz (1.7 dB) | yes (1.08x) |
-| L | 1023.9-1926.3 | 0.5499 | 0.20018 | 0.003063 | 65.35 | 1.91 | 1278.5-1287.9 MHz (21.0 dB) | no (level 0.689, noise 13.26x) |
+<table>
+<thead><tr><th>receiver</th><th>delivered MHz</th><th>f_clean</th><th>sigma_emp %</th><th>sigma_th %</th><th>eta_th</th><th>Allan 300 s / 1 s</th><th>strongest RFI slot</th><th>equal-gain bracket</th></tr></thead>
+<tbody>
+<tr><td>3I/ATLAS blc26 anchor</td><td>7126.5-7314.0</td><td>1.0000</td><td>0.02834</td><td>0.004980</td><td>5.69</td><td>n/a</td><td>n/a</td><td>n/a (single-beam rawspec)</td></tr>
+<tr><td>C</td><td>3947.8-8201.7</td><td>0.8004</td><td>0.02475</td><td>0.001169</td><td>21.16</td><td>1.12</td><td>7779.5-7780.1 MHz (1.8 dB)</td><td>level yes, OFF noise 3.76x -&gt; no</td></tr>
+<tr><td>X</td><td>7797.4-11102.1</td><td>0.7877</td><td>0.03658</td><td>0.001337</td><td>27.35</td><td>0.34</td><td>8892.8-8899.2 MHz (7.0 dB)</td><td>yes (1.04x)</td></tr>
+<tr><td>S</td><td>1818.5-2720.8</td><td>0.7675</td><td>0.04328</td><td>0.002593</td><td>16.69</td><td>0.34</td><td>2407.1-2415.4 MHz (1.7 dB)</td><td>yes (1.08x)</td></tr>
+<tr><td>L</td><td>1023.9-1926.3</td><td>0.5499</td><td>0.20018</td><td>0.003063</td><td>65.35</td><td>1.91</td><td>1278.5-1287.9 MHz (21.0 dB)</td><td>no (level 0.689, noise 13.26x)</td></tr>
+</tbody>
+</table>
 <!-- figure sha256 gbt_multiband_rfi_atlas.png d10566e2a99dc903a01941b83a3ab4d08f74ad52b183ffa108f73a151a3efef3 -->
 <!-- figure sha256 gbt_multiband_radiometer_efficiency.png 8a421871c1cab7a9afd312475d91791c680b3122dbe1309950d215f8ea7e3fa9 -->
 
