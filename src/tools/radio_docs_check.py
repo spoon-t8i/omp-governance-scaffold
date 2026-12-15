@@ -269,6 +269,18 @@ def _git(root: pathlib.Path, *args: str):
     return r.stdout.decode(errors='replace').strip() if r.returncode == 0 else None
 
 
+def _git_blob(root: pathlib.Path, *args: str):
+    """Raw stdout bytes of a git command, or None if git refuses. _git strips, which is right
+    for a sha and fatal for comparing a file: every page ends in a newline, so a stripped
+    `git show HEAD:page` never equals the file on disk and the clean-tree guard fails on every
+    clean tree - a permanent false LIVE-DRIFT that reads like a real publish defect."""
+    try:
+        r = subprocess.run(('git', *args), cwd=root, capture_output=True, timeout=60)
+    except OSError:
+        return None
+    return r.stdout if r.returncode == 0 else None
+
+
 def _fetch(url: str, timeout: int):
     """Body bytes at url, or None on any transport or HTTP failure. Unreachable is a skip,
     never a drift finding - that is what makes this row safe to leave permanently wired."""
@@ -326,11 +338,11 @@ def verify_live(docs: pathlib.Path, vendor: pathlib.Path, page_file: str = '',
     head_sha = _git(root, 'rev-parse', 'HEAD')
     published = (ref or _git(root, 'ls-remote', 'origin', 'refs/heads/main') or '')
     published = published.split('\t')[0].strip()
-    committed = _git(root, 'show', f'HEAD:{PAGE}')
+    committed = _git_blob(root, 'show', f'HEAD:{PAGE}')
     if not head_sha or not published or committed is None:
         print('radio_docs_check: LIVE-SKIP no HEAD sha, no published ref or no git repo')
         return 3
-    if committed != page_md.decode():
+    if committed != page_md:
         print('radio_docs_check: LIVE-DRIFT the page under grading is not HEAD\u2019s copy '
               '(grade a clean tree, or commit the repair first)')
         return 1
