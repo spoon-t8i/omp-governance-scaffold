@@ -129,6 +129,31 @@ hidden. Zero false positives promoted to PLANET_GRADE in either cohort [A].
 
 ## 9. Four-receiver band atlas (L, S, C, X)
 
+### 9a. In plain English: why four receivers, and what they said
+
+A radio search is only as good as the slice of spectrum the receiver hands over usable, and
+"covers 1.1-1.9 GHz" is a brochure statement, not a measurement. One receiver tells you
+nothing about the next: hardware, sky and neighbours all change with frequency, so a study
+that characterized a single band would be tuning one instrument while assuming the other
+three behaved like it. Running one pre-registered recipe across four receivers turns an
+anecdote into a comparison - which band is actually usable, which is merely wide, and how far
+the delivered noise floor sits from what the radiometer equation promises.
+
+What came back [A]: **C-band (3947.8-8201.7 MHz) and X-band (7797.4-11102.1 MHz) are the two
+workable views**, with 0.80039 and 0.78775 of their delivered span surviving the RFI mask;
+S-band follows at 0.76746. **L-band is a different situation.** 0.54993 survives, so just
+under half of a 902.344 MHz span is unusable, and the remainder is not quiet: its
+successive-difference noise, 0.200184 %, sits 65.35x above the thermal floor, where C-band
+sits 21.16x above its own. Plain terms: C-band is a wide window with a few bars across it,
+while L-band is a crowded room whose loudest member - a 21.0 dB slot at 1278.5-1287.9 MHz,
+satellite-navigation territory [C] - lifts the floor everywhere at once.
+
+"Clear" needs one guardrail: *no band here is clean.* Twelve channel spans are masked in each
+of the four, and temporal RFI duty cycle is 0.0000 in all four - the interference is
+always-on, so no light-curve outlier clipper finds it; only a channel mask does [A]. The only
+1.0000 in the table is the 187.5 MHz single-beam anchor at 7126.5-7314.0 MHz, and it is a
+different product (one beam's rawspec), not a fifth receiver.
+
 ![L/S/C/X delivered bandpass with RFI mask](assets/gbt_multiband_rfi_atlas.png)
 ![empirical vs theoretical radiometer floor and Allan deviation](assets/gbt_multiband_radiometer_efficiency.png)
 
@@ -185,6 +210,40 @@ the block and compared against the bytes in `docs/assets/`.
   blc26 anchor at 5.69x is the closest of the five [A]. `sigma_th` is `1/sqrt(2 B_clean tau)` with no
   polarization factor, so some of the gap is bookkeeping (the delivered product is one summed stream),
   and its flatness across 1-11 GHz points at instrument and backend rather than sky [C].
+* **Correction [A]: the campaign brief attached its `eta_th` numbers to the wrong receivers.**
+  The brief asserted `C 17x, L 21x, S 27x, X 65x`; the receipts assign 16.69 to S, 21.16 to C,
+  27.35 to X and 65.35 to L - the same four values, permuted. Not cosmetic: on the brief's
+  mapping C-band reads closest to thermal, on the receipts that is S-band, and the
+  best-to-worst order flips. The table above prints the receipts (precedent: section 4, and
+  perm-record S16, where the task text's nominal receiver edges had already cost a published
+  frequency column).
+
+### 9c. In plain English: why re-download 7.5 GB of files you already had
+
+The atlas above was measured from 12 delivered `.0002.h5` files, **7 505 630 538 B** in total
+(L 728 090 126 + S 726 732 853 + C 3 405 233 622 + X 2 645 573 937) [A: the four
+`gbt_multiband_*_rehash.json` receipts]. Every numeral in that table was therefore measured
+once, on a machine that does not own the archive. A measurement you cannot re-make is an
+anecdote: a silent re-splice, a re-pack, or a file swapped under the same name would move the
+numbers without moving the URL.
+
+So the campaign re-made it, in two escalating passes. First without a payload byte: `HEAD`
+plus HDF5 header reads over HTTP Range requests - 24 reads, 1 572 864 B - checking
+Content-Length against the pre-registration and all ten locked header keys against the
+pre-download lock, for 12/12 objects [A: `receipts/gbt_multiband_header_reprobe.json`;
+transport retries are counted separately, so a name-resolution hiccup is never read as a
+header contradiction]. Then in full: all 12 objects re-downloaded and re-hashed, every SHA-256
+byte-identical to the hash recorded at first delivery, **12/12**, pinned in commit `5a1724c`
+with the four-band harness at 58/58 [B: that commit's receipt row]. That harness now carries
+60 checks and runs 60/60 on this revision [A: re-run for this page], and the artifact lock the
+same commit closed verifies **45/45** from the campaign repo root [A].
+
+Two honest caveats on the cost. The bytes are the cheap part - a payload is re-fetchable, the
+hash is the claim, and the whole point is that the re-download found nothing, which is the only
+result that makes the first one reproducible by someone else. And re-measurement has bitten
+before: an earlier delivered-header re-hash moved `sigma_emp` and `f_clean` for all four bands,
+which is exactly why the table is machine-generated from the vendored receipts and not typed
+into this page [B: perm-record S15-S16].
 
 ## 10. Reproduce
 
