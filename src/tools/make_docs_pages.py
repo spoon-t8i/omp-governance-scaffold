@@ -891,7 +891,7 @@ splice(DOCS / 'projects.md', 'chemgym-entry',
        f'{cv("acid_carbonate_physics.mutant_controls_total", 0)} mutant controls caught.')
 splice_line(DOCS / 'llms.txt', '- [ChemGym-v2:',
             f'- [ChemGym-v2: Physics-Benched Chemistry Environments]'
-            f'(https://spoon-t8i.github.io/omp-governance-scaffold/chemgym-v2.md): '
+            f'(https://spoon-t8i.github.io/omp-governance-scaffold/chemgym-v2.html): '
             f'{cv("gate3_rl_benchmark.benches.len", 0)} gym-style chemistry benches, library-read physics, '
             f'SARSA dominant on {fmt(DOM["value"], 0)}/{cv("gate3_rl_benchmark.benches.len", 0)} benches, '
             f'{cv("acid_carbonate_physics.mutant_controls_passed", 0)}/'
