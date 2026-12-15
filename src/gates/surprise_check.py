@@ -55,6 +55,10 @@ read an event stream (--telemetry, JSONL objects: {"t","kind","cmd","path","exit
 streams whose indexed cwd is the repo it audits; a box-wide stream would price one project's loop
 on another project's commands, so it is used only as a named fallback.
 kind in command|patch|gate); with no stream the lanes report a coverage gap, never a pass.
+The command bound additionally requires that one launch inside the run recorded a non-zero
+exit (H-DEAD-50): an all-green run is the risk accepted for that precision, a run carrying
+no exit at all crosses ungradeably and is printed as a gap, and the file bound keeps no
+exit condition because its rows never carry one.
 Both loop findings carry the window their time claims were measured on: inter_arrival_p95_ms
 and the longest gate-free stretch in events and seconds.
 The raw-XML lane reads --turn-file (a transcript tail the harness exports); with no file the
@@ -97,6 +101,16 @@ POLICY_DEFAULT = {
     "looping": {
         "command_repeat_threshold": 3,
         "file_rewrite_threshold": 4,
+        # The count is necessary, not sufficient: at count 3 the bound crosses 209 corpus
+        # times and 56 of those were not trouble. A red exit inside the run is the span-free
+        # fact that separates a thrash that failed from a thrash that worked.
+        "command_requires_nonzero_exit": True,
+        "exit_condition_comment": "H-DEAD-50, measured on the 2026-11-19 corpus (archive/gates/"
+                                  "l2b-loopfeat2_20261120T012757Z.json): the command bound at 3 "
+                                  "crosses 209 times at precision 0.7457, and keeping only runs "
+                                  "with a red launch holds 39 of them (18.66%) at precision "
+                                  "0.9091, recall 30/129 = 0.233. The file bound keeps no such "
+                                  "condition because its rows carry no exit to read.",
         "window_events": 400,
         "max_event_age_s": 7200,
         "telemetry": ["~/.omp/agent/run/session-events.jsonl",
@@ -882,13 +896,15 @@ def _cite(source, c):
     return f"{nm}{rng} t={c.get('t') or 'unstamped'}"
 
 
-def d_looping(events, pol, source):
+def d_looping(events, pol, source, stats=None):
     lp = pol["looping"]
     ct = int(lp["command_repeat_threshold"])
     ft = int(lp["file_rewrite_threshold"])
+    need_exit = bool(lp.get("command_requires_nonzero_exit", True))
     clock_note = _clock_note(clock_stats(events))
     cmd_hits, file_hits = {}, {}
     pending_cmds, pending_files = {}, {}
+    ungradeable, zero_suppressed = set(), set()
     for ev in events:
         kind = str(ev.get("kind") or "").lower()
         if kind == "gate":
@@ -900,11 +916,26 @@ def d_looping(events, pol, source):
             fp = fingerprint(ev.get("cmd") or ev.get("command") or "", lp)
             if not fp:
                 continue
-            rec = pending_cmds.setdefault(fp, [0, _coord(ev)])
+            rec = pending_cmds.setdefault(fp, [0, _coord(ev), 0, 0])
             rec[0] += 1
             _bump(rec[1], ev)
-            if rec[0] == ct and fp not in cmd_hits:
-                cmd_hits[fp] = (rec, ev)
+            ex = _exit_opt(ev)
+            if ex is None:
+                rec[3] += 1
+            elif ex != 0:
+                rec[2] += 1
+            if rec[0] >= ct and fp not in cmd_hits:
+                # H-DEAD-50: the count says the launcher was repeated; a non-zero exit inside the
+                # run says a repeat came back red, and that is the span-free fact which turns the
+                # wake from a guess about work into a measurement of failure.
+                if rec[2] >= 1 or not need_exit:
+                    cmd_hits[fp] = (rec, ev)
+                    ungradeable.discard(fp)
+                    zero_suppressed.discard(fp)
+                elif rec[0] == rec[3]:
+                    ungradeable.add(fp)       # no exit evidence at all: ungradeable, not a pass
+                else:
+                    zero_suppressed.add(fp)   # every recorded exit green: the accepted silence
             pending_files = {}
         elif kind == "patch":
             tgt = str(ev.get("path") or ev.get("file") or "")
@@ -918,12 +949,13 @@ def d_looping(events, pol, source):
             pending_cmds = {}
     out = []
     for fp, (rec, ev) in sorted(cmd_hits.items(), key=lambda kv: -kv[1][0][0]):
-        n, c = rec[0], rec[1]
+        n, c, nz = rec[0], rec[1], rec[2]
+        ev_note = f", {nz} of those launches red" if (need_exit and nz) else ""
         out.append(finding(
             "SURPRISE_LOOPING", "HIGH", f"`{fp}`",
-            f"the same launcher ran {n}x with no verification gate between - repeating a launch "
-            f"is not a hypothesis, and the recorded class of failure is that the defect was "
-            f"elsewhere (H-DEAD-25)" + clock_note,
+            f"the same launcher ran {n}x with no verification gate between{ev_note} - repeating a "
+            f"launch that failed is not a hypothesis, and the recorded class of failure is that "
+            f"the defect was elsewhere (H-DEAD-25)" + clock_note,
             "stop relaunching: print the failing value at the fault site and read it, then "
             "state the one hypothesis the next launch tests before launching",
             _cite(source, c)))
@@ -937,6 +969,10 @@ def d_looping(events, pol, source):
             f"run the gate for {Path(str(tgt)).name} now and read the failure before the next "
             "edit; then edit against the observed value, not the expected one",
             _cite(source, c)))
+    if stats is not None:
+        # what the exit condition cost, said aloud rather than left as a silent mute
+        stats["exit_gap_runs"] = len(ungradeable)
+        stats["exit_zero_suppressed"] = len(zero_suppressed)
     return out
 
 def clock_stats(events):
@@ -1143,6 +1179,19 @@ def _exit(ev):
         return int(ev.get("exit") or 0)
     except (TypeError, ValueError):
         return 0
+
+
+def _exit_opt(ev):
+    """The recorded exit as a tri-state: int, or None when the stream carries no tool result.
+
+    `_exit` reads absence as 0, which is right where the question is "did this gate fail" and
+    wrong where it is "did any launch come back red": absence is not evidence of a pass, so
+    grading the loop lane exit condition with it would manufacture a verdict from nothing
+    (H-DEAD-50)."""
+    try:
+        return int(ev.get("exit"))
+    except (TypeError, ValueError):
+        return None
 
 
 def gate_scope(cmd):
@@ -1940,7 +1989,16 @@ def scan(repos, pol, opts):
             events = same
     if events:
         srcname = ",".join(Path(x).name for x in live)
-        findings += d_looping(events, pol, srcname)
+        loop_stats = {}
+        findings += d_looping(events, pol, srcname, loop_stats)
+        if loop_stats.get("exit_gap_runs"):
+            notes.append(f"loop lane: {loop_stats['exit_gap_runs']} repeat run(s) crossed the "
+                         "command bound carrying no exit at all, so the non-zero-exit condition "
+                         "(H-DEAD-50) could not be graded here - gap, not a pass")
+        if loop_stats.get("exit_zero_suppressed"):
+            notes.append(f"loop lane: {loop_stats['exit_zero_suppressed']} repeat run(s) crossed "
+                         "the command bound with every recorded exit zero, so the exit condition "
+                         "(H-DEAD-50) kept the wake silent")
         stall, bound_owned = d_progress_stall(events, pol, srcname)
         findings += stall
         if bound_owned:
@@ -2209,12 +2267,16 @@ def selftest(live_pol, opts):
 
     cases = []
 
-    def case(cid, cls, repo, p, telemetry=None, turn=None, want=1, probe="", note=""):
+    def case(cid, cls, repo, p, telemetry=None, turn=None, want=1, probe="", note="",
+             contains=None, not_note=None):
         """want >= 1: the class must fire that many times, at the expected severity, inside the
         budget. want == 0: the class must NOT fire at all - the negative controls are what stop a
         detector from being a machine that always screams, and a `>= 0` test would pass them.
         note: a substring the lane's own notes must carry - a suppression that is never stated is
-        indistinguishable from a lane that never read the file."""
+        indistinguishable from a lane that never read the file. not_note: the same note must not
+        say it, which is how a gap and an accepted silence stay two different outcomes. contains:
+        a substring the wake body itself must carry, because an interrupt that drops the reason it
+        fired is not actionable."""
         fnd, notes, _gaps = run(repo, p, telemetry=telemetry, turn=turn)
         hits = fired(fnd, cls)
         tok = None
@@ -2225,6 +2287,8 @@ def selftest(live_pol, opts):
             len(hits) >= want and sev == EXPECTED_SEVERITY[cls]
             and tok is not None and tok <= budget)
         ok = ok and ((not note) or any(note in n for n in notes))
+        ok = ok and ((not not_note) or not [n for n in notes if not_note in n])
+        ok = ok and (contains is None or (bool(hits) and contains in hits[0]["failed"]))
         cases.append({
             "id": cid, "class": cls, "ok": ok, "want": want, "got": len(hits),
             "sev": sev, "tokens": tok, "fits": (tok is not None and tok <= budget),
@@ -2235,7 +2299,7 @@ def selftest(live_pol, opts):
     # S01 loop lane: identical launcher x3, no gate between
     r = mk("s01")
     tel = base / "s01.jsonl"
-    tel.write_text("".join(json.dumps({"t": fresh, "kind": "command",
+    tel.write_text("".join(json.dumps({"t": fresh, "kind": "command", "exit": 1,
                                        "cmd": "python3 tools/run_campaign.py --seed 7"}) + "\n"
                            for i in range(1, 4)), encoding="utf-8")
     case("S01", "SURPRISE_LOOPING", r, polx(gitref), telemetry=str(tel), probe="x3 same cmd")
@@ -2302,7 +2366,7 @@ def selftest(live_pol, opts):
     # as useless as one that never wakes, and these are the only thing proving the thresholds bit
     r = mk("n01")
     tel = base / "n01.jsonl"
-    tel.write_text("".join(json.dumps({"t": fresh, "kind": "command",
+    tel.write_text("".join(json.dumps({"t": fresh, "kind": "command", "exit": 1,
                                        "cmd": "python3 tools/run_campaign.py --seed 7"}) + "\n"
                            for i in (1, 2)), encoding="utf-8")
     case("N01", "SURPRISE_LOOPING", r, polx(gitref), telemetry=str(tel), want=0,
@@ -2340,7 +2404,7 @@ def selftest(live_pol, opts):
     # reports a loop nobody is running, and a 120-token interrupt is spent on a ghost.
     r = mk("l01")
     tel = base / "l01.jsonl"
-    tel.write_text("".join(json.dumps({"t": fresh, "kind": "command",
+    tel.write_text("".join(json.dumps({"t": fresh, "kind": "command", "exit": 1,
                                        "cmd": "python3 tools/run_campaign.py --seed 7"}) + "\n"
                            for _ in range(3)), encoding="utf-8")
     case("L01", "SURPRISE_LOOPING", r, polx(gitref), telemetry=str(tel), want=1,
@@ -2348,12 +2412,57 @@ def selftest(live_pol, opts):
 
     r = mk("l02")
     tel = base / "l02.jsonl"
-    tel.write_text("".join(json.dumps({"t": stale, "kind": "command",
+    tel.write_text("".join(json.dumps({"t": stale, "kind": "command", "exit": 1,
                                        "cmd": "python3 tools/run_campaign.py --seed 7"}) + "\n"
                            for _ in range(4)), encoding="utf-8")
     case("L02", "SURPRISE_LOOPING", r, polx(gitref), telemetry=str(tel), want=0,
          probe="four identical launches, stamped three days ago")
 
+
+    def loopcase(name, rows):
+        r = mk(name)
+        tel = base / (name + ".jsonl")
+        tel.write_text("".join(json.dumps(dict({"t": fresh, "kind": "command",
+                                                "cmd": "python3 tools/run_campaign.py --seed 7"},
+                                               **row)) + "\n" for row in rows), encoding="utf-8")
+        return r, str(tel)
+
+    def noflag(p):
+        p["looping"]["command_requires_nonzero_exit"] = False
+        return p
+
+    # S16-S22: the exit condition (H-DEAD-50). The bare count crossed 209 corpus times at
+    # precision 0.746; requiring one red launch inside the run holds it at 0.909, so the wake is
+    # graded on exits - and the two ways a run cannot be graded must read differently: a stream
+    # that carries no exit is a gap, a stream that carries only green is the accepted silence.
+    r, t = loopcase("x16", [{"exit": 0}, {"exit": 0}, {"exit": 1}])
+    case("S16", "SURPRISE_LOOPING", r, polx(gitref), telemetry=t,
+         probe="x3 same cmd, the third launch red")
+    r, t = loopcase("x17", [{"exit": 0}] * 3)
+    case("S17", "SURPRISE_LOOPING", r, polx(gitref), telemetry=t, want=0,
+         note="every recorded exit zero", probe="x3 same cmd, every exit recorded zero")
+    r, t = loopcase("x18", [{"exit": 1}] * 3)
+    case("S18", "SURPRISE_LOOPING", r, polx(gitref), telemetry=t,
+         probe="x3 same cmd, all three red")
+    r, t = loopcase("x19", [{"exit": 0}] * 3)
+    case("S19", "SURPRISE_LOOPING", r, noflag(polx(gitref)), telemetry=t,
+         probe="x3 all-green with the exit condition switched off")
+    # The wake names the red launches: "you relaunched" is weaker than "you relaunched after it
+    # failed", and an interrupt that drops the reason it fired is not actionable.
+    r, t = loopcase("x20", [{"exit": 1}] * 2 + [{"exit": 0}])
+    case("S20", "SURPRISE_LOOPING", r, polx(gitref), telemetry=t,
+         contains="2 of those launches red", probe="the wake names the red count inside the run")
+    # An uninstrumented stream carries no exit at all: the bound crossed, the condition could not
+    # be graded, so the scan reports the gap rather than a pass.
+    r, t = loopcase("x21", [{}] * 3)
+    case("S21", "SURPRISE_LOOPING", r, polx(gitref), telemetry=t, want=0,
+         note="could not be graded", probe="x3 with no exit field: silent plus one gap note")
+    # Unknown beside known-green is still gradeable, and a known zero outranks an unknown, so the
+    # run lands on the accepted-silence side: suppressed, never reported as a gap.
+    r, t = loopcase("x22", [{"exit": None}, {"exit": 0}, {"exit": 0}])
+    case("S22", "SURPRISE_LOOPING", r, polx(gitref), telemetry=t, want=0,
+         note="every recorded exit zero", not_note="could not be graded",
+         probe="unknown plus two known-green: suppressed, not a gap")
 
     def rspol(**over):
         """The shipped policy plus the escalation floor this lane is scored under. The cases read

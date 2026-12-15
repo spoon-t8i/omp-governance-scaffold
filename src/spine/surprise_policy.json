@@ -4,6 +4,8 @@
   "looping": {
     "command_repeat_threshold": 3,
     "file_rewrite_threshold": 4,
+    "command_requires_nonzero_exit": true,
+    "exit_condition_comment": "H-DEAD-50: the count is necessary, not sufficient. On the 2026-11-19 corpus (archive/gates/l2b-loopfeat2_20261120T012757Z.json) the command bound at count 3 crosses 209 times at precision 0.7457; requiring one non-zero exit inside the run keeps 39 crossings (18.66 percent) at precision 0.9091 and recall 30/129 = 0.233. Command-lane exit coverage there is complete (predicate P4 kept_share 1.0), while the file bound keeps no such condition because its rows carry no exit (share_exit_unknown_in_run 1.0). A repeat run whose exits are all unknown is reported as a gap, never a pass.",
     "window_events": 400,
     "telemetry": [
       "~/.omp/agent/run/session-events.jsonl",

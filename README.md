@@ -40,7 +40,7 @@ Voyager 1's un-injected radio carrier
 git clone https://github.com/spoon-t8i/omp-governance-scaffold.git && cd omp-governance-scaffold
 bash harness/seam_gate.sh --gate                    # promotion seam + CLI contract; mutants must bite
 bash harness/docs_gate.sh --gate                    # generated docs can never rot; mutants must bite
-python3 src/gates/surprise_check.py --self-test     # 29 two-sided loop/wake mutants
+python3 src/gates/surprise_check.py --self-test     # 36 two-sided loop/wake mutants
 ```
 
 **Companion Local Runtime.** The governance loop above steers a local agent runtime:
