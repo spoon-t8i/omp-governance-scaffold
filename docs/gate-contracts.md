@@ -244,7 +244,7 @@ the same bytes twice and cannot be proven.
 | figure | what it is | where it is measured |
 | --- | --- | --- |
 | `47 / 47` | checks in `harness/prove_gate_harness.py`, `0` failures | `python3 harness/prove_gate_harness.py` |
-| `31 / 31` | checks in `harness/docs_gate.sh`, `0` failures | `bash harness/docs_gate.sh` |
+| `61 / 61` | checks in `harness/docs_gate.sh`, `0` failures | `bash harness/docs_gate.sh` |
 | `18 / 18` | checks in `harness/seam_gate.sh`, `0` failures | `bash harness/seam_gate.sh` |
 | `10` | of those `47` checks are the Contract B regression added with this page | `git log -1 -p harness/prove_gate_harness.py` |
 | `3` | sabotage arms a null outcome gate must refuse (`bar-drift`, `diagnosis`, `reachability`) | `guppi_gate8` `harness/g08_s4_gate.py` |
@@ -254,4 +254,4 @@ the same bytes twice and cannot be proven.
 
 *Part of the [OMP Governance Scaffold](index.html). See
 [Ten Governance Laws](omp-governance.html) for the rules these contracts implement, and
-[How Mutant Gates Work](mutant-gates.md) for the end-to-end machinery with receipts.*
+[How Mutant Gates Work](mutant-gates.html) for the end-to-end machinery with receipts.*

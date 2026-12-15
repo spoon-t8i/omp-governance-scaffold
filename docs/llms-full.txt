@@ -348,7 +348,7 @@ Between August and November 2026, we stress-tested the **Oh-My-Pi (OMP)** govern
 <!-- END GENERATED: gate4-entry -->
 
 <!-- BEGIN GENERATED: chemgym-entry -->
-* [ChemGym-v2: Physics-Benched Chemistry Environments](chemgym-v2.md) - 5 gym-style chemistry benches with library-read physics, SARSA dominant on 5/5 benches, 158/158 physics checks and 23/23 mutant controls caught.
+* [ChemGym-v2: Physics-Benched Chemistry Environments](chemgym-v2.html) - 5 gym-style chemistry benches with library-read physics, SARSA dominant on 5/5 benches, 158/158 physics checks and 23/23 mutant controls caught.
 <!-- END GENERATED: chemgym-entry -->
 
 <!-- BEGIN GENERATED: gate5-entry -->
@@ -1030,7 +1030,7 @@ the same bytes twice and cannot be proven.
 | figure | what it is | where it is measured |
 | --- | --- | --- |
 | `47 / 47` | checks in `harness/prove_gate_harness.py`, `0` failures | `python3 harness/prove_gate_harness.py` |
-| `31 / 31` | checks in `harness/docs_gate.sh`, `0` failures | `bash harness/docs_gate.sh` |
+| `61 / 61` | checks in `harness/docs_gate.sh`, `0` failures | `bash harness/docs_gate.sh` |
 | `18 / 18` | checks in `harness/seam_gate.sh`, `0` failures | `bash harness/seam_gate.sh` |
 | `10` | of those `47` checks are the Contract B regression added with this page | `git log -1 -p harness/prove_gate_harness.py` |
 | `3` | sabotage arms a null outcome gate must refuse (`bar-drift`, `diagnosis`, `reachability`) | `guppi_gate8` `harness/g08_s4_gate.py` |
@@ -1040,7 +1040,7 @@ the same bytes twice and cannot be proven.
 
 *Part of the [OMP Governance Scaffold](index.html). See
 [Ten Governance Laws](omp-governance.html) for the rules these contracts implement, and
-[How Mutant Gates Work](mutant-gates.md) for the end-to-end machinery with receipts.*
+[How Mutant Gates Work](mutant-gates.html) for the end-to-end machinery with receipts.*
 
 
 ================================================================================
@@ -1058,7 +1058,7 @@ layout: default
 
 Every claim on this page is read out of files in this repository and two campaign repositories,
 with the file and the receipt named beside it. The formal statements of the two contracts live on
-[Two Reusable Gate Contracts](gate-contracts.md); this page carries the machinery end to end
+[Two Reusable Gate Contracts](gate-contracts.html); this page carries the machinery end to end
 &mdash; how a gate is actually proven, what each exit code means, how the official record is
 protected, and the real failures the machinery caught.
 
@@ -1304,11 +1304,15 @@ what turns "no discovery" into a publishable, receipted negative.
   control stamped, rewriting control refused with both stamps absent; case 6 scientific digest
   ignores telemetry and catches a changed result; case 7 `--repin` honors the same boundary; case 8
   F-4 both ways.
-- `harness/docs_gate.sh` (31 checks) guards the page you are reading: it regenerates every
+- `harness/docs_gate.sh` (61 checks) guards the page you are reading: it regenerates every
   generated page into a scratch copy and refuses *any* byte of difference, rebuilds
-  `llms-full.txt` with `--check`, verifies `gate wrote nothing under docs/` by tree digest, and
-  runs three sabotage arms (`--mutant-stale-numeral`, `--mutant-stale-bundle`,
-  `--mutant-missing-asset`) that must each exit `1`; an arm whose sabotage did not fire exits `0`
+  `llms-full.txt` with `--check`, verifies `gate wrote nothing under docs/` by tree digest,
+  refuses a page href that resolves on disk yet 404s on the published site, grades `llms.txt`
+  two-sided (every entry resolves, and every published page has an entry), and runs nine
+  sabotage arms (`--mutant-stale-numeral`, `--mutant-stale-bundle`, `--mutant-missing-asset`,
+  `--mutant-stale-radio`, `--mutant-stale-live`, `--mutant-live-render`,
+  `--mutant-glued-marker`, `--mutant-dead-page-href`, `--mutant-missing-index-entry`) that must
+  each exit `1`; an arm whose sabotage did not fire exits `0`
   and the positive run refuses to pass.
 - `spoon-t8i-omp-fork` `harness/fork01_negative.sh` is a minimal worked example: two mutants,
   each printing the gate's own refusal and `CANONICAL_RECEIPT_UNTOUCHED`, ending
@@ -1331,7 +1335,7 @@ what turns "no discovery" into a publishable, receipted negative.
 
 ```bash
 python3 harness/prove_gate_harness.py        # last line: 47 checks, 0 failure(s)
-bash harness/docs_gate.sh --gate             # last line: checks: 31, fails: 0
+bash harness/docs_gate.sh --gate             # last line: checks: 61, fails: 0
 bash harness/docs_gate.sh --mutant-stale-bundle   # exits 1: the arm bites
 ```
 
@@ -1350,14 +1354,14 @@ node advanced. Any other combination means the control, not the sky, is the thin
 | `4` vs `5` | volatile fields declared by the deadlocked receipt vs declared by the engine | `CFS-G8` `perm-record.md` &sect;8 |
 | `68` &rarr; `69` | artifact-count drift that made a closure gate measure its own scratch | `guppi_gate9/perm-record.md` &sect;3 |
 | `2` | mutants in the FORK-01 negative lane | `plan--FORK-01-negative_&hellip;.log`, commit `8b9f35e` |
-| `47` / `31` | prove-gate contract checks / docs gate checks | harness last lines, &sect;9 commands |
+| `47` / `61` | prove-gate contract checks / docs gate checks | harness last lines, &sect;9 commands |
 | `3` | sabotage arms a null outcome gate must refuse | `guppi_gate8` `harness/g08_s4_gate.py` |
-| `7.9880` / `25.0` / `583.0657` | best real-sky SNR / frozen bar / synthetic recovery | `guppi_gate9` receipts; [CFS Gate 9](cfs-g9.md) |
+| `7.9880` / `25.0` / `583.0657` | best real-sky SNR / frozen bar / synthetic recovery | `guppi_gate9` receipts; [CFS Gate 9](cfs-g9.html) |
 
 ---
 
 *Part of the [OMP Governance Scaffold](index.html). The formal contract statements live in
-[Two Reusable Gate Contracts](gate-contracts.md); the laws they implement are in
+[Two Reusable Gate Contracts](gate-contracts.html); the laws they implement are in
 [Ten Governance Laws](omp-governance.html).*
 
 
@@ -1969,10 +1973,10 @@ Two censuses say the same thing from different directions. The impulse census ov
 
 ## Related
 
-- [CFS Gate 4](cfs-gate4.md) &mdash; the multi-rotation fold and its receipted null.
-- [ChemGym-v2](chemgym-v2.md) &mdash; the same laws applied to chemistry benches.
-- [The Laws of Governed Compaction](omp-governance.md) &mdash; the rules this page is built under.
-- [Projects](projects.md) &mdash; what is running, what is closed.
+- [CFS Gate 4](cfs-gate4.html) &mdash; the multi-rotation fold and its receipted null.
+- [ChemGym-v2](chemgym-v2.html) &mdash; the same laws applied to chemistry benches.
+- [The Laws of Governed Compaction](omp-governance.html) &mdash; the rules this page is built under.
+- [Projects](projects.html) &mdash; what is running, what is closed.
 
 _Apache License 2.0 &middot; built by `src/tools/make_docs_pages.py` from `harness/vendor/guppi_gate5/run/receipts.json`._
 
@@ -2098,10 +2102,10 @@ Both sit under the 4,096 MiB ceiling.
 
 ## Related
 
-- [CFS Gate 5](cfs-g5.md) &mdash; the promotion seam and the 63 vetoed RFI locks.
-- [CFS Gate 4](cfs-gate4.md) &mdash; the multi-rotation fold and its receipted null.
-- [The Laws of Governed Compaction](omp-governance.md) &mdash; the rules this page is built under.
-- [Projects](projects.md) &mdash; what is running, what is closed.
+- [CFS Gate 5](cfs-g5.html) &mdash; the promotion seam and the 63 vetoed RFI locks.
+- [CFS Gate 4](cfs-gate4.html) &mdash; the multi-rotation fold and its receipted null.
+- [The Laws of Governed Compaction](omp-governance.html) &mdash; the rules this page is built under.
+- [Projects](projects.html) &mdash; what is running, what is closed.
 
 _Apache License 2.0 &middot; built by `src/tools/g6_docs_gen.py` from `harness/vendor/guppi_gate6/run/`._
 
@@ -2313,11 +2317,11 @@ Full check table, emitted by looping over the receipt's own `checks` list:
 
 ## Related
 
-- [CFS Gate 6](cfs-g6.md) &mdash; the positive-control counterpart: a known spacecraft carrier.
-- [CFS Gate 5](cfs-g5.md) &mdash; the promotion seam and the 63 vetoed RFI locks.
-- [CFS Gate 4](cfs-gate4.md) &mdash; multi-rotation coherent folding and its receipted null.
-- [Two Reusable Gate Contracts](gate-contracts.md) &mdash; the honest-null exit-code law this campaign is built on.
-- [Projects](projects.md) &mdash; what is running, what is closed.
+- [CFS Gate 6](cfs-g6.html) &mdash; the positive-control counterpart: a known spacecraft carrier.
+- [CFS Gate 5](cfs-g5.html) &mdash; the promotion seam and the 63 vetoed RFI locks.
+- [CFS Gate 4](cfs-gate4.html) &mdash; multi-rotation coherent folding and its receipted null.
+- [Two Reusable Gate Contracts](gate-contracts.html) &mdash; the honest-null exit-code law this campaign is built on.
+- [Projects](projects.html) &mdash; what is running, what is closed.
 
 _Apache License 2.0 &middot; built by `src/tools/g9_docs_gen.py` from `harness/vendor/guppi_gate9/run/`._
 

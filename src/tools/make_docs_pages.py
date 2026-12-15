@@ -883,7 +883,7 @@ splice(DOCS / 'index.html', 'chemgym-card', f"""    <section>
       </div>
     </section>""")
 splice(DOCS / 'projects.md', 'chemgym-entry',
-       f'* [ChemGym-v2: Physics-Benched Chemistry Environments](chemgym-v2.md) - '
+       f'* [ChemGym-v2: Physics-Benched Chemistry Environments](chemgym-v2.html) - '
        f'{cv("gate3_rl_benchmark.benches.len", 0)} gym-style chemistry benches with library-read physics, '
        f'SARSA dominant on {fmt(DOM["value"], 0)}/{cv("gate3_rl_benchmark.benches.len", 0)} benches, '
        f'{cv("acid_carbonate_physics.checks_passed", 0)}/{cv("acid_carbonate_physics.checks_total", 0)} physics '
@@ -1353,10 +1353,10 @@ Q(f'- The contract is `{G5["contract"]}`. This page is a rendering of the seam; 
 Q('')
 Q('## Related')
 Q('')
-Q('- [CFS Gate 4](cfs-gate4.md) &mdash; the multi-rotation fold and its receipted null.')
-Q('- [ChemGym-v2](chemgym-v2.md) &mdash; the same laws applied to chemistry benches.')
-Q('- [The Laws of Governed Compaction](omp-governance.md) &mdash; the rules this page is built under.')
-Q('- [Projects](projects.md) &mdash; what is running, what is closed.')
+Q('- [CFS Gate 4](cfs-gate4.html) &mdash; the multi-rotation fold and its receipted null.')
+Q('- [ChemGym-v2](chemgym-v2.html) &mdash; the same laws applied to chemistry benches.')
+Q('- [The Laws of Governed Compaction](omp-governance.html) &mdash; the rules this page is built under.')
+Q('- [Projects](projects.html) &mdash; what is running, what is closed.')
 Q('')
 Q('_Apache License 2.0 &middot; built by `src/tools/make_docs_pages.py` from '
   '`harness/vendor/guppi_gate5/run/receipts.json`._')

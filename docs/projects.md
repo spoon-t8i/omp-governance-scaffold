@@ -71,7 +71,7 @@ Between August and November 2026, we stress-tested the **Oh-My-Pi (OMP)** govern
 <!-- END GENERATED: gate4-entry -->
 
 <!-- BEGIN GENERATED: chemgym-entry -->
-* [ChemGym-v2: Physics-Benched Chemistry Environments](chemgym-v2.md) - 5 gym-style chemistry benches with library-read physics, SARSA dominant on 5/5 benches, 158/158 physics checks and 23/23 mutant controls caught.
+* [ChemGym-v2: Physics-Benched Chemistry Environments](chemgym-v2.html) - 5 gym-style chemistry benches with library-read physics, SARSA dominant on 5/5 benches, 158/158 physics checks and 23/23 mutant controls caught.
 <!-- END GENERATED: chemgym-entry -->
 
 <!-- BEGIN GENERATED: gate5-entry -->

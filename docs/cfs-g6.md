@@ -114,9 +114,9 @@ Both sit under the 4,096 MiB ceiling.
 
 ## Related
 
-- [CFS Gate 5](cfs-g5.md) &mdash; the promotion seam and the 63 vetoed RFI locks.
-- [CFS Gate 4](cfs-gate4.md) &mdash; the multi-rotation fold and its receipted null.
-- [The Laws of Governed Compaction](omp-governance.md) &mdash; the rules this page is built under.
-- [Projects](projects.md) &mdash; what is running, what is closed.
+- [CFS Gate 5](cfs-g5.html) &mdash; the promotion seam and the 63 vetoed RFI locks.
+- [CFS Gate 4](cfs-gate4.html) &mdash; the multi-rotation fold and its receipted null.
+- [The Laws of Governed Compaction](omp-governance.html) &mdash; the rules this page is built under.
+- [Projects](projects.html) &mdash; what is running, what is closed.
 
 _Apache License 2.0 &middot; built by `src/tools/g6_docs_gen.py` from `harness/vendor/guppi_gate6/run/`._

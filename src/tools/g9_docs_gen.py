@@ -356,14 +356,14 @@ def build(run, asset_dir):
           'here but not vendored; only the receipts the page reads are shipped.',
           '- Where this page and the campaign harnesses disagree, the harness wins.', '',
           '## Related', '',
-          '- [CFS Gate 6](cfs-g6.md) &mdash; the positive-control counterpart: a known '
+          '- [CFS Gate 6](cfs-g6.html) &mdash; the positive-control counterpart: a known '
           'spacecraft carrier.',
-          '- [CFS Gate 5](cfs-g5.md) &mdash; the promotion seam and the 63 vetoed RFI locks.',
-          '- [CFS Gate 4](cfs-gate4.md) &mdash; multi-rotation coherent folding and its '
+          '- [CFS Gate 5](cfs-g5.html) &mdash; the promotion seam and the 63 vetoed RFI locks.',
+          '- [CFS Gate 4](cfs-gate4.html) &mdash; multi-rotation coherent folding and its '
           'receipted null.',
-          '- [Two Reusable Gate Contracts](gate-contracts.md) &mdash; the honest-null '
+          '- [Two Reusable Gate Contracts](gate-contracts.html) &mdash; the honest-null '
           'exit-code law this campaign is built on.',
-          '- [Projects](projects.md) &mdash; what is running, what is closed.', '',
+          '- [Projects](projects.html) &mdash; what is running, what is closed.', '',
           f'_Apache License 2.0 &middot; built by `src/tools/g9_docs_gen.py` from '
           f'`harness/vendor/guppi_gate9/run/`._', '']
     return '\n'.join(L)

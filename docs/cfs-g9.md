@@ -200,10 +200,10 @@ Full check table, emitted by looping over the receipt's own `checks` list:
 
 ## Related
 
-- [CFS Gate 6](cfs-g6.md) &mdash; the positive-control counterpart: a known spacecraft carrier.
-- [CFS Gate 5](cfs-g5.md) &mdash; the promotion seam and the 63 vetoed RFI locks.
-- [CFS Gate 4](cfs-gate4.md) &mdash; multi-rotation coherent folding and its receipted null.
-- [Two Reusable Gate Contracts](gate-contracts.md) &mdash; the honest-null exit-code law this campaign is built on.
-- [Projects](projects.md) &mdash; what is running, what is closed.
+- [CFS Gate 6](cfs-g6.html) &mdash; the positive-control counterpart: a known spacecraft carrier.
+- [CFS Gate 5](cfs-g5.html) &mdash; the promotion seam and the 63 vetoed RFI locks.
+- [CFS Gate 4](cfs-gate4.html) &mdash; multi-rotation coherent folding and its receipted null.
+- [Two Reusable Gate Contracts](gate-contracts.html) &mdash; the honest-null exit-code law this campaign is built on.
+- [Projects](projects.html) &mdash; what is running, what is closed.
 
 _Apache License 2.0 &middot; built by `src/tools/g9_docs_gen.py` from `harness/vendor/guppi_gate9/run/`._

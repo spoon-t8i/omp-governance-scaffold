@@ -38,6 +38,14 @@
 #   --mutant-missing-asset (rc=1): delete an image a page references - no generator
 #       writes or reads image bytes, so no parity check above can see it - and require
 #       the asset check to reject it.
+#   --mutant-dead-page-href (rc=1): regress one page href in a copy from the published
+#       .html form back to its markdown source - a link that resolves on disk and 404s for
+#       the reader, so parity and the bundle check above both pass it - and require the
+#       link check to reject it by name.
+#   --mutant-missing-index-entry (rc=1): delete llms.txt's line for one published page in a
+#       copy. The index is graded two-sided, so the hole is a page the agent index never
+#       mentions rather than a target that fails to exist; require the index check to name
+#       the missing page and to still accept the committed index.
 #   --mutant-stale-radio (rc=1): perturb a numeral inside the generated band-atlas region of
 #       the hand-written radio page and require radio_docs_check.py --check to reject it with
 #       STALE while it still accepts the committed page (the derived region is the only part
@@ -148,8 +156,10 @@ case "${1:-}" in
   --mutant-stale-live)    MODE=live ;;
   --mutant-live-render)   MODE=render ;;
   --mutant-glued-marker)  MODE=glue ;;
+  --mutant-dead-page-href) MODE=href ;;
+  --mutant-missing-index-entry) MODE=idx ;;
   --sync-radio)           MODE=radio-sync ;;
-  *) echo "usage: $0 [--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--sync-vendor|--sync-radio]"
+  *) echo "usage: $0 [--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio]"
      echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2 ;;
 esac
 
@@ -329,15 +339,18 @@ for p in sys.argv[1:]:
 sys.exit(1 if bad else 0)
 PY
 )"
-  # 9b every image a page points at exists: the generators write text only, so a
-  # renamed or uncommitted figure is invisible to every parity check above.
-  yes_ 'every referenced asset exists under docs/' "$(yesrc python3 "$ASSET" --docs "$DOCS")"
+  # 9b every reference a page makes resolves where the reader lands: the generators write
+  # text only, so a renamed figure, a href at the markdown source the site never serves, and
+  # a published page the agent index never mentions are all invisible to parity above.
+  yes_ 'every page href, asset and index entry resolves (check_docs_assets)' \
+       "$(yesrc python3 "$ASSET" --docs "$DOCS")"
   # 10 committed docs untouched by this run.
   yes_ 'gate wrote nothing under docs/' "$([ "$(tree_digest "$DOCS")" = "$DOCS_BEFORE" ] && printf yes || printf no)"
   # 11-13 both mutant arms must bite, and obey F9.
   for m in --mutant-stale-numeral --mutant-stale-bundle --mutant-missing-asset \
            --mutant-stale-radio --mutant-stale-live --mutant-live-render \
-           --mutant-glued-marker; do
+           --mutant-glued-marker --mutant-dead-page-href \
+           --mutant-missing-index-entry; do
     out="$TMP/${m#--}.out"; r=0; bash "harness/docs_gate.sh" "$m" >"$out" 2>&1 || r=$?
     chk "mutant arm $m rejects (rc=1)" "$r" 1
     chk "mutant arm $m emits a checks: line" \
@@ -435,6 +448,73 @@ PY
   yes_ 'asset check rejects the missing asset' \
        "$([ "$r" = 1 ] && grep -q "$ref" "$out" && printf yes || printf no)"
   yes_ 'asset check accepts the committed docs (control is sound)' \
+       "$(yesrc python3 "$ASSET" --docs "$DOCS")"
+fi
+
+# ------------------------------------------- mutant: page href points at a source file
+if [ "$MODE" = href ]; then
+  cp -a "$DOCS" "$TMP/m"
+  spec="$(python3 - "$TMP/m" <<'PYSPEC'
+import pathlib, re, sys
+docs = pathlib.Path(sys.argv[1])
+pub = {p.stem + '.html' for p in docs.glob('*.md')} | {'index.html'}
+for p in sorted(list(docs.glob('*.md')) + [docs / 'index.html']):
+    for m in re.finditer(r'(?<!!)\[[^\]]*\]\(([^)\s#]+)\.html\)', p.read_text()):
+        if m.group(1) + '.html' in pub:
+            print(f'{p.relative_to(docs)}|{m.group(1)}.md'); sys.exit(0)
+sys.exit('no published-page href to regress')
+PYSPEC
+)" || { echo "href mutant: nothing to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  pg="${spec%%|*}"; ref="${spec##*|}"
+  python3 - "$TMP/m/$pg" "$ref" <<'PYFIX' || { echo "href mutant: href not rewritable"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import pathlib, sys
+p = pathlib.Path(sys.argv[1]); ref = sys.argv[2]
+t = p.read_text(); want = ref[:-3] + '.html'
+if want not in t:
+    sys.exit('href not found')
+p.write_text(t.replace(want, ref, 1))
+PYFIX
+  yes_ 'perturbation regressed a published-page href to its markdown source' \
+       "$(grep -qF "($ref)" "$TMP/m/$pg" && printf yes || printf no)"
+  out="$TMP/href.out"; r=0; python3 "$ASSET" --docs "$TMP/m" >"$out" 2>&1 || r=$?
+  yes_ 'link check rejects the href that 404s on the published site' \
+       "$([ "$r" = 1 ] && grep -qF "$ref" "$out" && grep -qF 'the site serves' "$out" && printf yes || printf no)"
+  yes_ 'link check accepts the committed docs (control is sound)' \
+       "$(yesrc python3 "$ASSET" --docs "$DOCS")"
+fi
+
+# --------------------------------------------- mutant: published page absent from index
+if [ "$MODE" = idx ]; then
+  cp -a "$DOCS" "$TMP/m"
+  spec="$(python3 - "$TMP/m" <<'PYISPEC'
+import pathlib, re, sys
+docs = pathlib.Path(sys.argv[1])
+pub = {p.stem + '.html' for p in docs.glob('*.md')} | {'index.html'}
+# The site base is derived from the file, never restated here: it is whichever absolute
+# href actually targets a published page other than the home page.
+for url in re.findall(r'\]\(([^)\s]+)\)', (docs / 'llms.txt').read_text()):
+    name = url.rsplit('/', 1)[-1]
+    if name in pub and name != 'index.html' and url.startswith(('http://', 'https://')):
+        print(f'{name}|{url}'); sys.exit(0)
+sys.exit('no index entry to drop')
+PYISPEC
+)" || { echo "idx mutant: nothing to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  name="${spec%%|*}"; url="${spec##*|}"
+  python3 - "$TMP/m/llms.txt" "$url" <<'PYIDROP' || { echo "idx mutant: index line not rewritable"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import pathlib, sys
+p = pathlib.Path(sys.argv[1]); url = sys.argv[2]
+lines = p.read_text().split('\n')
+keep = [l for l in lines if f'({url})' not in l]
+if len(keep) == len(lines):
+    sys.exit('index line not found')
+p.write_text('\n'.join(keep))
+PYIDROP
+  yes_ 'perturbation dropped the index line for a published page' \
+       "$(! grep -qF "($url)" "$TMP/m/llms.txt" && printf yes || printf no)"
+  out="$TMP/idx.out"; r=0; python3 "$ASSET" --docs "$TMP/m" >"$out" 2>&1 || r=$?
+  yes_ 'two-sided index check rejects the missing entry' \
+       "$([ "$r" = 1 ] && grep -qF "index gap: $name" "$out" && printf yes || printf no)"
+  yes_ 'index check accepts the committed index (control is sound)' \
        "$(yesrc python3 "$ASSET" --docs "$DOCS")"
 fi
 
@@ -598,7 +678,7 @@ echo "passed: $PASS failed: $FAIL"
 echo "checks: $N"
 if [ "$MODE" = numeral ] || [ "$MODE" = bundle ] || [ "$MODE" = asset ] \
    || [ "$MODE" = radio ] || [ "$MODE" = live ] || [ "$MODE" = render ] \
-   || [ "$MODE" = glue ]; then
+   || [ "$MODE" = glue ] || [ "$MODE" = href ] || [ "$MODE" = idx ]; then
   # A mutant arm exits 1 only when its control fired. A control that did not fire
   # exits 0: a blind control certifies a proof out of nothing, and the positive arm
   # reads rc=0 as "the negative arm did not fail" and refuses to pass.

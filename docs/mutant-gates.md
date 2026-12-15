@@ -8,7 +8,7 @@ layout: default
 
 Every claim on this page is read out of files in this repository and two campaign repositories,
 with the file and the receipt named beside it. The formal statements of the two contracts live on
-[Two Reusable Gate Contracts](gate-contracts.md); this page carries the machinery end to end
+[Two Reusable Gate Contracts](gate-contracts.html); this page carries the machinery end to end
 &mdash; how a gate is actually proven, what each exit code means, how the official record is
 protected, and the real failures the machinery caught.
 
@@ -254,11 +254,15 @@ what turns "no discovery" into a publishable, receipted negative.
   control stamped, rewriting control refused with both stamps absent; case 6 scientific digest
   ignores telemetry and catches a changed result; case 7 `--repin` honors the same boundary; case 8
   F-4 both ways.
-- `harness/docs_gate.sh` (31 checks) guards the page you are reading: it regenerates every
+- `harness/docs_gate.sh` (61 checks) guards the page you are reading: it regenerates every
   generated page into a scratch copy and refuses *any* byte of difference, rebuilds
-  `llms-full.txt` with `--check`, verifies `gate wrote nothing under docs/` by tree digest, and
-  runs three sabotage arms (`--mutant-stale-numeral`, `--mutant-stale-bundle`,
-  `--mutant-missing-asset`) that must each exit `1`; an arm whose sabotage did not fire exits `0`
+  `llms-full.txt` with `--check`, verifies `gate wrote nothing under docs/` by tree digest,
+  refuses a page href that resolves on disk yet 404s on the published site, grades `llms.txt`
+  two-sided (every entry resolves, and every published page has an entry), and runs nine
+  sabotage arms (`--mutant-stale-numeral`, `--mutant-stale-bundle`, `--mutant-missing-asset`,
+  `--mutant-stale-radio`, `--mutant-stale-live`, `--mutant-live-render`,
+  `--mutant-glued-marker`, `--mutant-dead-page-href`, `--mutant-missing-index-entry`) that must
+  each exit `1`; an arm whose sabotage did not fire exits `0`
   and the positive run refuses to pass.
 - `spoon-t8i-omp-fork` `harness/fork01_negative.sh` is a minimal worked example: two mutants,
   each printing the gate's own refusal and `CANONICAL_RECEIPT_UNTOUCHED`, ending
@@ -281,7 +285,7 @@ what turns "no discovery" into a publishable, receipted negative.
 
 ```bash
 python3 harness/prove_gate_harness.py        # last line: 47 checks, 0 failure(s)
-bash harness/docs_gate.sh --gate             # last line: checks: 31, fails: 0
+bash harness/docs_gate.sh --gate             # last line: checks: 61, fails: 0
 bash harness/docs_gate.sh --mutant-stale-bundle   # exits 1: the arm bites
 ```
 
@@ -300,12 +304,12 @@ node advanced. Any other combination means the control, not the sky, is the thin
 | `4` vs `5` | volatile fields declared by the deadlocked receipt vs declared by the engine | `CFS-G8` `perm-record.md` &sect;8 |
 | `68` &rarr; `69` | artifact-count drift that made a closure gate measure its own scratch | `guppi_gate9/perm-record.md` &sect;3 |
 | `2` | mutants in the FORK-01 negative lane | `plan--FORK-01-negative_&hellip;.log`, commit `8b9f35e` |
-| `47` / `31` | prove-gate contract checks / docs gate checks | harness last lines, &sect;9 commands |
+| `47` / `61` | prove-gate contract checks / docs gate checks | harness last lines, &sect;9 commands |
 | `3` | sabotage arms a null outcome gate must refuse | `guppi_gate8` `harness/g08_s4_gate.py` |
-| `7.9880` / `25.0` / `583.0657` | best real-sky SNR / frozen bar / synthetic recovery | `guppi_gate9` receipts; [CFS Gate 9](cfs-g9.md) |
+| `7.9880` / `25.0` / `583.0657` | best real-sky SNR / frozen bar / synthetic recovery | `guppi_gate9` receipts; [CFS Gate 9](cfs-g9.html) |
 
 ---
 
 *Part of the [OMP Governance Scaffold](index.html). The formal contract statements live in
-[Two Reusable Gate Contracts](gate-contracts.md); the laws they implement are in
+[Two Reusable Gate Contracts](gate-contracts.html); the laws they implement are in
 [Ten Governance Laws](omp-governance.html).*

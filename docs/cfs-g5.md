@@ -185,10 +185,10 @@ Two censuses say the same thing from different directions. The impulse census ov
 
 ## Related
 
-- [CFS Gate 4](cfs-gate4.md) &mdash; the multi-rotation fold and its receipted null.
-- [ChemGym-v2](chemgym-v2.md) &mdash; the same laws applied to chemistry benches.
-- [The Laws of Governed Compaction](omp-governance.md) &mdash; the rules this page is built under.
-- [Projects](projects.md) &mdash; what is running, what is closed.
+- [CFS Gate 4](cfs-gate4.html) &mdash; the multi-rotation fold and its receipted null.
+- [ChemGym-v2](chemgym-v2.html) &mdash; the same laws applied to chemistry benches.
+- [The Laws of Governed Compaction](omp-governance.html) &mdash; the rules this page is built under.
+- [Projects](projects.html) &mdash; what is running, what is closed.
 
 _Apache License 2.0 &middot; built by `src/tools/make_docs_pages.py` from `harness/vendor/guppi_gate5/run/receipts.json`._
 
