@@ -69,7 +69,15 @@ import sqlite3
 import subprocess
 import sys
 
-AGENT = pathlib.Path(__file__).resolve().parent.parent
+# The spine's words (STATE.md, notes/) and this file's own machinery are two different
+# places, and one variable must not stand for both. Upstream the sieve sits at
+# ~/.omp/agent/tools/, so parent.parent happened to be the agent home; this repo documents
+# it under src/hooks/, where the same guess yields <repo>/src - no STATE.md there, so
+# active_projects() returned nothing, --active-project printed NO_ACTIVE_PROJECT, and the
+# boundary resolved no project: the 2026-11-05 failure mode, reproduced by the file's own
+# location. SPINE_DIR is spine_check's existing knob for the same idea (one spine, one
+# name); --agent-dir still overrides per call so a harness can point at a fixture spine.
+AGENT = pathlib.Path(os.environ.get("SPINE_DIR") or (pathlib.Path.home() / ".omp" / "agent"))
 HOME = pathlib.Path.home()
 DEFAULT_MEMORY = AGENT / "memory.db"
 DEFAULT_STATS = HOME / ".omp" / "stats.db"

@@ -1567,6 +1567,22 @@ def check_regime_wiring():
     return notes, problems
 
 
+def _sieve_source():
+    """Where the sieve lives, which is not one fixed directory. Upstream keeps every spine
+    tool as a sibling in a single tools/ dir, so `TOOL_HOME/pre_compact_sieve.py` is right
+    there; this repo documents the sieve as a `before_compact` hook under src/hooks/
+    (README, docs/compaction-sieve.md) while its gates sit in src/gates/, so the sibling
+    guess was wrong and the run printed "no sieve" while the file sat one directory over -
+    the whole compaction-boundary check left the spine silently, the same class of failure
+    this function exists to catch. First existing candidate wins; the caller prints which
+    home answered, so a resolved path is never assumed."""
+    for cand in (TOOL_HOME, TOOL_HOME.parent / "tools", TOOL_HOME.parent / "hooks"):
+        sieve = cand / "pre_compact_sieve.py"
+        if sieve.exists():
+            return sieve
+    return None
+
+
 def check_sieve_scope():
     """The 2026-11-05 /tmp incident: a session mid-project resolved its sieve scope
     from cwd, found no repo there, and the boundary shipped a block with no dirty set,
@@ -1575,10 +1591,12 @@ def check_sieve_scope():
     the STATE.md Active chain resolvable to a git repo, the resolver itself answering,
     the audit log being written. Delegation, as with the fact anchors: the sieve owns
     the one precedence; this only asks it what it would decide."""
-    sieve = TOOL_HOME / "pre_compact_sieve.py"
-    if not sieve.exists():
-        return ([], [f"no sieve at {sieve} - the compaction boundary has no source"])
-    notes, problems = [], []
+    sieve = _sieve_source()
+    if sieve is None:
+        homes = ", ".join(str(TOOL_HOME.parent / sub) for sub in ("gates", "tools", "hooks"))
+        return ([], [f"no pre_compact_sieve.py under any tool home ({homes}) - the "
+                     "compaction boundary has no source"])
+    notes, problems = [f"sieve: {sieve}"], []
 
     pin = pathlib.Path(os.environ.get("SIEVE_REPO_PIN_PATH",
                                       str(pathlib.Path.home() / ".omp" / "run" / "sieve-repo")))
