@@ -47,6 +47,8 @@ python3 src/gates/surprise_check.py --self-test     # 29 two-sided loop/wake mut
 [`spoon-t8i/spoon-omp`](https://github.com/spoon-t8i/spoon-omp) — a std-only Rust fork of `oh-my-pi`
 with zero external crates, `#![forbid(unsafe_code)]`, and a frozen three-tool surface (`read`/`bash`/`write`).
 
+**Runtime-Agnostic Adoption (Apache 2.0).** While built and tested with oh-my-pi (OMP), the verification gates (`spine_check.py`, `merkle_compactor.py`, `pre_compact_sieve.py`) are standalone Python/Bash exit-code scripts that can be dropped into any agent loop (Claude Code, Aider, Cline, OpenHands, or custom pipelines) with zero external dependencies.
+
 ---
 
 ## Core Innovation: The Merkle Pre-Compaction Sieve
@@ -100,7 +102,7 @@ The sieve is the fix, and it has three parts that only work together:
 | Median prefix-cache hit rate | `98.7%` | proof strip, below |
 | Working context runway | `~43,000` tokens | proof strip, below |
 | Sieve + hook unit tests | `143` (`106` sieve + `37` hook) | [`docs/compaction-sieve.md`](docs/compaction-sieve.md) |
-| Gate suite on this commit | `seam_gate` `18/18` · `docs_gate` `31/31` | `harness/`, rc=0 |
+| Gate suite on this commit | `seam_gate` `18/18` · `sieve_scope` `11/11` · `docs_gate` `57/57` | `harness/`, rc=0 |
 
 **Read it interactively:** [Compaction Sieve guide](https://spoon-t8i.github.io/omp-governance-scaffold/compaction-sieve.html)
 · [`src/hooks/pre_compact_sieve.py`](src/hooks/pre_compact_sieve.py)
@@ -121,7 +123,7 @@ Instead of bloating system prompts with fragile prose rules that erode during co
 
 - **Tiny Position-Zero Spine.** The injected constitution is a Merkle-folded, append-only state ledger (`src/gates/merkle_compactor.py`, `src/spine/`): `1,704` frozen tokens measured against the `IDEAL_TOKENS = 1800` budget in `src/gates/spine_check.py`, so a `65,536`-token local KV cache keeps its `98.7%` prefix-cache hit rate instead of re-reading a prompt that grows every turn.
 - **Non-vacuous mutant gates.** Every verification gate ships sabotage mutants that must exit `rc=1` — a silent no-op flag, a numeral the receipt does not carry, a prose leak. Measured on this commit: `harness/seam_gate.sh --gate` **18/0**, `harness/sieve_scope_harness.py` **11/11** (the spine block that resolves the sieve's tool home and the resolver chain), `harness/docs_gate.sh --gate` **57/0**, `harness/prove_gate_harness.py` **47/47** (the two gate contracts of `docs/gate-contracts.md`), `src/gates/surprise_check.py --self-test` **29/29 mutants** (16 must wake, 13 must stay dormant), `src/tools/session_telemetry.py --self-test` **26/26**.
-- **Battle-tested on real science.** Verified end-to-end on published Breakthrough Listen GUPPI radio-astronomy volumes: `CFS-G4` (`34.1 GB`, pre-registered `z_crit = 6.0`, `0` false-positive locks) and `CFS-G5` (`12.07 GiB` across 7 slices, blind ON-vs-blank-sky cadence: `63/63` terrestrial RFI locks vetoed, `0` standing false positives, fitted `z_crit = 7.392`, `2,427` deterministic receipt rows — one per numeral, each carrying the receipt path it was sliced from) and `CFS-G6` (Voyager 1 positive control: carrier at `8419.542736` MHz, `z3 = 952.54` against an OFF-only floor of `30.11`, persistence `16/16` ON vs `0/16` OFF, `14/14` receipt checks, Law-2 four-arm gate `5/5` with `3` mutants tripping). Live showcase: [spoon-t8i.github.io/omp-governance-scaffold](https://spoon-t8i.github.io/omp-governance-scaffold/) · [`cfs-g5.html`](https://spoon-t8i.github.io/omp-governance-scaffold/cfs-g5.html) · [`cfs-g6.html`](https://spoon-t8i.github.io/omp-governance-scaffold/cfs-g6.html).
+- **Battle-tested on real science.** Verified end-to-end on published Breakthrough Listen GUPPI radio-astronomy volumes: `CFS-G4` (`34.1 GB`, pre-registered `z_crit = 6.0`, `0` false-positive locks) and `CFS-G5` (`12.07 GiB` across 7 slices, blind ON-vs-blank-sky cadence: `63/63` terrestrial RFI locks vetoed, `0` standing false positives, fitted `z_crit = 7.392`, `2,427` deterministic receipt rows — one per numeral, each carrying the receipt path it was sliced from) and `CFS-G6` (Voyager 1 positive control: carrier at `8419.542736` MHz, `z3 = 952.54` against an OFF-only floor of `30.11`, persistence `16/16` ON vs `0/16` OFF, `14/14` receipt checks, Law-2 four-arm gate `5/5` with `3` mutants tripping). Live showcase: [spoon-t8i.github.io/omp-governance-scaffold](https://spoon-t8i.github.io/omp-governance-scaffold/) · [`cfs-g5.html`](https://spoon-t8i.github.io/omp-governance-scaffold/cfs-g5.html) · [`cfs-g6.html`](https://spoon-t8i.github.io/omp-governance-scaffold/cfs-g6.html) · [`radio-guppi.html`](https://spoon-t8i.github.io/omp-governance-scaffold/radio-guppi.html).
 
 ---
 
