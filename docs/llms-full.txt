@@ -2338,7 +2338,7 @@ title: "Radio x TESS: A Receipted Cross-Modality Planet-Detection Study"
 
 # Radio <-> TESS cross-modality study (GUPPI leg)
 
-Published 2026-12-13, linked from the repo README. Tag legend: **[A]** computed from
+Published 2026-12-13, revised 2026-12-16 (section 10 added), linked from the repo README. Tag legend: **[A]** computed from
 artifacts in this tree or named receipts (all hashes in `artifact_hashes.sha256`),
 **[B]** quoted from a sealed source record, **[C]** arithmetic/inference from tagged inputs.
 
@@ -2578,7 +2578,140 @@ before: an earlier delivered-header re-hash moved `sigma_emp` and `f_clean` for 
 which is exactly why the table is machine-generated from the vendored receipts and not typed
 into this page [B: perm-record S15-S16].
 
-## 10. Reproduce
+## 10. Allan variance and the intra-scan search on the seven clean scans
+
+The band atlas (section 9) measures stability across three concatenated scans spaced
+300 s apart; this section asks the same question inside a single beam-26 scan -- where
+does averaging stop helping, and does anything inside a scan repeat or transit. Seven
+of the 12 delivered ON scans are usable: subints 0013, 0015, 0017 (scans 1-3), 0045,
+0047, 0049 (scans 7-9) and 0065 (scan 12); the RFI scans 4-6 and 10-11 (0029, 0031,
+0033, 0061, 0063) are excluded, not clipped, on section 3's independently confirmed
+flags [A]. Each scan is 279 bins at 1.0737418 s [B: delivered attrs], 3348 rows in all,
+0 NaN/Inf in the clean set [A]. Every number here is read from one analysis receipt --
+`allan_intrascan_receipt.json` (sha256 `f05dc23df14f...`), script `cf63c900f237...`,
+campaign tree guppi_gate3 @ 50f0208 [A].
+
+### 10a. In plain English: how steady is the telescope, and did anything knock
+
+**Steadiness.** Allan variance answers one question: when two samples become one,
+then four, then eight, how much smaller does the wobble in the flux readings get? An
+ideal thermal radiometer is textbook-steady -- quadruple the averaging, halve the
+wobble (a slope of -1/2 on the log-log curve). A real telescope wanders: gain drift,
+pointing, atmosphere and interplanetary shimmer creep in, and somewhere past that
+point extra averaging stops buying anything. Where the wobble stops shrinking is the
+Allan time `tau_A`; everything past it carries wander no amount of averaging removes.
+
+None of the seven scans is textbook-steady inside its 279 bins. The quietest scan
+(0047) stops improving at **34 s** and stays flat after that [A]; the campaign's
+5-minute (300 s) ON/OFF nod sits ~9x past that point, so every ON-OFF pair shares
+common-mode wander and the background sits above the textbook minimum -- that is the
+single-scan face of section 4's 5.69x thermal excess. Two scans (0013, 0065) are still
+improving at the end of the 137-s grid [A] -- steadier-looking behavior at ~7x the
+quiet-box wobble level [C: sigma_A(dt) 2.3e-3 and 1.9e-3 vs 2.8e-4]. The rest bottom
+out between 1 s and 35 s.
+
+**Was the math fooling itself?** A control scrambles the sample order of 0047 (fixed
+seed 42). Scrambling destroys any slow wander, and the scrambled curve indeed falls
+along the textbook line -- fitted slope -0.470, no upturn anywhere on the grid [A]. The
+real scan bends up; the scrambled one does not. The wander lives in the receiver and
+sky, not in the estimator.
+
+**The search.** Inside each clean scan, two searches: a repeating period between 2.5
+and 60 s (Lomb-Scargle, after subtracting a 33-s running-median baseline), and
+boxcar-shaped bumps 1 to 16 bins wide -- the shape a transit or a wide pulse makes. To
+prove the machinery bites, four fake signals were injected into copies of the quiet
+scan: 12-s sine waves at 6-sigma and 10-sigma, and 4-bin boxcars at 6-sigma and
+10-sigma. All four came back: the sine waves at 11.998 s with the amplitude they went
+in at (ratio 1.000), the boxcars at 5.9 and 9.7 sigma within one bin of where they were
+hidden [A]. In the real data, nothing crosses the 5-sigma bar anywhere in the three
+quiet-box scans (max 4.20 sigma), no period survives two different baseline treatments
+in two different scans, and the scans that do flag heavily (313 flags total) are exactly
+the ones whose Allan curve already showed wander -- their 5-sigma bar is drawn against
+a wobble level the wander itself inflates [C]. At every scale looked at from 1 s to
+60 s, the clean scans contain background and shimmer, nothing else.
+
+### 10b. Allan variance and the nodding cadence (technical)
+
+Overlapping Allan deviation of the fractional flux residual `(I - mean)/mean`,
+mean-difference form `sigma^2 = mean(diff^2)/2` -- the frequency-data form whose
+white-noise slope is -1/2; the second-difference (phase) form returns -1 on white
+noise and is not used [A]. Grid `tau = m*dt`, `m` in {1,2,4,8,16,32,64,128}; white fit
+over `m <= 8`; `tau_A` = grid argmin.
+
+| subint | white slope (`m <= 8`) | `tau_A` (s) | `m_A` | rise above `tau_A` |
+|---|---|---|---|---|
+| 0013 | -0.122 | 137.4 | 128 | 1.00 |
+| 0015 | -0.009 | 34.4 | 32 | 3.48 |
+| 0017 | +0.130 | 4.3 | 4 | 1.99 |
+| 0045 | -0.128 | 17.2 | 16 | 3.68 |
+| 0047 | -0.109 | 34.4 | 32 | 1.09 |
+| 0049 | +0.305 | 1.1 | 1 | 2.26 |
+| 0065 | +0.504 | 137.4 | 128 | 1.00 |
+
+Last column: sigma_A at the grid edge over sigma_A at `tau_A` (1.00 = the minimum sits
+at the grid edge, so `tau_A` is a bound, not a measured turning point).
+
+* **No -1/2 floor inside a scan.** White-fit slopes span -0.13..+0.50 [A]: every clean
+  scan is wander-dominated somewhere inside its 279 bins. The two monotone-at-edge
+  scans (0013, 0065) hold their descent to 137.4 s at sigma_A(dt) = 2.3e-3 and 1.9e-3
+  -- wander-dominated curves at a high level, not white floors [C].
+* **Quiet-box anchor 0047.** sigma_A(dt) = 2.84e-4 fractional = 5.7x the 187.5-MHz
+  thermal floor -- section 4's 5.69x excess, same arithmetic through a different
+  estimator register [C]. `tau_A` = 34.4 s with only a 9% rise from there to the grid
+  edge [A].
+* **Negative control (seed 42).** Shuffled 0047: white fit -0.470, full-grid fit -0.613,
+  sigma monotone to the grid edge, no upturn [A]. The ~30-s excess on the real scan is
+  physical, not an estimator artifact.
+* **Cadence.** 300 s nodding sits past `tau_A` in all seven clean scans (`tau_A` <=
+  137.4 s; anchor 8.7x) [A]. This is the single-scan statement of 9b's "long tau is a
+  pointing statistic": averaging over a nod pair cannot reach the radiometer floor
+  because the pair straddles the wander [C].
+
+### 10c. Scale-matched intra-scan period and boxcar search (technical)
+
+Per scan, independently: 31-bin (33.3 s) running-median detrend; Lomb-Scargle over
+2.5-60 s (~114 independent frequencies per scan; global Exp(1) FAP); boxcar matched
+filters W in {1,2,4,8,15} bins on the same detrended residual, MAD-scaled SNR, bar
+5 sigma. A diagnostic LS pass under linear detrend tests every candidate's robustness;
+the Exp(1) FAP is optimistic on these residuals -- residual lag-1 correlation
+rho_1 ~ 0.46 inflates z [B: perm-record S10].
+
+| subint | top-1 P (s) | z | global FAP | linear-detrend top-1 (s, z) |
+|---|---|---|---|---|
+| 0013 | 31.84 | 47.8 | 2.0e-19 | 32.89, 15.9 |
+| 0015 | 29.92 | 113.7 | 4.8e-48 | 29.92, 60.0 |
+| 0017 | 34.01 | 304.4 | 7.4e-131 | 60.00, 29.2 |
+| 0045 | 28.22 | 9.0 | 1.3e-2 | 41.03, 9.3 |
+| 0047 | 20.48 | 20.7 | 1.2e-7 | 27.19, 12.7 |
+| 0049 | 31.84 | 40.2 | 4.2e-16 | 55.53, 17.9 |
+| 0065 | 46.82 | 822.9 | 0.0 | 44.72, 57.6 |
+
+* **The only >=2-scan repeater dies under the detrend swap.** 31.8 s appears as top-1
+  in 0013 and 0049 [A]; under linear detrend 0049's peak moves to 55.5 s and 0013's z
+  falls 47.8 -> 15.9 [A] -- a red-noise wiggle at the same ~30 s scale section 10b
+  measures, not a line [C].
+* **Injection recovery on 0047: 4/4 pass, reported before any real-data claim** [A]:
+  12-s sine 6 sigma -> found 11.998 s, z 68.2, amplitude ratio 1.0003; 10 sigma ->
+  11.998 s, ratio 0.9997. 4-bin boxcar 6 sigma -> SNR 5.85, center within 1 bin;
+  10 sigma -> SNR 9.69, within 1 bin. Uninjected 0047 carries no 12-s structure
+  (top-1 20.5 s; W=4 max 4.19 sigma) [A], so no recovery is a template finding what
+  the scan already contained.
+* **Boxcar null.** Quiet box (0045/0047/0049): **0** flags >5 sigma, max 3.93/4.19/4.20
+  [A]. Scans 0013/0015/0017/0065 flag 27/23/129/134 (313 total; max 50.4 sigma), and
+  the flag counts track each scan's own residual MAD scale -- 1.65e-3, 1.12e-3, 5.9e-4,
+  7.0e-4 against the quiet box's 3.8-4.8e-4 [A]. 50 sigma on a wander-inflated MAD
+  scale is bookkeeping, not sky brightness; these are also the scans with the steepest
+  red Allan slopes in 10b's table [C].
+* **Nothing survives.** No period robust across >=2 scans under two detrends, no
+  boxcar excess above 4.20 sigma in the quiet box, injection controls 4/4 ahead of the
+  null [A]. No technosignature candidate leaves this section.
+
+**Verdict:** the beam-26 intra-scan record is red noise at ~30 s scales
+(`tau_A`(0047) = 34 s, the 300-s nod ~9x past it) and null at 2.5-60 s periodicity and
+1-16-bin boxcars to <= 4.20 sigma in the quiet box -- consistent with section 4's
+dilution reading, not with an emission limit.
+
+## 11. Reproduce
 
 ```
 /home/snoop/venvs/astro-search/bin/python tools_publish_radio.py   # figures + provenance json
@@ -2598,7 +2731,18 @@ saved per-band header locks, `harness/gbt_multiband_harness.py` runs 60/60 (50 n
 figure-bytes), and `(cd docs/radio_guppi/assets && sha256sum -c gbt_multiband_figure_hashes.sha256)`
 checks the figures. Vendored digests live in `harness/vendor/radio_guppi/SHA256SUMS`.
 
-## 11. Limits (non-claims)
+Section 10 recomputes from the gate3 tree (guppi_gate3 @ 50f0208) with the inputs pinned --
+`data/atlas_beam26_on_lc.fits` (`e0c13e799ec6...`) and `data/atlas_beam26_onoff_ratio.npz`
+(`093dfb78a71b...`).
+
+```
+python3 run/atlas-allan-intrascan-2026-12-15/allan_intrascan.py   # every section 10 number
+```
+
+The 4/4 injection gate runs before the real-data results print; a re-run re-stamps only the
+receipt timestamp.
+
+## 12. Limits (non-claims)
 
 The radio leg is a noise-floor and provenance study, not a comet or planet
 detection [C]. The +/-125 d window is arithmetic on a published sigma_P, not a
@@ -2608,5 +2752,9 @@ the three scans of each triple point at three different named targets, and the c
 numbers fold pointing steps in with gain drift [C]. The `12.28-12.38 GHz` / `1.8x thermal` pair that
 the campaign task text quoted for the anchor is a retracted mis-transcription; `7126.5-7314.0 MHz`
 and `5.69x` are what the delivered attributes say [A].
+
+Section 10's null is scale-matched: 2.5-60 s periods and 1-16-bin boxcars inside 279-bin
+scans on a 33-s median detrend; the Exp(1) FAPs are optimistic at rho_1 ~ 0.46, and the
+31.8-s 0013/0049 repeater is detrend-dependent -- labeled red noise, not signal [C].
 
 
