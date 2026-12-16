@@ -381,7 +381,7 @@ dilution reading, not with an emission limit.
 ## 11. Reproduce
 
 ```
-/home/snoop/venvs/astro-search/bin/python tools_publish_radio.py   # figures + provenance json
+python tools_publish_radio.py                                  # figures + provenance json (astro-search venv)
 sha256sum -c docs/radio_guppi/artifact_hashes.sha256               # repo-relative part
 ```
 The .0002 files need the bitshuffle HDF5 plugin (filter 32028); the working build
