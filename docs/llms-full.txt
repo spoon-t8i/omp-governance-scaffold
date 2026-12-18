@@ -1397,16 +1397,22 @@ what turns "no discovery" into a publishable, receipted negative.
   control stamped, rewriting control refused with both stamps absent; case 6 scientific digest
   ignores telemetry and catches a changed result; case 7 `--repin` honors the same boundary; case 8
   F-4 both ways.
-- `harness/docs_gate.sh` (61 checks) guards the page you are reading: it regenerates every
+- `harness/docs_gate.sh` (104 checks offline, 105 when the published-pages row can be graded) guards the page you are reading: it regenerates every
   generated page into a scratch copy and refuses *any* byte of difference, rebuilds
   `llms-full.txt` with `--check`, verifies `gate wrote nothing under docs/` by tree digest,
   refuses a page href that resolves on disk yet 404s on the published site, grades `llms.txt`
-  two-sided (every entry resolves, and every published page has an entry), and runs nine
-  sabotage arms (`--mutant-stale-numeral`, `--mutant-stale-bundle`, `--mutant-missing-asset`,
-  `--mutant-stale-radio`, `--mutant-stale-live`, `--mutant-live-render`,
-  `--mutant-glued-marker`, `--mutant-dead-page-href`, `--mutant-missing-index-entry`) that must
-  each exit `1`; an arm whose sabotage did not fire exits `0`
-  and the positive run refuses to pass.
+  two-sided (every entry resolves, and every published page has an entry), requires the served page
+  to equal the page HEAD holds, requires a sync arm's output to reach HEAD whole, and runs
+  twenty-four sabotage arms that must each exit `1`: three page-level arms
+  (`--mutant-stale-numeral`, `--mutant-stale-bundle`, `--mutant-missing-asset`), four radio arms
+  (`--mutant-stale-radio`, `--mutant-stale-live`, `--mutant-live-render`, `--mutant-glued-marker`),
+  two site-map arms (`--mutant-dead-page-href`, `--mutant-missing-index-entry`), six arms in the
+  `rrat` family and eight in `mdwarf`
+  (`--mutant-stale-<fam>`, `--mutant-stale-<fam>-region`, `--mutant-stale-<fam>-llms`,
+  `--mutant-vendor-drift-<fam>`, `--mutant-pin-stale-<fam>`, `--mutant-fact-drift-<fam>`, and for
+  `mdwarf` also a page blind to its own campaign and a stripped generated region), and one sync arm
+  (`--mutant-partial-sync`) that half-commits a sync in a throwaway clone. An arm whose sabotage did
+  not fire exits `0` and the positive run refuses to pass.
 - `spoon-t8i-omp-fork` `harness/fork01_negative.sh` is a minimal worked example: two mutants,
   each printing the gate's own refusal and `CANONICAL_RECEIPT_UNTOUCHED`, ending
   `NON_VACUOUS_DETECTION fork01: all mutants rejected, receipt untouched`, exit `1`
@@ -1423,12 +1429,15 @@ what turns "no discovery" into a publishable, receipted negative.
 | 5 | anchor drift | a mutant `sed` was coupled to rustfmt formatting (`chain_width` 60 re-wrapped the guard call); the edit silently stopped landing; `rc=2` then reads as `VACUOUS_NEGATIVE` | anchor on short guard lines; re-run every negative lane after any reformat | `spoon-t8i-omp-fork/perm-record.md`, durable rules |
 | 6 | sabotage that exits `0` | a control that passes either proves the gate blind or proves the control inert | `NEGATIVE_PASSED` refusal; `docs_gate.sh` mutant arms refuse on a blind arm | harness case 2; `docs_gate.sh` arm contract |
 | 7 | telemetry re-stamping closure | a re-measurement that moved only `vmhwm` moved a naive closure hash and re-staled a proven closure | scientific digest strips declared + engine volatile fields before hashing | harness case 6; &sect;4 above |
+| 8 | declared arm never run | the gate advertised 24 sabotage arms but its `--gate` loop drove 16: six `rrat` arms and two `mdwarf` arms, each proven to exit `1` by hand, so an arm going blind (sabotage no longer landing &rarr; exit `0`) changed no tally | the loop drives every declared arm; adding eight raised the offline tally 89 &rarr; 104 checks | `harness/docs_gate.sh` mutant loop; `git log -1 --stat` |
 
 ### 9. How to verify any of this yourself
 
 ```bash
 python3 harness/prove_gate_harness.py        # last line: 47 checks, 0 failure(s)
-bash harness/docs_gate.sh --gate             # last line: checks: 61, fails: 0
+bash harness/docs_gate.sh --gate             # last lines: passed: 104 failed: 0, checks: 104
+#   (105 when the published-pages row reaches the Pages build; it prints INFO and is
+#    not counted when the build is behind HEAD or there is no network)
 bash harness/docs_gate.sh --mutant-stale-bundle   # exits 1: the arm bites
 ```
 

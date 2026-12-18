@@ -108,6 +108,9 @@
 #   --sync-mdwarf               : refresh harness/vendor/mdwarf_flares/ (sealed pilot receipt, the
 #       harness log, the analysis scripts, pin.json) from the live campaign, re-pin SHA256SUMS and
 #       re-splice the three derived artifacts. The only arm that writes them.
+#   --mutant-partial-sync (rc=1) : in a throwaway clone, commit only the vendored half of a
+#       simulated sync and leave the re-spliced docs half dirty, and require the clean-worktree row
+#       to refuse the half-commit while accepting the same sync committed whole.
 #   --sync-vendor               : refresh the vendored snapshot from the live campaign
 #       repos and re-pin each SHA256SUMS file. The only arm that writes under harness/, and the
 #       legitimate repair path when the campaign re-runs.
@@ -221,6 +224,17 @@ yesrc(){ local r; "$@" >/dev/null 2>&1; r=$?; [ "$r" = 0 ] && printf yes || prin
 parses(){ yesrc python3 -c 'import json,sys; json.load(open(sys.argv[1]))' "$1"; }
 # tree_digest <dir>: content hash of every file, path-independent.
 tree_digest(){ (cd "$1" && find . -type f | sort | xargs -d '\n' sha256sum | sha256sum) | cut -d' ' -f1; }
+# sync_drift <root>: every file under the sync arms' write-set the worktree holds differently from
+# HEAD. A --sync-* arm rewrites the vendored snapshot AND the pages derived from it, and every
+# derived-region row grades the worktree that arm just rewrote, so committing only one half still
+# reads as a clean tally - over a HEAD whose pages contradict their own snapshot. Untracked counts
+# too: a re-vendored file nobody git-added is the same half-sync, invisible to a tracked-only diff.
+# The path list is the sync arms' own output, never a hand-written page, so the row cannot become a
+# blanket "never work dirty" demand on prose a sync arm never touches.
+SYNC_SET=(harness/vendor docs/cfs-gate4.md docs/chemgym-v2.md docs/guppi-gate5.md
+          docs/guppi-gate6.md docs/radio-rrat.md docs/radio-mathew.md docs/projects.md
+          docs/llms.txt docs/llms-full.txt)
+sync_drift(){ git -C "$1" status --porcelain -- "${SYNC_SET[@]}" 2>/dev/null; }
 gen(){ python3 "$GEN" --receipts "$VEND/receipts.json" --chemgym-receipts "$CGVEND/receipts.json" \
        --guppi5-receipts "$G5VEND/receipts.json" --docs "$1"; }
 
@@ -255,7 +269,8 @@ case "${1:-}" in
   --mutant-blind-mdwarf-page)   MODE=mdwarfblind ;;
   --mutant-stripped-mdwarf-marker) MODE=mdwarfmarker ;;
   --sync-mdwarf)                MODE=mdwarfsync ;;
-  *) echo "usage: $0 [--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat]"
+  --mutant-partial-sync)        MODE=partialsync ;;
+  *) echo "usage: $0 [--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat|--mutant-partial-sync]"
      echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2 ;;
 esac
 
@@ -495,14 +510,32 @@ PY
        "$(yesrc python3 "$ASSET" --docs "$DOCS")"
   # 10 committed docs untouched by this run.
   yes_ 'gate wrote nothing under docs/' "$([ "$(tree_digest "$DOCS")" = "$DOCS_BEFORE" ] && printf yes || printf no)"
+  # 10b the sync arms' output reaches HEAD whole. Rows 7a-7f grade the working tree, so a half-committed
+  # sync (snapshot in HEAD, re-spliced pages only on disk) prints a clean tally over a HEAD no one can
+  # reproduce from - the class a pre-push hook must refuse rather than certify.
+  if git rev-parse --git-dir >/dev/null 2>&1; then
+    SYNC_DIRTY="$(sync_drift "$REPO")"
+    if [ -n "$SYNC_DIRTY" ]; then
+      printf '    half-committed sync output (worktree != HEAD):\n'
+      printf '%s\n' "$SYNC_DIRTY" | sed 's/^/      /'
+    fi
+    yes_ 'sync output reaches HEAD whole (sync write-set committed, nothing untracked)' \
+         "$([ -z "$SYNC_DIRTY" ] && printf yes || printf no)"
+  else
+    printf 'INFO not a git checkout: the clean-worktree row is not graded\n'
+  fi
   # 11-13 both mutant arms must bite, and obey F9.
   for m in --mutant-stale-numeral --mutant-stale-bundle --mutant-missing-asset \
            --mutant-stale-radio --mutant-stale-live --mutant-live-render \
            --mutant-glued-marker --mutant-dead-page-href \
            --mutant-missing-index-entry \
+           --mutant-stale-rrat --mutant-stale-rrat-region --mutant-stale-rrat-llms \
+           --mutant-vendor-drift-rrat --mutant-pin-stale-rrat --mutant-fact-drift-rrat \
            --mutant-stale-mdwarf --mutant-stale-mdwarf-region \
            --mutant-stale-mdwarf-llms --mutant-fact-drift-mdwarf \
-           --mutant-blind-mdwarf-page --mutant-stripped-mdwarf-marker; do
+           --mutant-vendor-drift-mdwarf --mutant-pin-stale-mdwarf \
+           --mutant-blind-mdwarf-page --mutant-stripped-mdwarf-marker \
+           --mutant-partial-sync; do
     out="$TMP/${m#--}.out"; r=0; bash "harness/docs_gate.sh" "$m" >"$out" 2>&1 || r=$?
     chk "mutant arm $m rejects (rc=1)" "$r" 1
     chk "mutant arm $m emits a checks: line" \
@@ -1177,6 +1210,39 @@ if [ "$MODE" = mdwarfsync ]; then
 fi
 
 
+# --------------------------------- mutant: a sync arm's output reaches HEAD only partially
+# The false-green this gate row exists to kill: --sync-* rewrites the vendored snapshot and the
+# derived pages, the operator commits the snapshot half, and every derived-region row keeps passing
+# because it grades the freshly rewritten worktree instead of the HEAD it certifies. The fixture is a
+# throwaway local clone, so the real worktree is never dirtied by grading it.
+if [ "$MODE" = partialsync ]; then
+  psroot="$(mktemp -d)/repo"
+  gcfg=(-c user.email=gate@invalid -c user.name=gate -c commit.gpgsign=false)
+  if ! git clone -q "$REPO" "$psroot" >/dev/null 2>&1; then
+    printf 'INFO git clone unavailable here: partial-sync refusal not graded\n'
+  else
+    # A simulated sync's output: one re-pinned vendored file plus one re-spliced derived page.
+    printf 'simulated sync output\n' >> "$psroot/harness/vendor/mdwarf_flares/SHA256SUMS"
+    printf '<!-- simulated sync output -->\n' >> "$psroot/docs/projects.md"
+    git -C "$psroot" "${gcfg[@]}" add harness/vendor/mdwarf_flares/SHA256SUMS >/dev/null 2>&1 \
+      && git -C "$psroot" "${gcfg[@]}" commit -q -m 'sync: the vendored half only' >/dev/null 2>&1 \
+      && git -C "$psroot" diff --quiet HEAD -- harness/vendor/mdwarf_flares/SHA256SUMS \
+      && ! git -C "$psroot" diff --quiet HEAD -- docs/projects.md \
+      || { echo "partial-sync mutant: the half-commit did not take"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+    yes_ 'clean-worktree row refuses a sync whose derived docs half never reached HEAD' \
+         "$([ -n "$(sync_drift "$psroot")" ] && printf yes || printf no)"
+    # Control: the same sync, committed whole.
+    git -C "$psroot" "${gcfg[@]}" commit -q -a -m 'sync: the docs half too' >/dev/null 2>&1
+    yes_ 'clean-worktree row accepts that sync committed whole (control is sound)' \
+         "$([ -z "$(sync_drift "$psroot")" ] && printf yes || printf no)"
+    # Scope: a dirty file no sync arm writes is not this row's business, so the row cannot be a
+    # blanket "never work dirty" demand.
+    printf 'scratch\n' >> "$psroot/README.md"
+    yes_ 'clean-worktree row stays silent on dirt outside the sync write-set' \
+         "$([ -z "$(sync_drift "$psroot")" ] && printf yes || printf no)"
+  fi
+fi
+
 # ------------------------------------------------------------- vendor maintenance
 if [ "$MODE" = sync ]; then
   [ -d "$LIVE" ] || { echo "sync-vendor: no live campaign repo at $LIVE"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 1; }
@@ -1225,7 +1291,8 @@ if [ "$MODE" = numeral ] || [ "$MODE" = bundle ] || [ "$MODE" = asset ] \
    || [ "$MODE" = rratvendor ] || [ "$MODE" = rratpin ] || [ "$MODE" = rratfact ] \
    || [ "$MODE" = mdwarf ] || [ "$MODE" = mdwarfregion ] || [ "$MODE" = mdwarllms ] \
    || [ "$MODE" = mdwarfvendor ] || [ "$MODE" = mdwarfpin ] || [ "$MODE" = mdwarffact ] \
-   || [ "$MODE" = mdwarfblind ] || [ "$MODE" = mdwarfmarker ]; then
+   || [ "$MODE" = mdwarfblind ] || [ "$MODE" = mdwarfmarker ] \
+   || [ "$MODE" = partialsync ]; then
   # A mutant arm exits 1 only when its control fired. A control that did not fire
   # exits 0: a blind control certifies a proof out of nothing, and the positive arm
   # reads rc=0 as "the negative arm did not fail" and refuses to pass.
