@@ -1,0 +1,11 @@
+PASS H1 pooled: zero-scatter channel is dead  dead=[5, 11]
+PASS H1 pooled: level outlier flagged by population MAD  bp=[20]
+PASS H1 pooled: clean fraction in (0,1)  f_clean=0.906
+PASS H1 pooled: population scale non-zero  mean_med=8.005
+PASS H2 degenerate series: SNR bounded  max|z|=0.000e+00 sig=inf
+PASS H2 degenerate series: degeneracy measurable  frac=1.000
+PASS H3 recovery: DM peak at injection  dm_peak=40.0 snr=87.7
+PASS H3 recovery: TOA at injection  ncand=572 toa_err=2
+PASS H4 binary: stuck-rail channel flagged  sat=[7] dead=[]
+PASS H4 binary: mean level in switch units  mean_med=0.501
+9/9 pass

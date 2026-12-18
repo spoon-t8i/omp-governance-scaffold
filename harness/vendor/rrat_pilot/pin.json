@@ -1,0 +1,11 @@
+{
+  "commit": "70cba27c026624f126f3c48b34496db29e6402ad",
+  "ft_file": "ft_page_facts.json",
+  "mdwarf_run": "mdwarf_flares/run",
+  "perm_record": "perm-record.md",
+  "repo": "rrat_pilot",
+  "run_dir": "run/rrat-pilot-2026-12-16",
+  "sealed_utc": "2026-12-17T13:47:02Z",
+  "tree_digest": "32c367b2f01821bbb7c4a5ac5634daefdf187cf48ef83ccf30c1724d1da0c929",
+  "tree_scope": "vendored subset: .npz/.npy and _neg* scratch excluded"
+}

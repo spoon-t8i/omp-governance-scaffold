@@ -1,0 +1,297 @@
+{
+ "source": "J0847-4316 (RRAT, spin-down power ~1e35 erg/s)",
+ "archive": "Zenodo 18980772 TRAPUM/TPA MeerKAT census (Heyl 2025)",
+ "files": [
+  "tpa_2020-07-04-11_25_51_00000-00255.spCF",
+  "tpa_2020-07-04-11_25_51_00256-00520.spCF"
+ ],
+ "file_provenance": {
+  "tpa_2020-07-04-11_25_51_00000-00255.spCF": {
+   "bytes": 2162880,
+   "sha256": "1e37371a76a453ee7c4e3736e73800894580b9ff22397bf31c4286f63e006b12"
+  },
+  "tpa_2020-07-04-11_25_51_00256-00520.spCF": {
+   "bytes": 2240640,
+   "sha256": "6160541904041089106f4ca2819a1b2e278c2447917d1f70848e3c59e5be3cdb"
+  }
+ },
+ "n_periods": 521,
+ "tbin_ms": 5.83769,
+ "nbin": 1024,
+ "npol": 4,
+ "centre_freq_MHz": 1283.488,
+ "in_file_ephemeris": {
+  "F0_Hz": 0.167294222511,
+  "P0_s": 5.977493,
+  "F1": -3.3568e-15,
+  "PEPOCH": 53816.0,
+  "DM_pc_cm3": 288.074,
+  "RAJ": "08:47:57.33",
+  "DECJ": "-43:16:56.8"
+ },
+ "f_clean_from_zap": 0.9844,
+ "zap_channels": [
+  0,
+  18,
+  62,
+  211,
+  274,
+  304,
+  474,
+  487
+ ],
+ "best_width_bins": 2,
+ "excess_z_of_best_width": 0.024,
+ "median_max_snr_obs": {
+  "1": 5.114,
+  "2": 4.831,
+  "4": 4.162,
+  "8": 3.635,
+  "16": 3.116,
+  "32": 2.591
+ },
+ "median_max_snr_surr": {
+  "1": 5.114,
+  "2": 4.267,
+  "4": 3.939,
+  "8": 3.722,
+  "16": 3.496,
+  "32": 3.249
+ },
+ "threshold_counts": {
+  "6sigma": {
+   "observed": 235,
+   "observed_rate": 0.4511,
+   "surrogate_rate": 0.4175,
+   "excess_windows": 18
+  },
+  "8sigma": {
+   "observed": 209,
+   "observed_rate": 0.4012,
+   "surrogate_rate": 0.3756,
+   "excess_windows": 13
+  },
+  "10sigma": {
+   "observed": 192,
+   "observed_rate": 0.3685,
+   "surrogate_rate": 0.341,
+   "excess_windows": 14
+  },
+  "20sigma": {
+   "observed": 155,
+   "observed_rate": 0.2975,
+   "surrogate_rate": 0.2436,
+   "excess_windows": 28
+  },
+  "50sigma": {
+   "observed": 55,
+   "observed_rate": 0.1056,
+   "surrogate_rate": 0.0365,
+   "excess_windows": 36
+  }
+ },
+ "pulse_phase_test": {
+  "common_phase_bin": 512,
+  "window_bins": 1024,
+  "R_loud_top10": 0.9999,
+  "z_loud": 51.99,
+  "p_loud": 2.631e-23,
+  "R_quiet_bottom50": 0.0945,
+  "p_quiet": 0.0982,
+  "R_all": 0.5007,
+  "R_loud_surrogate": 0.1499,
+  "interpretation": "loud windows concentrate at one rotation phase while quiet ones do not => the excursion is a coherently rotating pulse, not a construction artefact"
+ },
+ "stacked_pulse": {
+  "peak_bin": 513,
+  "snr": 37.81,
+  "surrogate_snr": [
+   3.38,
+   3.47,
+   2.78,
+   2.98,
+   3.27,
+   4.02
+  ],
+  "width_ms_fwhm": 46.7,
+  "catalog_width_ms": 27.0
+ },
+ "onpulse_phase_window": [
+  510,
+  515
+ ],
+ "onpulse_width_scan_6sigma": {
+  "2": {
+   "excess_windows": 214,
+   "obs_rate": 0.4261,
+   "surrogate_rate": 0.0162
+  },
+  "4": {
+   "excess_windows": 198,
+   "obs_rate": 0.3992,
+   "surrogate_rate": 0.019
+  },
+  "8": {
+   "excess_windows": 182,
+   "obs_rate": 0.3647,
+   "surrogate_rate": 0.0163
+  }
+ },
+ "onpulse_best_width_bins": 2,
+ "pulse_fraction_vs_threshold": {
+  "6sigma": {
+   "windows": 222,
+   "rate": 0.4261,
+   "surrogate_rate": 0.0157,
+   "excess_windows": 214,
+   "nulling_fraction": 0.5896
+  },
+  "8sigma": {
+   "windows": 197,
+   "rate": 0.3781,
+   "surrogate_rate": 0.0123,
+   "excess_windows": 191,
+   "nulling_fraction": 0.6342
+  },
+  "10sigma": {
+   "windows": 180,
+   "rate": 0.3455,
+   "surrogate_rate": 0.0102,
+   "excess_windows": 175,
+   "nulling_fraction": 0.6647
+  },
+  "20sigma": {
+   "windows": 141,
+   "rate": 0.2706,
+   "surrogate_rate": 0.0046,
+   "excess_windows": 139,
+   "nulling_fraction": 0.734
+  },
+  "50sigma": {
+   "windows": 52,
+   "rate": 0.0998,
+   "surrogate_rate": 0.0003,
+   "excess_windows": 52,
+   "nulling_fraction": 0.9005
+  }
+ },
+ "pulses_per_hour_at_6sigma": 247.38,
+ "positive_control_injection": {
+  "8sigma": {
+   "recovered": true,
+   "snr": 8.401,
+   "pre_injection_snr": 1.385,
+   "toa_err_bins": 0.68,
+   "width_ms": 23.35,
+   "width_err_ms": 3.65
+  },
+  "12sigma": {
+   "recovered": true,
+   "snr": 12.211,
+   "pre_injection_snr": 1.385,
+   "toa_err_bins": 0.627,
+   "width_ms": 23.35,
+   "width_err_ms": 3.65
+  }
+ },
+ "rotation_clock_and_wait_times": {
+  "row_clock_s": 5.977794,
+  "row_clock_equals_TBIN_x_NBIN": true,
+  "in_file_P0_s": 5.977493,
+  "catalog_P0_s": 5.977493,
+  "row_clock_rel_error_vs_P0": 5.047e-05,
+  "slide_expected_if_clock_error_were_real_bins_per_rotation": -0.0517,
+  "phase_wrap_over_file_if_clock_error_were_real_bins": 13.7,
+  "method": "the row index is the rotation number, so a period error shows up as a linear phase slide across the file; fitting the slide of sub-bin pulse centroids tests whether successive detections are separated by whole rotations of the catalog period",
+  "phase_slide_fit_per_file": {
+   "file1": {
+    "centroids_used": 102,
+    "slide_bins_per_rotation": 0.0041,
+    "slide_sigma_bins_per_rotation": 0.0013,
+    "slide_significance": 3.11,
+    "period_from_slide_s": 5.9778186,
+    "deltaP_over_P": 4.036e-06,
+    "deltaP_over_P_95_halfwidth": 2.541e-06,
+    "R_at_zero_drift": 1.0,
+    "rayleigh_p": 2.563e-89,
+    "uniform_phase_null_max_R_p95": 0.1907,
+    "pass": true
+   },
+   "file2": {
+    "centroids_used": 120,
+    "slide_bins_per_rotation": 0.0026,
+    "slide_sigma_bins_per_rotation": 0.0014,
+    "slide_significance": 1.88,
+    "period_from_slide_s": 5.9778096,
+    "deltaP_over_P": 2.534e-06,
+    "deltaP_over_P_95_halfwidth": 2.641e-06,
+    "R_at_zero_drift": 1.0,
+    "rayleigh_p": 5.957e-105,
+    "uniform_phase_null_max_R_p95": 0.1746,
+    "pass": true
+   }
+  },
+  "injected_slide_recovery": [
+   {
+    "injected_bins_per_rotation": -0.5,
+    "recovered_bins_per_rotation": -0.4959,
+    "abs_err_bins_per_rotation": 0.0041
+   },
+   {
+    "injected_bins_per_rotation": 1.0,
+    "recovered_bins_per_rotation": 1.0,
+    "abs_err_bins_per_rotation": 0.0
+   }
+  ],
+  "period_check": {
+   "slide_pooled_bins_per_rotation": 0.0034,
+   "slide_pooled_sigma": 0.001,
+   "observed_period_s": 5.9778143,
+   "observed_period_err_s": 5.6e-06,
+   "row_clock_s": 5.977794,
+   "catalog_P0_s": 5.977493,
+   "observed_vs_catalog_rel": 5.376e-05,
+   "observed_vs_catalog_err_rel": 9.304e-07,
+   "files_agree_z": 0.79,
+   "note": "one common period explains both files; the ephemeris F0 quoted in the product is 5.4e-5 shorter than the period the pulses actually follow, so integer-rotation wait times hold against the product's fold clock to 3.3e-06 and against the catalog value to 5.4e-5",
+   "pass": true
+  },
+  "wait_times_rotations": {
+   "file1": {
+    "detections": 102,
+    "mean_gap_rotations": 2.525,
+    "min_gap_rotations": 1,
+    "max_gap_rotations": 14,
+    "gap_mode_rotations": 1,
+    "mean_wait_s": 15.092,
+    "implied_rate_per_hour": 238.5
+   },
+   "file2": {
+    "detections": 120,
+    "mean_gap_rotations": 2.193,
+    "min_gap_rotations": 1,
+    "max_gap_rotations": 9,
+    "gap_mode_rotations": 1,
+    "mean_wait_s": 13.111,
+    "implied_rate_per_hour": 274.6
+   }
+  },
+  "interpretation": "no measurable slide: successive detections are integer rotations of a clock that matches the catalog P0 to 5e-5, and the residual ephemeris offset is metadata rounding, not a fold error (a real one would wrap 13 bins and destroy the stack)"
+ },
+ "timing": {
+  "t_accum_step_s_per_file": [
+   5.977794,
+   5.977795
+  ],
+  "catalog_P0_s": 5.977493,
+  "rel_error_vs_P0": 5e-05,
+  "per_file_span_s": [
+   1524.34,
+   1578.14
+  ]
+ },
+ "not_applicable": {
+  "dm_grid_and_dm0_control": "census product is channel-integrated and decimated (TBIN 5.84 ms); the native 1024-channel tied-array .sf files are not in the release and exceed the 500 MB cap, so the DM=0 negative control is taken on the Parkes 1-bit filterbank leg",
+  "absolute_toa": "t_accum restarts near 0 in the second file; no obs MJD in the in-file parameter block (TZRMJD is the ephemeris epoch 58000)"
+ }
+}

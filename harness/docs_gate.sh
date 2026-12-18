@@ -72,6 +72,21 @@
 #   --sync-radio                : refresh harness/vendor/radio_guppi/ (receipts + figures)
 #       from the live campaign repo, splice the re-derived table into the page, re-pin
 #       SHA256SUMS and SHA256SUMS.assets. The only arm that writes docs/radio-guppi.md.
+#   --mutant-stale-rrat (rc=1)  : perturb a numeral inside the RRAT pilot page's generated region
+#       and require rrat_docs_gen --check to refuse it, with the committed page still accepted.
+#   --mutant-stale-rrat-region / --mutant-stale-rrat-llms (rc=1) : the same rot class on the other
+#       two derived artifacts -- the docs/projects.md region and the docs/llms.txt index line. All
+#       three come off one receipt set, so all three must rot loudly.
+#   --mutant-vendor-drift-rrat (rc=1) : change one vendored receipt byte in a copy and require
+#       --verify-vendor to refuse the snapshot before it reads a single value from it.
+#   --mutant-pin-stale-rrat (rc=1) : rewrite the vendored pin, sums re-pinned inside the copy so
+#       only a pin guard can fire, and require --verify-vendor to refuse a run-tree digest the
+#       snapshot contradicts, and --live-rrat to refuse a commit the campaign no longer heads.
+#   --mutant-fact-drift-rrat (rc=1) : change one rendered data-fact value in a copy of the page and
+#       require --live-file to name that fact id (FACT-DRIFT).
+#   --sync-rrat                 : refresh harness/vendor/rrat_pilot/ (sealed receipts, the closure
+#       ledger, the shipped generator, pin.json) from the live campaigns, re-pin SHA256SUMS and
+#       re-splice the three derived artifacts. The only arm that writes them.
 #   --sync-vendor               : refresh the vendored snapshot from the live campaign
 #       repos and re-pin each SHA256SUMS file. The only arm that writes under harness/, and the
 #       legitimate repair path when the campaign re-runs.
@@ -120,6 +135,16 @@ RGSUMS=$RGVEND/SHA256SUMS
 RGASSETS=$RGVEND/SHA256SUMS.assets
 RGLIVE="${GUPI_RADIO_LIVE:-$HOME/Projects/guppi_probe}"
 RGFIGS="gbt_multiband_rfi_atlas.png gbt_multiband_radiometer_efficiency.png"
+# rrat_pilot (the single-pulse verification campaign) publishes docs/radio-rrat.md, its
+# docs/projects.md region and its docs/llms.txt index line. src/tools/rrat_docs_gen.py re-derives
+# all three from ONE vendored snapshot of the campaign, so the snapshot's completeness, the pin
+# naming the campaign HEAD, and each derived artifact are graded here.
+RRGEN=src/tools/rrat_docs_gen.py
+RRVEND=harness/vendor/rrat_pilot
+RRSUMS=$RRVEND/SHA256SUMS
+RRlive="${RRAT_PILOT_LIVE:-$HOME/tmp/rrat_pilot}"
+RRFT="${FT_FACTS_LIVE:-$HOME/Projects/omp-failure-taxonomy/run/evidence/ft_page_facts.json}"
+RRMD="${MDWARF_RUN_LIVE:-$HOME/tmp/mdwarf_flares/run/mdwarf-pilot-2026-12-17}"
 # rg_render_fixture <out.html>: the committed page's generated <table>, wrapped the way a built
 # page wraps it. The offline stand-in for what the host serves, so the render-grading arm is
 # graded inside the gate and not only by hand after a push.
@@ -135,6 +160,24 @@ PYF
 N=0; PASS=0; FAIL=0
 chk(){ N=$((N+1)); if [ "$2" = "$3" ]; then PASS=$((PASS+1)); printf 'PASS %s (%s)\n' "$1" "$3"; else FAIL=$((FAIL+1)); printf 'FAIL %s: want %s got %s\n' "$1" "$3" "$2"; fi; }
 yes_(){ chk "$1" "$2" yes; }
+
+# A vendor refresh and a docs refresh that never reach the site are the same drift this gate
+# exists to catch, so both maintenance paths end by saying whether the site is current. The
+# published ref is resolved exactly as radio_docs_check resolves it; absence prints INFO, the
+# way the live rows do elsewhere.
+site_currency(){
+  ref=$(git ls-remote origin refs/heads/main 2>/dev/null | awk '{print $1}')
+  if [ -n "$ref" ]; then
+    if [ "$ref" = "$(git rev-parse HEAD)" ]; then
+      echo "    site is current at $ref"
+    else
+      echo "    git push origin main: HEAD $(git rev-parse --short HEAD) is not the published \
+${ref:0:8} (vendor and docs are refreshed but not served)"
+    fi
+  else
+    printf 'INFO origin has no readable published ref: site currency not reported\n'
+  fi
+}
 rc(){ local r; "$@" >/dev/null 2>&1; r=$?; printf '%s' "$r"; }
 sha(){ sha256sum "$1" 2>/dev/null | cut -d' ' -f1; }
 yesrc(){ local r; "$@" >/dev/null 2>&1; r=$?; [ "$r" = 0 ] && printf yes || printf no; }
@@ -159,7 +202,14 @@ case "${1:-}" in
   --mutant-dead-page-href) MODE=href ;;
   --mutant-missing-index-entry) MODE=idx ;;
   --sync-radio)           MODE=radio-sync ;;
-  *) echo "usage: $0 [--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio]"
+  --mutant-stale-rrat)     MODE=rrat ;;
+  --mutant-stale-rrat-region) MODE=rratregion ;;
+  --mutant-stale-rrat-llms)   MODE=rratllms ;;
+  --mutant-vendor-drift-rrat) MODE=rratvendor ;;
+  --mutant-pin-stale-rrat)    MODE=rratpin ;;
+  --mutant-fact-drift-rrat)   MODE=rratfact ;;
+  --sync-rrat)                MODE=rratsync ;;
+  *) echo "usage: $0 [--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--sync-rrat]"
      echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2 ;;
 esac
 
@@ -320,6 +370,32 @@ PY
   else
     printf 'INFO live page not graded (rc=%s): no network, or the Pages build is behind HEAD\n' \
            "$live_rc"
+  fi
+  # 7g the RRAT pilot artifacts. Three files derive from one vendored snapshot: if that snapshot
+  # is truncated, drifted, or produced by other than the shipped generator, every figure on the
+  # page becomes unverifiable, so the snapshot itself is graded before anything derived from it.
+  yes_ 'vendored rrat snapshot is complete (rrat_docs_gen --verify-vendor)' \
+       "$(yesrc python3 "$RRGEN" --verify-vendor)"
+  yes_ 'vendored rrat SHA256SUMS covers every shipped file' \
+       "$([ "$(cd "$RRVEND" && find . -type f ! -name SHA256SUMS | wc -l)" = "$(grep -c '' "$RRSUMS")" ] && printf yes || printf no)"
+  yes_ 'vendored rrat snapshot matches SHA256SUMS' \
+       "$( cd "$RRVEND" && yesrc sha256sum -c --status "$REPO/$RRSUMS" )"
+  yes_ 'vendored rrat generator is byte-identical to the shipped one' \
+       "$([ "$(sha "$RRVEND/src/rrat_docs_gen.py")" = "$(sha "$RRGEN")" ] && printf yes || printf no)"
+  yes_ 'rrat page, projects region and llms line are current (rrat_docs_gen --check)' \
+       "$(yesrc python3 "$RRGEN" --check)"
+  yes_ 'rrat served-page facts self-test (rrat_docs_gen --live-file)' \
+       "$(yesrc python3 "$RRGEN" --live-file "$DOCS/radio-rrat.md")"
+  # Byte-diffing the snapshot against its live sources needs those sources, which are not on every
+  # box: absence prints INFO instead of passing or failing. Every refusal class the live diff can
+  # grade (a drifted receipt, a pin the campaign no longer heads) is graded offline too, by
+  # --mutant-vendor-drift-rrat and --mutant-pin-stale-rrat, so the negative controls never depend
+  # on the campaigns being present.
+  if [ -d "$RRlive/.git" ] && [ -f "$RRFT" ] && [ -d "$RRMD" ]; then
+    yes_ 'rrat snapshot is byte-identical to its live sources and pin names the campaign HEAD' \
+         "$(yesrc python3 "$RRGEN" --verify-vendor --live-rrat "$RRlive" --live-ft "$RRFT" --live-mdwarf "$RRMD")"
+  else
+    printf 'INFO a rrat live source is absent here: pin-vs-HEAD and live byte-diff not graded\n'
   fi
   # 8 the bundle over the freshly generated pages is current. (No separate
   # "rebuilt bundle == committed bundle" check: the copy's bundle IS the committed
@@ -633,6 +709,189 @@ if [ "$MODE" = radio-sync ]; then
   yes_ 're-pinned radio SHA256SUMS covers every shipped file' \
        "$([ "$(cd "$RGVEND" && find . -type f ! -name 'SHA256SUMS' | wc -l)" = "$(wc -l < "$RGSUMS")" ] && printf yes || printf no)"
   yes_ 'radio page current after sync (radio_docs_check --check)' "$(yesrc python3 "$RGCHK" --check)"
+  site_currency
+fi
+
+# --------------------------------------- mutant: RRAT pilot derived artifacts go stale
+# Three artifacts, one receipt source. Each arm perturbs exactly one of them in a copy of docs/
+# and requires the same check to refuse it while still accepting the committed files, so a
+# rejection can only be attributed to the perturbation and never to a broken reference.
+rrat_mutant () { # rrat_mutant <artifact label> <fragment the refusal must name>
+  mkdir -p "$TMP/q" && cp -a "$DOCS" "$TMP/q/docs"
+  python3 "$TMP/perturb.py" "$TMP/q/docs" \
+    || { echo "rrat mutant: nothing to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  local out="$TMP/rrat.out" r=0
+  python3 "$RRGEN" --docs "$TMP/q/docs" --check >"$out" 2>&1 || r=$?
+  yes_ "rrat check refuses a perturbed $1" \
+       "$([ "$r" = 1 ] && grep -qF "stale: $2" "$out" && printf yes || printf no)"
+  yes_ 'rrat check accepts the committed artifacts (control is sound)' \
+       "$(yesrc python3 "$RRGEN" --check)"
+}
+if [ "$MODE" = rrat ]; then
+  cat > "$TMP/perturb.py" <<'PX'
+import pathlib, sys
+p = pathlib.Path(sys.argv[1]) / "radio-rrat.md"
+t = p.read_text()
+b = t.index("<!-- BEGIN GENERATED: rrat-facts -->")
+e = t.index("<!-- END GENERATED: rrat-facts -->")
+seg = t[b:e].replace("0.5896", "0.5897", 1)
+if seg == t[b:e]:
+    sys.exit("no numeral perturbed")
+p.write_text(t[:b] + seg + t[e:])
+PX
+  rrat_mutant 'page numeral' 'radio-rrat.md differs'
+fi
+if [ "$MODE" = rratregion ]; then
+  cat > "$TMP/perturb.py" <<'PX'
+import pathlib, sys
+p = pathlib.Path(sys.argv[1]) / "projects.md"
+t = p.read_text()
+b = t.index("<!-- BEGIN GENERATED: rrat-entry -->")
+e = t.index("<!-- END GENERATED: rrat-entry -->")
+seg = t[b:e].replace("514024448", "514024449", 1)
+if seg == t[b:e]:
+    sys.exit("no numeral perturbed")
+p.write_text(t[:b] + seg + t[e:])
+PX
+  rrat_mutant 'projects.md region' 'projects.md'
+fi
+if [ "$MODE" = rratllms ]; then
+  cat > "$TMP/perturb.py" <<'PX'
+import pathlib, sys
+p = pathlib.Path(sys.argv[1]) / "llms.txt"
+lines = p.read_text().split("\n")
+hit = [i for i, ln in enumerate(lines) if "radio-rrat.html" in ln]
+if len(hit) != 1:
+    sys.exit("rrat index line not unique")
+i = hit[0]
+if "0.5896" not in lines[i]:
+    sys.exit("no numeral on the index line")
+lines[i] = lines[i].replace("0.5896", "0.5897", 1)
+p.write_text("\n".join(lines))
+PX
+  rrat_mutant 'llms.txt index line' 'llms.txt entry differs'
+fi
+
+# --------------------------------------------- mutant: vendored rrat snapshot drifted
+# The snapshot is the page's only evidence. A receipt whose bytes differ from the pinned digests
+# must be refused before a single value is read from it, so the perturbation stays valid JSON and
+# only the digest guard can fire.
+if [ "$MODE" = rratvendor ]; then
+  mkdir -p "$TMP/v" && cp -a "$RRVEND" "$TMP/v/rrat_pilot"
+  python3 - "$TMP/v/rrat_pilot/run/rrat_pilot_receipt.json" <<'PX' \
+    || { echo "rrat vendor mutant: nothing to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import json, pathlib, sys
+p = pathlib.Path(sys.argv[1])
+d = json.loads(p.read_text())
+if "date" not in d:
+    sys.exit("unexpected receipt shape")
+d["date"] = "2001-01-01"
+p.write_text(json.dumps(d, indent=2, sort_keys=True, allow_nan=False) + "\n")
+PX
+  out="$TMP/vend.out"; r=0
+  python3 "$RRGEN" --verify-vendor --vendor-root "$TMP/v/rrat_pilot" >"$out" 2>&1 || r=$?
+  yes_ 'verify-vendor refuses a receipt whose bytes drifted' \
+       "$([ "$r" = 1 ] && grep -q 'VENDOR-HASH-DRIFT run/rrat_pilot_receipt.json' "$out" && printf yes || printf no)"
+  mkdir -p "$TMP/vok" && cp -a "$RRVEND" "$TMP/vok/rrat_pilot"
+  yes_ 'verify-vendor accepts an untouched copy of the snapshot (control is sound)' \
+       "$(yesrc python3 "$RRGEN" --verify-vendor --vendor-root "$TMP/vok/rrat_pilot")"
+fi
+
+# ------------------------------------------------ mutant: vendored pin names the wrong thing
+# SHA256SUMS is re-pinned inside the copy after pin.json is rewritten, so the refusal can only come
+# from a pin guard and never from the hash guard that runs before it. Two pin guards exist: the
+# tree digest, gradeable offline, and the campaign HEAD, gradeable only against the live campaign
+# (which is not on every box, so absence prints INFO instead of passing or failing).
+rrat_repin () { # rrat_repin <pin.json> <key> <value>: rewrite one pin field, re-pin the sums
+  python3 - "$1" "$2" "$3" <<'PX'
+import hashlib, json, pathlib, sys
+pin, key, val = map(str, sys.argv[1:4])
+p = pathlib.Path(pin)
+d = json.loads(p.read_text())
+if d.get(key) == val:
+    sys.exit("pin already holds the mutant value")
+d[key] = val
+p.write_text(json.dumps(d, indent=2, sort_keys=True, allow_nan=False) + "\n")
+root = p.parent
+rows = sorted(str(q.relative_to(root)) for q in root.rglob("*")
+              if q.is_file() and q.name != "SHA256SUMS")
+(root / "SHA256SUMS").write_text("".join(
+    "%s  %s\n" % (hashlib.sha256((root / r).read_bytes()).hexdigest(), r) for r in rows))
+PX
+}
+if [ "$MODE" = rratpin ]; then
+  ZEROS=$(printf '0%.0s' $(seq 64))
+  mkdir -p "$TMP/p" && cp -a "$RRVEND" "$TMP/p/rrat_pilot"
+  rrat_repin "$TMP/p/rrat_pilot/pin.json" tree_digest "$ZEROS" \
+    || { echo "rrat pin mutant: nothing to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  out="$TMP/pin.out"; r=0
+  python3 "$RRGEN" --verify-vendor --vendor-root "$TMP/p/rrat_pilot" >"$out" 2>&1 || r=$?
+  yes_ 'verify-vendor refuses a pin whose tree digest the snapshot contradicts' \
+       "$([ "$r" = 1 ] && grep -q 'does not match the vendored run tree' "$out" && printf yes || printf no)"
+  mkdir -p "$TMP/pok" && cp -a "$RRVEND" "$TMP/pok/rrat_pilot"
+  yes_ 'verify-vendor accepts the committed pin (control is sound)' \
+       "$(yesrc python3 "$RRGEN" --verify-vendor --vendor-root "$TMP/pok/rrat_pilot")"
+  # The HEAD leg needs a repository that holds the pinned commit and heads a different one. The
+  # real campaign has one commit, so the fixture is a two-commit throwaway repo: pinning its first
+  # commit while it heads the second is exactly "the page describes a commit the campaign no longer
+  # holds", and it does not depend on how deep the real campaign's history is.
+  fix=$(mktemp -d)/camp; gcfg=(-c user.email=gate@invalid -c user.name=gate -c commit.gpgsign=false)
+  pinned=
+  if git init -q "$fix" >/dev/null 2>&1 \
+     && git -C "$fix" "${gcfg[@]}" commit -q --allow-empty -m sealed >/dev/null 2>&1 \
+     && pinned=$(git -C "$fix" rev-parse --verify -q 'HEAD^{commit}') && [ -n "$pinned" ] \
+     && git -C "$fix" "${gcfg[@]}" commit -q --allow-empty -m moved >/dev/null 2>&1; then
+    mkdir -p "$TMP/ph" && cp -a "$RRVEND" "$TMP/ph/rrat_pilot"
+    rrat_repin "$TMP/ph/rrat_pilot/pin.json" commit "$pinned" \
+      || { echo "rrat pin mutant: nothing to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+    outh="$TMP/pin-head.out"; rh=0
+    python3 "$RRGEN" --verify-vendor --vendor-root "$TMP/ph/rrat_pilot" --live-rrat "$fix" >"$outh" 2>&1 || rh=$?
+    yes_ 'verify-vendor refuses a pin naming a commit the campaign no longer heads' \
+         "$([ "$rh" = 1 ] && grep -q 'PIN-STALE' "$outh" && printf yes || printf no)"
+  else
+    printf 'INFO git unavailable here: pin-vs-HEAD refusal not graded\n'
+  fi
+fi
+
+# ------------------------------------------- mutant: served rrat page drifted from the receipts
+if [ "$MODE" = rratfact ]; then
+  mkdir -p "$TMP/f"
+  python3 - "$DOCS/radio-rrat.md" "$TMP/f/page.md" <<'PX' \
+    || { echo "rrat fact mutant: nothing to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import pathlib, sys
+src, dst = map(pathlib.Path, sys.argv[1:3])
+t = src.read_text()
+if 'data-fact="vela_dm_peak">68.5<' not in t:
+    sys.exit("anchor fact not found")
+dst.write_text(t.replace('data-fact="vela_dm_peak">68.5<', 'data-fact="vela_dm_peak">68.4<', 1))
+PX
+  out="$TMP/fact.out"; r=0
+  python3 "$RRGEN" --live-file "$TMP/f/page.md" >"$out" 2>&1 || r=$?
+  yes_ 'live-file check names the drifted fact by id' \
+       "$([ "$r" = 1 ] && grep -q 'FACTS-DRIFT' "$out" && grep -q 'vela_dm_peak' "$out" && printf yes || printf no)"
+  yes_ 'live-file check accepts the committed page (control is sound)' \
+       "$(yesrc python3 "$RRGEN" --live-file "$DOCS/radio-rrat.md")"
+fi
+
+# ------------------------------------------------------- rrat snapshot maintenance (--sync-rrat)
+# The only arm that writes the snapshot. --vendor refuses a dirty source tree and re-pins both the
+# per-file digests and the tree digest itself, so the arm is just that call plus the re-splice of
+# the three artifacts derived from the new snapshot.
+if [ "$MODE" = rratsync ]; then
+  for need in "$RRlive/.git" "$RRFT" "$RRMD"; do
+    [ -e "$need" ] || { echo "sync-rrat: missing $need"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  done
+  python3 "$RRGEN" --vendor "$RRVEND" --live-rrat "$RRlive" --live-ft "$RRFT" --live-mdwarf "$RRMD" \
+    || { echo "sync-rrat: --vendor refused"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  yes_ 'freshly vendored snapshot verifies against its own digests and pin' \
+       "$(yesrc python3 "$RRGEN" --verify-vendor --live-rrat "$RRlive" --live-ft "$RRFT" --live-mdwarf "$RRMD")"
+  python3 "$RRGEN" \
+    || { echo "sync-rrat: re-splice failed"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  python3 src/tools/bundle_docs.py >/dev/null \
+    || { echo "sync-rrat: bundle rebuild failed"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  yes_ 'derived artifacts current after the re-vendor' "$(yesrc python3 "$RRGEN" --check)"
+  echo "    commit harness/vendor/rrat_pilot and the re-spliced docs/ artifacts"
+  site_currency
 fi
 
 # ------------------------------------------------------------- vendor maintenance
@@ -678,7 +937,9 @@ echo "passed: $PASS failed: $FAIL"
 echo "checks: $N"
 if [ "$MODE" = numeral ] || [ "$MODE" = bundle ] || [ "$MODE" = asset ] \
    || [ "$MODE" = radio ] || [ "$MODE" = live ] || [ "$MODE" = render ] \
-   || [ "$MODE" = glue ] || [ "$MODE" = href ] || [ "$MODE" = idx ]; then
+   || [ "$MODE" = glue ] || [ "$MODE" = href ] || [ "$MODE" = idx ] \
+   || [ "$MODE" = rrat ] || [ "$MODE" = rratregion ] || [ "$MODE" = rratllms ] \
+   || [ "$MODE" = rratvendor ] || [ "$MODE" = rratpin ] || [ "$MODE" = rratfact ]; then
   # A mutant arm exits 1 only when its control fired. A control that did not fire
   # exits 0: a blind control certifies a proof out of nothing, and the positive arm
   # reads rc=0 as "the negative arm did not fail" and refuses to pass.

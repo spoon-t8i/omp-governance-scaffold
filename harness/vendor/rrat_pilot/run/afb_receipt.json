@@ -1,0 +1,403 @@
+{
+ "tag": "afb",
+ "sf": "data/PM0063_034C1.sf",
+ "npy": "data/pm0063_u8_d16.npy",
+ "intake": {
+  "nchan": 96,
+  "nbits": 1,
+  "tsamp_s": 0.00025,
+  "tsamp_analysis_s": 0.004,
+  "dt_mult": 16,
+  "ntime_local": 525056,
+  "ntime_hdr": 525056,
+  "dim": 4096,
+  "nsubints": 2051,
+  "fmid_mhz": 1374.0,
+  "bw_mhz": 288.0,
+  "foff": -3.0,
+  "duration_s": 2100.224,
+  "freq_finite": true,
+  "freq_monotone": true,
+  "wts_finite": true,
+  "values_unique": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16
+  ]
+ },
+ "sha256": "979d9ec2f8dd7c70369686f70814b8c4bda08b8bde229adb06e5538d4c24adb4",
+ "header": {
+  "src_name": "JG4680486",
+  "ra": "10:20:37.8164",
+  "dec": "-60:28:11.639",
+  "telescope": "PARKES",
+  "projid": "P268",
+  "backend": "AFB",
+  "beam": "12",
+  "obs_mode": "SEARCH",
+  "date_obs": "1998-10-09T20:47:32",
+  "scanlen_s": 2100.0,
+  "bytes": 104195520
+ },
+ "rfi": {
+  "f_clean": 0.9791666666666666,
+  "nchan": 96,
+  "binary": false,
+  "n_ok": 95,
+  "n_keep": 94,
+  "n_bad_bandpass": 1,
+  "n_bad_noise": 0,
+  "n_saturated": 0,
+  "n_dead": 1,
+  "mean_med": 8.4150390625,
+  "mean_spread": 0.5364289879798889,
+  "noise_med": 1.4825999736785889,
+  "mean_min": 0.0,
+  "mean_max": 13.05810546875,
+  "cal0_med": 8.0,
+  "cal0_spread": 1.1723929643630981,
+  "cal_sigma_med": 1.4825999736785889,
+  "flagged": {
+   "bandpass": [
+    63
+   ],
+   "noise": [],
+   "saturated": [],
+   "dead_or_zeroed": [
+    31
+   ]
+  },
+  "weights_used": 94
+ },
+ "dm_ref": 445.0,
+ "dm_grid": {
+  "dm_hi": 890.0,
+  "step_matched": 4.293679957340219,
+  "step_used": 4.293679957340219,
+  "n": 209,
+  "intra_channel_smear_ms_at_ref": 5.93103391704765,
+  "band_delay_ms_at_ref": 414.5628033959584
+ },
+ "injection": {
+  "dm": 445.0,
+  "quiet_segment": [
+   254262,
+   262464
+  ],
+  "quiet_segment_max_abs_z": 3.37,
+  "sigma_dedisp": 0.23659,
+  "trials": [
+   {
+    "truth_pulse": {
+     "target_snr": 8.0,
+     "amp_used": 1.28218,
+     "recovered_snr": 8.1,
+     "snr_at_true_dm_w4": 8.1,
+     "dm_injected": 445.0,
+     "dm_recovered": 445.0,
+     "width_injected_bins": 4,
+     "width_recovered_bins": 4,
+     "width_fwhm_ms": 24.0,
+     "toa_err_bins": 0,
+     "toa_bin_segment": 2460,
+     "toa_bin_global": 256722,
+     "pass_snr": true,
+     "pass_toa": true,
+     "pass_dm": true,
+     "pass_width": true,
+     "pass": true
+    }
+   },
+   {
+    "truth_pulse": {
+     "target_snr": 12.0,
+     "amp_used": 2.15313,
+     "recovered_snr": 12.38,
+     "snr_at_true_dm_w4": 12.38,
+     "dm_injected": 445.0,
+     "dm_recovered": 445.0,
+     "width_injected_bins": 4,
+     "width_recovered_bins": 4,
+     "width_fwhm_ms": 24.0,
+     "toa_err_bins": 0,
+     "toa_bin_segment": 5577,
+     "toa_bin_global": 259839,
+     "pass_snr": true,
+     "pass_toa": true,
+     "pass_dm": true,
+     "pass_width": true,
+     "pass": true
+    }
+   }
+  ],
+  "recovery_all_pass": true,
+  "quiet_ok": true
+ },
+ "dm_curve": {
+  "dm_peak": 0.0,
+  "snr_peak": 9.030691146850586,
+  "snr_dm0": 9.030691146850586,
+  "ratio_peak_over_dm0": 1.0,
+  "coarse": [
+   [
+    0.0,
+    9.030691146850586
+   ],
+   [
+    34.349,
+    6.0704169273376465
+   ],
+   [
+    68.699,
+    5.4802374839782715
+   ],
+   [
+    103.048,
+    6.0704169273376465
+   ],
+   [
+    137.398,
+    6.0704169273376465
+   ],
+   [
+    171.747,
+    5.395925998687744
+   ],
+   [
+    206.097,
+    5.395925998687744
+   ],
+   [
+    240.446,
+    6.0704169273376465
+   ],
+   [
+    274.796,
+    6.744907855987549
+   ],
+   [
+    309.145,
+    5.395925998687744
+   ],
+   [
+    343.494,
+    5.395925998687744
+   ],
+   [
+    377.844,
+    7.419398307800293
+   ],
+   [
+    412.193,
+    5.395925998687744
+   ],
+   [
+    446.543,
+    5.395925998687744
+   ],
+   [
+    480.892,
+    5.395925998687744
+   ],
+   [
+    515.242,
+    5.395925998687744
+   ],
+   [
+    549.591,
+    6.0704169273376465
+   ],
+   [
+    583.94,
+    5.395925998687744
+   ],
+   [
+    618.29,
+    6.0704169273376465
+   ],
+   [
+    652.639,
+    5.395925998687744
+   ],
+   [
+    686.989,
+    5.395925998687744
+   ],
+   [
+    721.338,
+    5.395925998687744
+   ],
+   [
+    755.688,
+    7.419398307800293
+   ],
+   [
+    790.037,
+    6.0704169273376465
+   ],
+   [
+    824.387,
+    6.744907855987549
+   ],
+   [
+    858.736,
+    8.768380165100098
+   ],
+   [
+    893.085,
+    5.395925998687744
+   ]
+  ],
+  "snr_within_90pct_dm_range": [
+   0.0,
+   858.736
+  ]
+ },
+ "verdict_gate": "FAIL_DM0_ratio",
+ "negative_control_dm0": {
+  "n_peaks_gt_thresh": 7,
+  "max_snr": 9.030691146850586,
+  "peaks": [
+   {
+    "sample": 99180,
+    "snr": 9.030691146850586,
+    "width": 1
+   },
+   {
+    "sample": 84645,
+    "snr": 7.0821533203125,
+    "width": 2
+   },
+   {
+    "sample": 99179,
+    "snr": 7.0821533203125,
+    "width": 2
+   },
+   {
+    "sample": 84645,
+    "snr": 6.4671807289123535,
+    "width": 1
+   },
+   {
+    "sample": 261820,
+    "snr": 6.0704169273376465,
+    "width": 2
+   },
+   {
+    "sample": 465686,
+    "snr": 6.0704169273376465,
+    "width": 2
+   },
+   {
+    "sample": 84646,
+    "snr": 6.0704169273376465,
+    "width": 4
+   }
+  ],
+  "snr_thresh_ratio": 1.0
+ },
+ "positive_candidates_raw": {
+  "n_at_dm_best": 7,
+  "n_after_dm0_ratio": 0
+ },
+ "pulses": [],
+ "pulses_note": "",
+ "periodicity": {
+  "n_pulses": 0,
+  "duration_s": 2100.224,
+  "rate_per_min": 0.0,
+  "wait_times_s": [],
+  "toa_test_vs_derived_period": {
+   "status": "too_few"
+  },
+  "acf_peaks_bins": [
+   [
+    10,
+    0.4817
+   ],
+   [
+    15,
+    0.4674
+   ],
+   [
+    20,
+    0.4544
+   ],
+   [
+    25,
+    0.4442
+   ],
+   [
+    30,
+    0.4344
+   ],
+   [
+    35,
+    0.4233
+   ],
+   [
+    40,
+    0.4177
+   ],
+   [
+    45,
+    0.4049
+   ]
+  ],
+  "acf_peaks_s": [
+   [
+    0.04,
+    0.4817
+   ],
+   [
+    0.06,
+    0.4674
+   ],
+   [
+    0.08,
+    0.4544
+   ],
+   [
+    0.1,
+    0.4442
+   ],
+   [
+    0.12,
+    0.4344
+   ],
+   [
+    0.14,
+    0.4233
+   ],
+   [
+    0.16,
+    0.4177
+   ],
+   [
+    0.18,
+    0.4049
+   ]
+  ],
+  "derived_period_s_from_acf_best": 0.04
+ },
+ "dt_mult": 16,
+ "noise_degeneracy": {
+  "ctl_dm_frac_zero_mad": 0.0,
+  "best_dm_frac_zero_mad": 0.0
+ },
+ "runtime_s": 19.7
+}

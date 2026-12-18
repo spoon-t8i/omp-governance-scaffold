@@ -1,0 +1,79 @@
+{
+ "generated_utc": "2026-12-17T00:00:00Z",
+ "historical_nan_rows": [
+  0,
+  1,
+  2,
+  3,
+  7
+ ],
+ "post_fix": {
+  "dataset_catalog.json": {
+   "bytes": 19028,
+   "non_finite_literals": 0,
+   "null_header_leaves": 20,
+   "sha256": "42ad4bad9d97df1040609a06fab26639375c5ae1905e1ca13be6a9f6812dbfeb"
+  },
+  "rrat_pilot_receipt.json": {
+   "bytes": 31935,
+   "non_finite_literals": 0,
+   "null_header_leaves": 4,
+   "sha256": "f4e8db88692633852236e83b1f9d3805019397d9d3bb02366388b3735ce2a343"
+  }
+ },
+ "pre_fix": {
+  "dataset_catalog.json": {
+   "bytes": 18846,
+   "keys_affected": [
+    "fmid_mhz",
+    "foff",
+    "mjd_obs",
+    "scanlen_hdr_s"
+   ],
+   "non_finite_literals": 20,
+   "sha256": "a03d313c3c4b66fd228a177e428ee504bd9958dbb6f466cb1e7e54318b3cd658"
+  },
+  "rrat_pilot_receipt.json": {
+   "bytes": 31614,
+   "keys_affected": [
+    "fmid_mhz",
+    "foff",
+    "mjd_obs",
+    "scanlen_hdr_s"
+   ],
+   "non_finite_literals": 4,
+   "sha256": "d18415b0d37c21e517aa9bee4f8622674b35cbf68a4cad9273bd81c5e7ce1176"
+  }
+ },
+ "pre_fix_paths": {
+  "dataset_catalog.json": [
+   "verified_candidates[0].header.fmid_mhz",
+   "verified_candidates[0].header.foff",
+   "verified_candidates[0].header.mjd_obs",
+   "verified_candidates[0].header.scanlen_hdr_s",
+   "verified_candidates[1].header.fmid_mhz",
+   "verified_candidates[1].header.foff",
+   "verified_candidates[1].header.mjd_obs",
+   "verified_candidates[1].header.scanlen_hdr_s",
+   "verified_candidates[2].header.fmid_mhz",
+   "verified_candidates[2].header.foff",
+   "verified_candidates[2].header.mjd_obs",
+   "verified_candidates[2].header.scanlen_hdr_s",
+   "verified_candidates[3].header.fmid_mhz",
+   "verified_candidates[3].header.foff",
+   "verified_candidates[3].header.mjd_obs",
+   "verified_candidates[3].header.scanlen_hdr_s",
+   "verified_candidates[7].header.fmid_mhz",
+   "verified_candidates[7].header.foff",
+   "verified_candidates[7].header.mjd_obs",
+   "verified_candidates[7].header.scanlen_hdr_s"
+  ],
+  "rrat_pilot_receipt.json": [
+   "dataset_provenance.header.fmid_mhz",
+   "dataset_provenance.header.foff",
+   "dataset_provenance.header.mjd_obs",
+   "dataset_provenance.header.scanlen_hdr_s"
+  ]
+ },
+ "purpose": "D3 evidence: the pre-fix state of the two receipt files, read back from the pinned rev that shipped the defect, plus the post-fix state read from disk."
+}

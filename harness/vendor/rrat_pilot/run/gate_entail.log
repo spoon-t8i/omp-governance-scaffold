@@ -1,0 +1,143 @@
+ENTAILED     ms        line   28  TBIN 5.83769 ms
+             -> harness_spulse.log:harness_spulse.log:L1 tbin
+ENTAILED     knownkey  line   29  f_clean = 0.9844
+             -> rrat_pilot_receipt.json:rrat_single_pulse_leg.f_clean
+ENTAILED     s         line   32  clock 5.977794 s
+             -> rrat_pilot_receipt.json:rrat_single_pulse_leg.rotation_clock_and_wait_times.period_check.row_clock_s
+ENTAILED     s         line   34  5.977493 s
+             -> rrat_pilot_receipt.json:reference_parameters.J0847-4316.in_file_check.P0_s
+ENTAILED     knownkey  line   34  PEPOCH 53816.0
+             -> rrat_pilot_receipt.json:rrat_single_pulse_leg.in_file_ephemeris.PEPOCH
+ENTAILED     knownkey  line   34  DM 288.074
+             -> harness_spulse.log:harness_spulse.log:L2 DM
+ENTAILED     knownkey  line   35  DM 288.074
+             -> harness_spulse.log:harness_spulse.log:L2 DM
+ENTAILED     s         line   38  06 s
+             -> rrat_pilot_receipt.json:reference_parameters.J0847-4316.in_file_check.P0_s
+ENTAILED     s         line   43  15.092 s
+             -> rrat_pilot_receipt.json:rrat_single_pulse_leg.rotation_clock_and_wait_times.wait_times_rotations.file1.mean_wait_s
+ENTAILED     s         line   43  13.111 s
+             -> rrat_pilot_receipt.json:rrat_single_pulse_leg.rotation_clock_and_wait_times.wait_times_rotations.file2.mean_wait_s
+UNBOUND      knownkey  line   45  rate 247.38
+             -> 247.38 is in no artifact this record names; 238.5 @ rrat_pilot_receipt.json:rrat_single_pulse_leg.rotation_clock_and_wait_times.wait_times_rotations.file1.implied_rate_per_hour; 238.5 @ rrat_singlepulse.json:rotation_clock_and_wait_times.wait_times_rotations.file1.implied_rate_per_hour; 274.6 @ rrat_pilot_receipt.json:rrat_single_pulse_leg.rotation_clock_and_wait_times.wait_times_rotations.file2.implied_rate_per_hour is the same word elsewhere
+ENTAILED     knownkey  line   46  rate 0.4175
+             -> rrat_pilot_receipt.json:rrat_single_pulse_leg.threshold_counts.6sigma.surrogate_rate
+ENTAILED     s         line   51  5.977493 s
+             -> rrat_pilot_receipt.json:reference_parameters.J0847-4316.in_file_check.P0_s
+ENTAILED     knownkey  line   51  rate 1.42
+             -> rrat_pilot_receipt.json:reference_parameters.J0847-4316.burst_rate_per_hr
+ENTAILED     s         line   59  06 s
+             -> rrat_pilot_receipt.json:reference_parameters.J0847-4316.in_file_check.P0_s
+ENTAILED     s         line   59  in 5.9778143 s
+             -> rrat_pilot_receipt.json:rrat_single_pulse_leg.rotation_clock_and_wait_times.period_check.observed_period_s
+ENTAILED     ms        line   69  width 23.35 ms
+             -> rrat_pilot_receipt.json:rrat_single_pulse_leg.positive_control_injection_recovery.12sigma.width_ms
+ENTAILED     ms        line   70  width 23.35 ms
+             -> rrat_pilot_receipt.json:rrat_single_pulse_leg.positive_control_injection_recovery.12sigma.width_ms
+ENTAILED     knownkey  line   70  SNR 37.81
+             -> harness_spulse.log:harness_spulse.log:L4 snr
+ENTAILED     ms        line   71  FWHM 46.7 ms
+             -> rrat_pilot_receipt.json:rrat_single_pulse_leg.stacked_profile.width_ms_fwhm
+ENTAILED     ms        line   71  width 27.0 ms
+             -> rrat_pilot_receipt.json:reference_parameters.J0847-4316.width_ms
+ENTAILED     knownkey  line   73  R = 0.0945
+             -> rrat_pilot_receipt.json:rrat_single_pulse_leg.negative_controls.quiet_half_R
+ENTAILED     knownkey  line   76  rate 0.4261
+             -> rrat_pilot_receipt.json:rrat_single_pulse_leg.matched_filter.onpulse_width_scan_6sigma.2.obs_rate
+ENTAILED     knownkey  line   76  rate 0.3781
+             -> rrat_pilot_receipt.json:rrat_single_pulse_leg.pulse_fraction_vs_threshold.8sigma.rate
+ENTAILED     knownkey  line   77  rate 0.3455
+             -> rrat_pilot_receipt.json:rrat_single_pulse_leg.pulse_fraction_vs_threshold.10sigma.rate
+ENTAILED     knownkey  line   78  rate 0.2706
+             -> rrat_pilot_receipt.json:rrat_single_pulse_leg.pulse_fraction_vs_threshold.20sigma.rate
+ENTAILED     knownkey  line   79  rate 0.0998
+             -> rrat_pilot_receipt.json:rrat_single_pulse_leg.pulse_fraction_vs_threshold.50sigma.rate
+ENTAILED     ms        line   81  TBIN 5.84 ms
+             -> harness_spulse.log:harness_spulse.log:L1 tbin
+UNBOUND      mb        line   82  the 500 MB
+             -> no artifact carries 'mb'
+UNBOUND      checks    line   96  35 checks
+             -> 35 is in no artifact this record names; 15 @ rrat_pilot_receipt.json:tool_robustness.noise_floor_scan.noise_floor_mode_counts.0.25ms.n; 15 @ rrat_pilot_receipt.json:tool_robustness.noise_floor_scan.noise_floor_mode_counts.1ms.n; 15 @ rrat_pilot_receipt.json:tool_robustness.noise_floor_scan.noise_floor_mode_counts.4ms.n is the same word elsewhere
+UNBOUND      ms        line  110  tsamp 0.3 ms
+             -> 0.3 is in no artifact this record names; 0.004 @ rrat_pilot_receipt.json:fields.jg4680486_control_field.tsamp_analysis_s; 0.004 @ afb_receipt.json:intake.tsamp_analysis_s; 0.0012 @ dataset_catalog.json:verified_candidates[2].header.tsamp_s is the same word elsewhere
+UNBOUND      ms        line  111  analysis 0.3 ms
+             -> 0.3 is in no artifact this record names; 0.004 @ rrat_pilot_receipt.json:fields.jg4680486_control_field.tsamp_analysis_s; 0.004 @ afb_receipt.json:intake.tsamp_analysis_s; 0.0003 @ rrat_pilot_receipt.json:fields.vela_J0835-4510.tsamp_analysis_s is the same word elsewhere
+ENTAILED     s         line  111  119.347 s
+             -> rrat_pilot_receipt.json:dataset_provenance.header.duration_s
+ENTAILED     knownkey  line  111  f_clean = 0.972656
+             -> rrat_pilot_receipt.json:fields.vela_J0835-4510.f_clean
+ENTAILED     knownkey  line  116  DM 68.398
+             -> rrat_pilot_receipt.json:fields.vela_J0835-4510.dm_snr_curve.dm_peak
+ENTAILED     knownkey  line  117  DM 68.5
+             -> rrat_pilot_receipt.json:fields.vela_J0835-4510.injection_recovery.trials[0].dm_injected
+ENTAILED     ms        line  120  to 0.959 ms
+             -> rrat_pilot_receipt.json:fields.vela_J0835-4510.dm_grid.intra_channel_smear_ms_at_ref
+ENTAILED     knownkey  line  120  dm_hi 168.5
+             -> rrat_pilot_receipt.json:fields.vela_J0835-4510.dm_grid.dm_hi
+ENTAILED     knownkey  line  121  SNR 43.27
+             -> rrat_pilot_receipt.json:fields.vela_J0835-4510.dm_snr_curve.snr_peak
+ENTAILED     knownkey  line  122  DM 67.35
+             -> rrat_pilot_receipt.json:fields.vela_J0835-4510.pulse_summary.dm_local_min
+ENTAILED     ms        line  128  6.6 ms
+             -> rrat_pilot_receipt.json:fields.vela_J0835-4510.pulse_summary.width_fwhm_ms_max
+ENTAILED     knownkey  line  128  SNR 26.13
+             -> rrat_pilot_receipt.json:fields.vela_J0835-4510.pulse_summary.snr_min
+ENTAILED     knownkey  line  129  SNR 16.59
+             -> rrat_pilot_receipt.json:fields.vela_J0835-4510.dm_snr_curve.snr_dm0
+ENTAILED     s         line  130  period 0.0894 s
+             -> rrat_pilot_receipt.json:fields.vela_J0835-4510.periodicity.derived_period_s_from_acf_best
+ENTAILED     s         line  131  on 0.0885 s
+             -> rrat_pilot_receipt.json:fields.vela_J0835-4510.periodicity.toa_test_vs_derived_period.period_s
+ENTAILED     knownkey  line  131  R = 0.9997
+             -> rrat_pilot_receipt.json:fields.vela_J0835-4510.periodicity.toa_test_vs_derived_period.R
+ENTAILED     s         line  132  over 119 s
+             -> rrat_pilot_receipt.json:dataset_provenance.header.duration_s
+ENTAILED     knownkey  line  132  rate 20.11
+             -> rrat_pilot_receipt.json:fields.vela_J0835-4510.periodicity.rate_per_min
+UNBOUND      pair      line  133  2/2
+             -> neither 2 nor 2 is in an artifact this sentence cites (run/rrat-pilot-2026-12-16/d3_task_sheet.txt, scripts/rrat_harness.py, run/rrat-pilot-2026-12-16/harness_afb.log)
+ENTAILED     knownkey  line  134  DM 68.5
+             -> rrat_pilot_receipt.json:fields.vela_J0835-4510.injection_recovery.trials[0].dm_injected
+ENTAILED     knownkey  line  135  DM 68.5
+             -> rrat_pilot_receipt.json:fields.vela_J0835-4510.injection_recovery.trials[0].dm_injected
+UNBOUND      ms        line  136  at 0.3 ms
+             -> 0.3 is in no artifact this record names; 0.923391 @ ref_params.json:J1913+1330.p0_ms; 0.958542 @ rrat_pilot_receipt.json:fields.vela_J0835-4510.dm_grid.intra_channel_smear_ms_at_ref; 0.958542 @ vela_receipt.json:dm_grid.intra_channel_smear_ms_at_ref is the same word elsewhere
+UNBOUND      ms        line  142  tsamp 0.25 ms
+             -> 0.25 is in no artifact this record names; 0.004 @ rrat_pilot_receipt.json:fields.jg4680486_control_field.tsamp_analysis_s; 0.004 @ afb_receipt.json:intake.tsamp_analysis_s; 0.0012 @ dataset_catalog.json:verified_candidates[2].header.tsamp_s is the same word elsewhere
+ENTAILED     s         line  143  2100.224 s
+             -> rrat_pilot_receipt.json:fields.jg4680486_control_field.duration_s
+ENTAILED     knownkey  line  143  f_clean = 0.979167
+             -> rrat_pilot_receipt.json:fields.jg4680486_control_field.f_clean
+ENTAILED     knownkey  line  144  DM 445.0
+             -> rrat_pilot_receipt.json:fields.jg4680486_control_field.injection_recovery.trials[0].dm_injected
+UNBOUND      pair      line  144  2/2
+             -> neither 2 nor 2 is in an artifact this sentence cites (run/rrat-pilot-2026-12-16/d3_task_sheet.txt, scripts/rrat_harness.py, run/rrat-pilot-2026-12-16/harness_afb.log)
+ENTAILED     knownkey  line  145  ratio 1.000
+             -> rrat_pilot_receipt.json:fields.jg4680486_control_field.dm_snr_curve.ratio_peak_over_dm0
+ENTAILED     s         line  146  period 0.0400 s
+             -> rrat_pilot_receipt.json:fields.jg4680486_control_field.periodicity.derived_period_s_from_acf_best
+UNBOUND      pair      line  159  9/9
+             -> neither 9 nor 9 is in an artifact this sentence cites (scripts/rrat_harness.py, run/rrat-pilot-2026-12-16/harness_afb.log)
+ENTAILED     keyvalue  line  170  `excess_z_of_best_width` = 0.024
+             -> rrat_pilot_receipt.json:rrat_single_pulse_leg.matched_filter.excess_z_of_best_width
+ENTAILED     s         line  196  5.977493 s
+             -> rrat_pilot_receipt.json:reference_parameters.J0847-4316.in_file_check.P0_s
+ENTAILED     s         line  202  5.977493 s
+             -> rrat_pilot_receipt.json:reference_parameters.J0847-4316.in_file_check.P0_s
+ENTAILED     s         line  202  measured 5.9778143 s
+             -> rrat_pilot_receipt.json:rrat_single_pulse_leg.rotation_clock_and_wait_times.period_check.observed_period_s
+UNBOUND      pair      line  262  7/7
+             -> neither 7 nor 7 is in an artifact this sentence cites (run/rrat-pilot-2026-12-16/harness_strictness.log)
+UNBOUND      pair      line  272  20 / 4
+             -> no artifact object holds 4 under a denominator key
+UNBOUND      pair      line  369  9/9
+             -> neither 9 nor 9 is in an artifact this sentence cites (scripts/rrat_harness.py, scripts/rrat_spulse_harness.py)
+UNBOUND      pair      line  370  35/35
+             -> neither 35 nor 35 is in an artifact this sentence cites (scripts/rrat_harness.py, scripts/rrat_spulse_harness.py)
+ENTAILED     s         line  372  0.17 s
+             -> gate_walltime.json:harness_afb.log.wall_s
+ENTAILED     s         line  373  0.27 s
+             -> gate_walltime.json:harness_spulse.log.wall_s
+
+entail_check perm-record.md: 70 claim(s) over 55 artifact(s): 56 ENTAILED, 0 CONTRADICTED, 14 UNBOUND, 0 DECLARED
+coverage: 289/295 numerals in a paragraph that names its source (98.0%); 56 bound outright

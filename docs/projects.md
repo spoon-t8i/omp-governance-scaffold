@@ -114,6 +114,65 @@ a byte-deterministic baseline plus `3` mutants that must trip. Every numeral is 
 
 ---
 
+<!-- BEGIN GENERATED: rrat-entry -->
+## RRAT Single-Pulse Verification Pilot (Dec 2026)
+
+Control-gated verification of an independent single-pulse pipeline, published in full at
+[docs/radio-rrat.md](radio-rrat.html). **No new astrophysical discovery is claimed**: the
+question was whether the pipeline can tell a dispersed astrophysical pulse from terrestrial
+interference, and every figure here is re-derived from the sealed receipts by
+`src/tools/rrat_docs_gen.py` (snapshot under `harness/vendor/rrat_pilot/`, pin
+`70cba27c0266`).
+
+* **Positive leg - dedispersion benchmark** (J0835-4510). 40 reported
+  single pulses, best matched-filter S/N `37.6592` at DM `68.5`
+  pc/cm3 against a DM=0 control maximum of `16.5949`; the same cut leaves
+  `1276` raw candidates to be folded into those reported pulses. Injected bursts
+  recover: eight sigma lands at S/N `8.401`, twelve at
+  `12.211` (arrival-time error `0.680` bins).
+* **Negative leg - interference cannot become a pulsar** (JG4680486). All
+  `7` real DM=0 peaks (maximum S/N `9.0307`) are removed by
+  the ratio gate - `0` surviving, verdict `FAIL_DM0_ratio` - while
+  injected bursts are still recovered at S/N `8->8.1/12->12.38`: the gate kills the RFI, not
+  the sensitivity.
+* **Rotation clock** (PSR J0847-4316, 521 rotations). Period
+  `5.9778143` +- `5.60e-06` s against catalogue
+  `5.977493` s, the two files agreeing at `0.79` sigma; relative
+  offset `5.05e-05` and phase slide `0.0034` bins/rotation are a
+  fold/ephemeris offset, not measured spin-down.
+* **Nulling, and which rate is which.** At six sigma the observed burst fraction is
+  `0.4511` against a time-shuffled surrogate null of `0.4175`
+  - `0.5896` of the fraction is phase-coherent excess; at fifty sigma
+  `0.1056` vs `0.0365` (`0.9005`). The
+  survey's own pooled rate is `247.38` pulses/h, a different quantity from
+  the inherited catalogue reference `1.42` bursts/hr, which this campaign
+  never re-derived.
+* **Cleanliness and gate tally.** Excision keeps `f_clean` `0.97266` (Vela),
+  `0.97917` (control field), `0.98440` (RRAT). Harnesses: AFB
+  `9/9`, single-pulse `35/35` (
+  `26` of them two-sided mutation negatives), strict-JSON
+  `7/7`. `entail_check`: `56` ENTAILED /
+  `0` CONTRADICTED over `289` of
+  `295` numerals.
+* **Strict JSON and open defects.** Historical non-finite rows `0,1,2,3,7`, post-fix
+  census `0`, every writer `allow_nan=False`. `D1,D2` stay
+  open in the sealed closeout (`1` closed): a reference-unit label and a
+  best-width label, neither load-bearing; `2d943b8ea6b5` pins that record.
+* **Assurance.** Rule-based root adoption (R-ADOPT-1): registry walkers share one scan-root
+  set at `42/42/42`, taxonomy DAG `43/43` closed with
+  `0` violations at `0a63a00`. The local MoE model
+  proposes; deterministic gates decide.
+* **UV Ceti (GJ 65B): intake complete, analysis not run.** The DAP subband fetch pulled
+  `94371840` payload + `8388608` header bytes, shape
+  `4x2x180x64x1024`, `0.512` ms, `902.5-965.5` MHz,
+  `0.10486` h on-source (`sha256 e01a997bc419…`). Bulk data
+  `514024448` B against a `500000000` B cap means
+  `cap_exceeded = yes`: a Phase-2 CAL-mode overage recorded as a deviation, and because no
+  injection-recovery or null control ran, **no burst claim from that campaign survives**.
+<!-- END GENERATED: rrat-entry -->
+
+---
+
 ## Showcase 1: Strata v17 — Taphonomic Deep-Time Biosphere & De-Extinction Engine
 
 *Synthesized in ~1 hour from multiple prior local-AI life-simulator iterations into a single-file zero-allocation Web/Canvas2D engine (`1,592` lines, `75,977 B`) built and verified under the OMP governance harness (`~148 ticks/s` / `~144 fps` sustained on the Intel Arc A310 visual QA pipeline).*

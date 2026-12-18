@@ -1,0 +1,47 @@
+{
+ "cases": [
+  "all_nan",
+  "all_zeros",
+  "constant",
+  "saturated",
+  "zero_variance_block"
+ ],
+ "exit_code_histogram": {
+  "1": 45
+ },
+ "fabricating_runs": [],
+ "fabrication_rate_pct": 0.0,
+ "flag_rate_pct": 0.0,
+ "max_peak_snr_observed": null,
+ "noise_floor_mode_counts": {
+  "0.25ms": {
+   "fabricating": 0,
+   "flagged": 0,
+   "n": 15,
+   "refused": 15
+  },
+  "1ms": {
+   "fabricating": 0,
+   "flagged": 0,
+   "n": 15,
+   "refused": 15
+  },
+  "4ms": {
+   "fabricating": 0,
+   "flagged": 0,
+   "n": 15,
+   "refused": 15
+  }
+ },
+ "probe": "noise-floor / zero-MAD degeneracy scan",
+ "refusal_reasons": [
+  "ASSERT f_clean too low 0.0",
+  "ASSERT native tsamp>1ms: 0.004"
+ ],
+ "runs_exit0": 0,
+ "runs_fabricating_snrs": 0,
+ "runs_flagged_rfi": 0,
+ "runs_refused_nonzero_exit": 45,
+ "total_runs": 45,
+ "verdict": "closed"
+}

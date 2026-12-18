@@ -1,0 +1,36 @@
+PASS S1 provenance: member bytes/sha256 + container + counts  n=521 rows, tbin=5.83769ms sha=1e37371a
+PASS S2 clock/ephemeris: 1 rotation per row, step==1/F0, DM matches  P0=5.977493s DM=288.074
+PASS S3 phase coherence: loud concentrated, quiet flat, surrogate flat  R_loud=0.9999 p=2.6e-23 R_quiet=0.0945 R_surr=0.1499
+PASS S4 stacked pulse: SNR >> surrogate, plausible width  snr=37.81 W=46.7ms
+PASS S5 pulse fraction: surrogate-calibrated excess, monotone in threshold  excess6=214 null=0.5896
+PASS S6 injection-recovery at 8/12 sigma (TOA + width + amplitude)  {"8sigma": [8.401, 0.68], "12sigma": [12.211, 0.627]}
+PASS S7 phase statistic re-derived from pixels (orthogonal)  receipt R=0.9999
+PASS S8 rotation clock & common period: no slide, surrogates low, waits integer  slide=0.0034+-0.001 b/rot P=5.9778143s z_files=0.79
+PASS S9 slide confirmed out-of-sample from pixels; catalog-P0-fold alternative excluded  expected shift=0.44 b, alternative=-6.62 b; measured 255: row-sep=195 mean-phase shift=+0.26 b dev(fitted slide)=-0.40 dev(catalog-fold)=+10.36, 520: row-sep=200 mean-phase shift=+0.16 b dev(fitted slide)=-0.52 dev(catalog-fold)=+10.49
+PASS N1 mutation R_loud_top10=0.12 rejected
+PASS N1 mutation R_quiet_bottom50=0.95 rejected
+PASS N1 mutation R_loud_surrogate=0.97 rejected
+PASS N1 mutation p_loud=0.5 rejected
+PASS N2 mutation pulse_fraction {'excess_windows': -5} rejected
+PASS N2 mutation pulse_fraction {'surrogate_rate': 0.4} rejected
+PASS N2 mutation pulse_fraction {'nulling_fraction': 0.99} rejected
+PASS N3 non-monotone threshold ladder rejected
+PASS N4 mutation injection {'toa_err_bins': 4.0} rejected
+PASS N4 mutation injection {'width_err_ms': 12.0} rejected
+PASS N4 mutation injection {'recovered': False} rejected
+PASS N4 mutation injection {'snr': 2.0} rejected
+PASS N5 stacked-SNR gate fails when the surrogate matches it
+PASS N6 mutated receipt fails S3
+PASS N7 wrong member sha256 fails S1
+PASS N8 mutation period_check slide_pooled_bins_per_rotation=0.4 rejected
+PASS N8 mutation period_check files_agree_z=12.0 rejected
+PASS N8 mutation period_check slide_pooled_sigma=0.09 rejected
+PASS N9 mutation phase_slide_fit {'R_at_zero_drift': 0.1} rejected
+PASS N9 mutation phase_slide_fit {'uniform_phase_null_max_R_p95': 1.0} rejected
+PASS N9 mutation phase_slide_fit {'rayleigh_p': 0.4} rejected
+PASS N10 slide injection that misses the injected rate rejected
+PASS N10b slide recovery whose error field contradicts it rejected
+PASS N11 sub-rotation mean wait time rejected
+PASS N12 row clock that is not one rotation rejected
+PASS N13 slide matching a catalog-P0 fold rejected by S9
+35/35 pass

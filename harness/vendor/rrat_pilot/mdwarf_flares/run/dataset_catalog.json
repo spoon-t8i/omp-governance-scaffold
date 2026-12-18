@@ -1,0 +1,168 @@
+{
+ "generated_utc": "2026-12-17",
+ "phase": "1-discovery",
+ "queries": {
+  "zenodo_dataverse_figshare_records_scanned": 211,
+  "target_list": [
+   "Proxima Centauri (GJ 551)",
+   "AD Leo (GJ 388)",
+   "UV Ceti (GJ 65B)",
+   "YZ CMi (GJ 285)",
+   "AU Mic",
+   "EQ Peg",
+   "EV Lac",
+   "CR Dra",
+   "GJ 1151",
+   "Wolf 359",
+   "TVLM 513-46546"
+  ]
+ },
+ "probes": [
+  {
+   "endpoint": "https://zenodo.org/api/records",
+   "http_status": 200,
+   "auth": "OPEN"
+  },
+  {
+   "endpoint": "https://data.csiro.au/dap/ws/v2/collections",
+   "http_status": 200,
+   "auth": "OPEN"
+  },
+  {
+   "endpoint": "https://vizier.cds.unistra.fr/viz-bin/asu-tsv?-meta=all",
+   "http_status": 404,
+   "auth": "OPEN_but_no_dynamic_spectra_service"
+  },
+  {
+   "endpoint": "https://data.csiro.au/dap/ws/v2/collections/000056451v001",
+   "http_status": 200,
+   "auth": "OPEN"
+  }
+ ],
+ "finding_no_zenodo_candidate": "of 211 scanned records, 6 contain radio-type data files; none is a stellar M-dwarf dynamic spectrum (FRB baseband, solar burst lists, Jupiter occultation maps, ALMA polarisation maps). No open Zenodo/Dataverse M-dwarf I+V dynamic spectrum exists in the queried record sets.",
+ "selected": {
+  "target": "UV Ceti (GJ 65B)",
+  "archive": "CSIRO Parkes / ATNF DAP",
+  "collection": "000056451v001",
+  "collection_title": "Parkes observations for project P1119 semester 2022APRS_03",
+  "landing_page": "https://data.csiro.au/collection/csiro:56451",
+  "files": [
+   "raw/uwl_220622_180623.sf",
+   "raw/uwl_220622_191114.sf",
+   "raw/uwl_220622_231151.sf",
+   "raw/uwl_220623_000240.sf"
+  ],
+  "format": "PSRFITS SUBINT (Medusa 4-gain-buffer, 8-bit) -> strided sub-band .npz",
+  "url_template": "https://s3.data.csiro.au/dapprd-atnf/000056451v001/data/raw/<file>.sf (presigned GET, HTTP Range)",
+  "auth_status": "OPEN_PRESIGNED_UNAUTHENTICATED",
+  "http_status": 206,
+  "file_size_bytes_full_scan": 7853463360,
+  "bytes_downloaded": 102760448,
+  "sha256_npz": "e01a997bc419d9defc2f43704f64585b935486f6a213a7a132b286a96895b83f",
+  "npz_bytes": 94377550,
+  "dimensionality": "2D dynamic spectrum (frequency x time), 2 linear feeds (pol 0=XX, pol 3=YY)",
+  "stokes_available": [
+   "linear_feed_XX",
+   "linear_feed_YY"
+  ],
+  "stokes_measurable": [
+   "I_proxy=(XX+YY)/2"
+  ],
+  "stokes_NOT_available": [
+   "V",
+   "Q",
+   "U"
+  ],
+  "freq_range_MHz": [
+   902.5,
+   965.5
+  ],
+  "nchan": 64,
+  "df_MHz": 1.0,
+  "dt_s": 0.000512,
+  "nbin_per_subint": 1024,
+  "nsubints_per_scan": 180,
+  "nscans": 4,
+  "seconds_onsource": 377.48735999999997,
+  "obs_mode": "SEARCH",
+  "source": "uv_ceti",
+  "flux_calibration": "NONE in file (DAT_WTS/SCL present, no SEFD/beam) -> fluxes are receiver units",
+  "reason": "only unauthenticated 2D frequency-time M-dwarf dynamic spectrum found; full scans are 7.85 GB each, served with HTTP Range so a 102.8 MB sub-band slice was retrieved without login"
+ },
+ "secondary_control": {
+  "target": "UV Cet/calibrator scans (mode CAL)",
+  "archive": "CSIRO Parkes / ATNF DAP",
+  "collection": "000056451v001",
+  "files": [
+   "uwl_220623_181305.cf",
+   "uwl_220623_205935.cf",
+   "uwl_220624_011945.cf"
+  ],
+  "format": "PSRFITS SUBINT (16-bit samples)",
+  "auth_status": "OPEN_PRESIGNED_UNAUTHENTICATED",
+  "file_size_bytes_each": 137088000,
+  "bytes_downloaded": 411264000,
+  "md5": [
+   "8766ac7cf777758d6f4140068dc9f714",
+   "0a9875740b4b344cf595401ef518c56f",
+   "5be20925dcb411aaa0243487d82b36c8"
+  ],
+  "dimensionality": "2D dynamic spectrum, CAL mode: NO per-subint timestamps (MJD/OBS_FREQ absent)",
+  "stokes_available": [
+   "linear_feed_XX",
+   "linear_feed_YY"
+  ],
+  "stokes_NOT_available": [
+   "V",
+   "Q",
+   "U"
+  ],
+  "role": "negative control N3: same backend/receiver, calibrator/off-target scanning -> RFI-only expectation"
+ },
+ "rejected": [
+  {
+   "archive": "zenodo",
+   "doi_or_id": "10.5281/zenodo.13359005",
+   "url": "https://zenodo.org/api/records/13359005/files/frb20200120e_b2_8us_burst_data.npy/content",
+   "http_status": 200,
+   "content_length": 1290959,
+   "content_type": "application/octet-stream",
+   "auth_status": "OPEN",
+   "qualifies": false,
+   "reason": "FRB 20200120E baseband npy, not an M-dwarf"
+  },
+  {
+   "archive": "zenodo",
+   "doi_or_id": "10.5281/zenodo.21300266",
+   "url": "https://zenodo.org/api/records/21300266/files/myNoRP_Event_List_1988-2025.csv/content",
+   "http_status": 200,
+   "content_length": null,
+   "content_type": "text/plain; charset=utf-8",
+   "auth_status": "OPEN",
+   "qualifies": false,
+   "reason": "Nobeyama solar-burst event list (1D catalogue, Sun)"
+  },
+  {
+   "archive": "dataverse",
+   "doi_or_id": "10.7910/DVN/HRMJME",
+   "url": "https://dataverse.harvard.edu/api/access/datafile/11108165",
+   "http_status": 403,
+   "content_length": null,
+   "content_type": "application/xml",
+   "auth_status": "AUTH_REQUIRED",
+   "qualifies": false,
+   "reason": "Juno Jupiter radio occultation maps"
+  },
+  {
+   "archive": "csiro_dap",
+   "doi_or_id": "csiro:56451 og",
+   "url": "https://data.csiro.au/dap/ws/v2/collections/000056451v001/data/raw/og",
+   "http_status": 404,
+   "content_length": null,
+   "content_type": "application/json",
+   "auth_status": "404",
+   "qualifies": false,
+   "reason": "Parkes observing log (text), no spectra"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+PASS T1a strict-JSON: every receipt parses (no NaN / Infinity literals, RFC 8259)  failing=none of 11 json files
+PASS T1b D3 closed: the two formerly-NaN files parse strict and still carry the four keys  dataset_catalog.json:20leaves rrat_pilot_receipt.json:8leaves
+PASS T2a anti-reintroduction: zero NaN values anywhere in the run receipts  nan_values=0 offenders=none
+PASS T2b the four D3 keys are null where unknown and finite otherwise (never a NaN literal)  null_leaves=24 finite_leaves=4
+PASS T3 the sidecar's printed values appear verbatim in perm-record.md  missing=none checked=5
+PASS T4a the subtrees this record reads hold no NaN, provenance included  nan_per_subtree={'rrat_single_pulse_leg': 0, 'fields': 0, 'bandwidth_accounting': 0, 'reference_parameters': 0, 'dataset_provenance': 0}
+PASS T4b every catalogue row keeps complete provenance (local triple or remote set)  rows=11 local_rows=9 broken=none
+7/7 pass

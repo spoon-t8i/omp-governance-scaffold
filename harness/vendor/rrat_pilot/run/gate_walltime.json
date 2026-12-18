@@ -1,0 +1,14 @@
+{
+ "finished_utc": "2026-12-17T13:41:20Z",
+ "harness_afb.log": {
+  "rc": 0,
+  "tally": "9/9 pass",
+  "wall_s": 0.17
+ },
+ "harness_spulse.log": {
+  "rc": 0,
+  "tally": "35/35 pass",
+  "wall_s": 0.27
+ },
+ "started_utc": "2026-12-17T13:41:20Z"
+}

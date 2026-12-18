@@ -1,0 +1,58 @@
+{
+  "dag": {
+    "done": 43,
+    "nodes_total": 43,
+    "status_counts": {
+      "done": 43
+    },
+    "violations": 0
+  },
+  "exclusions_applied": 0,
+  "gate_logs": [
+    {
+      "basename": "plan--FT-35_20261217T151129781074.log",
+      "cited_lines": "L1-L11",
+      "kind": "positive",
+      "pin_form": "whole-file",
+      "sha256": "d98d7dea920e491f9e288e927e62a23db2939c80ef3e5e473f807d01c78eefbd"
+    },
+    {
+      "basename": "plan--FT-35-negative_20261217T151129848677.log",
+      "cited_lines": "L1-L11",
+      "kind": "negative",
+      "pin_form": "whole-file",
+      "sha256": "42bce551e5caf117053f824b6adc89a7fbf33bab46dfe05224bba07bd4515efa"
+    }
+  ],
+  "generated": "2026-12-17T15:12:21Z",
+  "generated_from": {
+    "agreement": "run/evidence/ft_walker_agreement.json",
+    "agreement_sha256": "40524874efdbc38e4633ec0b8491a12a912c398733b1c2ca6b730ee3febe36a7",
+    "dag": "DAG.json",
+    "dag_sha256": "5677ddb74cd58ce2c3acd1586bf01c2005df501cdd67e12e808b225d66f94ee8"
+  },
+  "per_walker": {
+    "impact": 40,
+    "qe": 40,
+    "spine": 40
+  },
+  "pre_fix_2026_11_22": {
+    "spine_fallback_only": 21,
+    "targets": 31,
+    "visible_all3": 1
+  },
+  "registered_2026_12_17": 8,
+  "root_sizes": {
+    "impact_analysis": 42,
+    "query_expand": 42,
+    "spine_scan_roots": 42
+  },
+  "rule": "R-ADOPT-1 rule-based root adoption (three walkers share one scan-root set)",
+  "rule_doc": "notes/root-adoption-rule.md",
+  "schema": "ft_page_facts/1",
+  "spine_head": "0781bc0",
+  "targets": 40,
+  "taxonomy_head": "0a63a00",
+  "visible_all3": 40,
+  "walker_sync": "42/42/42"
+}

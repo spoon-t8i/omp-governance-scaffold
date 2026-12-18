@@ -1,0 +1,452 @@
+{
+ "bandwidth_accounting": {
+  "cap_bytes": 500000000,
+  "cap_utilisation_pct": 29.05,
+  "derived_files": {
+   "data/S43101_10_u8.npy": 137232512,
+   "data/S50704_1_u8.npy": 101843072,
+   "data/pm0063_u8.npy": 806486144,
+   "data/pm0063_u8_d16.npy": 50405504
+  },
+  "derived_local_bytes": 1095967232,
+  "downloaded_files": {
+   "data/PM0063_034C1.sf": 104195520,
+   "data/S43101_10.sf": 18999360,
+   "data/S49021_1.sf": 1710720,
+   "data/S50704_1.sf": 14106240,
+   "data/S53006_1.sf": 377280,
+   "data/SHA256SUMS.txt": 683,
+   "data/psrcat_pkg.tar.gz": 1249005,
+   "data/rratalog.csv": 193120
+  },
+  "downloaded_raw_bytes": 145235448,
+  "extracted_from_downloaded_bytes": 65007,
+  "note": "npy arrays are u8/decimated derivations of the downloaded .sf files; psrcat_tar is the uncompressed ATNF package - neither counts against the download cap",
+  "rrat_leg_bytes": 4403520,
+  "rrat_leg_files": {
+   "data/tpa_2020-07-04-11_25_51_00000-00255.spCF": 2162880,
+   "data/tpa_2020-07-04-11_25_51_00256-00520.spCF": 2240640
+  }
+ },
+ "date": "2026-12-16",
+ "negative_searches": [
+  {
+   "conclusion": "no RRAT PSRFITS/filterbank record reachable by this query",
+   "endpoint": "https://zenodo.org/api/records",
+   "hits": 0,
+   "query": "RRAT psrfits"
+  },
+  {
+   "conclusion": "no RRAT PSRFITS/filterbank record reachable by this query",
+   "endpoint": "https://zenodo.org/api/records",
+   "hits": 0,
+   "query": "rotating radio transient filterbank"
+  }
+ ],
+ "reference_parameters": {
+  "J0847-4316": {
+   "burst_rate_per_hr": 1.42,
+   "dm_pc_cc": 292.5,
+   "in_file_check": {
+    "DM": 288.074,
+    "P0_s": 5.977493,
+    "rel_err_vs_catalog_P0": 5e-05
+   },
+   "p0_s": 0.005977492737,
+   "provenance": "https://doi.org/10.1111/j.1365-2966.2009",
+   "width_ms": 27.0
+  },
+  "J1317-5759": {
+   "burst_rate_per_min": 4.5,
+   "dm_pc_cc": 145.3,
+   "p0_s": 0.0026421985132,
+   "provenance": "data/rratalog.csv row 'J1317-5759' (WVU RRATalog, 338 rows, downloaded in-session): DM_val 145.3 (match True), Period_val 2.6421985132 ms -> p0_s 0.0026421985132 (match True); units converted ms->s",
+   "width_ms": 12.0
+  },
+  "J1819-1458": {
+   "burst_rate_per_min": 17.6,
+   "dm_pc_cc": 196.0,
+   "p0_s": 0.004263290150399999,
+   "provenance": "data/rratalog.csv row 'J1819-1458' (WVU RRATalog, 338 rows, downloaded in-session): DM_val 196.0 (match True), Period_val 4.2632901504 ms -> p0_s 0.004263290150399999 (match True); units converted ms->s",
+   "width_ms": 3.0
+  },
+  "J1913+1330": {
+   "burst_rate_per_min": 4.7,
+   "dm_pc_cc": 175.64,
+   "p0_s": 0.00092339138665,
+   "provenance": "data/rratalog.csv row 'J1913+1330' (WVU RRATalog, 338 rows, downloaded in-session): DM_val 175.64 (match True), Period_val 0.92339138665 ms -> p0_s 0.00092339138665 (match True); units converted ms->s",
+   "width_ms": 2.0
+  }
+ },
+ "reference_parameters_note": "DM and P0 for these four targets are download-verified against data/rratalog.csv (exact match after ms->s conversion of Period_val; per-entry provenance). Vela's reference values are NOT download-verified - see verified_candidates[*].reference_value_provenance.",
+ "rrat_target_search": {
+  "auth_required_endpoints": [
+   {
+    "class": "OPAL/CSIRO login required; not retried, no login page scraped",
+    "endpoint": "https://data.csiro.au DAP file-level fetch (Parkes RRAT/HTRU raw PSRFITS)",
+    "status": "AUTH_REQUIRED"
+   },
+   {
+    "class": "login-only; metadata only, never fetched",
+    "endpoint": "https://archive.mpifr-bonn.mpg.de/1725/314 (GBT HTRU2 pulsar data)",
+    "status": "AUTH_REQUIRED"
+   }
+  ],
+  "not_applicable": {
+   "dm_grid_and_dm0_negative_control": "the census product is channel-integrated and already coherently dedispersed, and the native 1024-channel tied-array .sf files are absent from the release (each container is ~2.9 GB > 500 MB cap); RRAT-leg negative controls are instead (i) permutation surrogates of the phase statistic and of the pulse-fraction ladder, (ii) the quiet-bottom-50% phase test, (iii) TOA/width/flux injection-recovery",
+   "native_time_series_availability": "no unauthenticated true-RRAT native (multi-channel, tsamp<=2 ms) search-mode file <=500 MB was found: Parkes/Murriyang RRAT and HTRU2 raw data sit behind CSIRO DAP/OPAL (AUTH_REQUIRED), the LWA GPPS 8-bit RRAT campaign ships >500 MB per 900 s file, and the TPA MeerKAT release ships only census products"
+  },
+  "selected": {
+   "auth_status": "unauthenticated HTTP 206 Range GET",
+   "local_bytes": 4403520,
+   "product": "TPA single-pulse census .spCF, 521 periods, TBIN 5.83769 ms",
+   "record": "Zenodo 18980772 (Heyl 2025)",
+   "source": "PSR J0847-4316"
+  },
+  "true_rrat_candidates_probed": [
+   "PSR J0847-4316"
+  ]
+ },
+ "schema": "rrat-pilot/2.1",
+ "selection": {
+  "chosen": "data/S50704_1.sf",
+  "reason": "only candidate that is simultaneously unauthenticated (HTTP 206 on Range GET), small (14.1 MB, 2.8% of the 500 MB cap), SEARCH-mode, and multi-channel (256 channels x 0.125 MHz) so incoherent dedispersion is well conditioned; tsamp 0.30 ms gives 298 samples per Vela period (P=89.4 ms)",
+  "rejected": {
+   "CSIRO DAP": "file-level fetch gated behind OPAL login (AUTH_REQUIRED class)",
+   "PM0063_034C1.sf": "99.4 MB AFB timing scan of an MSP field, not RRAT search data; used as the second (null) field with a 16x decimation to stay inside the tsamp budget",
+   "WVU/ATNF": "catalogue only, no time series",
+   "Zenodo S43101_10/S49021_1/S53006_1": "same record, other Vela scans - held as extra fields"
+  },
+  "rrat_leg": {
+   "chosen_source": "PSR J0847-4316",
+   "reason": "confirmed RRAT (ATNF/RRATalog, 1863 detections) with an unauthenticated, byte-verifiable product; the census .spCF gives 521 full rotations at TBIN 5.84 ms, so single-pulse phase behaviour is measured directly even though the 1-bit decimated format makes an in-file DM sweep impossible"
+  }
+ },
+ "task": "RRAT public-dataset discovery + intake (pilot)",
+ "verified_candidates": [
+  {
+   "api_declared_bytes": 18999360,
+   "archive": "Zenodo",
+   "auth_status": "open: unauthenticated 206 partial",
+   "catalog_dm": 68.5,
+   "catalog_p0_s": 0.0893,
+   "content_length_verified": 18999360,
+   "doi": "10.5281/zenodo.22848961",
+   "doi_provenance": "Zenodo record DOI, verified in-session via the records API for the downloaded file",
+   "downloaded_locally": true,
+   "format": "PSRFITS 1-bit (SEARCH mode)",
+   "header": {
+    "backend": "",
+    "bw_mhz": 0.0,
+    "dim": 1536,
+    "duration_s": 160.819,
+    "fmid_mhz": null,
+    "foff": null,
+    "mjd_obs": null,
+    "nbits": 1,
+    "nchan": 256,
+    "nsubints": 349,
+    "ntime": 536064,
+    "projid": "",
+    "scanlen_hdr_s": null,
+    "src_name": "",
+    "telescope": "",
+    "tsamp_s": 0.0003
+   },
+   "http_status": 206,
+   "license": "cc-by-4.0",
+   "local_bytes": 18999360,
+   "local_path": "data/S43101_10.sf",
+   "record_id": 22848961,
+   "record_title": "1-Bit Filterbank Vela",
+   "reference_value_provenance": "prior knowledge asserted by this pilot, NOT download-verified in-session: ATNF web-query endpoints proc_form_ucol.html / proc_form_ucolOrder.html return HTTP 404, data/rratalog.csv contains no J0835-4510 row, and Zenodo record 22848961 states no DM or spin period. Non-load-bearing: the DM grid spans 0-168.5 pc/cm3 independently and the reported DM is the measured argmax.",
+   "sha256": "8a75a22392ecdf7d65a4c50439b37364e5f9b8c6d8fced66dc7ad0d6cb1f4efd",
+   "source_name": "J0835-4510 (Vela)",
+   "url": "https://zenodo.org/api/records/22848961/files/S43101_10.sf/content"
+  },
+  {
+   "api_declared_bytes": 14106240,
+   "archive": "Zenodo",
+   "auth_status": "open: unauthenticated 206 partial",
+   "catalog_dm": 68.5,
+   "catalog_p0_s": 0.0893,
+   "content_length_verified": 14106240,
+   "doi": "10.5281/zenodo.22848961",
+   "doi_provenance": "Zenodo record DOI, verified in-session via the records API for the downloaded file",
+   "downloaded_locally": true,
+   "format": "PSRFITS 1-bit (SEARCH mode)",
+   "header": {
+    "backend": "",
+    "bw_mhz": 0.0,
+    "dim": 1536,
+    "duration_s": 119.347,
+    "fmid_mhz": null,
+    "foff": null,
+    "mjd_obs": null,
+    "nbits": 1,
+    "nchan": 256,
+    "nsubints": 259,
+    "ntime": 397824,
+    "projid": "",
+    "scanlen_hdr_s": null,
+    "src_name": "",
+    "telescope": "",
+    "tsamp_s": 0.0003
+   },
+   "http_status": 206,
+   "license": "cc-by-4.0",
+   "local_bytes": 14106240,
+   "local_path": "data/S50704_1.sf",
+   "record_id": 22848961,
+   "record_title": "1-Bit Filterbank Vela",
+   "reference_value_provenance": "prior knowledge asserted by this pilot, NOT download-verified in-session: ATNF web-query endpoints proc_form_ucol.html / proc_form_ucolOrder.html return HTTP 404, data/rratalog.csv contains no J0835-4510 row, and Zenodo record 22848961 states no DM or spin period. Non-load-bearing: the DM grid spans 0-168.5 pc/cm3 independently and the reported DM is the measured argmax.",
+   "sha256": "554b98e2e6b0cf53a8a8d81641eda6ff366ef48b4db2ff21202cabca69957b50",
+   "source_name": "J0835-4510 (Vela)",
+   "url": "https://zenodo.org/api/records/22848961/files/S50704_1.sf/content"
+  },
+  {
+   "api_declared_bytes": 1710720,
+   "archive": "Zenodo",
+   "auth_status": "open: unauthenticated 206 partial",
+   "catalog_dm": 68.5,
+   "catalog_p0_s": 0.0893,
+   "content_length_verified": 1710720,
+   "doi": "10.5281/zenodo.22848961",
+   "doi_provenance": "Zenodo record DOI, verified in-session via the records API for the downloaded file",
+   "downloaded_locally": true,
+   "format": "PSRFITS 1-bit (SEARCH mode)",
+   "header": {
+    "backend": "",
+    "bw_mhz": 0.0,
+    "dim": 1536,
+    "duration_s": 57.139,
+    "fmid_mhz": null,
+    "foff": null,
+    "mjd_obs": null,
+    "nbits": 1,
+    "nchan": 256,
+    "nsubints": 31,
+    "ntime": 47616,
+    "projid": "",
+    "scanlen_hdr_s": null,
+    "src_name": "",
+    "telescope": "",
+    "tsamp_s": 0.0012
+   },
+   "http_status": 206,
+   "license": "cc-by-4.0",
+   "local_bytes": 1710720,
+   "local_path": "data/S49021_1.sf",
+   "record_id": 22848961,
+   "record_title": "1-Bit Filterbank Vela",
+   "reference_value_provenance": "prior knowledge asserted by this pilot, NOT download-verified in-session: ATNF web-query endpoints proc_form_ucol.html / proc_form_ucolOrder.html return HTTP 404, data/rratalog.csv contains no J0835-4510 row, and Zenodo record 22848961 states no DM or spin period. Non-load-bearing: the DM grid spans 0-168.5 pc/cm3 independently and the reported DM is the measured argmax.",
+   "sha256": "4b5db9e591e6c87855311dcb47abe701e2b39c47267b1cf8de599fa28ee7f25b",
+   "source_name": "J0835-4510 (Vela)",
+   "url": "https://zenodo.org/api/records/22848961/files/S49021_1.sf/content"
+  },
+  {
+   "api_declared_bytes": 377280,
+   "archive": "Zenodo",
+   "auth_status": "open: unauthenticated 206 partial",
+   "catalog_dm": 68.5,
+   "catalog_p0_s": 0.0893,
+   "content_length_verified": 377280,
+   "doi": "10.5281/zenodo.22848961",
+   "doi_provenance": "Zenodo record DOI, verified in-session via the records API for the downloaded file",
+   "downloaded_locally": true,
+   "format": "PSRFITS 1-bit (SEARCH mode)",
+   "header": {
+    "backend": "",
+    "bw_mhz": 0.0,
+    "dim": 6144,
+    "duration_s": 51.61,
+    "fmid_mhz": null,
+    "foff": null,
+    "mjd_obs": null,
+    "nbits": 1,
+    "nchan": 64,
+    "nsubints": 7,
+    "ntime": 43008,
+    "projid": "",
+    "scanlen_hdr_s": null,
+    "src_name": "",
+    "telescope": "",
+    "tsamp_s": 0.0012
+   },
+   "http_status": 206,
+   "license": "cc-by-4.0",
+   "local_bytes": 377280,
+   "local_path": "data/S53006_1.sf",
+   "record_id": 22848961,
+   "record_title": "1-Bit Filterbank Vela",
+   "reference_value_provenance": "prior knowledge asserted by this pilot, NOT download-verified in-session: ATNF web-query endpoints proc_form_ucol.html / proc_form_ucolOrder.html return HTTP 404, data/rratalog.csv contains no J0835-4510 row, and Zenodo record 22848961 states no DM or spin period. Non-load-bearing: the DM grid spans 0-168.5 pc/cm3 independently and the reported DM is the measured argmax.",
+   "sha256": "4b95e8aa4d9065fb275dc40e29cc537e17baed07017a5e537cb8f3cc9df75a0f",
+   "source_name": "J0835-4510 (Vela)",
+   "url": "https://zenodo.org/api/records/22848961/files/S53006_1.sf/content"
+  },
+  {
+   "archive": "CSIRO DAP",
+   "auth_status": "metadata open: unauthenticated 200; file-level download HTTP 417",
+   "collection_pid": "csiro:42640",
+   "doi": "10.25919/5e33a52c18a17",
+   "downloaded_locally": false,
+   "format": "PSRFITS (.sf)",
+   "http_status": {
+    "collection": 200,
+    "data_listing": 200,
+    "file_fetch": 417
+   },
+   "note": "collection + file listing readable unauthenticated; bulk fetch gated (OPAL), not exercised with a real file PID",
+   "reference_value_provenance": "DAP/DOI metadata probe only; no direct unauthenticated file download verified, DOI not resolved to bytes",
+   "source_name": "Parkes single-pulse DB (multi-source)",
+   "url": "https://data.csiro.au/dap/ws/v2/collections/csiro:42640/data"
+  },
+  {
+   "archive": "ATNF",
+   "auth_status": "open: unauthenticated 200",
+   "content_length_verified": 1249005,
+   "downloaded_locally": true,
+   "format": "catalogue package (tar.gz) - no time series",
+   "http_status": 200,
+   "local_bytes": 1249005,
+   "local_path": "data/psrcat_pkg.tar.gz",
+   "reference_value_provenance": "package downloaded; no catalogue row extractable in-session (needs build)",
+   "role": "catalogue DM / P0 / width reference",
+   "sha256": "55daa29f71f344c8de4064969b5812d6cb3a9b851efae0bef004ac9d5f6740c0",
+   "source_name": "ATNF Pulsar Catalogue (all RRAT targets)",
+   "url": "https://www.atnf.csiro.au/research/pulsar/psrcat/downloads/psrcat_pkg.tar.gz"
+  },
+  {
+   "archive": "WVU RRATalog",
+   "auth_status": "open HTML; no time-series files",
+   "downloaded_locally": true,
+   "format": "CSV catalogue export",
+   "http_status": 200,
+   "local_bytes": 193120,
+   "local_path": "data/rratalog.csv",
+   "reference_value_provenance": "this file IS the reference source for the four RRAT targets (338 rows)",
+   "role": "DM / P0 / burst-rate reference",
+   "sha256": "1340977647b348386ebcb59ef4b47c397206a9f7585f060f0bf9ac75bebb2e77",
+   "source_name": "RRATalog (all catalogued RRATs)",
+   "url": "http://astro.phys.wvu.edu/rratalog/"
+  },
+  {
+   "archive": "local capture",
+   "auth_status": "n/a - already local",
+   "catalog_dm": 445.0,
+   "catalog_p0_s": null,
+   "downloaded_locally": true,
+   "format": "PSRFITS 1-bit AFB (SEARCH mode)",
+   "header": {
+    "backend": "",
+    "bw_mhz": 0.0,
+    "dim": 4096,
+    "duration_s": 2100.224,
+    "fmid_mhz": null,
+    "foff": null,
+    "mjd_obs": null,
+    "nbits": 1,
+    "nchan": 96,
+    "nsubints": 2051,
+    "ntime": 8400896,
+    "projid": "",
+    "scanlen_hdr_s": null,
+    "src_name": "",
+    "telescope": "",
+    "tsamp_s": 0.00025
+   },
+   "http_status": null,
+   "local_bytes": 104195520,
+   "local_path": "data/PM0063_034C1.sf",
+   "provenance_status": "PARTIAL: file + SHA-256 verified locally; upstream archive id unrecoverable",
+   "reference_value_provenance": "DM 445.0 from the release filename PM0063_034C1_DM445.0.zip as recorded in data/SHA256SUMS.txt; already on disk at session start (local capture)",
+   "sha256": "979d9ec2f8dd7c70369686f70814b8c4bda08b8bde229adb06e5538d4c24adb4",
+   "source_name": "JG4680486 (Parkes AFB timing scan, DM label 445)",
+   "url": "upstream record id not re-derivable in-session (listed in data/SHA256SUMS.txt)"
+  },
+  {
+   "archive": "Zenodo",
+   "auth_status": "unauthenticated_range_get",
+   "catalog_dm": 292.5,
+   "catalog_p0_s": 0.005977492737,
+   "container_declared_bytes": 2878777588,
+   "container_key": "02_J0840-5332_J1104-6103.zip",
+   "doi": "10.5281/zenodo.18980772",
+   "downloaded_locally": true,
+   "format": "PSRFITS spCF single-pulse census (1-bit subintegrations, 4 pol, 1024 bins)",
+   "header": {
+    "centre_freq_MHz": 1283.488,
+    "channel_integrated": true,
+    "dedispersion": "coherently dedispersed in-file at DM 288.074 (no per-channel records in the product)",
+    "in_file_DM_pc_cc": 288.074,
+    "in_file_F0_Hz": 0.167294222511,
+    "nbin": 1024,
+    "npol": 4,
+    "tbin_ms": 5.83769,
+    "zero_NaN_Inf": true
+   },
+   "http_status": 206,
+   "license": "cc-by-4.0",
+   "local_bytes": 2162880,
+   "local_path": "data/tpa_2020-07-04-11_25_51_00000-00255.spCF",
+   "provenance_status": "member-slice Range extraction from a 2.879 GB container",
+   "record_id": 18980772,
+   "record_title": "Thousand Pulsar Array Single Pulse Census Data",
+   "reference_value_provenance": "ref_params.json (ATNF/RRATalog, doi https://doi.org/10.1111/j.1365-2966.2009)",
+   "role": "true-RRAT single-pulse leg (positive target)",
+   "rrat_target": true,
+   "sha256": "1e37371a76a453ee7c4e3736e73800894580b9ff22397bf31c4286f63e006b12",
+   "source_name": "PSR J0847-4316 (RRAT)",
+   "url": "https://zenodo.org/api/records/18980772/files/02_J0840-5332_J1104-6103.zip/content"
+  },
+  {
+   "archive": "Zenodo",
+   "auth_status": "unauthenticated_range_get",
+   "catalog_dm": 292.5,
+   "catalog_p0_s": 0.005977492737,
+   "container_declared_bytes": 2878777588,
+   "container_key": "02_J0840-5332_J1104-6103.zip",
+   "doi": "10.5281/zenodo.18980772",
+   "downloaded_locally": true,
+   "format": "PSRFITS spCF single-pulse census (1-bit subintegrations, 4 pol, 1024 bins)",
+   "header": {
+    "centre_freq_MHz": 1283.488,
+    "channel_integrated": true,
+    "dedispersion": "coherently dedispersed in-file at DM 288.074 (no per-channel records in the product)",
+    "in_file_DM_pc_cc": 288.074,
+    "in_file_F0_Hz": 0.167294222511,
+    "nbin": 1024,
+    "npol": 4,
+    "tbin_ms": 5.83769,
+    "zero_NaN_Inf": true
+   },
+   "http_status": 206,
+   "license": "cc-by-4.0",
+   "local_bytes": 2240640,
+   "local_path": "data/tpa_2020-07-04-11_25_51_00256-00520.spCF",
+   "provenance_status": "member-slice Range extraction from a 2.879 GB container",
+   "record_id": 18980772,
+   "record_title": "Thousand Pulsar Array Single Pulse Census Data",
+   "reference_value_provenance": "ref_params.json (ATNF/RRATalog, doi https://doi.org/10.1111/j.1365-2966.2009)",
+   "role": "true-RRAT single-pulse leg (positive target)",
+   "rrat_target": true,
+   "sha256": "6160541904041089106f4ca2819a1b2e278c2447917d1f70848e3c59e5be3cdb",
+   "source_name": "PSR J0847-4316 (RRAT)",
+   "url": "https://zenodo.org/api/records/18980772/files/02_J0840-5332_J1104-6103.zip/content"
+  },
+  {
+   "api_declared_bytes": 2878777588,
+   "archive": "Zenodo",
+   "auth_status": "unauthenticated_range_get",
+   "container_key": "02_J0840-5332_J1104-6103.zip",
+   "downloaded_locally": false,
+   "format": "ZIP container of TPA single-pulse census files",
+   "note": "2.879 GB container exceeds the 500 MB cap; only the 2 members covering the 521 J0847-4316 periods (4.40 MB) were Range-fetched and inflated",
+   "record_id": 18980772,
+   "role": "true-RRAT source container",
+   "rrat_target": true,
+   "source_name": "PSR J0847-4316 (RRAT) container",
+   "url": "https://zenodo.org/api/records/18980772/files/02_J0840-5332_J1104-6103.zip/content"
+  }
+ ]
+}

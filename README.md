@@ -102,7 +102,7 @@ The sieve is the fix, and it has three parts that only work together:
 | Median prefix-cache hit rate | `98.7%` | proof strip, below |
 | Working context runway | `~43,000` tokens | proof strip, below |
 | Sieve + hook unit tests | `143` (`106` sieve + `37` hook) | [`docs/compaction-sieve.md`](docs/compaction-sieve.md) |
-| Gate suite on this commit | `seam_gate` `18/18` · `sieve_scope` `11/11` · `docs_gate` `61/61` | `harness/`, rc=0 |
+| Gate suite on this commit | `seam_gate` `18/18` · `sieve_scope` `11/11` · `docs_gate` `67/67` | `harness/`, rc=0 |
 
 **Read it interactively:** [Compaction Sieve guide](https://spoon-t8i.github.io/omp-governance-scaffold/compaction-sieve.html)
 · [`src/hooks/pre_compact_sieve.py`](src/hooks/pre_compact_sieve.py)

@@ -1,0 +1,9 @@
+RRAT pilot task sheet - control fields as received 2026-12-16 (transcribed; no
+task-sheet file was delivered on disk). Each line is a value this record corrects; the receipts
+in this directory are the refuting evidence.
+control-field sha256 prefix: 336763916f600c7d
+vela f_clean: 0.984
+downloaded: 140.8 MB (28.2% of cap)
+reported single pulses: 40
+phase leg: the 0.9007 MHz leg is decoherent
+reference periods: J0847-4316 0.005977492737; J1317-5759 0.0026421985132; J1819-1458 0.004263290150399999; J1913+1330 0.00092339138665

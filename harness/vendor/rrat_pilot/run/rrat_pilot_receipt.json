@@ -1,0 +1,1074 @@
+{
+ "artifacts": [
+  "afb_receipt.json",
+  "d3_nan_census.json",
+  "d3_task_sheet.txt",
+  "dataset_catalog.json",
+  "gate_entail.log",
+  "gate_num_provenance.log",
+  "gate_num_provenance_prefix.log",
+  "gate_prefix_rev.log",
+  "gate_walltime.json",
+  "harness_afb.log",
+  "harness_spulse.log",
+  "harness_strictness.log",
+  "harness_strictness_negative.log",
+  "noise_floor_scan.json",
+  "record_derived.json",
+  "ref_params.json",
+  "robustness_probe_summary.json",
+  "rrat_pilot_receipt.json",
+  "rrat_singlepulse.json",
+  "vela_receipt.json"
+ ],
+ "bandwidth_accounting": {
+  "cap_bytes": 500000000,
+  "cap_utilisation_pct": 29.05,
+  "derived_files": {
+   "data/S43101_10_u8.npy": 137232512,
+   "data/S50704_1_u8.npy": 101843072,
+   "data/pm0063_u8.npy": 806486144,
+   "data/pm0063_u8_d16.npy": 50405504
+  },
+  "derived_local_bytes": 1095967232,
+  "downloaded_files": {
+   "data/PM0063_034C1.sf": 104195520,
+   "data/S43101_10.sf": 18999360,
+   "data/S49021_1.sf": 1710720,
+   "data/S50704_1.sf": 14106240,
+   "data/S53006_1.sf": 377280,
+   "data/SHA256SUMS.txt": 683,
+   "data/psrcat_pkg.tar.gz": 1249005,
+   "data/rratalog.csv": 193120
+  },
+  "downloaded_raw_bytes": 145235448,
+  "extracted_from_downloaded_bytes": 65007,
+  "note": "npy arrays are u8/decimated derivations of the downloaded .sf files; psrcat_tar is the uncompressed ATNF package - neither counts against the download cap",
+  "rrat_leg_bytes": 4403520,
+  "rrat_leg_files": {
+   "data/tpa_2020-07-04-11_25_51_00000-00255.spCF": 2162880,
+   "data/tpa_2020-07-04-11_25_51_00256-00520.spCF": 2240640
+  }
+ },
+ "cap_verdict": "WITHIN CAP",
+ "dataset_provenance": {
+  "auth_status": "open: unauthenticated 206 partial",
+  "doi": "10.5281/zenodo.22848961",
+  "format": "PSRFITS 1-bit (SEARCH mode)",
+  "header": {
+   "backend": "",
+   "bw_mhz": 0.0,
+   "dim": 1536,
+   "duration_s": 119.347,
+   "fmid_mhz": null,
+   "foff": null,
+   "mjd_obs": null,
+   "nbits": 1,
+   "nchan": 256,
+   "nsubints": 259,
+   "ntime": 397824,
+   "projid": "",
+   "scanlen_hdr_s": null,
+   "src_name": "",
+   "telescope": "",
+   "tsamp_s": 0.0003
+  },
+  "license": "cc-by-4.0",
+  "local_bytes": 14106240,
+  "local_path": "data/S50704_1.sf",
+  "record_id": 22848961,
+  "record_title": "1-Bit Filterbank Vela",
+  "sha256": "554b98e2e6b0cf53a8a8d81641eda6ff366ef48b4db2ff21202cabca69957b50",
+  "url": "https://zenodo.org/api/records/22848961/files/S50704_1.sf/content"
+ },
+ "date": "2026-12-16",
+ "fields": {
+  "jg4680486_control_field": {
+   "backend": "AFB",
+   "bw_mhz": 288.0,
+   "candidates": {
+    "n_after_dm0_ratio": 0,
+    "n_at_dm_best": 7
+   },
+   "detection_completeness": null,
+   "detection_completeness_note": "capped at 40 of 0 surviving candidates",
+   "dm_grid": {
+    "band_delay_ms_at_ref": 414.5628033959584,
+    "dm_hi": 890.0,
+    "intra_channel_smear_ms_at_ref": 5.93103391704765,
+    "n": 209,
+    "step_matched": 4.293679957340219,
+    "step_used": 4.293679957340219
+   },
+   "dm_snr_curve": {
+    "dm_peak": 0.0,
+    "ratio_peak_over_dm0": 1.0,
+    "snr_dm0": 9.030691146850586,
+    "snr_peak": 9.030691146850586,
+    "snr_within_90pct_dm_range": [
+     0.0,
+     858.736
+    ]
+   },
+   "dt_decimation": 16,
+   "duration_s": 2100.224,
+   "expected_rotations_from_ref_p0": null,
+   "f_clean": 0.9791666666666666,
+   "fmid_mhz": 1374.0,
+   "foff": -3.0,
+   "injection_recovery": {
+    "quiet_ok": true,
+    "quiet_segment_max_abs_z": 3.37,
+    "recovery_all_pass": true,
+    "sigma_dedisp": 0.23659,
+    "trials": [
+     {
+      "amp_used": 1.28218,
+      "dm_injected": 445.0,
+      "dm_recovered": 445.0,
+      "pass": true,
+      "pass_dm": true,
+      "pass_snr": true,
+      "pass_toa": true,
+      "pass_width": true,
+      "recovered_snr": 8.1,
+      "snr_at_true_dm_w4": 8.1,
+      "target_snr": 8.0,
+      "toa_bin_global": 256722,
+      "toa_bin_segment": 2460,
+      "toa_err_bins": 0,
+      "width_fwhm_ms": 24.0,
+      "width_injected_bins": 4,
+      "width_recovered_bins": 4
+     },
+     {
+      "amp_used": 2.15313,
+      "dm_injected": 445.0,
+      "dm_recovered": 445.0,
+      "pass": true,
+      "pass_dm": true,
+      "pass_snr": true,
+      "pass_toa": true,
+      "pass_width": true,
+      "recovered_snr": 12.38,
+      "snr_at_true_dm_w4": 12.38,
+      "target_snr": 12.0,
+      "toa_bin_global": 259839,
+      "toa_bin_segment": 5577,
+      "toa_err_bins": 0,
+      "width_fwhm_ms": 24.0,
+      "width_injected_bins": 4,
+      "width_recovered_bins": 4
+     }
+    ],
+    "trials_note": "trial records flattened from run_pilot's truth_pulse sub-dict (injected truth and recovery metrics are nested there)"
+   },
+   "n_pulses_reported": 0,
+   "nan_inf_check": "binary u8: no NaN/Inf representable",
+   "nchan": 96,
+   "negative_control_dm0": {
+    "max_snr": 9.030691146850586,
+    "n_peaks_gt_thresh": 7,
+    "snr_thresh_ratio": 1.0
+   },
+   "noise_degeneracy": {
+    "best_dm_frac_zero_mad": 0.0,
+    "ctl_dm_frac_zero_mad": 0.0
+   },
+   "periodicity": {
+    "acf_peaks_bins": [
+     [
+      10,
+      0.4817
+     ],
+     [
+      15,
+      0.4674
+     ],
+     [
+      20,
+      0.4544
+     ],
+     [
+      25,
+      0.4442
+     ],
+     [
+      30,
+      0.4344
+     ],
+     [
+      35,
+      0.4233
+     ],
+     [
+      40,
+      0.4177
+     ],
+     [
+      45,
+      0.4049
+     ]
+    ],
+    "acf_peaks_s": [
+     [
+      0.04,
+      0.4817
+     ],
+     [
+      0.06,
+      0.4674
+     ],
+     [
+      0.08,
+      0.4544
+     ],
+     [
+      0.1,
+      0.4442
+     ],
+     [
+      0.12,
+      0.4344
+     ],
+     [
+      0.14,
+      0.4233
+     ],
+     [
+      0.16,
+      0.4177
+     ],
+     [
+      0.18,
+      0.4049
+     ]
+    ],
+    "derived_period_s_from_acf_best": 0.04,
+    "duration_s": 2100.224,
+    "n_pulses": 0,
+    "rate_per_min": 0.0,
+    "toa_test_vs_derived_period": {
+     "status": "too_few"
+    },
+    "wait_times_s": []
+   },
+   "projid": "P268",
+   "pulse_report_cap": 40,
+   "pulse_summary": null,
+   "reference": {
+    "dm_pc_cc": 445.0,
+    "p0_s": null,
+    "provenance": "release filename PM0063_034C1_DM445.0.zip as recorded in data/SHA256SUMS.txt (the analysed .sf matches that file's sha256); data/rratalog.csv has 0 rows for JG4680486",
+    "role": "sets the search reference only; the grid covers 0-890 pc/cm3 and the field's measured DM-curve argmax is 0, so the null conclusion does not depend on it"
+   },
+   "rfi": {
+    "binary": false,
+    "n_bad_bandpass": 1,
+    "n_bad_noise": 0,
+    "n_dead": 1,
+    "n_keep": 94,
+    "n_ok": 95,
+    "n_saturated": 0
+   },
+   "sha256": "979d9ec2f8dd7c70369686f70814b8c4bda08b8bde229adb06e5538d4c24adb4",
+   "target": "JG4680486",
+   "telescope": "PARKES",
+   "tsamp_analysis_s": 0.004,
+   "tsamp_native_s": 0.00025
+  },
+  "vela_J0835-4510": {
+   "backend": "FB_1BIT",
+   "bw_mhz": 32.0,
+   "candidates": {
+    "n_after_dm0_ratio": 1276,
+    "n_at_dm_best": 23932
+   },
+   "detection_completeness": null,
+   "detection_completeness_note": "capped at 40 of 1276 surviving candidates",
+   "dm_grid": {
+    "band_delay_ms_at_ref": 219.17704197166674,
+    "dm_hi": 168.5,
+    "intra_channel_smear_ms_at_ref": 0.9585421981122252,
+    "n": 241,
+    "step_matched": 0.09375981998450604,
+    "step_used": 0.7020833333333333
+   },
+   "dm_snr_curve": {
+    "dm_peak": 68.39846221605936,
+    "ratio_peak_over_dm0": 2.5947070121765137,
+    "snr_dm0": 16.594940185546875,
+    "snr_peak": 43.26578140258789,
+    "snr_within_90pct_dm_range": [
+     67.4,
+     69.506
+    ]
+   },
+   "dt_decimation": 1,
+   "duration_s": 119.34719999999999,
+   "expected_rotations_from_ref_p0": 1334.979865771812,
+   "f_clean": 0.97265625,
+   "fmid_mhz": 436.0,
+   "foff": -0.125,
+   "injection_recovery": {
+    "quiet_ok": false,
+    "quiet_segment_max_abs_z": 11.38,
+    "recovery_all_pass": true,
+    "sigma_dedisp": 0.04168,
+    "trials": [
+     {
+      "amp_used": 0.21774,
+      "dm_injected": 68.5,
+      "dm_recovered": 68.5,
+      "pass": true,
+      "pass_dm": true,
+      "pass_snr": true,
+      "pass_toa": true,
+      "pass_width": true,
+      "recovered_snr": 8.28,
+      "snr_at_true_dm_w4": 8.28,
+      "target_snr": 8.0,
+      "toa_bin_global": 32881,
+      "toa_bin_segment": 1861,
+      "toa_err_bins": -1,
+      "width_fwhm_ms": 1.8,
+      "width_injected_bins": 4,
+      "width_recovered_bins": 4
+     },
+     {
+      "amp_used": 0.72649,
+      "dm_injected": 68.5,
+      "dm_recovered": 68.5,
+      "pass": true,
+      "pass_dm": true,
+      "pass_snr": true,
+      "pass_toa": true,
+      "pass_width": true,
+      "recovered_snr": 11.53,
+      "snr_at_true_dm_w4": 11.53,
+      "target_snr": 12.0,
+      "toa_bin_global": 35238,
+      "toa_bin_segment": 4218,
+      "toa_err_bins": 0,
+      "width_fwhm_ms": 2.1,
+      "width_injected_bins": 4,
+      "width_recovered_bins": 4
+     }
+    ],
+    "trials_note": "trial records flattened from run_pilot's truth_pulse sub-dict (injected truth and recovery metrics are nested there)"
+   },
+   "n_pulses_reported": 40,
+   "nan_inf_check": "binary u8: no NaN/Inf representable",
+   "nchan": 256,
+   "negative_control_dm0": {
+    "max_snr": 16.594940185546875,
+    "n_peaks_gt_thresh": 156,
+    "snr_thresh_ratio": 2.5947070121765137
+   },
+   "noise_degeneracy": {
+    "best_dm_frac_zero_mad": 0.0,
+    "ctl_dm_frac_zero_mad": 0.0
+   },
+   "periodicity": {
+    "acf_peaks_bins": [
+     [
+      298,
+      0.9712
+     ],
+     [
+      595,
+      0.9683
+     ],
+     [
+      893,
+      0.9659
+     ],
+     [
+      1191,
+      0.9638
+     ],
+     [
+      1488,
+      0.9617
+     ],
+     [
+      1786,
+      0.9607
+     ],
+     [
+      2084,
+      0.9601
+     ],
+     [
+      2382,
+      0.9586
+     ]
+    ],
+    "acf_peaks_s": [
+     [
+      0.0894,
+      0.9712
+     ],
+     [
+      0.1785,
+      0.9683
+     ],
+     [
+      0.2679,
+      0.9659
+     ],
+     [
+      0.3573,
+      0.9638
+     ],
+     [
+      0.4464,
+      0.9617
+     ],
+     [
+      0.5358,
+      0.9607
+     ],
+     [
+      0.6252,
+      0.9601
+     ],
+     [
+      0.7146,
+      0.9586
+     ]
+    ],
+    "derived_period_s_from_acf_best": 0.0894,
+    "duration_s": 119.34719999999999,
+    "n_pulses": 40,
+    "near_integer_frac": 1.0,
+    "rate_per_min": 20.109,
+    "toa_test_vs_derived_period": {
+     "R": 0.9996609264885763,
+     "R_null_med": 0.03234090844179306,
+     "R_null_p95": 0.0675071664560533,
+     "n_pairs": 666,
+     "p_value": 0.00012498437695288088,
+     "period_s": 0.08850000000000001,
+     "status": "ok"
+    },
+    "wait_in_periods": [
+     0.983,
+     0.997,
+     1.003,
+     1.0,
+     0.993,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     0.997,
+     0.997,
+     1.0,
+     1.0,
+     0.997,
+     1.0,
+     1.0,
+     1.0,
+     0.997,
+     1.003,
+     0.997,
+     1.0,
+     1.993,
+     1.0,
+     1.0,
+     1.993,
+     1.007,
+     0.997,
+     1.0,
+     0.997,
+     1.003,
+     0.993,
+     0.997,
+     1.007,
+     0.993,
+     1.0,
+     1.0,
+     0.997
+    ],
+    "wait_times_s": [
+     0.0879,
+     0.0891,
+     0.0897,
+     0.0894,
+     0.0888,
+     0.0894,
+     0.0894,
+     0.0894,
+     0.0894,
+     0.0894,
+     0.0894,
+     0.0891,
+     0.0891,
+     0.0894,
+     0.0894,
+     0.0891,
+     0.0894,
+     0.0894,
+     0.0894,
+     0.0891,
+     0.0897,
+     0.0891,
+     0.0894,
+     0.1782
+    ]
+   },
+   "projid": "P050",
+   "pulse_report_cap": 40,
+   "pulse_summary": {
+    "dm_local_max": 68.48916255714353,
+    "dm_local_min": 67.35145258304863,
+    "fluence_max": 943.77,
+    "fluence_min": 356.34,
+    "snr_max": 37.659217834472656,
+    "snr_min": 26.134435653686523,
+    "width_fwhm_ms_max": 6.6,
+    "width_fwhm_ms_min": 2.4
+   },
+   "reference": {
+    "dm_pc_cc": 68.5,
+    "p0_s": 0.0894,
+    "provenance": "prior knowledge, NOT download-verified in-session: the ATNF web-query endpoints proc_form_ucol.html and proc_form_ucolOrder.html both return HTTP 404 (2026-12-16), data/rratalog.csv (WVU RRATalog export) has no J0835-4510 row, and Zenodo record 22848961 ('1-Bit Filterbank Vela') states no DM or period",
+    "role": "non-load-bearing: the grid spans 0-168.5 pc/cm3 (dm_hi = max(2*ref, ref+100)) and the reported DM is the measured grid argmax; p0 only sets expected_rotations_from_ref_p0, while the period claim rests on the measured TOA/ACF values"
+   },
+   "rfi": {
+    "binary": true,
+    "n_bad_bandpass": 6,
+    "n_bad_noise": 0,
+    "n_dead": 0,
+    "n_keep": 249,
+    "n_ok": 255,
+    "n_saturated": 1
+   },
+   "sha256": "554b98e2e6b0cf53a8a8d81641eda6ff366ef48b4db2ff21202cabca69957b50",
+   "target": "J0835-4510",
+   "telescope": "PARKES",
+   "tsamp_analysis_s": 0.0003,
+   "tsamp_native_s": 0.0003
+  }
+ },
+ "pipeline": {
+  "analysis": "scripts/rrat_lib.py + scripts/run_pilot.py (in-file DM-sweep legs); scripts/rrat_spulse.py + scripts/tpa_zip.py + scripts/tpa_probe.py (true-RRAT single-pulse leg); gates scripts/rrat_harness.py 9/9 and scripts/rrat_spulse_harness.py 35/35 pass",
+  "candidate_rule": "SNR>6 (MAD-scaled) at DM!=0 and SNR(DM)>=1.5x SNR(DM=0), 3xW merge, top-40",
+  "decimation": "sum-fold dt_mult=16 for the PM0063 control field only (250 us -> 4 ms). Measured intra-channel smear at the DM 445 reference is 5.93 ms, so sensitivity above ~DM 300 is degraded there; native 250 us would need 16x the samples and a ~16x finer matched DM step (~3300 trials) for a null test that the decimated grid already settles",
+  "dm_step_rule": "max(matched-filter step from intra-channel smearing, dt/2)",
+  "matched_filter_widths_bins": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   32
+  ],
+  "python": ".venv 3.13 (numpy/scipy/astropy/h5py)",
+  "readers": "scripts/psrfits1bit.py (1-bit unpack), scripts/load_u8.py"
+ },
+ "reference_parameters": {
+  "J0847-4316": {
+   "burst_rate_per_hr": 1.42,
+   "dm_pc_cc": 292.5,
+   "in_file_check": {
+    "DM": 288.074,
+    "P0_s": 5.977493,
+    "rel_err_vs_catalog_P0": 5e-05
+   },
+   "p0_s": 0.005977492737,
+   "provenance": "https://doi.org/10.1111/j.1365-2966.2009",
+   "width_ms": 27.0
+  },
+  "J1317-5759": {
+   "burst_rate_per_min": 4.5,
+   "dm_pc_cc": 145.3,
+   "p0_s": 0.0026421985132,
+   "provenance": "data/rratalog.csv row 'J1317-5759' (WVU RRATalog, 338 rows, downloaded in-session): DM_val 145.3 (match True), Period_val 2.6421985132 ms -> p0_s 0.0026421985132 (match True); units converted ms->s",
+   "width_ms": 12.0
+  },
+  "J1819-1458": {
+   "burst_rate_per_min": 17.6,
+   "dm_pc_cc": 196.0,
+   "p0_s": 0.004263290150399999,
+   "provenance": "data/rratalog.csv row 'J1819-1458' (WVU RRATalog, 338 rows, downloaded in-session): DM_val 196.0 (match True), Period_val 4.2632901504 ms -> p0_s 0.004263290150399999 (match True); units converted ms->s",
+   "width_ms": 3.0
+  },
+  "J1913+1330": {
+   "burst_rate_per_min": 4.7,
+   "dm_pc_cc": 175.64,
+   "p0_s": 0.00092339138665,
+   "provenance": "data/rratalog.csv row 'J1913+1330' (WVU RRATalog, 338 rows, downloaded in-session): DM_val 175.64 (match True), Period_val 0.92339138665 ms -> p0_s 0.00092339138665 (match True); units converted ms->s",
+   "width_ms": 2.0
+  }
+ },
+ "reference_parameters_note": "the four entries above are the Phase-1 candidate RRATs (ref_params.json, DOI-cited); the DM/period actually used for the two analysed fields live in fields.*.reference with their own provenance, because no unauthenticated download in this session supplied them",
+ "rrat_single_pulse_leg": {
+  "archive": "Zenodo",
+  "auth_status": "unauthenticated HTTP 206 Range GET",
+  "catalog_reference": {
+   "burst_rate_per_hr": 1.42,
+   "dm_pc_cc": 292.5,
+   "in_file_check": {
+    "DM": 288.074,
+    "P0_s": 5.977493,
+    "rel_err_vs_catalog_P0": 5e-05
+   },
+   "p0_s": 0.005977492737,
+   "provenance": "https://doi.org/10.1111/j.1365-2966.2009",
+   "width_ms": 27.0
+  },
+  "dedispersion": "coherently dedispersed in-file at DM 288.074 pc/cm3; the released product ships channel-integrated, so no in-file dispersion sweep is possible",
+  "dm0_negative_control": "NOT APPLICABLE on this product (see dm_grid); the DM=0 sweep control is run on the Parkes 1-bit filterbank legs, and the RRAT-leg equivalents are the permutation surrogates, the quiet-half phase test and the quiet-segment injection baseline",
+  "dm_grid": "census product is channel-integrated and decimated (TBIN 5.84 ms); the native 1024-channel tied-array .sf files are not in the release and exceed the 500 MB cap, so the DM=0 negative control is taken on the Parkes 1-bit filterbank leg",
+  "doi": "10.5281/zenodo.18980772",
+  "f_clean": 0.9844,
+  "format": "PSRFITS spCF single-pulse census (1-bit, 4 pol, 1024 bins/rotation, channel-integrated)",
+  "gate": "scripts/rrat_spulse_harness.py 35 checks / 0 fail",
+  "in_file_ephemeris": {
+   "DECJ": "-43:16:56.8",
+   "DM_pc_cm3": 288.074,
+   "F0_Hz": 0.167294222511,
+   "F1": -3.3568e-15,
+   "P0_s": 5.977493,
+   "PEPOCH": 53816.0,
+   "RAJ": "08:47:57.33"
+  },
+  "intake": {
+   "bins_per_period": 1024,
+   "centre_freq_MHz": 1283.488,
+   "finite_zero_NaN_Inf": true,
+   "periods": 521,
+   "pol": 4,
+   "rotation_step_s": [
+    5.977794,
+    5.977795
+   ],
+   "sample_max": 1,
+   "sample_min": 0,
+   "span_s_per_file": [
+    1524.34,
+    1578.14
+   ],
+   "tbin_ms": 5.83769
+  },
+  "license": "cc-by-4.0",
+  "matched_filter": {
+   "best_width_bins": 2,
+   "excess_z_of_best_width": 0.024,
+   "median_max_snr_obs": {
+    "1": 5.114,
+    "16": 3.116,
+    "2": 4.831,
+    "32": 2.591,
+    "4": 4.162,
+    "8": 3.635
+   },
+   "median_max_snr_surr": {
+    "1": 5.114,
+    "16": 3.496,
+    "2": 4.267,
+    "32": 3.249,
+    "4": 3.939,
+    "8": 3.722
+   },
+   "onpulse_width_scan_6sigma": {
+    "2": {
+     "excess_windows": 214,
+     "obs_rate": 0.4261,
+     "surrogate_rate": 0.0162
+    },
+    "4": {
+     "excess_windows": 198,
+     "obs_rate": 0.3992,
+     "surrogate_rate": 0.019
+    },
+    "8": {
+     "excess_windows": 182,
+     "obs_rate": 0.3647,
+     "surrogate_rate": 0.0163
+    }
+   }
+  },
+  "negative_controls": {
+   "loud_phase_surrogate_R": 0.1499,
+   "pulse_fraction_surrogate_rate_6sigma": 0.0157,
+   "quiet_half_R": 0.0945,
+   "quiet_half_p": 0.0982,
+   "rotation_step_rel_error_vs_catalog_P0": 5e-05,
+   "stacked_surrogate_snr": [
+    3.38,
+    3.47,
+    2.78,
+    2.98,
+    3.27,
+    4.02
+   ],
+   "threshold_ladder_monotone": true
+  },
+  "not_applicable": {
+   "absolute_toa": "t_accum restarts near 0 in the second file; no obs MJD in the in-file parameter block (TZRMJD is the ephemeris epoch 58000)",
+   "dm_grid_and_dm0_control": "census product is channel-integrated and decimated (TBIN 5.84 ms); the native 1024-channel tied-array .sf files are not in the release and exceed the 500 MB cap, so the DM=0 negative control is taken on the Parkes 1-bit filterbank leg"
+  },
+  "nulling_fraction_6sigma": 0.5896,
+  "positive_control_injection_recovery": {
+   "12sigma": {
+    "pre_injection_snr": 1.385,
+    "recovered": true,
+    "snr": 12.211,
+    "toa_err_bins": 0.627,
+    "width_err_ms": 3.65,
+    "width_ms": 23.35
+   },
+   "8sigma": {
+    "pre_injection_snr": 1.385,
+    "recovered": true,
+    "snr": 8.401,
+    "toa_err_bins": 0.68,
+    "width_err_ms": 3.65,
+    "width_ms": 23.35
+   }
+  },
+  "positive_control_pass": true,
+  "provenance": {
+   "container_declared_bytes": 2878777588,
+   "container_key": "02_J0840-5332_J1104-6103.zip",
+   "container_listing": null,
+   "container_sha256_source": "declared-in-api-only",
+   "member_bytes_fetched": 4403520,
+   "members": {
+    "tpa_2020-07-04-11_25_51_00000-00255.spCF": {
+     "bytes": 2162880,
+     "sha256": "1e37371a76a453ee7c4e3736e73800894580b9ff22397bf31c4286f63e006b12"
+    },
+    "tpa_2020-07-04-11_25_51_00256-00520.spCF": {
+     "bytes": 2240640,
+     "sha256": "6160541904041089106f4ca2819a1b2e278c2447917d1f70848e3c59e5be3cdb"
+    }
+   }
+  },
+  "pulse_fraction_vs_threshold": {
+   "10sigma": {
+    "excess_windows": 175,
+    "nulling_fraction": 0.6647,
+    "rate": 0.3455,
+    "surrogate_rate": 0.0102,
+    "windows": 180
+   },
+   "20sigma": {
+    "excess_windows": 139,
+    "nulling_fraction": 0.734,
+    "rate": 0.2706,
+    "surrogate_rate": 0.0046,
+    "windows": 141
+   },
+   "50sigma": {
+    "excess_windows": 52,
+    "nulling_fraction": 0.9005,
+    "rate": 0.0998,
+    "surrogate_rate": 0.0003,
+    "windows": 52
+   },
+   "6sigma": {
+    "excess_windows": 214,
+    "nulling_fraction": 0.5896,
+    "rate": 0.4261,
+    "surrogate_rate": 0.0157,
+    "windows": 222
+   },
+   "8sigma": {
+    "excess_windows": 191,
+    "nulling_fraction": 0.6342,
+    "rate": 0.3781,
+    "surrogate_rate": 0.0123,
+    "windows": 197
+   }
+  },
+  "pulse_phase_test": {
+   "R_all": 0.5007,
+   "R_loud_surrogate": 0.1499,
+   "R_loud_top10": 0.9999,
+   "R_quiet_bottom50": 0.0945,
+   "common_phase_bin": 512,
+   "interpretation": "loud windows concentrate at one rotation phase while quiet ones do not => the excursion is a coherently rotating pulse, not a construction artefact",
+   "p_loud": 2.631e-23,
+   "p_quiet": 0.0982,
+   "window_bins": 1024,
+   "z_loud": 51.99
+  },
+  "pulses_per_hour_at_6sigma": 247.38,
+  "record_id": 18980772,
+  "rotation_clock_and_wait_times": {
+   "catalog_P0_s": 5.977493,
+   "in_file_P0_s": 5.977493,
+   "injected_slide_recovery": [
+    {
+     "abs_err_bins_per_rotation": 0.0041,
+     "injected_bins_per_rotation": -0.5,
+     "recovered_bins_per_rotation": -0.4959
+    },
+    {
+     "abs_err_bins_per_rotation": 0.0,
+     "injected_bins_per_rotation": 1.0,
+     "recovered_bins_per_rotation": 1.0
+    }
+   ],
+   "interpretation": "no measurable slide: successive detections are integer rotations of a clock that matches the catalog P0 to 5e-5, and the residual ephemeris offset is metadata rounding, not a fold error (a real one would wrap 13 bins and destroy the stack)",
+   "method": "the row index is the rotation number, so a period error shows up as a linear phase slide across the file; fitting the slide of sub-bin pulse centroids tests whether successive detections are separated by whole rotations of the catalog period",
+   "period_check": {
+    "catalog_P0_s": 5.977493,
+    "files_agree_z": 0.79,
+    "note": "one common period explains both files; the ephemeris F0 quoted in the product is 5.4e-5 shorter than the period the pulses actually follow, so integer-rotation wait times hold against the product's fold clock to 3.3e-06 and against the catalog value to 5.4e-5",
+    "observed_period_err_s": 5.6e-06,
+    "observed_period_s": 5.9778143,
+    "observed_vs_catalog_err_rel": 9.304e-07,
+    "observed_vs_catalog_rel": 5.376e-05,
+    "pass": true,
+    "row_clock_s": 5.977794,
+    "slide_pooled_bins_per_rotation": 0.0034,
+    "slide_pooled_sigma": 0.001
+   },
+   "phase_slide_fit_per_file": {
+    "file1": {
+     "R_at_zero_drift": 1.0,
+     "centroids_used": 102,
+     "deltaP_over_P": 4.036e-06,
+     "deltaP_over_P_95_halfwidth": 2.541e-06,
+     "pass": true,
+     "period_from_slide_s": 5.9778186,
+     "rayleigh_p": 2.563e-89,
+     "slide_bins_per_rotation": 0.0041,
+     "slide_sigma_bins_per_rotation": 0.0013,
+     "slide_significance": 3.11,
+     "uniform_phase_null_max_R_p95": 0.1907
+    },
+    "file2": {
+     "R_at_zero_drift": 1.0,
+     "centroids_used": 120,
+     "deltaP_over_P": 2.534e-06,
+     "deltaP_over_P_95_halfwidth": 2.641e-06,
+     "pass": true,
+     "period_from_slide_s": 5.9778096,
+     "rayleigh_p": 5.957e-105,
+     "slide_bins_per_rotation": 0.0026,
+     "slide_sigma_bins_per_rotation": 0.0014,
+     "slide_significance": 1.88,
+     "uniform_phase_null_max_R_p95": 0.1746
+    }
+   },
+   "phase_wrap_over_file_if_clock_error_were_real_bins": 13.7,
+   "row_clock_equals_TBIN_x_NBIN": true,
+   "row_clock_rel_error_vs_P0": 5.047e-05,
+   "row_clock_s": 5.977794,
+   "slide_expected_if_clock_error_were_real_bins_per_rotation": -0.0517,
+   "wait_times_rotations": {
+    "file1": {
+     "detections": 102,
+     "gap_mode_rotations": 1,
+     "implied_rate_per_hour": 238.5,
+     "max_gap_rotations": 14,
+     "mean_gap_rotations": 2.525,
+     "mean_wait_s": 15.092,
+     "min_gap_rotations": 1
+    },
+    "file2": {
+     "detections": 120,
+     "gap_mode_rotations": 1,
+     "implied_rate_per_hour": 274.6,
+     "max_gap_rotations": 9,
+     "mean_gap_rotations": 2.193,
+     "mean_wait_s": 13.111,
+     "min_gap_rotations": 1
+    }
+   }
+  },
+  "rrat": true,
+  "stacked_profile": {
+   "catalog_width_ms": 27.0,
+   "peak_bin": 513,
+   "snr": 37.81,
+   "surrogate_snr": [
+    3.38,
+    3.47,
+    2.78,
+    2.98,
+    3.27,
+    4.02
+   ],
+   "width_ms_fwhm": 46.7
+  },
+  "target": "PSR J0847-4316",
+  "threshold_counts": {
+   "10sigma": {
+    "excess_windows": 14,
+    "observed": 192,
+    "observed_rate": 0.3685,
+    "surrogate_rate": 0.341
+   },
+   "20sigma": {
+    "excess_windows": 28,
+    "observed": 155,
+    "observed_rate": 0.2975,
+    "surrogate_rate": 0.2436
+   },
+   "50sigma": {
+    "excess_windows": 36,
+    "observed": 55,
+    "observed_rate": 0.1056,
+    "surrogate_rate": 0.0365
+   },
+   "6sigma": {
+    "excess_windows": 18,
+    "observed": 235,
+    "observed_rate": 0.4511,
+    "surrogate_rate": 0.4175
+   },
+   "8sigma": {
+    "excess_windows": 13,
+    "observed": 209,
+    "observed_rate": 0.4012,
+    "surrogate_rate": 0.3756
+   }
+  },
+  "timing": {
+   "catalog_P0_s": 5.977493,
+   "per_file_span_s": [
+    1524.34,
+    1578.14
+   ],
+   "rel_error_vs_P0": 5e-05,
+   "t_accum_step_s_per_file": [
+    5.977794,
+    5.977795
+   ]
+  },
+  "zap_channels": [
+   0,
+   18,
+   62,
+   211,
+   274,
+   304,
+   474,
+   487
+  ]
+ },
+ "rrat_target_search": {
+  "auth_required_endpoints": [
+   {
+    "class": "OPAL/CSIRO login required; not retried, no login page scraped",
+    "endpoint": "https://data.csiro.au DAP file-level fetch (Parkes RRAT/HTRU raw PSRFITS)",
+    "status": "AUTH_REQUIRED"
+   },
+   {
+    "class": "login-only; metadata only, never fetched",
+    "endpoint": "https://archive.mpifr-bonn.mpg.de/1725/314 (GBT HTRU2 pulsar data)",
+    "status": "AUTH_REQUIRED"
+   }
+  ],
+  "not_applicable": {
+   "dm_grid_and_dm0_negative_control": "the census product is channel-integrated and already coherently dedispersed, and the native 1024-channel tied-array .sf files are absent from the release (each container is ~2.9 GB > 500 MB cap); RRAT-leg negative controls are instead (i) permutation surrogates of the phase statistic and of the pulse-fraction ladder, (ii) the quiet-bottom-50% phase test, (iii) TOA/width/flux injection-recovery",
+   "native_time_series_availability": "no unauthenticated true-RRAT native (multi-channel, tsamp<=2 ms) search-mode file <=500 MB was found: Parkes/Murriyang RRAT and HTRU2 raw data sit behind CSIRO DAP/OPAL (AUTH_REQUIRED), the LWA GPPS 8-bit RRAT campaign ships >500 MB per 900 s file, and the TPA MeerKAT release ships only census products"
+  },
+  "selected": {
+   "auth_status": "unauthenticated HTTP 206 Range GET",
+   "local_bytes": 4403520,
+   "product": "TPA single-pulse census .spCF, 521 periods, TBIN 5.83769 ms",
+   "record": "Zenodo 18980772 (Heyl 2025)",
+   "source": "PSR J0847-4316"
+  },
+  "true_rrat_candidates_probed": [
+   "PSR J0847-4316"
+  ]
+ },
+ "task": "RRAT public-dataset discovery, intake & full single-pulse pilot",
+ "tool_robustness": {
+  "harness": "scripts/rrat_harness.py 9 checks / 0 fail (dispersion delay law, matched-filter recovery at the injected TOA/DM, DM=0 broadband RFI vs DM=200 dispersed discrimination, binary stuck-rail flagging)",
+  "harness_single_pulse_leg": "scripts/rrat_spulse_harness.py 35 checks / 0 fail: member byte+sha256 provenance against the container listing, one-rotation-per-row clock cross-checked against the in-file ephemeris, phase coherence against permutation surrogates, stacked-pulse SNR/width, surrogate-calibrated pulse fraction, 8/12-sigma injection recovery in TOA/width/flux, an orthogonal re-derivation of the phase statistic straight from the 1-bit pixels, the rotation-clock/common-period fit (pooled slide, per-file Rayleigh against a uniform-phase null, injected-slide recovery, integer-rotation wait times) plus an out-of-sample first-vs-last-quarter phase test that excludes folding at the catalog period, and 26 two-sided mutation negatives (flat loud sample, concentrated quiet sample, surrogate-derived R, surrogate-derived pulse fractions, non-monotone ladder, shifted injection recovery, surrogate-matched stacked SNR, mutated receipt, wrong member hash)",
+  "noise_floor_scan": {
+   "fabrication_rate_pct": 0.0,
+   "flag_rate_pct": 0.0,
+   "max_peak_snr_observed": null,
+   "noise_floor_mode_counts": {
+    "0.25ms": {
+     "fabricating": 0,
+     "flagged": 0,
+     "n": 15,
+     "refused": 15
+    },
+    "1ms": {
+     "fabricating": 0,
+     "flagged": 0,
+     "n": 15,
+     "refused": 15
+    },
+    "4ms": {
+     "fabricating": 0,
+     "flagged": 0,
+     "n": 15,
+     "refused": 15
+    }
+   },
+   "refusal_reasons": [
+    "ASSERT f_clean too low 0.0",
+    "ASSERT native tsamp>1ms: 0.004"
+   ],
+   "runs_exit0": 0,
+   "runs_fabricating_snrs": 0,
+   "runs_flagged_rfi": 0,
+   "total_runs": 45,
+   "verdict": "closed"
+  },
+  "three_failure_modes_closed": [
+   "H1 degenerate recording (all-zero/NaN/constant/saturated) -> refused by the f_clean assert before any SNR exists; 45/45 noise-floor runs refused, 0 runs reporting peak SNR > 1e3",
+   "H2 zero-MAD noise floor -> MAD floor caps SNR, so no AMP/1e-12 inflation path survives (scan reached no SNR stage at all; max_peak_snr_observed is null)",
+   "H3 scrambled channel-time mapping -> ratio_peak_over_dm0 1.02-1.18 and 0 pulses, so a wrong bit->(chan,time) mapping cannot manufacture a source (robustness probe A3/A4)"
+  ],
+  "variant_probe": {
+   "classes": {
+    "A": {
+     "exit0": 3,
+     "flag": 0,
+     "maxsnr": 103.56582641601562,
+     "n": 4,
+     "pass": 4,
+     "pulse": 1
+    },
+    "B": {
+     "exit0": 1,
+     "flag": 2,
+     "maxsnr": 5.472982406616211,
+     "n": 6,
+     "pass": 6,
+     "pulse": 0
+    },
+    "C": {
+     "exit0": 2,
+     "flag": 0,
+     "maxsnr": 196.56588745117188,
+     "n": 2,
+     "pass": 2,
+     "pulse": 0
+    },
+    "D": {
+     "exit0": 2,
+     "flag": 0,
+     "maxsnr": 103.92414093017578,
+     "n": 2,
+     "pass": 2,
+     "pulse": 2
+    }
+   },
+   "fabricated_snr_variants": [],
+   "n_classes": 4,
+   "n_variants": 14,
+   "variants_failing": [],
+   "variants_passing": 14,
+   "verdict": "closed"
+  }
+ },
+ "verdict": "Vela (J0835-4510): 40 reported single pulses (1276 candidates survive the DM=0 ratio gate, report capped at 40) whose matched-filter peak sits at DM 68.4 pc/cm3 (SNR 43.3 = 2.59x the DM=0 control), with per-pulse DM optima 67.4-68.5 and TOA separations quantised on 88.5 ms (near-integer fraction 1.00, ACF period 89.4 ms, R=0.9997 vs null p95 0.068) -> genuine dispersed astrophysical emission repeating at the rotation period; the JG4680486 control field's 7 >6-sigma peaks sit at DM 0 (ratio 1.00, 0 surviving) -> broadband terrestrial RFI, no RRAT there. True-RRAT leg: 521 rotations of PSR J0847-4316 (Zenodo 18980772, unauthenticated HTTP 206, 4,403,520 B Range-extracted from a 2,878,777,588 B container, f_clean=0.9844) stack to an on-pulse profile at rotation phase bin 513 with SNR 37.8 against 2.8-4.0 permutation surrogates; the 235 windows over 6 sigma concentrate at one phase (R=0.9999, z=52.0, p=3e-23) while the quiet bottom half stays flat (R=0.0945, p=0.10), the surrogate-calibrated on-pulse excess is 214 windows (247 pulses/hour, nulling fraction 0.59) monotonically decreasing to 50 sigma, the cumulative rotation step matches the catalog period to 5e-05 while a phase-slide fit over 521 rotations pins one common period of 5.9778143+-0.0000056 s (slide +0.0034+-0.0010 bins/rotation, the two files agree at z=0.79; the catalog value is +5.4e-05 off, an offset that would have slid the pulse 14 bins and is excluded out-of-sample by the first-vs-last-quarter phase test), successive detections sit 2.36 rotations apart (14.10 s, gaps 1-14 rotations), and 8/12-sigma injections come back within 0.7 bins in TOA and 3.6 ms in width -> real, rotating, nulling single pulses rather than a decimation artefact; that product is channel-integrated and pre-dedispersed, so its negative controls are surrogates and quiet-phase flatness instead of a DM=0 sweep, and both come out null."
+}

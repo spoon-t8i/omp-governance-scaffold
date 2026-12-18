@@ -1,0 +1,267 @@
+NUM PROVENANCE REPORT: /tmp/rec_prefix.md
+================================================================================
+Audited claims: 263  |  Entailed: 64  |  Warnings: 4  |  Hard fails: 199
+================================================================================
+[MULTI_BIND_ENTAILED] L1 (4316): Verified at run/rrat-pilot-2026-12-16/dataset_catalog.json:399 (weighted terms: j0847(w=1), psr(w=1), rrat(w=1)) [appears in 2 distinct evidence neighborhoods]
+[ENTAILED_NUMBER    ] L15 (4316): Verified at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:1073 (weighted terms: j0847(w=1), leg(w=1), psr(w=1), rotations(w=1), rrat(w=1), zenodo(w=1))
+[ENTAILED_NUMBER    ] L15 (18980772): Verified at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:1073 (weighted terms: j0847(w=1), psr(w=1), rotations(w=1), zenodo(w=1))
+[MISBOUND_NUMBER    ] L15 (51.7): '51.7' exists at run/rrat-pilot-2026-12-16/record_derived.json:3 ('"span_min": 51.7,'), but weighted referent score=0 (<2). Generic words ignored.
+[ENTAILED_NUMBER    ] L18 (10.5281): Verified at run/rrat-pilot-2026-12-16/dataset_catalog.json:134 (weighted terms: doi(w=1), zenodo(w=1))
+[MULTI_BIND_ENTAILED] L18 (18980772): Verified at run/rrat-pilot-2026-12-16/dataset_catalog.json:374 (weighted terms: doi(w=1), zenodo(w=1)) [appears in 2 distinct evidence neighborhoods]
+[MISBOUND_NUMBER    ] L18 (4.0): '4.0' exists at run/rrat-pilot-2026-12-16/dataset_catalog.json:157 ('"license": "cc-by-4.0",'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L19 (4,403,520): '4,403,520' exists at run/rrat-pilot-2026-12-16/dataset_catalog.json:25 ('"rrat_leg_bytes": 4403520,'), but weighted referent score=0 (<2). Generic words ignored.
+[ENTAILED_NUMBER    ] L19 (5332): Verified at run/rrat-pilot-2026-12-16/dataset_catalog.json:373 (weighted terms: j0840(w=1), j1104(w=1), zip(w=1))
+[ENTAILED_NUMBER    ] L19 (6103): Verified at run/rrat-pilot-2026-12-16/dataset_catalog.json:373 (weighted terms: j0840(w=1), j1104(w=1), zip(w=1))
+[MISBOUND_NUMBER    ] L19 (2,878,777,588): '2,878,777,588' exists at run/rrat-pilot-2026-12-16/dataset_catalog.json:372 ('"container_declared_bytes": 2878777588,'), but weighted referent score=0 (<2). Generic words ignored.
+[ENTAILED_NUMBER    ] L22 (00255): Verified at run/rrat-pilot-2026-12-16/dataset_catalog.json:27 (weighted terms: spcf(w=1), tpa_2020(w=1))
+[MISBOUND_NUMBER    ] L22 (2,162,880): '2,162,880' exists at run/rrat-pilot-2026-12-16/dataset_catalog.json:27 ('"data/tpa_2020-07-04-11_25_51_00000-00255.spCF": 2162880,'), but weighted referent score=1 (<2). Generic words ignored.
+[ENTAILED_NUMBER    ] L23 (00520): Verified at run/rrat-pilot-2026-12-16/dataset_catalog.json:28 (weighted terms: spcf(w=1), tpa_2020(w=1))
+[MISBOUND_NUMBER    ] L23 (2,240,640): '2,240,640' exists at run/rrat-pilot-2026-12-16/dataset_catalog.json:28 ('"data/tpa_2020-07-04-11_25_51_00256-00520.spCF": 2240640'), but weighted referent score=1 (<2). Generic words ignored.
+[UNANCHORED_NUMBER  ] L23 (6160541904041089): '6160541904041089' not found in any declared evidence file.
+[ENTAILED_NUMBER    ] L24 (1024): Verified at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:629 (weighted terms: bins(w=1), bit(w=1), census(w=1), channel(w=1), integrated(w=1), pol(w=1), pulse(w=1), rotation(w=1), single(w=1), spcf(w=1))
+[ENTAILED_NUMBER    ] L24 (1024): Verified at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:629 (weighted terms: bins(w=1), channel(w=1), integrated(w=1), rotation(w=1))
+[ENTAILED_NUMBER    ] L25 (5.83769): Verified at run/rrat-pilot-2026-12-16/dataset_catalog.json:102 (weighted terms: ms(w=1), tbin(w=1))
+[MISBOUND_NUMBER    ] L25 (1283): '1283' exists at run/rrat-pilot-2026-12-16/dataset_catalog.json:378 ('"centre_freq_MHz": 1283.488,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L26 (0.9844): '0.9844' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:628 ('"f_clean": 0.9844,'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L28 (5.977794): '5.977794' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:647 ('5.977794,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L28 (5.977795): '5.977795' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:648 ('5.977795'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L29 (1524): '1524' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:653 ('1524.34,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L29 (1578): '1578' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:654 ('1578.14'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L29 (5.977794): '5.977794' exists at run/rrat-pilot-2026-12-16/gate_entail.log:5 ('ENTAILED     s         line   32  clock 5.977794 s'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L30 (5.047): '5.047' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:864 ('"row_clock_rel_error_vs_P0": 5.047e-05,'), but weighted referent score=0 (<2). Generic words ignored.
+[ENTAILED_NUMBER    ] L31 (5.977493): Verified at run/rrat-pilot-2026-12-16/gate_num_provenance.log:64 (weighted terms: f0(w=1), p0(w=1))
+[MISBOUND_NUMBER    ] L31 (0.167294222511): '0.167294222511' exists at run/rrat-pilot-2026-12-16/dataset_catalog.json:382 ('"in_file_F0_Hz": 0.167294222511,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L31 (3.3568): '3.3568' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:635 ('"F1": -3.3568e-15,'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L31 (53816): '53816' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:637 ('"PEPOCH": 53816.0,'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L31 (288.074): '288.074' exists at run/rrat-pilot-2026-12-16/dataset_catalog.json:51 ('"DM": 288.074,'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L32 (57.33): '57.33' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:638 ('"RAJ": "08:47:57.33"'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L32 (56.8): '56.8' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:632 ('"DECJ": "-43:16:56.8",'), but weighted referent score=0 (<2). Generic words ignored.
+[ENTAILED_NUMBER    ] L33 (288.074): Verified at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:624 (weighted terms: chan(w=2), cm3(w=1), pc(w=1), product(w=1), released(w=2), ships(w=1))
+[ENTAILED_NUMBER    ] L35 (5.9778143): Verified at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:1073 (weighted terms: common(w=1), one(w=1), period(w=1))
+[MISBOUND_NUMBER    ] L35 (5.6): '5.6' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:825 ('"observed_period_err_s": 5.6e-06,'), but weighted referent score=0 (<2). Generic words ignored.
+[ENTAILED_NUMBER    ] L36 (0.0034): Verified at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:1073 (weighted terms: bins(w=1), rotation(w=1), slide(w=1))
+[MISBOUND_NUMBER    ] L36 (0.001): '0.001' exists at run/rrat-pilot-2026-12-16/harness_spulse.log:8 ('PASS S8 rotation clock & common period: no slide, surrogates low, waits integer '), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L36 (0.0041): '0.0041' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:809 ('"abs_err_bins_per_rotation": 0.0041,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L36 (0.0013): '0.0013' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:844 ('"slide_sigma_bins_per_rotation": 0.0013,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L36 (3.11): '3.11' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:845 ('"slide_significance": 3.11,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L37 (0.0026): '0.0026' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:856 ('"slide_bins_per_rotation": 0.0026,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L37 (0.0014): '0.0014' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:857 ('"slide_sigma_bins_per_rotation": 0.0014,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L37 (1.88): '1.88' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:858 ('"slide_significance": 1.88,'), but weighted referent score=0 (<2). Generic words ignored.
+[ENTAILED_NUMBER    ] L37 (0.79): Verified at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:1073 (weighted terms: agree(w=2), files(w=1), two(w=1))
+[MISBOUND_NUMBER    ] L38 (0.1907): '0.1907' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:846 ('"uniform_phase_null_max_R_p95": 0.1907'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L38 (0.1746): '0.1746' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:859 ('"uniform_phase_null_max_R_p95": 0.1746'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L39 (2.525): '2.525' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:873 ('"mean_gap_rotations": 2.525,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L40 (15.092): '15.092' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:874 ('"mean_wait_s": 15.092,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L40 (2.193): '2.193' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:882 ('"mean_gap_rotations": 2.193,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L40 (13.111): '13.111' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:883 ('"mean_wait_s": 13.111,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L41 (238.5): '238.5' exists at run/rrat-pilot-2026-12-16/gate_entail.log:22 ('-> 247.38 is in no artifact this record names; 238.5 @ rrat_pilot_receipt.json:r'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L41 (274.6): '274.6' exists at run/rrat-pilot-2026-12-16/gate_entail.log:22 ('-> 247.38 is in no artifact this record names; 238.5 @ rrat_pilot_receipt.json:r'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L42 (0.5896): '0.5896' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:716 ('"nulling_fraction_6sigma": 0.5896,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L42 (247.38): '247.38' exists at run/rrat-pilot-2026-12-16/gate_entail.log:21 ('UNBOUND      knownkey  line   45  rate 247.38'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L43 (0.4175): '0.4175' exists at run/rrat-pilot-2026-12-16/gate_entail.log:23 ('ENTAILED     knownkey  line   46  rate 0.4175'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L44 (0.341): '0.341' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:909 ('"surrogate_rate": 0.341'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L48 (1.42): '1.42' exists at run/rrat-pilot-2026-12-16/gate_entail.log:27 ('ENTAILED     knownkey  line   51  rate 1.42'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L48 (5.977493): '5.977493' exists at run/rrat-pilot-2026-12-16/gate_num_provenance.log:64 ('[MISBOUND_NUMBER    ] L51 (5.977493): '5.977493' exists at run/rrat-pilot-2026-1'), but weighted referent score=1 (<2). Generic words ignored.
+[ENTAILED_NUMBER    ] L51 (10.1111): Verified at run/rrat-pilot-2026-12-16/dataset_catalog.json:56 (weighted terms: doi(w=1), https(w=1), org(w=1))
+[ENTAILED_NUMBER    ] L51 (1365): Verified at run/rrat-pilot-2026-12-16/dataset_catalog.json:56 (weighted terms: doi(w=1), https(w=1), org(w=1))
+[ENTAILED_NUMBER    ] L51 (2966): Verified at run/rrat-pilot-2026-12-16/dataset_catalog.json:56 (weighted terms: doi(w=1), https(w=1), org(w=1))
+[MISBOUND_NUMBER    ] L52 (5.376): '5.376' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:828 ('"observed_vs_catalog_rel": 5.376e-05,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L52 (57.8): '57.8' exists at run/rrat-pilot-2026-12-16/record_derived.json:4 ('"sigma_multiple_of_formal_error": 57.8,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L53 (9.3): '9.3' exists at run/rrat-pilot-2026-12-16/gate_num_provenance.log:70 ('[MISBOUND_NUMBER    ] L56 (9.3): '9.3' exists at run/rrat-pilot-2026-12-16/gate_'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L56 (5.6): '5.6' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:825 ('"observed_period_err_s": 5.6e-06,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L56 (5.9778143): '5.9778143' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:1073 ('"verdict": "Vela (J0835-4510): 40 reported single pulses (1276 candidates surviv'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L58 (0.26): '0.26' exists at run/rrat-pilot-2026-12-16/gate_num_provenance.log:73 ('[MISBOUND_NUMBER    ] L61 (0.26): '0.26' exists at run/rrat-pilot-2026-12-16/gat'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L58 (0.16): '0.16' exists at run/rrat-pilot-2026-12-16/afb_receipt.json:387 ('0.16,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L58 (0.44): '0.44' exists at run/rrat-pilot-2026-12-16/gate_num_provenance.log:75 ('[MISBOUND_NUMBER    ] L61 (0.44): '0.44' exists at run/rrat-pilot-2026-12-16/gat'), but weighted referent score=0 (<2). Generic words ignored.
+[ENTAILED_NUMBER    ] L59 (0.40): Verified at run/rrat-pilot-2026-12-16/harness_spulse.log:9 (weighted terms: fitted(w=1), slide(w=1))
+[ENTAILED_NUMBER    ] L59 (0.52): Verified at run/rrat-pilot-2026-12-16/harness_spulse.log:9 (weighted terms: fitted(w=1), slide(w=1))
+[MISBOUND_NUMBER    ] L59 (1.5): '1.5' exists at run/rrat-pilot-2026-12-16/robustness_probe_summary.json:74 ('"expect": "ratio<1.5",'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L61 (6.62): '6.62' exists at run/rrat-pilot-2026-12-16/gate_num_provenance.log:79 ('[MISBOUND_NUMBER    ] L64 (6.62): '6.62' exists at run/rrat-pilot-2026-12-16/gat'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L61 (10.36): '10.36' exists at run/rrat-pilot-2026-12-16/gate_num_provenance.log:80 ('[MISBOUND_NUMBER    ] L64 (10.36): '10.36' exists at run/rrat-pilot-2026-12-16/g'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L61 (10.49): '10.49' exists at run/rrat-pilot-2026-12-16/gate_num_provenance.log:81 ('[MISBOUND_NUMBER    ] L64 (10.49): '10.49' exists at run/rrat-pilot-2026-12-16/g'), but weighted referent score=0 (<2). Generic words ignored.
+[ENTAILED_NUMBER    ] L62 (5.4): Verified at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:1073 (weighted terms: catalog(w=1), offset(w=1), value(w=1))
+[MISBOUND_NUMBER    ] L64 (0.5): '0.5' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:810 ('"injected_bins_per_rotation": -0.5,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L65 (0.4959): '0.4959' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:811 ('"recovered_bins_per_rotation": -0.4959'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L65 (0.0041): '0.0041' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:809 ('"abs_err_bins_per_rotation": 0.0041,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L65 (1.0): '1.0' exists at run/rrat-pilot-2026-12-16/afb_receipt.json:154 ('"ratio_peak_over_dm0": 1.0,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L65 (1.0): '1.0' exists at run/rrat-pilot-2026-12-16/afb_receipt.json:154 ('"ratio_peak_over_dm0": 1.0,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L65 (0.0): '0.0' exists at run/rrat-pilot-2026-12-16/afb_receipt.json:69 ('"mean_min": 0.0,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L66 (1.385): '1.385' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:719 ('"pre_injection_snr": 1.385,'), but weighted referent score=0 (<2). Generic words ignored.
+[ENTAILED_NUMBER    ] L66 (8.401): Verified at run/rrat-pilot-2026-12-16/harness_spulse.log:6 (weighted terms: toa(w=1), width(w=1))
+[ENTAILED_NUMBER    ] L66 (0.68): Verified at run/rrat-pilot-2026-12-16/harness_spulse.log:6 (weighted terms: sigma(w=1), width(w=1))
+[ENTAILED_NUMBER    ] L66 (23.35): Verified at run/rrat-pilot-2026-12-16/gate_entail.log:33 (weighted terms: ms(w=1), width(w=1))
+[MISBOUND_NUMBER    ] L66 (3.65): '3.65' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:723 ('"width_err_ms": 3.65,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L66 (1.385): '1.385' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:719 ('"pre_injection_snr": 1.385,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L66 (12.211): '12.211' exists at run/rrat-pilot-2026-12-16/harness_spulse.log:6 ('PASS S6 injection-recovery at 8/12 sigma (TOA + width + amplitude)  {"8sigma": ['), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L67 (0.627): '0.627' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:722 ('"toa_err_bins": 0.627,'), but weighted referent score=0 (<2). Generic words ignored.
+[ENTAILED_NUMBER    ] L67 (23.35): Verified at run/rrat-pilot-2026-12-16/gate_entail.log:33 (weighted terms: ms(w=1), width(w=1))
+[MISBOUND_NUMBER    ] L67 (3.65): '3.65' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:723 ('"width_err_ms": 3.65,'), but weighted referent score=0 (<2). Generic words ignored.
+[ENTAILED_NUMBER    ] L67 (37.81): Verified at run/rrat-pilot-2026-12-16/harness_spulse.log:4 (weighted terms: ms(w=1), snr(w=1))
+[MISBOUND_NUMBER    ] L68 (3.38): '3.38' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:703 ('3.38,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L68 (3.47): '3.47' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:704 ('3.47,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L68 (2.78): '2.78' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:705 ('2.78,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L68 (2.98): '2.98' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:706 ('2.98,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L68 (3.27): '3.27' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:707 ('3.27,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L68 (4.02): '4.02' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:708 ('4.02'), but weighted referent score=0 (<2). Generic words ignored.
+[MULTI_BIND_ENTAILED] L68 (46.7): Verified at run/rrat-pilot-2026-12-16/gate_entail.log:39 (weighted terms: fwhm(w=2), ms(w=1)) [appears in 2 distinct evidence neighborhoods]
+[ENTAILED_NUMBER    ] L68 (27.0): Verified at run/rrat-pilot-2026-12-16/gate_entail.log:41 (weighted terms: ms(w=1), width(w=1))
+[ENTAILED_NUMBER    ] L69 (0.9999): Verified at run/rrat-pilot-2026-12-16/harness_spulse.log:3 (weighted terms: r_loud(w=2))
+[MISBOUND_NUMBER    ] L69 (51.99): '51.99' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:800 ('"z_loud": 51.99'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L70 (0.1499): '0.1499' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:697 ('"loud_phase_surrogate_R": 0.1499,'), but weighted referent score=0 (<2). Generic words ignored.
+[ENTAILED_NUMBER    ] L70 (0.0945): Verified at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:1073 (weighted terms: bottom(w=1), half(w=1), quiet(w=1))
+[MISBOUND_NUMBER    ] L70 (0.0982): '0.0982' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:700 ('"quiet_half_p": 0.0982,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L73 (0.4261): '0.4261' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:778 ('"rate": 0.4261,'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L73 (0.0157): '0.0157' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:698 ('"pulse_fraction_surrogate_rate_6sigma": 0.0157,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L73 (0.3781): '0.3781' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:785 ('"rate": 0.3781,'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L74 (0.0123): '0.0123' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:786 ('"surrogate_rate": 0.0123,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L74 (0.3455): '0.3455' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:757 ('"rate": 0.3455,'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L74 (0.0102): '0.0102' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:758 ('"surrogate_rate": 0.0102,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L75 (0.2706): '0.2706' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:764 ('"rate": 0.2706,'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L75 (0.0046): '0.0046' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:765 ('"surrogate_rate": 0.0046,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L76 (0.0998): '0.0998' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:771 ('"rate": 0.0998,'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L76 (0.0003): '0.0003' exists at run/rrat-pilot-2026-12-16/dataset_catalog.json:154 ('"tsamp_s": 0.0003'), but weighted referent score=0 (<2). Generic words ignored.
+[ENTAILED_NUMBER    ] L78 (5.84): Verified at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:626 (weighted terms: channel(w=1), decimated(w=1), integrated(w=1), ms(w=1), native(w=1), tbin(w=1))
+[ENTAILED_NUMBER    ] L78 (1024): Verified at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:626 (weighted terms: channel(w=1), decimated(w=1), ms(w=1), native(w=1), nd(w=2), tbin(w=1))
+[ENTAILED_NUMBER    ] L86 (58000): Verified at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:713 (weighted terms: ephemeris(w=1), epoch(w=1))
+[MISBOUND_NUMBER    ] L88 (0.0): '0.0' exists at run/rrat-pilot-2026-12-16/afb_receipt.json:69 ('"mean_min": 0.0,'), but weighted referent score=0 (<2). Generic words ignored.
+[ENTAILED_NUMBER    ] L96 (0.44): Verified at run/rrat-pilot-2026-12-16/harness_spulse.log:9 (weighted terms: alternative(w=1), excluded(w=1), expected(w=1), ld(w=2), shift(w=1))
+[ENTAILED_NUMBER    ] L96 (6.62): Verified at run/rrat-pilot-2026-12-16/harness_spulse.log:9 (weighted terms: alternative(w=1), ed(w=2), expected(w=1), shift(w=1))
+[ENTAILED_NUMBER    ] L97 (0.26): Verified at run/rrat-pilot-2026-12-16/harness_spulse.log:9 (weighted terms: dev(w=1), fitted(w=1), mean(w=1), phase(w=1), row(w=1), sep(w=1), shift(w=1), slide(w=1), ured(w=2))
+[ENTAILED_NUMBER    ] L97 (0.40): Verified at run/rrat-pilot-2026-12-16/harness_spulse.log:9 (weighted terms: dev(w=1), fitted(w=1), phase(w=1), shift(w=1), slide(w=1))
+[ENTAILED_NUMBER    ] L98 (10.36): Verified at run/rrat-pilot-2026-12-16/harness_spulse.log:9 (weighted terms: catalog(w=1), dev(w=1), fold(w=1), mean(w=1), phase(w=1), row(w=1), sep(w=1), shift(w=1))
+[ENTAILED_NUMBER    ] L98 (0.16): Verified at run/rrat-pilot-2026-12-16/harness_spulse.log:9 (weighted terms: dev(w=1), fitted(w=1), mean(w=1), phase(w=1), row(w=1), sep(w=1), shift(w=1), slide(w=1))
+[ENTAILED_NUMBER    ] L98 (0.52): Verified at run/rrat-pilot-2026-12-16/harness_spulse.log:9 (weighted terms: dev(w=1), fitted(w=1), phase(w=1), shift(w=1), slide(w=1))
+[ENTAILED_NUMBER    ] L99 (10.49): Verified at run/rrat-pilot-2026-12-16/harness_spulse.log:9 (weighted terms: catalog(w=1), dev(w=1), fold(w=1))
+[ENTAILED_NUMBER    ] L101 (4510): Verified at run/rrat-pilot-2026-12-16/dataset_catalog.json:164 (weighted terms: j0835(w=1), vela(w=1))
+[ENTAILED_NUMBER    ] L104 (22848961): Verified at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:538 (weighted terms: bit(w=1), filterbank(w=1), vela(w=1), zenodo(w=1))
+[MISBOUND_NUMBER    ] L104 (4.0): '4.0' exists at run/rrat-pilot-2026-12-16/dataset_catalog.json:157 ('"license": "cc-by-4.0",'), but weighted referent score=1 (<2). Generic words ignored.
+[ENTAILED_NUMBER    ] L105 (22848961): Verified at run/rrat-pilot-2026-12-16/dataset_catalog.json:205 (weighted terms: api(w=1), content(w=1), files(w=1), https(w=1), org(w=1), records(w=1), s50704_1(w=1), sf(w=1), zenodo(w=1))
+[MISBOUND_NUMBER    ] L106 (14,106,240): '14,106,240' exists at run/rrat-pilot-2026-12-16/dataset_catalog.json:16 ('"data/S50704_1.sf": 14106240,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L107 (32.0): '32.0' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:282 ('"bw_mhz": 32.0,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L107 (436.0): '436.0' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:311 ('"fmid_mhz": 436.0,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L107 (0.125): '0.125' exists at run/rrat-pilot-2026-12-16/dataset_catalog.json:113 ('"reason": "only candidate that is simultaneously unauthenticated (HTTP 206 on Ra'), but weighted referent score=1 (<2). Generic words ignored.
+[ENTAILED_NUMBER    ] L107 (0.3): Verified at run/rrat-pilot-2026-12-16/gate_entail.log:61 (weighted terms: ms(w=1), tsamp(w=1))
+[ENTAILED_NUMBER    ] L108 (0.3): Verified at run/rrat-pilot-2026-12-16/gate_entail.log:63 (weighted terms: analysis(w=1), ms(w=1))
+[MISBOUND_NUMBER    ] L108 (119.347): '119.347' exists at run/rrat-pilot-2026-12-16/dataset_catalog.json:182 ('"duration_s": 119.347,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L108 (0.972656): '0.972656' exists at run/rrat-pilot-2026-12-16/gate_entail.log:67 ('ENTAILED     knownkey  line  111  f_clean = 0.972656'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L113 (68.398): '68.398' exists at run/rrat-pilot-2026-12-16/gate_entail.log:69 ('ENTAILED     knownkey  line  116  DM 68.398'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L114 (68.5): '68.5' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:1073 ('"verdict": "Vela (J0835-4510): 40 reported single pulses (1276 candidates surviv'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L114 (0.102): '0.102' exists at run/rrat-pilot-2026-12-16/record_derived.json:5 ('"dm_offset_pc_cc": -0.102,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L117 (0.7021): '0.7021' exists at run/rrat-pilot-2026-12-16/gate_num_provenance.log:150 ('[MISBOUND_NUMBER    ] L120 (0.7021): '0.7021' exists at run/rrat-pilot-2026-12-1'), but weighted referent score=0 (<2). Generic words ignored.
+[ENTAILED_NUMBER    ] L117 (168.5): Verified at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:539 (weighted terms: cm3(w=1), dm_hi(w=1), pc(w=1))
+[MISBOUND_NUMBER    ] L117 (0.959): '0.959' exists at run/rrat-pilot-2026-12-16/gate_entail.log:73 ('ENTAILED     ms        line  120  to 0.959 ms'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L118 (43.27): '43.27' exists at run/rrat-pilot-2026-12-16/gate_entail.log:77 ('ENTAILED     knownkey  line  121  SNR 43.27'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L118 (2.5947): '2.5947' exists at run/rrat-pilot-2026-12-16/gate_num_provenance.log:154 ('[MISBOUND_NUMBER    ] L121 (2.5947): '2.5947' exists at run/rrat-pilot-2026-12-1'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L118 (16.59): '16.59' exists at run/rrat-pilot-2026-12-16/gate_entail.log:85 ('ENTAILED     knownkey  line  129  SNR 16.59'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L118 (67.4): '67.4' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:1073 ('"verdict": "Vela (J0835-4510): 40 reported single pulses (1276 candidates surviv'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L119 (69.506): '69.506' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:304 ('69.506'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L119 (67.35): '67.35' exists at run/rrat-pilot-2026-12-16/gate_entail.log:79 ('ENTAILED     knownkey  line  122  DM 67.35'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L119 (68.49): '68.49' exists at run/rrat-pilot-2026-12-16/gate_num_provenance.log:159 ('[MISBOUND_NUMBER    ] L122 (68.49): '68.49' exists at run/rrat-pilot-2026-12-16/'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L120 (219.17704197166674): '219.17704197166674' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:290 ('"band_delay_ms_at_ref": 219.17704197166674,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L120 (168.5): '168.5' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:291 ('"dm_hi": 168.5,'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L120 (0.9585421981122252): '0.9585421981122252' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:292 ('"intra_channel_smear_ms_at_ref": 0.9585421981122252,'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L121 (0.09375981998450604): '0.09375981998450604' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:294 ('"step_matched": 0.09375981998450604,'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L121 (0.7020833333333333): '0.7020833333333333' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:295 ('"step_used": 0.7020833333333333'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L122 (23932): '23932' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:285 ('"n_at_dm_best": 23932'), but weighted referent score=0 (<2). Generic words ignored.
+[ENTAILED_NUMBER    ] L123 (1276): Verified at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:1073 (weighted terms: dm(w=1), ratio(w=1), survive(w=2))
+[MISBOUND_NUMBER    ] L123 (1.5): '1.5' exists at run/rrat-pilot-2026-12-16/robustness_probe_summary.json:74 ('"expect": "ratio<1.5",'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L124 (1276): '1276' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:288 ('"detection_completeness_note": "capped at 40 of 1276 surviving candidates",'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L125 (26.13): '26.13' exists at run/rrat-pilot-2026-12-16/gate_entail.log:83 ('ENTAILED     knownkey  line  128  SNR 26.13'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L125 (37.66): '37.66' exists at run/rrat-pilot-2026-12-16/gate_num_provenance.log:170 ('[MISBOUND_NUMBER    ] L128 (37.66): '37.66' exists at run/rrat-pilot-2026-12-16/'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L125 (2.4): '2.4' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:533 ('"width_fwhm_ms_min": 2.4'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L125 (6.6): '6.6' exists at run/rrat-pilot-2026-12-16/gate_entail.log:81 ('ENTAILED     ms        line  128  6.6 ms'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L126 (16.59): '16.59' exists at run/rrat-pilot-2026-12-16/gate_entail.log:85 ('ENTAILED     knownkey  line  129  SNR 16.59'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L126 (0.385): '0.385' exists at run/rrat-pilot-2026-12-16/record_derived.json:6 ('"dm0_over_dm_peak_ratio": 0.385,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L127 (23932): '23932' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:285 ('"n_at_dm_best": 23932'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L127 (1276): '1276' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:284 ('"n_after_dm0_ratio": 1276,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L128 (0.0894): '0.0894' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:409 ('0.0894,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L128 (0.0885): '0.0885' exists at run/rrat-pilot-2026-12-16/gate_entail.log:89 ('ENTAILED     s         line  131  on 0.0885 s'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L128 (1.000): '1.000' exists at run/rrat-pilot-2026-12-16/gate_entail.log:115 ('ENTAILED     knownkey  line  145  ratio 1.000'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L128 (0.9997): '0.9997' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:1073 ('"verdict": "Vela (J0835-4510): 40 reported single pulses (1276 candidates surviv'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L129 (0.0675): '0.0675' exists at run/rrat-pilot-2026-12-16/gate_num_provenance.log:181 ('[MISBOUND_NUMBER    ] L132 (0.0675): '0.0675' exists at run/rrat-pilot-2026-12-1'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L129 (20.11): '20.11' exists at run/rrat-pilot-2026-12-16/gate_entail.log:95 ('ENTAILED     knownkey  line  132  rate 20.11'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L131 (8.0): '8.0' exists at run/rrat-pilot-2026-12-16/afb_receipt.json:71 ('"cal0_med": 8.0,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L131 (8.28): '8.28' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:328 ('"recovered_snr": 8.28,'), but weighted referent score=0 (<2). Generic words ignored.
+[ENTAILED_NUMBER    ] L131 (68.5): Verified at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:1073 (weighted terms: dm(w=1), toa(w=1))
+[ENTAILED_NUMBER    ] L131 (68.5): Verified at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:1073 (weighted terms: dm(w=1), toa(w=1))
+[MISBOUND_NUMBER    ] L131 (12.0): '12.0' exists at run/rrat-pilot-2026-12-16/afb_receipt.json:127 ('"target_snr": 12.0,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L132 (11.53): '11.53' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:347 ('"recovered_snr": 11.53,'), but weighted referent score=0 (<2). Generic words ignored.
+[ENTAILED_NUMBER    ] L132 (68.5): Verified at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:1073 (weighted terms: dm(w=1), toa(w=1))
+[ENTAILED_NUMBER    ] L132 (68.5): Verified at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:1073 (weighted terms: dm(w=1), toa(w=1))
+[MISBOUND_NUMBER    ] L133 (11.38): '11.38' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:315 ('"quiet_segment_max_abs_z": 11.38,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L133 (0.3): '0.3' exists at run/rrat-pilot-2026-12-16/gate_entail.log:61 ('UNBOUND      ms        line  110  tsamp 0.3 ms'), but weighted referent score=0 (<2). Generic words ignored.
+[ENTAILED_NUMBER    ] L137 (104,195,520): Verified at run/rrat-pilot-2026-12-16/dataset_catalog.json:13 (weighted terms: data(w=1), pm0063_034c1(w=1), sf(w=1))
+[MISBOUND_NUMBER    ] L139 (288.0): '288.0' exists at run/rrat-pilot-2026-12-16/afb_receipt.json:16 ('"bw_mhz": 288.0,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L139 (1374): '1374' exists at run/rrat-pilot-2026-12-16/afb_receipt.json:15 ('"fmid_mhz": 1374.0,'), but weighted referent score=0 (<2). Generic words ignored.
+[ENTAILED_NUMBER    ] L139 (0.25): Verified at run/rrat-pilot-2026-12-16/gate_entail.log:105 (weighted terms: ms(w=1), tsamp(w=1))
+[MISBOUND_NUMBER    ] L139 (4.0): '4.0' exists at run/rrat-pilot-2026-12-16/dataset_catalog.json:157 ('"license": "cc-by-4.0",'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L140 (2100): '2100' exists at run/rrat-pilot-2026-12-16/afb_receipt.json:18 ('"duration_s": 2100.224,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L140 (0.979167): '0.979167' exists at run/rrat-pilot-2026-12-16/gate_entail.log:109 ('ENTAILED     knownkey  line  143  f_clean = 0.979167'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L140 (8.0): '8.0' exists at run/rrat-pilot-2026-12-16/afb_receipt.json:71 ('"cal0_med": 8.0,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L140 (8.1): '8.1' exists at run/rrat-pilot-2026-12-16/afb_receipt.json:108 ('"recovered_snr": 8.1,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L140 (445.0): '445.0' exists at run/rrat-pilot-2026-12-16/afb_receipt.json:96 ('"dm": 445.0,'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L140 (12.0): '12.0' exists at run/rrat-pilot-2026-12-16/afb_receipt.json:127 ('"target_snr": 12.0,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L141 (12.38): '12.38' exists at run/rrat-pilot-2026-12-16/afb_receipt.json:129 ('"recovered_snr": 12.38,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L141 (445.0): '445.0' exists at run/rrat-pilot-2026-12-16/afb_receipt.json:96 ('"dm": 445.0,'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L142 (1.000): '1.000' exists at run/rrat-pilot-2026-12-16/gate_entail.log:115 ('ENTAILED     knownkey  line  145  ratio 1.000'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L143 (0.0400): '0.0400' exists at run/rrat-pilot-2026-12-16/gate_entail.log:117 ('ENTAILED     s         line  146  period 0.0400 s'), but weighted referent score=1 (<2). Generic words ignored.
+[ENTAILED_NUMBER    ] L146 (336763916): Verified at run/rrat-pilot-2026-12-16/d3_task_sheet.txt:4 (weighted terms: control(w=1), f600c7d(w=2), field(w=1))
+[ENTAILED_NUMBER    ] L147 (336763916): Verified at run/rrat-pilot-2026-12-16/d3_task_sheet.txt:4 (weighted terms: f600c7d(w=2))
+[MISBOUND_NUMBER    ] L148 (0.984): '0.984' exists at run/rrat-pilot-2026-12-16/d3_task_sheet.txt:5 ('vela f_clean: 0.984'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L148 (0.9844): '0.9844' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:628 ('"f_clean": 0.9844,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L148 (0.972656): '0.972656' exists at run/rrat-pilot-2026-12-16/gate_entail.log:67 ('ENTAILED     knownkey  line  111  f_clean = 0.972656'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L148 (140.8): '140.8' exists at run/rrat-pilot-2026-12-16/d3_task_sheet.txt:6 ('downloaded: 140.8 MB (28.2% of cap)'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L149 (28.2%): '28.2%' exists at run/rrat-pilot-2026-12-16/d3_task_sheet.txt:6 ('downloaded: 140.8 MB (28.2% of cap)'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L149 (145,235,448): '145,235,448' exists at run/rrat-pilot-2026-12-16/dataset_catalog.json:22 ('"downloaded_raw_bytes": 145235448,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L149 (29.05%): '29.05%' exists at run/rrat-pilot-2026-12-16/dataset_catalog.json:4 ('"cap_utilisation_pct": 29.05,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L149 (145,235,448): '145,235,448' exists at run/rrat-pilot-2026-12-16/dataset_catalog.json:22 ('"downloaded_raw_bytes": 145235448,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L149 (500,000,000): '500,000,000' exists at run/rrat-pilot-2026-12-16/dataset_catalog.json:3 ('"cap_bytes": 500000000,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L150 (1,095,967,232): '1,095,967,232' exists at run/rrat-pilot-2026-12-16/dataset_catalog.json:11 ('"derived_local_bytes": 1095967232,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L155 (145,235,448): '145,235,448' exists at run/rrat-pilot-2026-12-16/dataset_catalog.json:22 ('"downloaded_raw_bytes": 145235448,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L155 (29.05%): '29.05%' exists at run/rrat-pilot-2026-12-16/dataset_catalog.json:4 ('"cap_utilisation_pct": 29.05,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L156 (500,000,000): '500,000,000' exists at run/rrat-pilot-2026-12-16/gate_num_provenance.log:211 ('[MISBOUND_NUMBER    ] L154 (500000000): '500000000' exists at run/rrat-pilot-202'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L158 (0.4261): '0.4261' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:681 ('"obs_rate": 0.4261,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L158 (0.0162): '0.0162' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:682 ('"surrogate_rate": 0.0162'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L158 (0.3992): '0.3992' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:686 ('"obs_rate": 0.3992,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L158 (0.019): '0.019' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:687 ('"surrogate_rate": 0.019'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L159 (0.3647): '0.3647' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:691 ('"obs_rate": 0.3647,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L159 (0.0163): '0.0163' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:692 ('"surrogate_rate": 0.0163'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L160 (5.114): '5.114' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:663 ('"1": 5.114,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L160 (5.114): '5.114' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:663 ('"1": 5.114,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L160 (4.831): '4.831' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:665 ('"2": 4.831,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L160 (4.267): '4.267' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:673 ('"2": 4.267,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L160 (4.162): '4.162' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:667 ('"4": 4.162,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L161 (3.939): '3.939' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:675 ('"4": 3.939,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L161 (3.635): '3.635' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:668 ('"8": 3.635'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L161 (3.722): '3.722' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:676 ('"8": 3.722'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L161 (3.116): '3.116' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:664 ('"16": 3.116,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L161 (3.496): '3.496' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:672 ('"16": 3.496,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L161 (2.591): '2.591' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:666 ('"32": 2.591,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L161 (3.249): '3.249' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:674 ('"32": 3.249,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L164 (0.5896): '0.5896' exists at run/rrat-pilot-2026-12-16/harness_spulse.log:5 ('PASS S5 pulse fraction: surrogate-calibrated excess, monotone in threshold  exce'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L165 (0.024): '0.024' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:661 ('"excess_z_of_best_width": 0.024,'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L176 (1000): '1000' exists at run/rrat-pilot-2026-12-16/record_derived.json:9 ('1000'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L184 (4316): '4316' exists at run/rrat-pilot-2026-12-16/dataset_catalog.json:47 ('"J0847-4316": {'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L185 (5.977492737): '5.977492737' exists at run/rrat-pilot-2026-12-16/record_derived.json:14 ('"rratalog_period_s": 5.977492737,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L185 (0.16729422251073828): '0.16729422251073828' exists at run/rrat-pilot-2026-12-16/ref_params.json:11 ('"rot_ghz": 0.16729422251073828,'), but weighted referent score=0 (<2). Generic words ignored.
+[ENTAILED_NUMBER    ] L186 (5.977493): Verified at run/rrat-pilot-2026-12-16/gate_num_provenance.log:64 (weighted terms: f0(w=1), p0(w=1))
+[MISBOUND_NUMBER    ] L186 (0.167294222511): '0.167294222511' exists at run/rrat-pilot-2026-12-16/dataset_catalog.json:382 ('"in_file_F0_Hz": 0.167294222511,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L187 (1000): '1000' exists at run/rrat-pilot-2026-12-16/gate_num_provenance.log:239 ('[MISBOUND_NUMBER    ] L185 (1000): '1000' exists at run/rrat-pilot-2026-12-16/re'), but weighted referent score=1 (<2). Generic words ignored.
+[MULTI_BIND_ENTAILED] L188 (4316): Verified at run/rrat-pilot-2026-12-16/gate_entail.log:8 (weighted terms: j0847(w=1), p0_s(w=1)) [appears in 2 distinct evidence neighborhoods]
+[ENTAILED_NUMBER    ] L188 (0.005977492737): Verified at run/rrat-pilot-2026-12-16/d3_task_sheet.txt:9 (weighted terms: j0847(w=1), j1317(w=1))
+[ENTAILED_NUMBER    ] L188 (5759): Verified at run/rrat-pilot-2026-12-16/d3_task_sheet.txt:9 (weighted terms: j0847(w=1), j1317(w=1), j1819(w=1))
+[ENTAILED_NUMBER    ] L188 (0.0026421985132): Verified at run/rrat-pilot-2026-12-16/d3_task_sheet.txt:9 (weighted terms: j1317(w=1), j1819(w=1))
+[MISBOUND_NUMBER    ] L188 (1458): '1458' exists at run/rrat-pilot-2026-12-16/dataset_catalog.json:66 ('"J1819-1458": {'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L189 (0.004263290150399999): '0.004263290150399999' exists at run/rrat-pilot-2026-12-16/dataset_catalog.json:69 ('"p0_s": 0.004263290150399999,'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L189 (1330): '1330' exists at run/rrat-pilot-2026-12-16/dataset_catalog.json:73 ('"J1913+1330": {'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L189 (0.00092339138665): '0.00092339138665' exists at run/rrat-pilot-2026-12-16/dataset_catalog.json:76 ('"p0_s": 0.00092339138665,'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L189 (5759): '5759' exists at run/rrat-pilot-2026-12-16/dataset_catalog.json:59 ('"J1317-5759": {'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L191 (5.977493): '5.977493' exists at run/rrat-pilot-2026-12-16/gate_num_provenance.log:64 ('[MISBOUND_NUMBER    ] L51 (5.977493): '5.977493' exists at run/rrat-pilot-2026-1'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L192 (5.9778143): '5.9778143' exists at run/rrat-pilot-2026-12-16/gate_entail.log:127 ('ENTAILED     s         line  202  measured 5.9778143 s'), but weighted referent score=1 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L193 (0.0894): '0.0894' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:409 ('0.0894,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L211 (0.024): '0.024' exists at run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json:661 ('"excess_z_of_best_width": 0.024,'), but weighted referent score=1 (<2). Generic words ignored.
+[ENTAILED_NUMBER    ] L231 (8259): Verified at run/rrat-pilot-2026-12-16/harness_strictness.log:1 (weighted terms: json(w=1), nan(w=1), rfc(w=1))
+[UNANCHORED_NUMBER  ] L260 (157980): '157980' not found in any declared evidence file.
+[UNANCHORED_NUMBER  ] L309 (6160541904041089): '6160541904041089' not found in any declared evidence file.
+[MISBOUND_NUMBER    ] L323 (0.2): '0.2' exists at run/rrat-pilot-2026-12-16/afb_receipt.json:102 ('"sigma_dedisp": 0.23659,'), but weighted referent score=0 (<2). Generic words ignored.
+[MISBOUND_NUMBER    ] L324 (0.26): '0.26' exists at run/rrat-pilot-2026-12-16/gate_num_provenance.log:73 ('[MISBOUND_NUMBER    ] L61 (0.26): '0.26' exists at run/rrat-pilot-2026-12-16/gat'), but weighted referent score=0 (<2). Generic words ignored.

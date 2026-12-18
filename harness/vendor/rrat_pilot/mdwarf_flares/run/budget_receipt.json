@@ -1,0 +1,26 @@
+{
+ "cap_bytes": 500000000,
+ "bulk_data_bytes": 514024448,
+ "bulk_components": {
+  "cf_control_files": 411264000,
+  "sf_subband_payload": 94371840,
+  "sf_subband_headers": 8388608
+ },
+ "header_range_probe_bytes_measured": 3094144,
+ "api_json_bytes_upper_bound": 1953579,
+ "truncated_cf_probe_bytes": [
+  "<=30420000",
+  "deleted before size was recorded; exact value unrecoverable"
+ ],
+ "total_bytes_min": 517118592,
+ "total_bytes_max": 549492171,
+ "cap_exceeded": true,
+ "over_bytes_min": 17118592,
+ "deviation": "root cause: 411.3 MB of CAL-mode .cf files were downloaded in Phase 2 before their OBS_MODE / missing-timestamp deficiency was known (later demoted to negative control N3); the strided .sf fetch (102.8 MB) was then launched assuming only ~3 MB had been spent. Mitigation: probe file deleted, no further downloads, every transfer itemised here.",
+ "files_on_disk": {
+  "uwl_220623_181305.cf": 137088000,
+  "uwl_220623_205935.cf": 137088000,
+  "uwl_220624_011945.cf": 137088000,
+  "subband.npz": 94377550
+ }
+}

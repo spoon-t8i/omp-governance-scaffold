@@ -1,0 +1,32 @@
+[
+ {
+  "date": "2022-06-24",
+  "name": "uwl_220623_181305.cf",
+  "target": "uv_ceti_R",
+  "sizeKB": 134408,
+  "ext": "cf",
+  "md5": "8766ac7cf777758d6f4140068dc9f714",
+  "size": 137088000,
+  "url": "https://s3.data.csiro.au/dapprd-atnf/000056451v001/data/raw/uwl_220623_181305.cf?response-content-disposition=attachment%3B%20filename%3D%22uwl_220623_181305.cf%22&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20261218T012653Z&X-Amz-SignedHeaders=host&X-Amz-Expires=172800&X-Amz-Credential=T411A4UX997LEMPGLGX7%2F20261218%2FCDC%2Fs3%2Faws4_request&X-Amz-Signature=e66d86c0f2821976428500bbab04caad8b282dc5bc1f77e55f3be5a94187df7c"
+ },
+ {
+  "date": "2022-06-24",
+  "name": "uwl_220623_205935.cf",
+  "target": "uv_ceti_R",
+  "sizeKB": 134408,
+  "ext": "cf",
+  "md5": "0a9875740b4b344cf595401ef518c56f",
+  "size": 137088000,
+  "url": "https://s3.data.csiro.au/dapprd-atnf/000056451v001/data/raw/uwl_220623_205935.cf?response-content-disposition=attachment%3B%20filename%3D%22uwl_220623_205935.cf%22&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20261218T012653Z&X-Amz-SignedHeaders=host&X-Amz-Expires=172800&X-Amz-Credential=T411A4UX997LEMPGLGX7%2F20261218%2FCDC%2Fs3%2Faws4_request&X-Amz-Signature=bb8a9bd795d9ad06284f8161511bfb01e05c7ec0a4203e8dfad441f17a4db119"
+ },
+ {
+  "date": "2022-06-24",
+  "name": "uwl_220624_011945.cf",
+  "target": "uv_ceti_R",
+  "sizeKB": 134408,
+  "ext": "cf",
+  "md5": "5be20925dcb411aaa0243487d82b36c8",
+  "size": 137088000,
+  "url": "https://s3.data.csiro.au/dapprd-atnf/000056451v001/data/raw/uwl_220624_011945.cf?response-content-disposition=attachment%3B%20filename%3D%22uwl_220624_011945.cf%22&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20261218T012653Z&X-Amz-SignedHeaders=host&X-Amz-Expires=172800&X-Amz-Credential=T411A4UX997LEMPGLGX7%2F20261218%2FCDC%2Fs3%2Faws4_request&X-Amz-Signature=18454aa665a16cce5a36582501af1002cdf2975b37558e89accbe96d3b8f473f"
+ }
+]
