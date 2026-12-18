@@ -180,8 +180,8 @@ MDLIVE="${MDWARF_LIVE:-$HOME/tmp/mdwarf_flares}"
 # log that proves it was graded, and the three scripts that produced both. The campaign tree also
 # holds a 94 MB cached array no published numeral depends on, so it is not hashed every gate run;
 # src/tools/mdwarf_docs_gen.py --verify-vendor grades it and these five files against the snapshot.
-MDFILES="run/mdwarf-pilot-2026-12-17/mdwarf_pilot_receipt.json logs/mdwarf_harness.log "
-         "scripts/mdwarf_common.py scripts/mdwarf_phase34.py scripts/mdwarf_harness.py"
+MDFILES="run/mdwarf-pilot-2026-12-17/mdwarf_pilot_receipt.json logs/mdwarf_harness.log
+ scripts/mdwarf_common.py scripts/mdwarf_phase34.py scripts/mdwarf_harness.py"
 # rg_render_fixture <out.html>: the committed page's generated <table>, wrapped the way a built
 # page wraps it. The offline stand-in for what the host serves, so the render-grading arm is
 # graded inside the gate and not only by hand after a push.
@@ -535,6 +535,8 @@ PY
   fi
   # The mdwarf leg has no git campaign to bind against: the snapshot pin IS the provenance, so the
   # check is that this run left the live sealed receipt and pin byte-for-byte as it found them.
+  yes_ 'mdwarf live binding lists all five sealed files' \
+       "$([ "$(wc -w <<< "$MDFILES")" -eq 5 ] && printf yes || printf no)"
   if [ -n "$MDLIVE_BEFORE" ]; then
     yes_ 'mdwarf campaign receipts and scripts untouched by this run' \
          "$([ "$(for f in $MDFILES; do sha "$MDLIVE/$f"; done | sha256sum)" = "$MDLIVE_BEFORE" ] && printf yes || printf no)"
