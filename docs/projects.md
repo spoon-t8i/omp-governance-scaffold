@@ -181,7 +181,7 @@ The question was whether a matched-filter bank can see a burst through a
 heavy-tailed background, so the false-alarm floor is measured on surrogate nulls
 instead of assumed Gaussian, and every figure is re-derived from the sealed receipt
 by `src/tools/mdwarf_docs_gen.py` (snapshot under
-`harness/vendor/mdwarf_flares/`, pin `a63ba4c27bd8`).
+`harness/vendor/mdwarf_flares/`, pin `2f1913f793a2`).
 
 * **Null-first result**: 392 nominal &gt;5&#963; MAD excursions in
   0.1049 h on-source → 367 clear the empirical

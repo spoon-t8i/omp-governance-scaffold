@@ -80,7 +80,7 @@ harness/docs_gate.sh --mutant-vendor-drift-mdwarf # must fail
 harness/docs_gate.sh --mutant-pin-stale-mdwarf    # must fail
 ```
 
-The full pipeline lives outside this repository, at `$HOME/tmp/mdwarf_flares/scripts/mdwarf_phase34.py` (the project tree is not version-controlled; integrity is the receipt's SHA-256 of `subband.npz`, `e01a997bc419d9de…`, re-verified by `scripts/mdwarf_harness.py`: 11/11 checks and 17/17 mutation arms, verdict `PASS`). Vendored under `harness/vendor/mdwarf_flares/`: receipt, harness log and analysis scripts. Vendored pin: commit `a63ba4c27bd881d915509947506d9fa464f55c11`, snapshot digest `f92b59e01fd07171…`, sealed 2026-12-18T17:08:27Z.
+The full pipeline lives outside this repository, at `$HOME/tmp/mdwarf_flares/scripts/mdwarf_phase34.py` (the project tree is not version-controlled; integrity is the receipt's SHA-256 of `subband.npz`, `e01a997bc419d9de…`, re-verified by `scripts/mdwarf_harness.py`: 11/11 checks and 17/17 mutation arms, verdict `PASS`). Vendored under `harness/vendor/mdwarf_flares/`: receipt, harness log and analysis scripts. Vendored pin: commit `2f1913f793a2e567ecf97d1a08059a55f0695919`, snapshot digest `f92b59e01fd07171…`, sealed 2026-12-18T21:02:08Z.
 
 ## 8. Machine-verified facts
 
