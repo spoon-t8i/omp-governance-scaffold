@@ -1,9 +1,9 @@
 {
-  "commit": "a63ba4c27bd881d915509947506d9fa464f55c11",
+  "commit": "2f1913f793a2e567ecf97d1a08059a55f0695919",
   "project_note": "project tree is not version-controlled; integrity is the receipt SHA-256 of subband.npz, re-verified by mdwarf_harness.py",
   "project_path": "$HOME/tmp/mdwarf_flares",
   "run_dir": "run/mdwarf-pilot-2026-12-17",
-  "sealed_utc": "2026-12-18T17:08:27Z",
+  "sealed_utc": "2026-12-18T21:02:08Z",
   "tree_digest": "f92b59e01fd07171d23a42cf802f2f5311c1cdb48636c5b580b0ff26b691495b",
   "tree_scope": "vendored subset: receipt, harness log, analysis scripts"
 }
