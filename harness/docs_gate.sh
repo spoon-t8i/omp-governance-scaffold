@@ -176,6 +176,12 @@ MDGEN=src/tools/mdwarf_docs_gen.py
 MDVEND=harness/vendor/mdwarf_flares
 MDSUMS=$MDVEND/SHA256SUMS
 MDLIVE="${MDWARF_LIVE:-$HOME/tmp/mdwarf_flares}"
+# MDFILES: the live files this run must leave byte-identical -- the sealed receipt, the harness
+# log that proves it was graded, and the three scripts that produced both. The campaign tree also
+# holds a 94 MB cached array no published numeral depends on, so it is not hashed every gate run;
+# src/tools/mdwarf_docs_gen.py --verify-vendor grades it and these five files against the snapshot.
+MDFILES="run/mdwarf-pilot-2026-12-17/mdwarf_pilot_receipt.json logs/mdwarf_harness.log "
+         "scripts/mdwarf_common.py scripts/mdwarf_phase34.py scripts/mdwarf_harness.py"
 # rg_render_fixture <out.html>: the committed page's generated <table>, wrapped the way a built
 # page wraps it. The offline stand-in for what the host serves, so the render-grading arm is
 # graded inside the gate and not only by hand after a push.
@@ -352,6 +358,14 @@ PY
   else
     printf 'INFO live guppi_gate9 repo absent: vendored snapshot is authoritative\n'
   fi
+  # The mdwarf campaign is graded against the snapshot by --verify-vendor below; what this gate
+  # must additionally guarantee is that IT left the live tree alone, so the digest of the sealed
+  # artifacts is taken here, before any arm can write, and re-compared at the end.
+  MDLIVE_BEFORE=''
+  if [ -d "$MDLIVE" ]; then
+    MDLIVE_BEFORE="$(for f in $MDFILES; do sha "$MDLIVE/$f"; done | sha256sum)"
+  fi
+
   # Radio live parity. The campaign repo is read-only to this gate like every other one.
   RGLIVE_BEFORE=''
   if [ -d "$RGLIVE/receipts" ]; then
@@ -485,7 +499,10 @@ PY
   for m in --mutant-stale-numeral --mutant-stale-bundle --mutant-missing-asset \
            --mutant-stale-radio --mutant-stale-live --mutant-live-render \
            --mutant-glued-marker --mutant-dead-page-href \
-           --mutant-missing-index-entry; do
+           --mutant-missing-index-entry \
+           --mutant-stale-mdwarf --mutant-stale-mdwarf-region \
+           --mutant-stale-mdwarf-llms --mutant-fact-drift-mdwarf \
+           --mutant-blind-mdwarf-page --mutant-stripped-mdwarf-marker; do
     out="$TMP/${m#--}.out"; r=0; bash "harness/docs_gate.sh" "$m" >"$out" 2>&1 || r=$?
     chk "mutant arm $m rejects (rc=1)" "$r" 1
     chk "mutant arm $m emits a checks: line" \
@@ -515,6 +532,12 @@ PY
   if [ -n "$RGLIVE_BEFORE" ]; then
     yes_ 'radio campaign snapshot untouched' \
          "$([ "$(for f in "$RGLIVE"/receipts/gbt_multiband_*.json; do sha "$f"; done | sha256sum)" = "$RGLIVE_BEFORE" ] && printf yes || printf no)"
+  fi
+  # The mdwarf leg has no git campaign to bind against: the snapshot pin IS the provenance, so the
+  # check is that this run left the live sealed receipt and pin byte-for-byte as it found them.
+  if [ -n "$MDLIVE_BEFORE" ]; then
+    yes_ 'mdwarf campaign receipts and scripts untouched by this run' \
+         "$([ "$(for f in $MDFILES; do sha "$MDLIVE/$f"; done | sha256sum)" = "$MDLIVE_BEFORE" ] && printf yes || printf no)"
   fi
 fi
 
