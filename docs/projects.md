@@ -170,6 +170,40 @@ interference, and every figure here is re-derived from the sealed receipts by
   `cap_exceeded = yes`: a Phase-2 CAL-mode overage recorded as a deviation, and because no
   injection-recovery or null control ran, **no burst claim from that campaign survives**.
 <!-- END GENERATED: rrat-entry -->
+---
+
+<!-- BEGIN GENERATED: mdwarf-entry -->
+## UV Ceti (GJ 65B) Radio Burst Pilot (Dec 2026)
+
+Search for coherent radio bursts from the nearest active M dwarf in the cached
+Parkes UWL subband, published in full at [docs/radio-mdwarf.md](radio-mdwarf.html).
+The question was whether a matched-filter bank can see a burst through a
+heavy-tailed background, so the false-alarm floor is measured on surrogate nulls
+instead of assumed Gaussian, and every figure is re-derived from the sealed receipt
+by `src/tools/mdwarf_docs_gen.py` (snapshot under
+`harness/vendor/mdwarf_flares/`, pin `a53fb3c194e9`).
+
+* **Null-first result**: 392 nominal &gt;5&#963; MAD excursions in
+  0.1049 h on-source → 367 clear the empirical
+  shuffle-null gate (bound 19.32) → 10 also clear the
+  inter-scan coherence null → 0 also clear the array-wide
+  sign-flip null (largest opposite-sign excursion 91.43 vs. largest
+  positive 80.23); the survivors collapse to 4 events,
+  every one vetoed by the injection-calibrated physical screen, 0
+  claimed.
+* **The detector is demonstrably alive**: an injected 8&#963; burst recovers at
+  nominal SNR 30.65 (TOA error -1.536 ms) and clears the
+  shuffle-null gate in 4 of 4 scans yet fails the stricter
+  coherence and sign-flip legs, and a 12&#963; drifting burst recovers at only
+  17.73 (3 of 64 injected channels
+  reach its de-drift fit) — the claim bar is deliberately stricter than the
+  pipeline's sensitivity, and drifting emission is the weaker constraint.
+* **Zero-download run**: `bytes_downloaded_this_run = 0`,
+  `network_access_this_run = false`, subband SHA-256
+  `e01a997bc419d9de…` re-verified; harness
+  `11/11 checks / 17/17 mutants → PASS`.
+<!-- END GENERATED: mdwarf-entry -->
+
 
 ---
 

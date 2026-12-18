@@ -87,6 +87,27 @@
 #   --sync-rrat                 : refresh harness/vendor/rrat_pilot/ (sealed receipts, the closure
 #       ledger, the shipped generator, pin.json) from the live campaigns, re-pin SHA256SUMS and
 #       re-splice the three derived artifacts. The only arm that writes them.
+#   --mutant-stale-mdwarf (rc=1) : perturb a numeral inside the UV Ceti pilot page and require
+#       mdwarf_docs_gen --check to refuse it, with the committed page still accepted.
+#   --mutant-stale-mdwarf-region / --mutant-stale-mdwarf-llms (rc=1) : the same rot class on the
+#       other two artifacts derived from that one receipt set -- the docs/projects.md region and the
+#       docs/llms.txt index line. All three come off the same receipt, so all three must rot loudly.
+#   --mutant-vendor-drift-mdwarf (rc=1) : change one vendored receipt byte in a copy and require
+#       --verify-vendor to refuse the snapshot on its pinned digest before it reads a value from it.
+#   --mutant-pin-stale-mdwarf (rc=1) : rewrite the vendored pin in a copy and require --verify-vendor
+#       to refuse a snapshot digest the pin contradicts, then a scaffold commit this repository does
+#       not hold.
+#   --mutant-fact-drift-mdwarf (rc=1) : change one rendered data-fact value in a copy of the page and
+#       require --live-file to name that fact id (FACT-DRIFT).
+#   --mutant-blind-mdwarf-page (rc=1) : strip the data-fact attributes from a copy of the page, so
+#       every numeral stays byte-identical but nothing says which of them the receipts own, and
+#       require --live-file to refuse a page whose fact rows it cannot enumerate.
+#   --mutant-stripped-mdwarf-marker (rc=1) : delete the BEGIN/END marker pair around the projects.md
+#       region, leaving its numerals intact, and require --check to refuse a region it can no longer
+#       locate.
+#   --sync-mdwarf               : refresh harness/vendor/mdwarf_flares/ (sealed pilot receipt, the
+#       harness log, the analysis scripts, pin.json) from the live campaign, re-pin SHA256SUMS and
+#       re-splice the three derived artifacts. The only arm that writes them.
 #   --sync-vendor               : refresh the vendored snapshot from the live campaign
 #       repos and re-pin each SHA256SUMS file. The only arm that writes under harness/, and the
 #       legitimate repair path when the campaign re-runs.
@@ -145,6 +166,16 @@ RRSUMS=$RRVEND/SHA256SUMS
 RRlive="${RRAT_PILOT_LIVE:-$HOME/tmp/rrat_pilot}"
 RRFT="${FT_FACTS_LIVE:-$HOME/Projects/omp-failure-taxonomy/run/evidence/ft_page_facts.json}"
 RRMD="${MDWARF_RUN_LIVE:-$HOME/tmp/mdwarf_flares/run/mdwarf-pilot-2026-12-17}"
+
+# mdwarf_flares (the UV Ceti / GJ 65B burst pilot) publishes docs/radio-mdwarf.md, its
+# docs/projects.md region and its docs/llms.txt index line off ONE vendored snapshot of the sealed
+# pilot receipt. The campaign tree is not version-controlled, so the snapshot's own digest pin is
+# the only link between a published numeral and the bytes that earned it; every arm below grades
+# that link rather than trusting the page.
+MDGEN=src/tools/mdwarf_docs_gen.py
+MDVEND=harness/vendor/mdwarf_flares
+MDSUMS=$MDVEND/SHA256SUMS
+MDLIVE="${MDWARF_LIVE:-$HOME/tmp/mdwarf_flares}"
 # rg_render_fixture <out.html>: the committed page's generated <table>, wrapped the way a built
 # page wraps it. The offline stand-in for what the host serves, so the render-grading arm is
 # graded inside the gate and not only by hand after a push.
@@ -209,7 +240,16 @@ case "${1:-}" in
   --mutant-pin-stale-rrat)    MODE=rratpin ;;
   --mutant-fact-drift-rrat)   MODE=rratfact ;;
   --sync-rrat)                MODE=rratsync ;;
-  *) echo "usage: $0 [--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--sync-rrat]"
+  --mutant-stale-mdwarf)     MODE=mdwarf ;;
+  --mutant-stale-mdwarf-region) MODE=mdwarfregion ;;
+  --mutant-stale-mdwarf-llms)   MODE=mdwarllms ;;
+  --mutant-vendor-drift-mdwarf) MODE=mdwarfvendor ;;
+  --mutant-pin-stale-mdwarf)    MODE=mdwarfpin ;;
+  --mutant-fact-drift-mdwarf)   MODE=mdwarffact ;;
+  --mutant-blind-mdwarf-page)   MODE=mdwarfblind ;;
+  --mutant-stripped-mdwarf-marker) MODE=mdwarfmarker ;;
+  --sync-mdwarf)                MODE=mdwarfsync ;;
+  *) echo "usage: $0 [--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat]"
      echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2 ;;
 esac
 
@@ -397,6 +437,25 @@ PY
   else
     printf 'INFO a rrat live source is absent here: pin-vs-HEAD and live byte-diff not graded\n'
   fi
+  # 7h the UV Ceti pilot page, its projects.md region and its llms.txt line are all re-derivable
+  # from harness/vendor/mdwarf_flares/. The campaign tree is NOT version-controlled, so the pin's
+  # tree digest is the only link between a published numeral and the sealed receipt that earned it.
+  # Graded offline so the gate stays runnable on a fresh clone; the byte-diff against the live
+  # campaign is graded only where that campaign exists on this box.
+  yes_ 'mdwarf snapshot receipt and pin are listed in SHA256SUMS' \
+       "$( [ -s "$MDSUMS" ] && grep -q ' run/mdwarf_pilot_receipt.json$' "$MDSUMS" \
+          && grep -q ' pin.json$' "$MDSUMS" && printf yes || printf no )"
+  yes_ 'mdwarf_docs_gen re-derives the served page fact-by-fact from the vendored receipts' \
+       "$(yesrc python3 "$MDGEN" --live-file "$DOCS/radio-mdwarf.md")"
+  yes_ 'mdwarf_docs_gen --check current (page + projects.md region + llms.txt line)' \
+       "$(yesrc python3 "$MDGEN" --check)"
+  if [ -d "$MDLIVE" ]; then
+    yes_ 'mdwarf snapshot byte-identical to live receipts, scripts and pin' \
+         "$(yesrc python3 "$MDGEN" --verify-vendor --live-mdwarf "$MDLIVE")"
+  else
+    printf 'INFO the mdwarf live campaign is absent here: pin-vs-live byte-diff not graded\n'
+  fi
+
   # 8 the bundle over the freshly generated pages is current. (No separate
   # "rebuilt bundle == committed bundle" check: the copy's bundle IS the committed
   # bundle, so that comparison could only fail if the generator wrote the bundle,
@@ -404,7 +463,7 @@ PY
   yes_ 'bundle_docs --check current on fresh copy' "$(yesrc python3 "$BUND" --docs "$TMP/a" --check)"
   # 9 leak guard, independent of the generator's own assertion.
   yes_ 'generated pages carry no placeholder or null leak' \
-       "$(yesrc python3 - "$TMP/a/cfs-gate4.md" "$TMP/a/omp-governance.md" "$TMP/a/chemgym-v2.md" "$TMP/a/cfs-g5.md" "$TMP/a/cfs-g6.md" "$TMP/a/cfs-g9.md" <<'PY'
+       "$(yesrc python3 - "$TMP/a/cfs-gate4.md" "$TMP/a/omp-governance.md" "$TMP/a/chemgym-v2.md" "$TMP/a/cfs-g5.md" "$TMP/a/cfs-g6.md" "$TMP/a/cfs-g9.md" "$TMP/a/radio-mdwarf.md" <<'PY'
 import pathlib, re, sys
 bad = []
 for p in sys.argv[1:]:
@@ -894,6 +953,205 @@ if [ "$MODE" = rratsync ]; then
   site_currency
 fi
 
+# ------------------------------------- mdwarf pilot mutant controls (--mutant-*-mdwarf)
+# docs/radio-mdwarf.md, its docs/projects.md region and its docs/llms.txt line come off ONE sealed
+# receipt set, and the campaign tree is not version-controlled. Every arm mutates a copy, so the
+# committed snapshot and pages are never touched, and every arm ends by re-grading the intact
+# artifact: a guard that refuses everything for the wrong reason certifies nothing.
+mkguard() {  # mkguard <arm> : a writable copy of the three derived artifacts, freshly generated
+  TMPM="$(mktemp -d)"; trap 'rm -rf "$TMPM"' EXIT
+  mkdir -p "$TMPM/r"
+  cp "$DOCS"/*.md "$DOCS"/llms*.txt "$TMPM/r/"
+  python3 "$MDGEN" --docs "$TMPM/r" --sync-mdwarf >/dev/null \
+    || { echo "${1:-mdwarf}: generation into the copy failed"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+}
+
+if [ "$MODE" = mdwarf ]; then
+  mkguard mdwarf
+  grep -q 'data-fact="npz_bytes">94377550<' "$TMPM/r/radio-mdwarf.md" \
+    || { echo "mdwarf mutant: nothing to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  sed -i 's/data-fact="npz_bytes">94377550</data-fact="npz_bytes">94377551</' "$TMPM/r/radio-mdwarf.md"
+  yes=no
+  out="$(python3 "$MDGEN" --docs "$TMPM/r" --check 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"radio-mdwarf.md differs"* ]] && yes=yes || yes=no
+  yes_ 'mdwarf_docs_gen --check refuses a published numeral the receipts do not carry' "$yes"
+  yes=no
+  out="$(python3 "$MDGEN" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"current"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed page, region and index line are accepted' "$yes"
+fi
+
+if [ "$MODE" = mdwarfregion ]; then
+  mkguard mdwarfregion
+  python3 - "$TMPM/r/projects.md" <<'PY' || { echo "mdwarf region mutant: nothing to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import pathlib, sys
+p = pathlib.Path(sys.argv[1]); t = p.read_text()
+b, e = '<!-- BEGIN GENERATED: mdwarf-entry -->', '<!-- END GENERATED: mdwarf-entry -->'
+i, j = t.index(b), t.index(e)
+body = t[i:j].replace('392 nominal', '393 nominal', 1)
+if body == t[i:j]:
+    sys.exit(1)
+p.write_text(t[:i] + body + t[j:], encoding='utf-8')
+PY
+  yes=no
+  out="$(python3 "$MDGEN" --docs "$TMPM/r" --check 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"projects.md"* ]] && yes=yes || yes=no
+  yes_ 'mdwarf_docs_gen --check refuses a drifted projects.md region while the page is clean' "$yes"
+  mkguard mdwarfregion-control
+  yes=no
+  out="$(python3 "$MDGEN" --docs "$TMPM/r" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"current"* ]] && yes=yes || yes=no
+  yes_ 'control: the same generator accepts the intact region' "$yes"
+fi
+
+if [ "$MODE" = mdwarllms ]; then
+  mkguard mdwarllms
+  sed -i 's/392 nominal 5-sigma/393 nominal 5-sigma/' "$TMPM/r/llms.txt"
+  grep -q '393 nominal 5-sigma' "$TMPM/r/llms.txt" \
+    || { echo "mdwarf llms mutant: nothing to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  yes=no
+  out="$(python3 "$MDGEN" --docs "$TMPM/r" --check 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"llms.txt entry differs"* ]] && yes=yes || yes=no
+  yes_ 'mdwarf_docs_gen --check refuses an agent index line the receipts do not carry' "$yes"
+  mkguard mdwarllms-control
+  yes=no
+  out="$(python3 "$MDGEN" --docs "$TMPM/r" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"current"* ]] && yes=yes || yes=no
+  yes_ 'control: the freshly generated index line is accepted' "$yes"
+fi
+
+if [ "$MODE" = mdwarfvendor ]; then
+  [ -d "$MDLIVE" ] || { echo "mutant-vendor-drift-mdwarf: no live campaign at $MDLIVE"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  TMPM="$(mktemp -d)"; trap 'rm -rf "$TMPM"' EXIT
+  cp -a "$MDVEND" "$TMPM/r"
+  python3 - "$TMPM/r/run/mdwarf_pilot_receipt.json" <<'PY' || { echo "mdwarf vendor mutant: nothing to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import pathlib, sys
+p = pathlib.Path(sys.argv[1]); t = p.read_text()
+old, new = '"bytes_downloaded_this_run": 0', '"bytes_downloaded_this_run": 1'
+if t.count(old) != 1:
+    sys.exit(1)
+p.write_text(t.replace(old, new, 1), encoding='utf-8')
+PY
+  yes=no
+  out="$(python3 "$MDGEN" --verify-vendor --vendor-root "$TMPM/r" --live-mdwarf "$MDLIVE" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"VENDOR-PIN-STALE"* ]] && yes=yes || yes=no
+  yes_ 'mdwarf_docs_gen --verify-vendor refuses a snapshot whose sealed receipt bytes drifted' "$yes"
+  yes=no
+  out="$(python3 "$MDGEN" --verify-vendor --live-mdwarf "$MDLIVE" 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"passed"* ]] && yes=yes || yes=no
+  yes_ 'control: the untouched snapshot is accepted' "$yes"
+fi
+
+if [ "$MODE" = mdwarfpin ]; then
+  [ -d "$MDLIVE" ] || { echo "mutant-pin-stale-mdwarf: no live campaign at $MDLIVE"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  TMPM="$(mktemp -d)"; trap 'rm -rf "$TMPM"' EXIT
+  # (a) the receipt bytes stay intact and SHA256SUMS still hashes them, so only a pin guard can
+  # fire: the refusal must name the digest the pin contradicts.
+  cp -a "$MDVEND" "$TMPM/r"
+  python3 - "$TMPM/r/pin.json" <<'PY' || { echo "mdwarf pin mutant: no digest to rewrite"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import json, pathlib, sys
+p = pathlib.Path(sys.argv[1]); pin = json.loads(p.read_text())
+pin['tree_digest'] = 'deadbeef' + pin['tree_digest'][8:]
+p.write_text(json.dumps(pin, indent=2, sort_keys=True) + '\n', encoding='utf-8')
+PY
+  yes=no
+  out="$(python3 "$MDGEN" --verify-vendor --vendor-root "$TMPM/r" --live-mdwarf "$MDLIVE" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"VENDOR-PIN-STALE"* ]] && yes=yes || yes=no
+  yes_ 'mdwarf_docs_gen --verify-vendor refuses a snapshot whose pin contradicts its digest' "$yes"
+  # (b) the pin is the only artifact naming the scaffold whose docs these are, so a commit that
+  # cannot be resolved here must stop the read rather than publish an unattributable page.
+  cp -a "$MDVEND" "$TMPM/r2"
+  python3 - "$TMPM/r2/pin.json" <<'PY' || { echo "mdwarf pin mutant: no commit to rewrite"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import json, pathlib, sys
+p = pathlib.Path(sys.argv[1]); pin = json.loads(p.read_text())
+pin['commit'] = 'f' * 40
+p.write_text(json.dumps(pin, indent=2, sort_keys=True) + '\n', encoding='utf-8')
+PY
+  yes=no
+  out="$(python3 "$MDGEN" --verify-vendor --vendor-root "$TMPM/r2" --live-mdwarf "$MDLIVE" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"is not in this repository"* ]] && yes=yes || yes=no
+  yes_ 'mdwarf_docs_gen --verify-vendor refuses a pin commit this repository does not hold' "$yes"
+  yes=no
+  out="$(python3 "$MDGEN" --verify-vendor --live-mdwarf "$MDLIVE" 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"passed"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed pin resolves and matches its digest' "$yes"
+fi
+
+if [ "$MODE" = mdwarffact ]; then
+  mkguard mdwarffact
+  sed -i 's/data-fact="npz_bytes">94377550</data-fact="npz_bytes">94377551</' "$TMPM/r/radio-mdwarf.md"
+  grep -q '94377551' "$TMPM/r/radio-mdwarf.md" \
+    || { echo "mdwarf fact mutant: nothing to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  yes=no
+  out="$(python3 "$MDGEN" --live-file "$TMPM/r/radio-mdwarf.md" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"FACT-DRIFT"* && "$out" == *npz_bytes* ]] && yes=yes || yes=no
+  yes_ 'mdwarf_docs_gen --live-file names the fact a drifted served page contradicts' "$yes"
+  yes=no
+  out="$(python3 "$MDGEN" --live-file "$DOCS/radio-mdwarf.md" 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"FACTS-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed page reports every fact re-derived' "$yes"
+fi
+
+if [ "$MODE" = mdwarfblind ]; then
+  mkguard mdwarfblind
+  python3 - "$TMPM/r/radio-mdwarf.md" <<'PY' || { echo "mdwarf blind mutant: no fact spans to strip"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import pathlib, re, sys
+p = pathlib.Path(sys.argv[1]); t = p.read_text()
+t2, k = re.subn(r'data-fact="[A-Za-z0-9_]+">', '', t)
+if k < 100 or t2 == t:
+    sys.exit(1)
+p.write_text(t2, encoding='utf-8')
+PY
+  yes=no
+  out="$(python3 "$MDGEN" --live-file "$TMPM/r/radio-mdwarf.md" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"LIVE-DRIFT"* && "$out" == *"fact rows"* ]] && yes=yes || yes=no
+  yes_ 'mdwarf_docs_gen --live-file refuses a page whose numerals name no receipt' "$yes"
+  yes=no
+  out="$(python3 "$MDGEN" --live-file "$DOCS/radio-mdwarf.md" 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"FACTS-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed page states which receipt owns each numeral' "$yes"
+fi
+
+if [ "$MODE" = mdwarfmarker ]; then
+  mkguard mdwarfmarker
+  python3 - "$TMPM/r/projects.md" <<'PY' || { echo "mdwarf marker mutant: no marker pair to strip"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import pathlib, sys
+p = pathlib.Path(sys.argv[1]); t = p.read_text()
+b, e = '<!-- BEGIN GENERATED: mdwarf-entry -->', '<!-- END GENERATED: mdwarf-entry -->'
+if t.count(b) != 1 or t.count(e) != 1:
+    sys.exit(1)
+i, j = t.index(b), t.index(e) + len(e)
+p.write_text(t[:i] + t[i:j].replace(b, '').replace(e, '') + t[j:], encoding='utf-8')
+PY
+  grep -q '392 nominal' "$TMPM/r/projects.md" \
+    || { echo "mdwarf marker mutant: the region numerals vanished, not just the markers"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  yes=no
+  out="$(python3 "$MDGEN" --docs "$TMPM/r" --check 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"projects.md"* && "$out" == *"marker pair"* ]] && yes=yes || yes=no
+  yes_ 'mdwarf_docs_gen --check refuses a projects.md region whose receipt ownership was stripped' "$yes"
+  mkguard mdwarfmarker-control
+  yes=no
+  out="$(python3 "$MDGEN" --docs "$TMPM/r" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"current"* ]] && yes=yes || yes=no
+  yes_ 'control: the marked region is accepted' "$yes"
+fi
+
+if [ "$MODE" = mdwarfsync ]; then
+  [ -d "$MDLIVE" ] || { echo "sync-mdwarf: no live campaign at $MDLIVE"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  python3 "$MDGEN" --vendor --live-mdwarf "$MDLIVE" >/dev/null \
+    || { echo "sync-mdwarf: --vendor refused"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  yes_ 'freshly vendored mdwarf snapshot verifies against its own digests and pin' \
+       "$(yesrc python3 "$MDGEN" --verify-vendor --live-mdwarf "$MDLIVE")"
+  python3 "$MDGEN" --sync-mdwarf >/dev/null \
+    || { echo "sync-mdwarf: re-splice failed"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  python3 src/tools/bundle_docs.py >/dev/null \
+    || { echo "sync-mdwarf: bundle rebuild failed"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  yes_ 'derived mdwarf artifacts current after the re-vendor' "$(yesrc python3 "$MDGEN" --check)"
+  site_currency
+  echo " commit harness/vendor/mdwarf_flares and the re-spliced docs/ artifacts"
+fi
+
+
 # ------------------------------------------------------------- vendor maintenance
 if [ "$MODE" = sync ]; then
   [ -d "$LIVE" ] || { echo "sync-vendor: no live campaign repo at $LIVE"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 1; }
@@ -939,7 +1197,10 @@ if [ "$MODE" = numeral ] || [ "$MODE" = bundle ] || [ "$MODE" = asset ] \
    || [ "$MODE" = radio ] || [ "$MODE" = live ] || [ "$MODE" = render ] \
    || [ "$MODE" = glue ] || [ "$MODE" = href ] || [ "$MODE" = idx ] \
    || [ "$MODE" = rrat ] || [ "$MODE" = rratregion ] || [ "$MODE" = rratllms ] \
-   || [ "$MODE" = rratvendor ] || [ "$MODE" = rratpin ] || [ "$MODE" = rratfact ]; then
+   || [ "$MODE" = rratvendor ] || [ "$MODE" = rratpin ] || [ "$MODE" = rratfact ] \
+   || [ "$MODE" = mdwarf ] || [ "$MODE" = mdwarfregion ] || [ "$MODE" = mdwarllms ] \
+   || [ "$MODE" = mdwarfvendor ] || [ "$MODE" = mdwarfpin ] || [ "$MODE" = mdwarffact ] \
+   || [ "$MODE" = mdwarfblind ] || [ "$MODE" = mdwarfmarker ]; then
   # A mutant arm exits 1 only when its control fired. A control that did not fire
   # exits 0: a blind control certifies a proof out of nothing, and the positive arm
   # reads rc=0 as "the negative arm did not fail" and refuses to pass.

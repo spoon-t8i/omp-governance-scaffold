@@ -1,0 +1,16 @@
+== static checks (run/mdwarf-pilot-2026-12-17) ==
+ok   strict   22/22 json strict-clean
+ok   prov     sha e01a997bc4.. == intake == disk, 0 bytes, csiro:56451, 0.1049 h
+ok   integ    47185920 values, 0 non-finite, decode bit-exact, 2 pol slots
+ok   norm     f_clean_min=0.953125, per-scan in [0.953125,1], wb<=5%
+ok   cal      11 filters (8 box + 3 FRED) MAD=1.00 +-0.02, max err 0.0000, seed 20261218
+ok   tail     sigma_tail 1.60-13.74, gate 19.32 -> nominal 5 sigma null-safe=False
+ok   nulls    gate 19.32 (max of 3 legs, 5600 realizations, binding N3), N4 19.6-80.2, N5 91.43
+ok   inj      inj_A best snr 30.6, 4/4 scans in tol, clean-window max 33.6; inj_B best snr 17.7, 3/4 scans in tol, clean-window max 
+ok   cat      392 nominal -> 10 survivors (10 records) -> 4 events -> 0 claimed; drift in 5/10
+ok   sum      summary bound to detail blocks (392 nominal, 10 surviving, 0 claimed)
+ok   verdict  verdict consistent with 0 claimed bursts (1196 chars)
+-- 11/11 checks pass
+== mutation tests (17, each must fail in its named check) ==
+17/17 mutations behaved as expected
+TALLY checks 11/11 mutations 17/17 -> PASS

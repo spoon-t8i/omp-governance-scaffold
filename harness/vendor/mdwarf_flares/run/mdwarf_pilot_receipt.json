@@ -1,0 +1,6036 @@
+{
+ "schema": "mdwarf-pilot-34/1",
+ "generated_utc": "2026-12-18T15:50:48Z",
+ "tool": "scripts/mdwarf_phase34.py",
+ "args": {
+  "npz": "$HOME/tmp/mdwarf_flares/run/mdwarf-pilot-2026-12-17/subband.npz",
+  "intake": "$HOME/tmp/mdwarf_flares/run/mdwarf-pilot-2026-12-17/intake_subband_receipt.json",
+  "out": "$HOME/tmp/mdwarf_flares/run/mdwarf-pilot-2026-12-17",
+  "polarity": "correct",
+  "jobs": 4,
+  "stage": "finalize"
+ },
+ "provenance": {
+  "target": "UV Ceti B (GJ 65B, L2.5V)",
+  "instrument": "Parkes UWL (L-band)",
+  "csiro_dap_collection": "000056451v001",
+  "csiro_dap_id": "csiro:56451",
+  "freq_band_MHz": [
+   902.5,
+   965.5
+  ],
+  "band_edges_MHz": [
+   902.0,
+   966.0
+  ],
+  "subband_npz": "run/mdwarf-pilot-2026-12-17/subband.npz",
+  "sha256_subband_npz": "e01a997bc419d9defc2f43704f64585b935486f6a213a7a132b286a96895b83f",
+  "sha256_expected": "e01a997bc419d9defc2f43704f64585b935486f6a213a7a132b286a96895b83f",
+  "sha256_match": true,
+  "npz_bytes": 94377550,
+  "npz_mtime_utc": "2026-12-17T20:21:39Z",
+  "scans": [
+   {
+    "scan": "220622_180623",
+    "mjd_start": 59752.75455423333,
+    "date_obs": "2022-06-22T18:06:23"
+   },
+   {
+    "scan": "220622_191114",
+    "mjd_start": 59752.79958895555,
+    "date_obs": "2022-06-22T19:11:14"
+   },
+   {
+    "scan": "220622_231151",
+    "mjd_start": 59752.966683862964,
+    "date_obs": "2022-06-22T23:11:51"
+   },
+   {
+    "scan": "220623_000240",
+    "mjd_start": 59753.001973214814,
+    "date_obs": "2022-06-23T00:02:40"
+   }
+  ],
+  "dt_s": 0.000512,
+  "df_MHz": 1.0,
+  "n_channels": 64,
+  "n_time_bins_per_scan": 184320,
+  "seconds_onsource": 377.48735999999997,
+  "hours_onsource": 0.1048576,
+  "bytes_downloaded_this_run": 0,
+  "network_access_this_run": false,
+  "phase12_inputs": [
+   "budget_receipt.json",
+   "dataset_catalog.json",
+   "intake_subband_receipt.json",
+   "phase1_raw.json"
+  ]
+ },
+ "step1_integrity": {
+  "n_values_checked": 47185920,
+  "n_nonfinite": 0,
+  "per_scan_nonfinite": {
+   "220622_180623": 0,
+   "220622_191114": 0,
+   "220622_231151": 0,
+   "220623_000240": 0
+  },
+  "dtype": "uint8 payload (2-bit) + 16-bit scale/offset per (pol,chan,row)",
+  "decode_exactness": [
+   {
+    "streams": [
+     {
+      "pol_type": 0,
+      "n_channel_scl_negative": 64,
+      "raw_skew": -0.3541918343793541,
+      "corr_skew": 0.3541918343793541,
+      "raw_n_hi3": 27809,
+      "raw_n_lo3": 58289,
+      "corr_n_hi3": 58289,
+      "corr_n_lo3": 27809
+     },
+     {
+      "pol_type": 3,
+      "n_channel_scl_negative": 0,
+      "raw_skew": 0.31678752528413123,
+      "corr_skew": 0.31678752528413123,
+      "raw_n_hi3": 50284,
+      "raw_n_lo3": 23848,
+      "corr_n_hi3": 50284,
+      "corr_n_lo3": 23848
+     }
+    ],
+    "n_channels_flipped": 64,
+    "n_streams_positively_skewed_after": 2,
+    "n_streams_total": 2
+   },
+   {
+    "streams": [
+     {
+      "pol_type": 0,
+      "n_channel_scl_negative": 60,
+      "raw_skew": -0.35911333731160855,
+      "corr_skew": 0.41610835005490016,
+      "raw_n_hi3": 29546,
+      "raw_n_lo3": 61071,
+      "corr_n_hi3": 63571,
+      "corr_n_lo3": 27046
+     },
+     {
+      "pol_type": 3,
+      "n_channel_scl_negative": 0,
+      "raw_skew": 0.3517642509456698,
+      "corr_skew": 0.3517642509456698,
+      "raw_n_hi3": 81862,
+      "raw_n_lo3": 42227,
+      "corr_n_hi3": 81862,
+      "corr_n_lo3": 42227
+     }
+    ],
+    "n_channels_flipped": 60,
+    "n_streams_positively_skewed_after": 2,
+    "n_streams_total": 2
+   },
+   {
+    "streams": [
+     {
+      "pol_type": 0,
+      "n_channel_scl_negative": 64,
+      "raw_skew": -0.4571582254599989,
+      "corr_skew": 0.4571582254599989,
+      "raw_n_hi3": 43440,
+      "raw_n_lo3": 87874,
+      "corr_n_hi3": 87874,
+      "corr_n_lo3": 43440
+     },
+     {
+      "pol_type": 3,
+      "n_channel_scl_negative": 0,
+      "raw_skew": 0.5001769567229439,
+      "corr_skew": 0.5001769567229439,
+      "raw_n_hi3": 84986,
+      "raw_n_lo3": 31250,
+      "corr_n_hi3": 84986,
+      "corr_n_lo3": 31250
+     }
+    ],
+    "n_channels_flipped": 64,
+    "n_streams_positively_skewed_after": 2,
+    "n_streams_total": 2
+   },
+   {
+    "streams": [
+     {
+      "pol_type": 0,
+      "n_channel_scl_negative": 64,
+      "raw_skew": -0.34639391178334317,
+      "corr_skew": 0.34639391178334317,
+      "raw_n_hi3": 33595,
+      "raw_n_lo3": 65633,
+      "corr_n_hi3": 65633,
+      "corr_n_lo3": 33595
+     },
+     {
+      "pol_type": 3,
+      "n_channel_scl_negative": 0,
+      "raw_skew": 0.3212072306169053,
+      "corr_skew": 0.3212072306169053,
+      "raw_n_hi3": 56881,
+      "raw_n_lo3": 29846,
+      "corr_n_hi3": 56881,
+      "corr_n_lo3": 29846
+     }
+    ],
+    "n_channels_flipped": 64,
+    "n_streams_positively_skewed_after": 2,
+    "n_streams_total": 2
+   }
+  ],
+  "decode_test": {
+   "scan": "220622_180623",
+   "n_pol": 2,
+   "n_chan": 64,
+   "n_subintegration_rows": 180,
+   "n_bin_checked": 1024,
+   "n_cells_checked": 23592960,
+   "codes_dtype": "uint8",
+   "code_min": 0,
+   "code_max": 255,
+   "max_abs_scale_MHz": 17.716968536376953,
+   "quantization_step_bound_MHz": 8.858484268188477,
+   "dat_offs_shape": [
+    2,
+    64
+   ],
+   "dat_scl_shape": [
+    2,
+    64
+   ],
+   "formula": "x_MHz = (code - DAT_OFFS) * DAT_SCL; code = rint(x/DAT_SCL + DAT_OFFS)",
+   "decode_bit_exact_vs_loader": true,
+   "requantize_round_trip_bit_exact": true,
+   "polarities_negative_per_stream": [
+    64,
+    0
+   ]
+  },
+  "polarization_products": {
+   "pols": [
+    0,
+    3
+   ],
+   "stokes_I_pol_slot": 3,
+   "aux_pol_slot": 0,
+   "mapping": "the decoded Stokes-I stream is file pol slot 3 (AA feed power); slot 0 is the second receiver product (no RR/LL pair)",
+   "note": "intake records pols 0,3; a genuine RR/LL pair would sit in 1,2. The two streams are therefore compared as an imbalance floor, never as a polarisation fraction"
+  },
+  "polarity_evidence": [
+   {
+    "streams": [
+     {
+      "pol_type": 0,
+      "n_channel_scl_negative": 64,
+      "raw_skew": -0.3541918343793541,
+      "corr_skew": 0.3541918343793541,
+      "raw_n_hi3": 27809,
+      "raw_n_lo3": 58289,
+      "corr_n_hi3": 58289,
+      "corr_n_lo3": 27809
+     },
+     {
+      "pol_type": 3,
+      "n_channel_scl_negative": 0,
+      "raw_skew": 0.31678752528413123,
+      "corr_skew": 0.31678752528413123,
+      "raw_n_hi3": 50284,
+      "raw_n_lo3": 23848,
+      "corr_n_hi3": 50284,
+      "corr_n_lo3": 23848
+     }
+    ],
+    "n_channels_flipped": 64,
+    "n_streams_positively_skewed_after": 2,
+    "n_streams_total": 2
+   },
+   {
+    "streams": [
+     {
+      "pol_type": 0,
+      "n_channel_scl_negative": 60,
+      "raw_skew": -0.35911333731160855,
+      "corr_skew": 0.41610835005490016,
+      "raw_n_hi3": 29546,
+      "raw_n_lo3": 61071,
+      "corr_n_hi3": 63571,
+      "corr_n_lo3": 27046
+     },
+     {
+      "pol_type": 3,
+      "n_channel_scl_negative": 0,
+      "raw_skew": 0.3517642509456698,
+      "corr_skew": 0.3517642509456698,
+      "raw_n_hi3": 81862,
+      "raw_n_lo3": 42227,
+      "corr_n_hi3": 81862,
+      "corr_n_lo3": 42227
+     }
+    ],
+    "n_channels_flipped": 60,
+    "n_streams_positively_skewed_after": 2,
+    "n_streams_total": 2
+   },
+   {
+    "streams": [
+     {
+      "pol_type": 0,
+      "n_channel_scl_negative": 64,
+      "raw_skew": -0.4571582254599989,
+      "corr_skew": 0.4571582254599989,
+      "raw_n_hi3": 43440,
+      "raw_n_lo3": 87874,
+      "corr_n_hi3": 87874,
+      "corr_n_lo3": 43440
+     },
+     {
+      "pol_type": 3,
+      "n_channel_scl_negative": 0,
+      "raw_skew": 0.5001769567229439,
+      "corr_skew": 0.5001769567229439,
+      "raw_n_hi3": 84986,
+      "raw_n_lo3": 31250,
+      "corr_n_hi3": 84986,
+      "corr_n_lo3": 31250
+     }
+    ],
+    "n_channels_flipped": 64,
+    "n_streams_positively_skewed_after": 2,
+    "n_streams_total": 2
+   },
+   {
+    "streams": [
+     {
+      "pol_type": 0,
+      "n_channel_scl_negative": 64,
+      "raw_skew": -0.34639391178334317,
+      "corr_skew": 0.34639391178334317,
+      "raw_n_hi3": 33595,
+      "raw_n_lo3": 65633,
+      "corr_n_hi3": 65633,
+      "corr_n_lo3": 33595
+     },
+     {
+      "pol_type": 3,
+      "n_channel_scl_negative": 0,
+      "raw_skew": 0.3212072306169053,
+      "corr_skew": 0.3212072306169053,
+      "raw_n_hi3": 56881,
+      "raw_n_lo3": 29846,
+      "corr_n_hi3": 56881,
+      "corr_n_lo3": 29846
+     }
+    ],
+    "n_channels_flipped": 64,
+    "n_streams_positively_skewed_after": 2,
+    "n_streams_total": 2
+   }
+  ],
+  "polarity_used": "correct",
+  "payload_is_differential_or_2bit": true
+ },
+ "normalization_rfi": {
+  "method": "two-pass robust MAD normalization: pass-1 per-channel median/MAD; pass-2 block-median baseline then robust scale per block, then two-pass clip (9 sigma) of the block baselines; bad channels (scale<=1, <50% finite, MAD<=0) and saturated channels dropped; wideband RFI bins (|sigma|>8 in >50% of pol x chan) zeroed",
+  "wb_k_sigma": 8.0,
+  "per_scan": [
+   {
+    "scan": "220622_180623",
+    "f_clean": 1.0,
+    "n_channels": 64,
+    "n_channels_kept": 64,
+    "n_time_bins": 184320,
+    "wb_frac": 0.0,
+    "n_bad_channels": 0,
+    "n_saturated": 0,
+    "max_abs_sigma": 10.214162826538086
+   },
+   {
+    "scan": "220622_191114",
+    "f_clean": 0.953125,
+    "n_channels": 64,
+    "n_channels_kept": 61,
+    "n_time_bins": 184320,
+    "wb_frac": 0.0,
+    "n_bad_channels": 3,
+    "n_saturated": 0,
+    "max_abs_sigma": 10.066031455993652
+   },
+   {
+    "scan": "220622_231151",
+    "f_clean": 1.0,
+    "n_channels": 64,
+    "n_channels_kept": 64,
+    "n_time_bins": 184320,
+    "wb_frac": 0.0,
+    "n_bad_channels": 0,
+    "n_saturated": 0,
+    "max_abs_sigma": 12.622611045837402
+   },
+   {
+    "scan": "220623_000240",
+    "f_clean": 1.0,
+    "n_channels": 64,
+    "n_channels_kept": 64,
+    "n_time_bins": 184320,
+    "wb_frac": 0.0,
+    "n_bad_channels": 0,
+    "n_saturated": 0,
+    "max_abs_sigma": 10.612390518188477
+   }
+  ],
+  "per_scan_integration": [
+   {
+    "scan": "220622_180623",
+    "scan_index": 0,
+    "n_channels": 64,
+    "n_time_bins": 184320,
+    "dt_s": 0.000512,
+    "df_MHz": 1.0,
+    "freq_lo_MHz": 902.0,
+    "freq_hi_MHz": 966.0,
+    "mjd_start": 59752.75455423333,
+    "pols_type": [
+     0,
+     3
+    ],
+    "f_clean": 1.0,
+    "n_nonfinite": 0,
+    "seconds": 94.37183999999999
+   },
+   {
+    "scan": "220622_191114",
+    "scan_index": 1,
+    "n_channels": 64,
+    "n_time_bins": 184320,
+    "dt_s": 0.000512,
+    "df_MHz": 1.0,
+    "freq_lo_MHz": 902.0,
+    "freq_hi_MHz": 966.0,
+    "mjd_start": 59752.79958895555,
+    "pols_type": [
+     0,
+     3
+    ],
+    "f_clean": 0.953125,
+    "n_nonfinite": 0,
+    "seconds": 94.37183999999999
+   },
+   {
+    "scan": "220622_231151",
+    "scan_index": 2,
+    "n_channels": 64,
+    "n_time_bins": 184320,
+    "dt_s": 0.000512,
+    "df_MHz": 1.0,
+    "freq_lo_MHz": 902.0,
+    "freq_hi_MHz": 966.0,
+    "mjd_start": 59752.966683862964,
+    "pols_type": [
+     0,
+     3
+    ],
+    "f_clean": 1.0,
+    "n_nonfinite": 0,
+    "seconds": 94.37183999999999
+   },
+   {
+    "scan": "220623_000240",
+    "scan_index": 3,
+    "n_channels": 64,
+    "n_time_bins": 184320,
+    "dt_s": 0.000512,
+    "df_MHz": 1.0,
+    "freq_lo_MHz": 902.0,
+    "freq_hi_MHz": 966.0,
+    "mjd_start": 59753.001973214814,
+    "pols_type": [
+     0,
+     3
+    ],
+    "f_clean": 1.0,
+    "n_nonfinite": 0,
+    "seconds": 94.37183999999999
+   }
+  ],
+  "f_clean_min": 0.953125
+ },
+ "filter_calibration": {
+  "white_noise_seed": 20261218,
+  "white_noise_sigma": 1.0,
+  "n_blocks": 2,
+  "target_mad_after": 1.0,
+  "c_f_median_over_scans": {
+   "box4": 0.9993091304310635,
+   "box8": 0.9989134958148171,
+   "box16": 0.9989503989496601,
+   "box32": 0.9989385389725617,
+   "box64": 0.9991598374869027,
+   "box128": 0.9999363730667613,
+   "box256": 0.9996391537279136,
+   "box512": 0.99946361344078,
+   "fred2x8": 0.9992279931816033,
+   "fred4x16": 0.9996264378138616,
+   "fred8x32": 0.9997224584858718
+  },
+  "mad_after_median": {
+   "box4": 1.0000000298917293,
+   "box8": 1.0000000298917293,
+   "box16": 0.9999999990831012,
+   "box32": 0.999999941521883,
+   "box64": 0.999999941521883,
+   "box128": 0.9999999529133085,
+   "box256": 1.0000000298917293,
+   "box512": 0.9999999608527869,
+   "fred2x8": 0.9999999857068061,
+   "fred4x16": 0.999999941521883,
+   "fred8x32": 0.9999999515325296
+  },
+  "max_abs_mad_error": 5.8478117015425823e-08,
+  "white_cal_pooled": {
+   "box4": {
+    "c_f": 0.9993091304310635,
+    "mad_white_raw": 1.0006913471996783,
+    "mad_after": 1.0000000298917293,
+    "rms_neg": 0.9994761943817139,
+    "n_lo3": 31411,
+    "n_hi3": 31426,
+    "n_pix": 23592960
+   },
+   "box8": {
+    "c_f": 0.9989134958148171,
+    "mad_white_raw": 1.001087685960531,
+    "mad_after": 1.0000000298917293,
+    "rms_neg": 0.9992115497589111,
+    "n_lo3": 31139,
+    "n_hi3": 30994,
+    "n_pix": 23592960
+   },
+   "box16": {
+    "c_f": 0.9989503989496601,
+    "mad_white_raw": 1.0010507038702257,
+    "mad_after": 0.9999999990831012,
+    "rms_neg": 0.999559223651886,
+    "n_lo3": 31495,
+    "n_hi3": 30989,
+    "n_pix": 23592960
+   },
+   "box32": {
+    "c_f": 0.9989385389725617,
+    "mad_white_raw": 1.0010625889241695,
+    "mad_after": 0.999999941521883,
+    "rms_neg": 0.9994269609451294,
+    "n_lo3": 31752,
+    "n_hi3": 31315,
+    "n_pix": 23592960
+   },
+   "box64": {
+    "c_f": 0.9991598374869027,
+    "mad_white_raw": 1.0008408689796924,
+    "mad_after": 0.999999941521883,
+    "rms_neg": 0.9989002346992493,
+    "n_lo3": 30167,
+    "n_hi3": 31513,
+    "n_pix": 23592960
+   },
+   "box128": {
+    "c_f": 0.9999363730667613,
+    "mad_white_raw": 1.000063630981883,
+    "mad_after": 0.9999999529133085,
+    "rms_neg": 0.9979054927825928,
+    "n_lo3": 28646,
+    "n_hi3": 33942,
+    "n_pix": 23592960
+   },
+   "box256": {
+    "c_f": 0.9996391537279136,
+    "mad_white_raw": 1.0003609765291213,
+    "mad_after": 1.0000000298917293,
+    "rms_neg": 0.9959071278572083,
+    "n_lo3": 28847,
+    "n_hi3": 35249,
+    "n_pix": 23592960
+   },
+   "box512": {
+    "c_f": 0.99946361344078,
+    "mad_white_raw": 1.0005366744241677,
+    "mad_after": 0.9999999608527869,
+    "rms_neg": 0.9948877692222595,
+    "n_lo3": 29364,
+    "n_hi3": 35137,
+    "n_pix": 23592960
+   },
+   "fred2x8": {
+    "c_f": 0.9992279931816033,
+    "mad_white_raw": 1.0007726032733917,
+    "mad_after": 0.9999999857068061,
+    "rms_neg": 0.9997857213020325,
+    "n_lo3": 31401,
+    "n_hi3": 30820,
+    "n_pix": 23592960
+   },
+   "fred4x16": {
+    "c_f": 0.9996264378138616,
+    "mad_white_raw": 1.000373701786995,
+    "mad_after": 0.999999941521883,
+    "rms_neg": 1.000181794166565,
+    "n_lo3": 31428,
+    "n_hi3": 31360,
+    "n_pix": 23592960
+   },
+   "fred8x32": {
+    "c_f": 0.9997224584858718,
+    "mad_white_raw": 1.000277618564805,
+    "mad_after": 0.9999999515325296,
+    "rms_neg": 0.9993606209754944,
+    "n_lo3": 30408,
+    "n_hi3": 32092,
+    "n_pix": 23592960
+   }
+  },
+  "kernel_alignment": {
+   "box4": {
+    "key": "box4",
+    "kind": "box",
+    "n_taps": 4,
+    "peak_offset": -1,
+    "plateau_centre_offset": 0.5,
+    "gain_measured": 0.5,
+    "gain_expected": 0.5,
+    "kernel_fwhm": 4.0
+   },
+   "box8": {
+    "key": "box8",
+    "kind": "box",
+    "n_taps": 8,
+    "peak_offset": -3,
+    "plateau_centre_offset": 0.5,
+    "gain_measured": 0.3535533845424652,
+    "gain_expected": 0.3535533905932738,
+    "kernel_fwhm": 8.0
+   },
+   "box16": {
+    "key": "box16",
+    "kind": "box",
+    "n_taps": 16,
+    "peak_offset": -7,
+    "plateau_centre_offset": 0.5,
+    "gain_measured": 0.25,
+    "gain_expected": 0.25,
+    "kernel_fwhm": 16.0
+   },
+   "box32": {
+    "key": "box32",
+    "kind": "box",
+    "n_taps": 32,
+    "peak_offset": -15,
+    "plateau_centre_offset": 0.5,
+    "gain_measured": 0.1767766922712326,
+    "gain_expected": 0.1767766952966369,
+    "kernel_fwhm": 32.0
+   },
+   "box64": {
+    "key": "box64",
+    "kind": "box",
+    "n_taps": 64,
+    "peak_offset": -31,
+    "plateau_centre_offset": 0.5,
+    "gain_measured": 0.125,
+    "gain_expected": 0.125,
+    "kernel_fwhm": 64.0
+   },
+   "box128": {
+    "key": "box128",
+    "kind": "box",
+    "n_taps": 128,
+    "peak_offset": -63,
+    "plateau_centre_offset": 0.5,
+    "gain_measured": 0.0883883461356163,
+    "gain_expected": 0.08838834764831845,
+    "kernel_fwhm": 128.0
+   },
+   "box256": {
+    "key": "box256",
+    "kind": "box",
+    "n_taps": 256,
+    "peak_offset": -127,
+    "plateau_centre_offset": 0.5,
+    "gain_measured": 0.0625,
+    "gain_expected": 0.0625,
+    "kernel_fwhm": 256.0
+   },
+   "box512": {
+    "key": "box512",
+    "kind": "box",
+    "n_taps": 512,
+    "peak_offset": -255,
+    "plateau_centre_offset": 0.5,
+    "gain_measured": 0.04419417306780815,
+    "gain_expected": 0.04419417382415922,
+    "kernel_fwhm": 512.0
+   },
+   "fred2x8": {
+    "key": "fred2x8",
+    "kind": "fred",
+    "n_taps": 47,
+    "peak_offset": 0,
+    "plateau_centre_offset": -2.0,
+    "gain_measured": 0.44275596737861633,
+    "gain_expected": 0.4427559666813218,
+    "kernel_fwhm": 7.0,
+    "fred_onset_offset": 0,
+    "fred_sidelobe_pre": 0.0
+   },
+   "fred4x16": {
+    "key": "fred4x16",
+    "kind": "fred",
+    "n_taps": 93,
+    "peak_offset": 0,
+    "plateau_centre_offset": -4.5,
+    "gain_measured": 0.3154755234718323,
+    "gain_expected": 0.31547552681782953,
+    "kernel_fwhm": 14.0,
+    "fred_onset_offset": 0,
+    "fred_sidelobe_pre": 0.0
+   },
+   "fred8x32": {
+    "key": "fred8x32",
+    "kind": "fred",
+    "n_taps": 185,
+    "peak_offset": 0,
+    "plateau_centre_offset": -8.5,
+    "gain_measured": 0.223514124751091,
+    "gain_expected": 0.22351412284228042,
+    "kernel_fwhm": 28.0,
+    "fred_onset_offset": 0,
+    "fred_sidelobe_pre": 0.05365351587533951
+   }
+  }
+ },
+ "heavy_tail_audit": {
+  "sigma_tail_median_by_filter": {
+   "box4": 1.5988940162446679,
+   "box8": 2.1543357253997053,
+   "box16": 3.0030337092073798,
+   "box32": 4.184872176617591,
+   "box64": 5.837706592392407,
+   "box128": 8.076974983708944,
+   "box256": 10.949169919123065,
+   "box512": 13.739417080840804,
+   "fred2x8": 3.2729262225580626,
+   "fred4x16": 4.580912477100883,
+   "fred8x32": 6.380357177858182
+  },
+  "sigma_tail_neg_median_by_filter": {
+   "box4": 1.5466568365732285,
+   "box8": 2.119015914160937,
+   "box16": 2.97982337446076,
+   "box32": 4.229018905440599,
+   "box64": 6.018554680472567,
+   "box128": 8.291954005936972,
+   "box256": 11.118647749917361,
+   "box512": 13.999622867295923,
+   "fred2x8": 3.270166300104549,
+   "fred4x16": 4.669269695536499,
+   "fred8x32": 6.57066379744626
+  },
+  "sigma_tail_range": [
+   1.5988940162446679,
+   13.739417080840804
+  ],
+  "filters_aggregated": [
+   "box4",
+   "box16",
+   "box64",
+   "box512",
+   "fred4x16"
+  ],
+  "negative_tail_symmetry": [
+   {
+    "threshold_sigma": 3,
+    "n_hi": 390160,
+    "n_lo": 246731,
+    "symmetry_ratio": 0.6323841500922699,
+    "n_pix": 233164800,
+    "n_hi_per_pix": 0.001673322902942468,
+    "n_lo_per_pix": 0.0010581828818072025
+   },
+   {
+    "threshold_sigma": 4,
+    "n_hi": 136238,
+    "n_lo": 86309,
+    "symmetry_ratio": 0.6335163463938108,
+    "n_pix": 233164800,
+    "n_hi_per_pix": 0.0005842991738032499,
+    "n_lo_per_pix": 0.0003701630777887571
+   },
+   {
+    "threshold_sigma": 5,
+    "n_hi": 54716,
+    "n_lo": 32195,
+    "symmetry_ratio": 0.5884019299656408,
+    "n_pix": 233164800,
+    "n_hi_per_pix": 0.00023466663921826964,
+    "n_lo_per_pix": 0.0001380783034145806
+   },
+   {
+    "threshold_sigma": 6,
+    "n_hi": 26959,
+    "n_lo": 8087,
+    "symmetry_ratio": 0.29997403464520195,
+    "n_pix": 233164800,
+    "n_hi_per_pix": 0.00011562208360781731,
+    "n_lo_per_pix": 3.4683622913921826e-05
+   }
+  ],
+  "nominal_5sigma_null_safe": false,
+  "statement": "the real normalized background is heavy-tailed relative to white noise by x1.60-13.74 in MAD-scaled units, and its shuffled-real null maximum reaches SNR 19.3, so nominal 5 sigma MAD-scaled SNR is NOT null-safe under this background"
+ },
+ "surrogate_nulls": {
+  "legs": {
+   "N1": {
+    "n_realizations": 160,
+    "per_filter": {
+     "box4": {
+      "max": 12.941278457641602,
+      "p99": 12.614490756988525,
+      "p999": 12.90793545818329,
+      "mean": 9.87819949388504
+     },
+     "box8": {
+      "max": 10.587081909179688,
+      "p99": 10.390202684402466,
+      "p999": 10.579507325172425,
+      "mean": 8.407672843337059
+     },
+     "box16": {
+      "max": 9.91964340209961,
+      "p99": 9.232329578399657,
+      "p999": 9.832068273544316,
+      "mean": 7.416939687728882
+     },
+     "box32": {
+      "max": 8.570747375488281,
+      "p99": 8.520568838119507,
+      "p999": 8.569518076896667,
+      "mean": 6.925918564200401
+     },
+     "box64": {
+      "max": 8.978130340576172,
+      "p99": 8.265746240615846,
+      "p999": 8.865182713508611,
+      "mean": 6.676651021838188
+     },
+     "box128": {
+      "max": 8.324384689331055,
+      "p99": 8.080626020431518,
+      "p999": 8.296855800628663,
+      "mean": 6.650423628091812
+     },
+     "box256": {
+      "max": 9.542176246643066,
+      "p99": 8.625693674087524,
+      "p999": 9.398017293930062,
+      "mean": 6.965196830034256
+     },
+     "box512": {
+      "max": 9.902706146240234,
+      "p99": 9.790314388275146,
+      "p999": 9.898789586067199,
+      "mean": 7.530532789230347
+     },
+     "fred2x8": {
+      "max": 10.795894622802734,
+      "p99": 10.51659553527832,
+      "p999": 10.77958211708069,
+      "mean": 8.46861152946949
+     },
+     "fred4x16": {
+      "max": 9.747542381286621,
+      "p99": 9.555403156280518,
+      "p999": 9.736724644660951,
+      "mean": 7.484934148192406
+     },
+     "fred8x32": {
+      "max": 9.314181327819824,
+      "p99": 8.576136560440062,
+      "p999": 9.204715525627142,
+      "mean": 6.930316123366356
+     }
+    }
+   },
+   "N2": {
+    "n_realizations": 240,
+    "per_filter": {
+     "box4": {
+      "max": 13.512324333190918,
+      "p99": 12.177655334472655,
+      "p999": 13.321251015663167,
+      "mean": 9.927511245012283
+     },
+     "box16": {
+      "max": 9.65194034576416,
+      "p99": 9.17355330467224,
+      "p999": 9.634809720993044,
+      "mean": 7.482483088970184
+     },
+     "box64": {
+      "max": 8.445820808410645,
+      "p99": 8.2180930519104,
+      "p999": 8.421949664115909,
+      "mean": 6.669247337182363
+     },
+     "box512": {
+      "max": 10.467984199523926,
+      "p99": 9.6548007774353,
+      "p999": 10.33677484607698,
+      "mean": 7.457732200622559
+     },
+     "fred4x16": {
+      "max": 9.512252807617188,
+      "p99": 9.412704467773434,
+      "p999": 9.51040567779541,
+      "mean": 7.510790206988653
+     }
+    }
+   },
+   "N3": {
+    "n_realizations": 240,
+    "per_filter": {
+     "box4": {
+      "max": 19.322031021118164,
+      "p99": 16.495488815307617,
+      "p999": 18.795804613113457,
+      "mean": 12.905938680966695
+     },
+     "box8": {
+      "max": 17.791584014892578,
+      "p99": 14.128034105300902,
+      "p999": 17.155213602066105,
+      "mean": 10.941509334246318
+     },
+     "box16": {
+      "max": 14.72725772857666,
+      "p99": 13.2759281349182,
+      "p999": 14.476515097618128,
+      "mean": 9.538903667529423
+     },
+     "box32": {
+      "max": 12.4912691116333,
+      "p99": 11.45386962890625,
+      "p999": 12.247718981742883,
+      "mean": 8.434632178147634
+     },
+     "box64": {
+      "max": 11.885906219482422,
+      "p99": 10.790991144180298,
+      "p999": 11.795752882003793,
+      "mean": 8.031486322482428
+     },
+     "box128": {
+      "max": 12.434584617614746,
+      "p99": 10.940366191864014,
+      "p999": 12.402412785530094,
+      "mean": 8.297142273187637
+     },
+     "box256": {
+      "max": 12.059388160705566,
+      "p99": 11.592997007369995,
+      "p999": 11.994329713821418,
+      "mean": 8.929300578435262
+     },
+     "box512": {
+      "max": 12.984086036682129,
+      "p99": 12.705350799560543,
+      "p999": 12.949225564002994,
+      "mean": 9.944879635175068
+     },
+     "fred2x8": {
+      "max": 17.95024299621582,
+      "p99": 13.999026536941525,
+      "p999": 17.109174860000696,
+      "mean": 11.001110625267028
+     },
+     "fred4x16": {
+      "max": 15.878724098205566,
+      "p99": 12.843759431838981,
+      "p999": 15.413320775985765,
+      "mean": 9.648088089625041
+     },
+     "fred8x32": {
+      "max": 13.764161109924316,
+      "p99": 11.857246541976927,
+      "p999": 13.5254113750458,
+      "mean": 8.759002117315928
+     }
+    }
+   }
+  },
+  "definitions": {
+   "N1": "per-channel time shuffle: each kept channel's own time series is permuted independently, preserving per-channel variance while destroying real time-domain structure",
+   "N2": "whole-image time shuffle: the (channel, time) image is reordered by one shared time permutation, preserving instantaneous cross-channel correlation",
+   "N3": "per-bin frequency shuffle: every time bin's channel vector is permuted independently, preserving per-bin statistics and destroying broadband structure",
+   "N4": "coherence-preserving inter-scan surrogate: for each filter the surrogate is the SAME filter applied to the OTHER scans of this observation, whose image maximum is the level instrument, target and ionosphere reach in an independent 94 s window; unlike N1-N3 it preserves red baseline wander and cross-channel coherence, so it is the gate a broadband coherent excursion must beat"
+  },
+  "n_realizations_total": 5600,
+  "per_filter": {
+   "box4": {
+    "n_realizations": 640,
+    "null_max": 19.322031021118164,
+    "p99": 15.853242597579959,
+    "p999": 17.91509095954918,
+    "mean": 11.032093595713377,
+    "snr_null_gate": 19.322031021118164,
+    "snr_null_gate_p99": 15.853242597579959,
+    "implied_fap_at_gate": 0.0015600624024961
+   },
+   "box8": {
+    "n_realizations": 400,
+    "null_max": 17.791584014892578,
+    "p99": 13.994113969802855,
+    "p999": 16.729191568374784,
+    "mean": 9.927974737882614,
+    "snr_null_gate": 17.791584014892578,
+    "snr_null_gate_p99": 13.994113969802855,
+    "implied_fap_at_gate": 0.0024937655860349127
+   },
+   "box16": {
+    "n_realizations": 640,
+    "null_max": 14.72725772857666,
+    "p99": 12.059395055770878,
+    "p999": 14.056862158775438,
+    "mean": 8.237254955619573,
+    "snr_null_gate": 14.72725772857666,
+    "snr_null_gate_p99": 12.059395055770878,
+    "implied_fap_at_gate": 0.0015600624024961
+   },
+   "box32": {
+    "n_realizations": 400,
+    "null_max": 12.4912691116333,
+    "p99": 11.439502220153809,
+    "p999": 12.084672869682368,
+    "mean": 7.831146732568741,
+    "snr_null_gate": 12.4912691116333,
+    "snr_null_gate_p99": 11.439502220153809,
+    "implied_fap_at_gate": 0.0024937655860349127
+   },
+   "box64": {
+    "n_realizations": 640,
+    "null_max": 11.885906219482422,
+    "p99": 10.383894500732422,
+    "p999": 11.644868635177652,
+    "mean": 7.181937877833843,
+    "snr_null_gate": 11.885906219482422,
+    "snr_null_gate_p99": 10.383894500732422,
+    "implied_fap_at_gate": 0.0015600624024961
+   },
+   "box128": {
+    "n_realizations": 400,
+    "null_max": 12.434584617614746,
+    "p99": 10.737393798828123,
+    "p999": 12.38087515735627,
+    "mean": 7.6384548151493075,
+    "snr_null_gate": 12.434584617614746,
+    "snr_null_gate_p99": 10.737393798828123,
+    "implied_fap_at_gate": 0.0024937655860349127
+   },
+   "box256": {
+    "n_realizations": 400,
+    "null_max": 12.059388160705566,
+    "p99": 11.555993947982788,
+    "p999": 11.95077594184877,
+    "mean": 8.14365907907486,
+    "snr_null_gate": 12.059388160705566,
+    "snr_null_gate_p99": 11.555993947982788,
+    "implied_fap_at_gate": 0.0024937655860349127
+   },
+   "box512": {
+    "n_realizations": 640,
+    "null_max": 12.984086036682129,
+    "p99": 12.38144781112671,
+    "p999": 12.890881676673905,
+    "mean": 8.408612635731696,
+    "snr_null_gate": 12.984086036682129,
+    "snr_null_gate_p99": 12.38144781112671,
+    "implied_fap_at_gate": 0.0015600624024961
+   },
+   "fred2x8": {
+    "n_realizations": 400,
+    "null_max": 17.95024299621582,
+    "p99": 13.645278282165526,
+    "p999": 16.546116693496902,
+    "mean": 9.988110986948014,
+    "snr_null_gate": 17.95024299621582,
+    "snr_null_gate_p99": 13.645278282165526,
+    "implied_fap_at_gate": 0.0024937655860349127
+   },
+   "fred4x16": {
+    "n_realizations": 640,
+    "null_max": 15.878724098205566,
+    "p99": 12.262987422943116,
+    "p999": 14.634403081894122,
+    "mean": 8.305812898278237,
+    "snr_null_gate": 15.878724098205566,
+    "snr_null_gate_p99": 12.262987422943116,
+    "implied_fap_at_gate": 0.0015600624024961
+   },
+   "fred8x32": {
+    "n_realizations": 400,
+    "null_max": 13.764161109924316,
+    "p99": 11.47194767951965,
+    "p999": 13.365578916549739,
+    "mean": 8.0275277197361,
+    "snr_null_gate": 13.764161109924316,
+    "snr_null_gate_p99": 11.47194767951965,
+    "implied_fap_at_gate": 0.0024937655860349127
+   }
+  },
+  "SNR_null_gate": 19.322031021118164,
+  "leg_N5_negtail": {
+   "definition": "sign-flip null: the largest NEGATIVE excursion of the identical calibrated matched-filter images.  Bursts are positive-only, so the background's own opposite-sign excursions are a null that preserves every correlation, RFI and scintillation structure of the data - no shuffling, no exchangeability assumption, and it is the hardest of the three gates whenever the tail is asymmetric.  Because a candidate could have arisen in any scan and any filter, the claim bound is the largest opposite-sign excursion anywhere in the calibrated array; per-image bounds are reported alongside it",
+   "SNR_null_gate_N5_own_image_min": 17.255038550855026,
+   "SNR_null_gate_N5_own_image_max": 91.43088133557995,
+   "SNR_null_gate_N5_array_wide": 91.43088133557995,
+   "array_wide_max_pos_excursion": 80.2312083997748,
+   "array_wide_max_neg_excursion": 91.43088133557995,
+   "n_gate_values": 44,
+   "gate_N5_per_scan": {
+    "220622_180623": {
+     "box4": 17.255038550855026,
+     "box8": 24.20209216700556,
+     "box16": 29.29272932488883,
+     "box32": 25.61754493437016,
+     "box64": 34.633464006615746,
+     "box128": 47.705746632545235,
+     "box256": 66.26460847401228,
+     "box512": 91.43088133557995,
+     "fred2x8": 29.507170924873662,
+     "fred4x16": 29.015239945535978,
+     "fred8x32": 38.120219273976126
+    },
+    "220622_191114": {
+     "box4": 20.1181542823615,
+     "box8": 24.202063587861204,
+     "box16": 34.22815072944072,
+     "box32": 28.145130679903435,
+     "box64": 29.291754741242368,
+     "box128": 40.398216775315895,
+     "box256": 55.89641816396524,
+     "box512": 78.62109799865648,
+     "fred2x8": 31.340038673986356,
+     "fred4x16": 31.612261377345423,
+     "fred8x32": 31.929597054801782
+    },
+    "220622_231151": {
+     "box4": 19.32203376435594,
+     "box8": 24.392648375203954,
+     "box16": 32.86376626979131,
+     "box32": 32.302010469961836,
+     "box64": 27.677101786931065,
+     "box128": 32.992106154744505,
+     "box256": 45.92316204365413,
+     "box512": 63.30293336779218,
+     "fred2x8": 31.71311964732406,
+     "fred4x16": 34.9444378441985,
+     "fred8x32": 32.40346071019409
+    },
+    "220623_000240": {
+     "box4": 19.32204138847955,
+     "box8": 27.10291533015534,
+     "box16": 29.608990198530904,
+     "box32": 23.64947284064201,
+     "box64": 30.566963814301737,
+     "box128": 42.00296924708067,
+     "box256": 58.69187971004888,
+     "box512": 79.85822703189494,
+     "fred2x8": 30.805638625966665,
+     "fred4x16": 29.682886715496917,
+     "fred8x32": 33.24917700397265
+    }
+   },
+   "inj_A": {
+    "best_snr": 30.64921760559082,
+    "best_gate_N5": 33.24917700397265,
+    "best_passes": false,
+    "n_scans": 4,
+    "n_scans_passing": 0
+   },
+   "inj_B": {
+    "best_snr": 17.72930335998535,
+    "best_gate_N5": 19.32204138847955,
+    "best_passes": false,
+    "n_scans": 4,
+    "n_scans_passing": 0
+   },
+   "n_candidates_passing": 0,
+   "n_candidates_tested": 10
+  },
+  "leg_N4_interscan": {
+   "definition": "coherence-preserving inter-scan surrogate: for each filter the surrogate is the SAME filter applied to the OTHER scans of this observation, whose image maximum is the level instrument, target and ionosphere reach in an independent 94 s window; unlike N1-N3 it preserves red baseline wander and cross-channel coherence, so it is the gate a broadband coherent excursion must beat",
+   "n_surrogates_per_scan_filter": 3,
+   "fap_floor": 0.25,
+   "SNR_null_gate_N4_min": 19.6215877532959,
+   "SNR_null_gate_N4_max": 80.23120880126953,
+   "gate_N4_per_scan": {
+    "220622_180623": {
+     "box4": 24.6500301361084,
+     "box8": 27.52643394470215,
+     "box16": 38.53664016723633,
+     "box32": 47.21428298950195,
+     "box64": 55.025901794433594,
+     "box128": 67.41670989990234,
+     "box256": 80.23120880126953,
+     "box512": 71.65634155273438,
+     "fred2x8": 38.374107360839844,
+     "fred4x16": 47.7667236328125,
+     "fred8x32": 58.138397216796875
+    },
+    "220622_191114": {
+     "box4": 24.6500301361084,
+     "box8": 27.52643394470215,
+     "box16": 38.53664016723633,
+     "box32": 47.21428298950195,
+     "box64": 52.641883850097656,
+     "box128": 67.41670989990234,
+     "box256": 80.23120880126953,
+     "box512": 71.65634155273438,
+     "fred2x8": 38.374107360839844,
+     "fred4x16": 47.7667236328125,
+     "fred8x32": 58.138397216796875
+    },
+    "220622_231151": {
+     "box4": 19.6215877532959,
+     "box8": 27.52643394470215,
+     "box16": 37.432369232177734,
+     "box32": 43.629146575927734,
+     "box64": 55.025901794433594,
+     "box128": 46.397056579589844,
+     "box256": 55.12394332885742,
+     "box512": 69.88038635253906,
+     "fred2x8": 34.715824127197266,
+     "fred4x16": 42.421871185302734,
+     "fred8x32": 50.45133972167969
+    },
+    "220623_000240": {
+     "box4": 24.6500301361084,
+     "box8": 27.52642059326172,
+     "box16": 38.53664016723633,
+     "box32": 47.21428298950195,
+     "box64": 55.025901794433594,
+     "box128": 67.41670989990234,
+     "box256": 80.23120880126953,
+     "box512": 71.65634155273438,
+     "fred2x8": 38.374107360839844,
+     "fred4x16": 47.7667236328125,
+     "fred8x32": 58.138397216796875
+    }
+   },
+   "image_max_per_scan": {
+    "220622_180623": {
+     "box4": 19.621585845947266,
+     "box8": 27.102937698364258,
+     "box16": 32.472591400146484,
+     "box32": 28.217679977416992,
+     "box64": 29.18090057373047,
+     "box128": 28.827320098876953,
+     "box256": 40.00410842895508,
+     "box512": 54.08038330078125,
+     "fred2x8": 32.22711181640625,
+     "fred4x16": 31.854595184326172,
+     "fred8x32": 29.35518455505371
+    },
+    "220622_191114": {
+     "box4": 19.6215877532959,
+     "box8": 27.314664840698242,
+     "box16": 34.4976921081543,
+     "box32": 43.629146575927734,
+     "box64": 55.025901794433594,
+     "box128": 46.397056579589844,
+     "box256": 55.12394332885742,
+     "box512": 69.88038635253906,
+     "fred2x8": 34.15895462036133,
+     "fred4x16": 42.421871185302734,
+     "fred8x32": 50.45133972167969
+    },
+    "220622_231151": {
+     "box4": 24.6500301361084,
+     "box8": 27.52642059326172,
+     "box16": 38.53664016723633,
+     "box32": 47.21428298950195,
+     "box64": 52.641883850097656,
+     "box128": 67.41670989990234,
+     "box256": 80.23120880126953,
+     "box512": 71.65634155273438,
+     "fred2x8": 38.374107360839844,
+     "fred4x16": 47.7667236328125,
+     "fred8x32": 58.138397216796875
+    },
+    "220623_000240": {
+     "box4": 19.621585845947266,
+     "box8": 27.52643394470215,
+     "box16": 37.432369232177734,
+     "box32": 33.81333541870117,
+     "box64": 26.35885238647461,
+     "box128": 32.77254104614258,
+     "box256": 42.008243560791016,
+     "box512": 57.02774429321289,
+     "fred2x8": 34.715824127197266,
+     "fred4x16": 36.091251373291016,
+     "fred8x32": 34.05435562133789
+    }
+   },
+   "note": "N1-N3 permute time or frequency and so destroy the red baseline wander and cross-channel coherence that generate long-boxcar excursions; their gate is therefore a lower bound on the true background, and N4 is the exchangeability null actually used to claim bursts"
+  },
+  "gate_N4_applied_to": {
+   "injections": {
+    "inj_A": {
+     "n_scans_passing": 0,
+     "n_scans": 4,
+     "scans": [
+      {
+       "scan": "220622_180623",
+       "filter": "fred8x32",
+       "snr_nominal": 30.22496795654297,
+       "gate_N4": 58.138397216796875,
+       "passes_null_gate_N4": false
+      },
+      {
+       "scan": "220622_191114",
+       "filter": "fred4x16",
+       "snr_nominal": 21.807729721069336,
+       "gate_N4": 47.7667236328125,
+       "passes_null_gate_N4": false
+      },
+      {
+       "scan": "220622_231151",
+       "filter": "fred8x32",
+       "snr_nominal": 29.725170135498047,
+       "gate_N4": 50.45133972167969,
+       "passes_null_gate_N4": false
+      },
+      {
+       "scan": "220623_000240",
+       "filter": "fred8x32",
+       "snr_nominal": 30.64921760559082,
+       "gate_N4": 58.138397216796875,
+       "passes_null_gate_N4": false
+      }
+     ]
+    },
+    "inj_B": {
+     "n_scans_passing": 0,
+     "n_scans": 4,
+     "scans": [
+      {
+       "scan": "220622_180623",
+       "filter": "box8",
+       "snr_nominal": 14.653447151184082,
+       "gate_N4": 27.52643394470215,
+       "passes_null_gate_N4": false
+      },
+      {
+       "scan": "220622_191114",
+       "filter": "box512",
+       "snr_nominal": 14.373758316040039,
+       "gate_N4": 71.65634155273438,
+       "passes_null_gate_N4": false
+      },
+      {
+       "scan": "220622_231151",
+       "filter": "fred2x8",
+       "snr_nominal": 16.51983070373535,
+       "gate_N4": 34.715824127197266,
+       "passes_null_gate_N4": false
+      },
+      {
+       "scan": "220623_000240",
+       "filter": "box4",
+       "snr_nominal": 17.72930335998535,
+       "gate_N4": 24.6500301361084,
+       "passes_null_gate_N4": false
+      }
+     ]
+    }
+   },
+   "rule": "a candidate is claimed only when snr_nominal exceeds both gate_N123(filter) and gate_N4(scan, filter)"
+  },
+  "SNR_null_gate_definition": "max over every surrogate realization of the per-filter image maximum: a candidate above it has FAP < 1/5601 under the shuffled real background",
+  "SNR_null_gate_p99_definition": "per-filter 99th percentile of the same pool: FAP < 1% per candidate (the looser gate the task also asks for)",
+  "SNR_null_gate_p99_max": 15.853242597579959,
+  "feed_imbalance_floor": [
+   {
+    "scan": "220622_180623",
+    "filter": "box16",
+    "n_pix": 122880,
+    "rho_feed_mad_sigma": 3.177402556210756,
+    "rho_feed_p999_sigma": 6.4725542068481445,
+    "rho_feed_max_sigma": 8.497889518737793,
+    "rho_ref_mad_sigma": 2.7857062500044703,
+    "n_hi_3sigma": 25352,
+    "n_hi_5sigma": 2821
+   },
+   {
+    "scan": "220622_191114",
+    "filter": "box16",
+    "n_pix": 117120,
+    "rho_feed_mad_sigma": 3.1105877502322197,
+    "rho_feed_p999_sigma": 6.11697244644165,
+    "rho_feed_max_sigma": 8.803242683410645,
+    "rho_ref_mad_sigma": 2.265805599725246,
+    "n_hi_3sigma": 15005,
+    "n_hi_5sigma": 938
+   },
+   {
+    "scan": "220622_231151",
+    "filter": "box16",
+    "n_pix": 122880,
+    "rho_feed_mad_sigma": 3.5125637119531627,
+    "rho_feed_p999_sigma": 7.0036139488220215,
+    "rho_feed_max_sigma": 8.068022727966309,
+    "rho_ref_mad_sigma": 2.771708212280273,
+    "n_hi_3sigma": 33996,
+    "n_hi_5sigma": 4379
+   },
+   {
+    "scan": "220623_000240",
+    "filter": "box16",
+    "n_pix": 122880,
+    "rho_feed_mad_sigma": 4.114577413576841,
+    "rho_feed_p999_sigma": 7.042226314544678,
+    "rho_feed_max_sigma": 10.433955192565918,
+    "rho_ref_mad_sigma": 3.096746999788284,
+    "n_hi_3sigma": 32354,
+    "n_hi_5sigma": 3959
+   }
+  ]
+ },
+ "positive_controls": {
+  "quiet_window": {
+   "nbin": 2048,
+   "margin_bins": 400,
+   "selection": "lowest MAD-ridge, lowest raw flux, then lowest 512-bin box SNR; site at window centre, >=400 bins from every scan edge"
+  },
+  "injection_sites": {
+   "220622_180623": {
+    "t_bin": 171901,
+    "chan": 31,
+    "chan_lo": 0,
+    "chan_hi": 63,
+    "quiet_t": 170877,
+    "quiet_n": 2048,
+    "contiguous_channels": 64
+   },
+   "220622_191114": {
+    "t_bin": 146399,
+    "chan": 31,
+    "chan_lo": 0,
+    "chan_hi": 63,
+    "quiet_t": 145375,
+    "quiet_n": 2048,
+    "contiguous_channels": 64
+   },
+   "220622_231151": {
+    "t_bin": 9229,
+    "chan": 31,
+    "chan_lo": 0,
+    "chan_hi": 63,
+    "quiet_t": 8205,
+    "quiet_n": 2048,
+    "contiguous_channels": 64
+   },
+   "220623_000240": {
+    "t_bin": 135817,
+    "chan": 31,
+    "chan_lo": 0,
+    "chan_hi": 63,
+    "quiet_t": 134793,
+    "quiet_n": 2048,
+    "contiguous_channels": 64
+   }
+  },
+  "inj_A": {
+   "spec": {
+    "amp": 8.0,
+    "tau_r": 4.0,
+    "tau_d": 16.0
+   },
+   "n_scans": 4,
+   "n_scans_passing_null_gate": 4,
+   "scans": [
+    {
+     "scan": "220622_180623",
+     "truth": {
+      "kind": "FRED undrifted broadband",
+      "amp_nominal_mad_sigma": 8.0,
+      "tau_r_bins": 4.0,
+      "tau_d_bins": 16.0,
+      "t_peak_bin": 171901,
+      "chan": 31,
+      "chan_lo": 0,
+      "chan_hi": 63,
+      "n_channels_injected": 64,
+      "drift_ch_per_bin": 0.0,
+      "injected_peak_measured": 8.0
+     },
+     "expected_snr_by_filter": {
+      "box4": {
+       "snr": 14.593666076660156,
+       "t": 171903,
+       "chan": 0
+      },
+      "box8": {
+       "snr": 18.72488021850586,
+       "t": 171904,
+       "chan": 0
+      },
+      "box16": {
+       "snr": 22.05435562133789,
+       "t": 171906,
+       "chan": 0
+      },
+      "box32": {
+       "snr": 22.58976936340332,
+       "t": 171911,
+       "chan": 0
+      },
+      "box64": {
+       "snr": 19.194612503051758,
+       "t": 171921,
+       "chan": 0
+      },
+      "box128": {
+       "snr": 13.961823463439941,
+       "t": 171918,
+       "chan": 0
+      },
+      "box256": {
+       "snr": 9.8695650100708,
+       "t": 171854,
+       "chan": 0
+      },
+      "box512": {
+       "snr": 6.977611064910889,
+       "t": 171726,
+       "chan": 0
+      },
+      "fred2x8": {
+       "snr": 23.825159072875977,
+       "t": 171901,
+       "chan": 0
+      },
+      "fred4x16": {
+       "snr": 25.349071502685547,
+       "t": 171901,
+       "chan": 0
+      },
+      "fred8x32": {
+       "snr": 23.850881576538086,
+       "t": 171901,
+       "chan": 0
+      }
+     },
+     "recovery_by_filter": {
+      "box4": {
+       "expected_snr": 14.593666076660156,
+       "expected_t_bin": 171903,
+       "expected_chan": 0,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box8": {
+       "expected_snr": 18.72488021850586,
+       "expected_t_bin": 171904,
+       "expected_chan": 0,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box16": {
+       "expected_snr": 22.05435562133789,
+       "expected_t_bin": 171906,
+       "expected_chan": 0,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box32": {
+       "expected_snr": 22.58976936340332,
+       "expected_t_bin": 171911,
+       "expected_chan": 0,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box64": {
+       "expected_snr": 19.194612503051758,
+       "expected_t_bin": 171921,
+       "expected_chan": 0,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box128": {
+       "expected_snr": 13.961823463439941,
+       "expected_t_bin": 171918,
+       "expected_chan": 0,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box256": {
+       "expected_snr": 9.8695650100708,
+       "expected_t_bin": 171854,
+       "expected_chan": 0,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box512": {
+       "expected_snr": 6.977611064910889,
+       "expected_t_bin": 171726,
+       "expected_chan": 0,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "fred2x8": {
+       "expected_snr": 23.825159072875977,
+       "expected_t_bin": 171901,
+       "expected_chan": 0,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "fred4x16": {
+       "expected_snr": 25.349071502685547,
+       "expected_t_bin": 171901,
+       "expected_chan": 0,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "fred8x32": {
+       "expected_snr": 23.850881576538086,
+       "expected_t_bin": 171901,
+       "expected_chan": 0,
+       "recovered_snr": 30.22496795654297,
+       "snr_ratio_vs_ideal": 1.2672474121994308,
+       "delta_t_bins_vs_ideal": -169857,
+       "delta_chan_vs_ideal": 2,
+       "clears_nominal_5sigma": true,
+       "clears_null_gate": true,
+       "clears_null_gate_p99": true
+      }
+     },
+     "best_filter": "fred8x32",
+     "ideal_response": {
+      "fwhm_ideal_by_filter": {
+       "box4": 16.0,
+       "box8": 18.0,
+       "box16": 24.0,
+       "box32": 36.0,
+       "box64": 65.0,
+       "box128": 128.0,
+       "box256": 256.0,
+       "box512": 512.0,
+       "fred2x8": 22.0,
+       "fred4x16": 31.0,
+       "fred8x32": 45.0
+      }
+     },
+     "n_candidates_in_window": 64,
+     "promotion_whole_scan": {
+      "appears_in_whole_scan_candidate_list": true,
+      "whole_scan_candidate_count": 84,
+      "window_candidate_count": 64,
+      "note": "the whole-scan list is a per-channel top-8 over 184320 bins; under this heavy-tailed background an injected burst can be outranked by RFI spikes elsewhere in the scan, which is stated here rather than counted as a non-detection"
+     },
+     "clean_site_control": {
+      "n_candidates_nominal_gt5_in_window": 101,
+      "max_snr_in_window": 19.675029754638672,
+      "note": "same detector, same window, no injection"
+     },
+     "characterized": {
+      "scan_t": 2044,
+      "t_peak_bin": 2044,
+      "t_peak_s": 1.046528,
+      "t_peak_mjd": 59753.80108223333,
+      "t_centre_bin": 2041.5,
+      "t_centre_s": 1.045248,
+      "timing_convention": "response peak = FRED decay onset",
+      "t_report_s": 1.046528,
+      "filt_key": "fred8x32",
+      "filt_n": 185,
+      "filt_kind": "fred",
+      "snr_nominal": 30.22496795654297,
+      "sigma_tail": 6.313043201143445,
+      "snr_tail_calibrated": 4.787701745977042,
+      "snr_by_filter": {
+       "box4": 7.384162902832031,
+       "box8": 10.745166778564453,
+       "box16": 17.279762268066406,
+       "box32": 21.85300064086914,
+       "box64": 23.47163963317871,
+       "box128": 22.649568557739258,
+       "box256": 20.779708862304688,
+       "box512": 20.97414207458496,
+       "fred2x8": 24.40930938720703,
+       "fred4x16": 28.917394638061523,
+       "fred8x32": 30.22496795654297
+      },
+      "chan": 2,
+      "peak_freq_MHz": 904.5,
+      "chan_lo": 0,
+      "chan_hi": 63,
+      "freq_lo_MHz": 902.5,
+      "freq_hi_MHz": 965.5,
+      "bandwidth_MHz": 63.0,
+      "fwhm_single_channel_bins": 64,
+      "fwhm_single_channel_ms": 32.768,
+      "fwhm_ridge_bins": 54,
+      "fwhm_ridge_ms": 27.648,
+      "drift_ch_per_bin": 0.0,
+      "drift_err_ch_per_bin": 0.020000000000000018,
+      "drift_signif": 0.3603488875375952,
+      "drift_zero_drift": true,
+      "drift_MHz_per_s": 0.0,
+      "drift_null_signif_max": 6.069450345294244,
+      "rho_feed_sigma": 24.403855074961125,
+      "rho_ref_sigma": 4.337215741682052,
+      "rho_feed_over_ref": 5.6266177493621425,
+      "frac_wideband_masked_in_window": 0.0,
+      "n_kept_channels_in_footprint": 64,
+      "polarisation_note": "payload carries pol 3 (RI total power, used as the carrier) and pol 0 (AA feed power); there is no RR/LL pair, so rho_feed is a stream-imbalance in sigma_hat units, never a polarisation fraction"
+     },
+     "delta_t_bins_vs_truth": -4.0,
+     "delta_t_ms_vs_truth": -2.048000000002048,
+     "delta_f_MHz_vs_injected_channel": -29.0,
+     "fwhm_single_channel_bins": 64,
+     "fwhm_ideal_single_channel_bins": 45.0,
+     "fwhm_ratio_vs_ideal": 1.4222222222222223,
+     "snr_measured_over_injected_amp": 3.778120994567871,
+     "verdict": {
+      "passes_nominal_5sigma": true,
+      "passes_null_gate": true,
+      "passes_null_gate_p99": true,
+      "passes_tail_calibrated_5sigma": false,
+      "null_gate_used": 13.764161109924316,
+      "snr_nominal": 30.22496795654297,
+      "snr_tail_calibrated": 4.787701745977042
+     },
+     "wideband_mask_interaction": {
+      "wb_k_sigma": 8.0,
+      "wb_flag_frac_at_peak_bin_after_injection": 0.234375,
+      "wb_flag_frac_at_peak_bin_clean": 0.0,
+      "would_be_excised_as_RFI": false,
+      "note": "the wideband mask is computed on the CLEAN scan and reused, so this states what would happen if the burst were present in the data"
+     }
+    },
+    {
+     "scan": "220622_191114",
+     "truth": {
+      "kind": "FRED undrifted broadband",
+      "amp_nominal_mad_sigma": 8.0,
+      "tau_r_bins": 4.0,
+      "tau_d_bins": 16.0,
+      "t_peak_bin": 146399,
+      "chan": 31,
+      "chan_lo": 27,
+      "chan_hi": 63,
+      "n_channels_injected": 37,
+      "drift_ch_per_bin": 0.0,
+      "injected_peak_measured": 8.0
+     },
+     "expected_snr_by_filter": {
+      "box4": {
+       "snr": 14.593666076660156,
+       "t": 146401,
+       "chan": 27
+      },
+      "box8": {
+       "snr": 18.72488021850586,
+       "t": 146402,
+       "chan": 27
+      },
+      "box16": {
+       "snr": 22.05435562133789,
+       "t": 146404,
+       "chan": 27
+      },
+      "box32": {
+       "snr": 22.58976936340332,
+       "t": 146409,
+       "chan": 27
+      },
+      "box64": {
+       "snr": 19.194612503051758,
+       "t": 146419,
+       "chan": 27
+      },
+      "box128": {
+       "snr": 13.961823463439941,
+       "t": 146416,
+       "chan": 27
+      },
+      "box256": {
+       "snr": 9.8695650100708,
+       "t": 146352,
+       "chan": 27
+      },
+      "box512": {
+       "snr": 6.977611064910889,
+       "t": 146224,
+       "chan": 27
+      },
+      "fred2x8": {
+       "snr": 23.825159072875977,
+       "t": 146399,
+       "chan": 27
+      },
+      "fred4x16": {
+       "snr": 25.349071502685547,
+       "t": 146399,
+       "chan": 27
+      },
+      "fred8x32": {
+       "snr": 23.850881576538086,
+       "t": 146399,
+       "chan": 27
+      }
+     },
+     "recovery_by_filter": {
+      "box4": {
+       "expected_snr": 14.593666076660156,
+       "expected_t_bin": 146401,
+       "expected_chan": 27,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box8": {
+       "expected_snr": 18.72488021850586,
+       "expected_t_bin": 146402,
+       "expected_chan": 27,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box16": {
+       "expected_snr": 22.05435562133789,
+       "expected_t_bin": 146404,
+       "expected_chan": 27,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box32": {
+       "expected_snr": 22.58976936340332,
+       "expected_t_bin": 146409,
+       "expected_chan": 27,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box64": {
+       "expected_snr": 19.194612503051758,
+       "expected_t_bin": 146419,
+       "expected_chan": 27,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box128": {
+       "expected_snr": 13.961823463439941,
+       "expected_t_bin": 146416,
+       "expected_chan": 27,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box256": {
+       "expected_snr": 9.8695650100708,
+       "expected_t_bin": 146352,
+       "expected_chan": 27,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box512": {
+       "expected_snr": 6.977611064910889,
+       "expected_t_bin": 146224,
+       "expected_chan": 27,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "fred2x8": {
+       "expected_snr": 23.825159072875977,
+       "expected_t_bin": 146399,
+       "expected_chan": 27,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "fred4x16": {
+       "expected_snr": 25.349071502685547,
+       "expected_t_bin": 146399,
+       "expected_chan": 27,
+       "recovered_snr": 21.807729721069336,
+       "snr_ratio_vs_ideal": 0.8602969824263176,
+       "delta_t_bins_vs_ideal": -144355,
+       "delta_chan_vs_ideal": 2,
+       "clears_nominal_5sigma": true,
+       "clears_null_gate": true,
+       "clears_null_gate_p99": true
+      },
+      "fred8x32": {
+       "expected_snr": 23.850881576538086,
+       "expected_t_bin": 146399,
+       "expected_chan": 27,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      }
+     },
+     "best_filter": "fred4x16",
+     "ideal_response": {
+      "fwhm_ideal_by_filter": {
+       "box4": 16.0,
+       "box8": 18.0,
+       "box16": 24.0,
+       "box32": 36.0,
+       "box64": 65.0,
+       "box128": 128.0,
+       "box256": 256.0,
+       "box512": 512.0,
+       "fred2x8": 22.0,
+       "fred4x16": 31.0,
+       "fred8x32": 45.0
+      }
+     },
+     "n_candidates_in_window": 80,
+     "promotion_whole_scan": {
+      "appears_in_whole_scan_candidate_list": true,
+      "whole_scan_candidate_count": 88,
+      "window_candidate_count": 80,
+      "note": "the whole-scan list is a per-channel top-8 over 184320 bins; under this heavy-tailed background an injected burst can be outranked by RFI spikes elsewhere in the scan, which is stated here rather than counted as a non-detection"
+     },
+     "clean_site_control": {
+      "n_candidates_nominal_gt5_in_window": 100,
+      "max_snr_in_window": 33.586483001708984,
+      "note": "same detector, same window, no injection"
+     },
+     "characterized": {
+      "scan_t": 2044,
+      "t_peak_bin": 2044,
+      "t_peak_s": 1.046528,
+      "t_peak_mjd": 59753.84611695555,
+      "t_centre_bin": 2046.0,
+      "t_centre_s": 1.047552,
+      "timing_convention": "response peak = FRED decay onset",
+      "t_report_s": 1.046528,
+      "filt_key": "fred4x16",
+      "filt_n": 93,
+      "filt_kind": "fred",
+      "snr_nominal": 21.807729721069336,
+      "sigma_tail": 4.742615261460247,
+      "snr_tail_calibrated": 4.598249809189615,
+      "snr_by_filter": {
+       "box4": 7.6874775886535645,
+       "box8": 8.458358764648438,
+       "box16": 13.607650756835938,
+       "box32": 16.755197525024414,
+       "box64": 16.791378021240234,
+       "box128": 12.264937400817871,
+       "box256": 6.279191970825195,
+       "box512": 1.6775035858154297,
+       "fred2x8": 19.373416900634766,
+       "fred4x16": 21.807729721069336,
+       "fred8x32": 20.63665771484375
+      },
+      "chan": 29,
+      "peak_freq_MHz": 931.5,
+      "chan_lo": 27,
+      "chan_hi": 63,
+      "freq_lo_MHz": 929.5,
+      "freq_hi_MHz": 965.5,
+      "bandwidth_MHz": 36.0,
+      "fwhm_single_channel_bins": 33,
+      "fwhm_single_channel_ms": 16.895999999999997,
+      "fwhm_ridge_bins": 12,
+      "fwhm_ridge_ms": 6.144,
+      "drift_ch_per_bin": 0.6000000000000011,
+      "drift_err_ch_per_bin": 0.020000000000000018,
+      "drift_signif": 13.069332241135271,
+      "drift_zero_drift": false,
+      "drift_MHz_per_s": 1171.8750000000023,
+      "drift_null_signif_max": 6.31971155774243,
+      "rho_feed_sigma": 13.987838371556084,
+      "rho_ref_sigma": 3.5487090999841686,
+      "rho_feed_over_ref": 3.941669485283673,
+      "frac_wideband_masked_in_window": 0.0,
+      "n_kept_channels_in_footprint": 37,
+      "polarisation_note": "payload carries pol 3 (RI total power, used as the carrier) and pol 0 (AA feed power); there is no RR/LL pair, so rho_feed is a stream-imbalance in sigma_hat units, never a polarisation fraction"
+     },
+     "delta_t_bins_vs_truth": -4.0,
+     "delta_t_ms_vs_truth": -2.048000000002048,
+     "delta_f_MHz_vs_injected_channel": -2.0,
+     "fwhm_single_channel_bins": 33,
+     "fwhm_ideal_single_channel_bins": 31.0,
+     "fwhm_ratio_vs_ideal": 1.064516129032258,
+     "snr_measured_over_injected_amp": 2.725966215133667,
+     "verdict": {
+      "passes_nominal_5sigma": true,
+      "passes_null_gate": true,
+      "passes_null_gate_p99": true,
+      "passes_tail_calibrated_5sigma": false,
+      "null_gate_used": 15.878724098205566,
+      "snr_nominal": 21.807729721069336,
+      "snr_tail_calibrated": 4.598249809189615
+     },
+     "wideband_mask_interaction": {
+      "wb_k_sigma": 8.0,
+      "wb_flag_frac_at_peak_bin_after_injection": 0.09375,
+      "wb_flag_frac_at_peak_bin_clean": 0.0,
+      "would_be_excised_as_RFI": false,
+      "note": "the wideband mask is computed on the CLEAN scan and reused, so this states what would happen if the burst were present in the data"
+     }
+    },
+    {
+     "scan": "220622_231151",
+     "truth": {
+      "kind": "FRED undrifted broadband",
+      "amp_nominal_mad_sigma": 8.0,
+      "tau_r_bins": 4.0,
+      "tau_d_bins": 16.0,
+      "t_peak_bin": 9229,
+      "chan": 31,
+      "chan_lo": 0,
+      "chan_hi": 63,
+      "n_channels_injected": 64,
+      "drift_ch_per_bin": 0.0,
+      "injected_peak_measured": 8.0
+     },
+     "expected_snr_by_filter": {
+      "box4": {
+       "snr": 14.593666076660156,
+       "t": 9231,
+       "chan": 0
+      },
+      "box8": {
+       "snr": 18.72488021850586,
+       "t": 9232,
+       "chan": 0
+      },
+      "box16": {
+       "snr": 22.05435562133789,
+       "t": 9234,
+       "chan": 0
+      },
+      "box32": {
+       "snr": 22.58976936340332,
+       "t": 9239,
+       "chan": 0
+      },
+      "box64": {
+       "snr": 19.194612503051758,
+       "t": 9249,
+       "chan": 0
+      },
+      "box128": {
+       "snr": 13.961823463439941,
+       "t": 9246,
+       "chan": 0
+      },
+      "box256": {
+       "snr": 9.8695650100708,
+       "t": 9182,
+       "chan": 0
+      },
+      "box512": {
+       "snr": 6.977611064910889,
+       "t": 9054,
+       "chan": 0
+      },
+      "fred2x8": {
+       "snr": 23.825159072875977,
+       "t": 9229,
+       "chan": 0
+      },
+      "fred4x16": {
+       "snr": 25.349071502685547,
+       "t": 9229,
+       "chan": 0
+      },
+      "fred8x32": {
+       "snr": 23.850881576538086,
+       "t": 9229,
+       "chan": 0
+      }
+     },
+     "recovery_by_filter": {
+      "box4": {
+       "expected_snr": 14.593666076660156,
+       "expected_t_bin": 9231,
+       "expected_chan": 0,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box8": {
+       "expected_snr": 18.72488021850586,
+       "expected_t_bin": 9232,
+       "expected_chan": 0,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box16": {
+       "expected_snr": 22.05435562133789,
+       "expected_t_bin": 9234,
+       "expected_chan": 0,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box32": {
+       "expected_snr": 22.58976936340332,
+       "expected_t_bin": 9239,
+       "expected_chan": 0,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box64": {
+       "expected_snr": 19.194612503051758,
+       "expected_t_bin": 9249,
+       "expected_chan": 0,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box128": {
+       "expected_snr": 13.961823463439941,
+       "expected_t_bin": 9246,
+       "expected_chan": 0,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box256": {
+       "expected_snr": 9.8695650100708,
+       "expected_t_bin": 9182,
+       "expected_chan": 0,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box512": {
+       "expected_snr": 6.977611064910889,
+       "expected_t_bin": 9054,
+       "expected_chan": 0,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "fred2x8": {
+       "expected_snr": 23.825159072875977,
+       "expected_t_bin": 9229,
+       "expected_chan": 0,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "fred4x16": {
+       "expected_snr": 25.349071502685547,
+       "expected_t_bin": 9229,
+       "expected_chan": 0,
+       "recovered_snr": 23.95981216430664,
+       "snr_ratio_vs_ideal": 0.9451948629269626,
+       "delta_t_bins_vs_ideal": -7184,
+       "delta_chan_vs_ideal": 0,
+       "clears_nominal_5sigma": true,
+       "clears_null_gate": true,
+       "clears_null_gate_p99": true
+      },
+      "fred8x32": {
+       "expected_snr": 23.850881576538086,
+       "expected_t_bin": 9229,
+       "expected_chan": 0,
+       "recovered_snr": 29.725170135498047,
+       "snr_ratio_vs_ideal": 1.2462923032890512,
+       "delta_t_bins_vs_ideal": -7185,
+       "delta_chan_vs_ideal": 2,
+       "clears_nominal_5sigma": true,
+       "clears_null_gate": true,
+       "clears_null_gate_p99": true
+      }
+     },
+     "best_filter": "fred8x32",
+     "ideal_response": {
+      "fwhm_ideal_by_filter": {
+       "box4": 16.0,
+       "box8": 18.0,
+       "box16": 24.0,
+       "box32": 36.0,
+       "box64": 65.0,
+       "box128": 128.0,
+       "box256": 256.0,
+       "box512": 512.0,
+       "fred2x8": 22.0,
+       "fred4x16": 31.0,
+       "fred8x32": 45.0
+      }
+     },
+     "n_candidates_in_window": 65,
+     "promotion_whole_scan": {
+      "appears_in_whole_scan_candidate_list": true,
+      "whole_scan_candidate_count": 86,
+      "window_candidate_count": 65,
+      "note": "the whole-scan list is a per-channel top-8 over 184320 bins; under this heavy-tailed background an injected burst can be outranked by RFI spikes elsewhere in the scan, which is stated here rather than counted as a non-detection"
+     },
+     "clean_site_control": {
+      "n_candidates_nominal_gt5_in_window": 96,
+      "max_snr_in_window": 23.735746383666992,
+      "note": "same detector, same window, no injection"
+     },
+     "characterized": {
+      "scan_t": 2044,
+      "t_peak_bin": 2044,
+      "t_peak_s": 1.046528,
+      "t_peak_mjd": 59754.01321186296,
+      "t_centre_bin": 2039.5,
+      "t_centre_s": 1.044224,
+      "timing_convention": "response peak = FRED decay onset",
+      "t_report_s": 1.046528,
+      "filt_key": "fred8x32",
+      "filt_n": 185,
+      "filt_kind": "fred",
+      "snr_nominal": 29.725170135498047,
+      "sigma_tail": 6.262824651231113,
+      "snr_tail_calibrated": 4.746288103348835,
+      "snr_by_filter": {
+       "box4": 7.283062934875488,
+       "box8": 10.649887084960938,
+       "box16": 17.313459396362305,
+       "box32": 21.984027862548828,
+       "box64": 24.4825382232666,
+       "box128": 23.400711059570312,
+       "box256": 22.161937713623047,
+       "box512": 23.95341682434082,
+       "fred2x8": 23.064821243286133,
+       "fred4x16": 27.969987869262695,
+       "fred8x32": 29.725170135498047
+      },
+      "chan": 2,
+      "peak_freq_MHz": 904.5,
+      "chan_lo": 0,
+      "chan_hi": 63,
+      "freq_lo_MHz": 902.5,
+      "freq_hi_MHz": 965.5,
+      "bandwidth_MHz": 63.0,
+      "fwhm_single_channel_bins": 68,
+      "fwhm_single_channel_ms": 34.816,
+      "fwhm_ridge_bins": 53,
+      "fwhm_ridge_ms": 27.136,
+      "drift_ch_per_bin": 0.0,
+      "drift_err_ch_per_bin": 0.020000000000000018,
+      "drift_signif": 3.9210110792563775,
+      "drift_zero_drift": true,
+      "drift_MHz_per_s": 0.0,
+      "drift_null_signif_max": 2.730600694468663,
+      "rho_feed_sigma": 23.915200467228363,
+      "rho_ref_sigma": 3.6780085894703864,
+      "rho_feed_over_ref": 6.50221441453241,
+      "frac_wideband_masked_in_window": 0.0,
+      "n_kept_channels_in_footprint": 64,
+      "polarisation_note": "payload carries pol 3 (RI total power, used as the carrier) and pol 0 (AA feed power); there is no RR/LL pair, so rho_feed is a stream-imbalance in sigma_hat units, never a polarisation fraction"
+     },
+     "delta_t_bins_vs_truth": -3.999999999998181,
+     "delta_t_ms_vs_truth": -2.0479999999993836,
+     "delta_f_MHz_vs_injected_channel": -29.0,
+     "fwhm_single_channel_bins": 68,
+     "fwhm_ideal_single_channel_bins": 45.0,
+     "fwhm_ratio_vs_ideal": 1.511111111111111,
+     "snr_measured_over_injected_amp": 3.715646266937256,
+     "verdict": {
+      "passes_nominal_5sigma": true,
+      "passes_null_gate": true,
+      "passes_null_gate_p99": true,
+      "passes_tail_calibrated_5sigma": false,
+      "null_gate_used": 13.764161109924316,
+      "snr_nominal": 29.725170135498047,
+      "snr_tail_calibrated": 4.746288103348835
+     },
+     "wideband_mask_interaction": {
+      "wb_k_sigma": 8.0,
+      "wb_flag_frac_at_peak_bin_after_injection": 0.21875,
+      "wb_flag_frac_at_peak_bin_clean": 0.0,
+      "would_be_excised_as_RFI": false,
+      "note": "the wideband mask is computed on the CLEAN scan and reused, so this states what would happen if the burst were present in the data"
+     }
+    },
+    {
+     "scan": "220623_000240",
+     "truth": {
+      "kind": "FRED undrifted broadband",
+      "amp_nominal_mad_sigma": 8.0,
+      "tau_r_bins": 4.0,
+      "tau_d_bins": 16.0,
+      "t_peak_bin": 135817,
+      "chan": 31,
+      "chan_lo": 0,
+      "chan_hi": 63,
+      "n_channels_injected": 64,
+      "drift_ch_per_bin": 0.0,
+      "injected_peak_measured": 8.0
+     },
+     "expected_snr_by_filter": {
+      "box4": {
+       "snr": 14.593666076660156,
+       "t": 135819,
+       "chan": 0
+      },
+      "box8": {
+       "snr": 18.72488021850586,
+       "t": 135820,
+       "chan": 0
+      },
+      "box16": {
+       "snr": 22.05435562133789,
+       "t": 135822,
+       "chan": 0
+      },
+      "box32": {
+       "snr": 22.58976936340332,
+       "t": 135827,
+       "chan": 0
+      },
+      "box64": {
+       "snr": 19.194612503051758,
+       "t": 135837,
+       "chan": 0
+      },
+      "box128": {
+       "snr": 13.961823463439941,
+       "t": 135834,
+       "chan": 0
+      },
+      "box256": {
+       "snr": 9.8695650100708,
+       "t": 135770,
+       "chan": 0
+      },
+      "box512": {
+       "snr": 6.977611064910889,
+       "t": 135642,
+       "chan": 0
+      },
+      "fred2x8": {
+       "snr": 23.825159072875977,
+       "t": 135817,
+       "chan": 0
+      },
+      "fred4x16": {
+       "snr": 25.349071502685547,
+       "t": 135817,
+       "chan": 0
+      },
+      "fred8x32": {
+       "snr": 23.850881576538086,
+       "t": 135817,
+       "chan": 0
+      }
+     },
+     "recovery_by_filter": {
+      "box4": {
+       "expected_snr": 14.593666076660156,
+       "expected_t_bin": 135819,
+       "expected_chan": 0,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box8": {
+       "expected_snr": 18.72488021850586,
+       "expected_t_bin": 135820,
+       "expected_chan": 0,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box16": {
+       "expected_snr": 22.05435562133789,
+       "expected_t_bin": 135822,
+       "expected_chan": 0,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box32": {
+       "expected_snr": 22.58976936340332,
+       "expected_t_bin": 135827,
+       "expected_chan": 0,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box64": {
+       "expected_snr": 19.194612503051758,
+       "expected_t_bin": 135837,
+       "expected_chan": 0,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box128": {
+       "expected_snr": 13.961823463439941,
+       "expected_t_bin": 135834,
+       "expected_chan": 0,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box256": {
+       "expected_snr": 9.8695650100708,
+       "expected_t_bin": 135770,
+       "expected_chan": 0,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box512": {
+       "expected_snr": 6.977611064910889,
+       "expected_t_bin": 135642,
+       "expected_chan": 0,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "fred2x8": {
+       "expected_snr": 23.825159072875977,
+       "expected_t_bin": 135817,
+       "expected_chan": 0,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "fred4x16": {
+       "expected_snr": 25.349071502685547,
+       "expected_t_bin": 135817,
+       "expected_chan": 0,
+       "recovered_snr": 22.722192764282227,
+       "snr_ratio_vs_ideal": 0.8963717965715224,
+       "delta_t_bins_vs_ideal": -133772,
+       "delta_chan_vs_ideal": 0,
+       "clears_nominal_5sigma": true,
+       "clears_null_gate": true,
+       "clears_null_gate_p99": true
+      },
+      "fred8x32": {
+       "expected_snr": 23.850881576538086,
+       "expected_t_bin": 135817,
+       "expected_chan": 0,
+       "recovered_snr": 30.64921760559082,
+       "snr_ratio_vs_ideal": 1.2850349999532178,
+       "delta_t_bins_vs_ideal": -133772,
+       "delta_chan_vs_ideal": 1,
+       "clears_nominal_5sigma": true,
+       "clears_null_gate": true,
+       "clears_null_gate_p99": true
+      }
+     },
+     "best_filter": "fred8x32",
+     "ideal_response": {
+      "fwhm_ideal_by_filter": {
+       "box4": 16.0,
+       "box8": 18.0,
+       "box16": 24.0,
+       "box32": 36.0,
+       "box64": 65.0,
+       "box128": 128.0,
+       "box256": 256.0,
+       "box512": 512.0,
+       "fred2x8": 22.0,
+       "fred4x16": 31.0,
+       "fred8x32": 45.0
+      }
+     },
+     "n_candidates_in_window": 64,
+     "promotion_whole_scan": {
+      "appears_in_whole_scan_candidate_list": true,
+      "whole_scan_candidate_count": 87,
+      "window_candidate_count": 64,
+      "note": "the whole-scan list is a per-channel top-8 over 184320 bins; under this heavy-tailed background an injected burst can be outranked by RFI spikes elsewhere in the scan, which is stated here rather than counted as a non-detection"
+     },
+     "clean_site_control": {
+      "n_candidates_nominal_gt5_in_window": 91,
+      "max_snr_in_window": 25.29037094116211,
+      "note": "same detector, same window, no injection"
+     },
+     "characterized": {
+      "scan_t": 2045,
+      "t_peak_bin": 2045,
+      "t_peak_s": 1.04704,
+      "t_peak_mjd": 59754.04901321481,
+      "t_centre_bin": 2041.0,
+      "t_centre_s": 1.044992,
+      "timing_convention": "response peak = FRED decay onset",
+      "t_report_s": 1.04704,
+      "filt_key": "fred8x32",
+      "filt_n": 185,
+      "filt_kind": "fred",
+      "snr_nominal": 30.64921760559082,
+      "sigma_tail": 6.447671154572918,
+      "snr_tail_calibrated": 4.753532999872878,
+      "snr_by_filter": {
+       "box4": 7.467555522918701,
+       "box8": 11.47304630279541,
+       "box16": 18.264617919921875,
+       "box32": 22.91337776184082,
+       "box64": 24.79094696044922,
+       "box128": 23.46502685546875,
+       "box256": 22.82775115966797,
+       "box512": 21.033740997314453,
+       "fred2x8": 23.899877548217773,
+       "fred4x16": 28.716493606567383,
+       "fred8x32": 30.64921760559082
+      },
+      "chan": 1,
+      "peak_freq_MHz": 903.5,
+      "chan_lo": 0,
+      "chan_hi": 63,
+      "freq_lo_MHz": 902.5,
+      "freq_hi_MHz": 965.5,
+      "bandwidth_MHz": 63.0,
+      "fwhm_single_channel_bins": 67,
+      "fwhm_single_channel_ms": 34.304,
+      "fwhm_ridge_bins": 10,
+      "fwhm_ridge_ms": 5.119999999999999,
+      "drift_ch_per_bin": 0.540000000000001,
+      "drift_err_ch_per_bin": 0.020000000000000018,
+      "drift_signif": 22.92385509964773,
+      "drift_zero_drift": false,
+      "drift_MHz_per_s": 1054.687500000002,
+      "drift_null_signif_max": 8.865776678309922,
+      "rho_feed_sigma": 22.47371443782714,
+      "rho_ref_sigma": 3.189656051659584,
+      "rho_feed_over_ref": 7.045811232886388,
+      "frac_wideband_masked_in_window": 0.0,
+      "n_kept_channels_in_footprint": 64,
+      "polarisation_note": "payload carries pol 3 (RI total power, used as the carrier) and pol 0 (AA feed power); there is no RR/LL pair, so rho_feed is a stream-imbalance in sigma_hat units, never a polarisation fraction"
+     },
+     "delta_t_bins_vs_truth": -3.0,
+     "delta_t_ms_vs_truth": -1.5360000000015361,
+     "delta_f_MHz_vs_injected_channel": -30.0,
+     "fwhm_single_channel_bins": 67,
+     "fwhm_ideal_single_channel_bins": 45.0,
+     "fwhm_ratio_vs_ideal": 1.488888888888889,
+     "snr_measured_over_injected_amp": 3.8311522006988525,
+     "verdict": {
+      "passes_nominal_5sigma": true,
+      "passes_null_gate": true,
+      "passes_null_gate_p99": true,
+      "passes_tail_calibrated_5sigma": false,
+      "null_gate_used": 13.764161109924316,
+      "snr_nominal": 30.64921760559082,
+      "snr_tail_calibrated": 4.753532999872878
+     },
+     "wideband_mask_interaction": {
+      "wb_k_sigma": 8.0,
+      "wb_flag_frac_at_peak_bin_after_injection": 0.1875,
+      "wb_flag_frac_at_peak_bin_clean": 0.0,
+      "would_be_excised_as_RFI": false,
+      "note": "the wideband mask is computed on the CLEAN scan and reused, so this states what would happen if the burst were present in the data"
+     }
+    }
+   ],
+   "passes_nominal_5sigma": true,
+   "passes_empirical_null_gate": true,
+   "best": {
+    "truth": {
+     "kind": "FRED undrifted broadband",
+     "amp_nominal_mad_sigma": 8.0,
+     "tau_r_bins": 4.0,
+     "tau_d_bins": 16.0,
+     "t_peak_bin": 135817,
+     "chan": 31,
+     "chan_lo": 0,
+     "chan_hi": 63,
+     "n_channels_injected": 64,
+     "drift_ch_per_bin": 0.0,
+     "injected_peak_measured": 8.0
+    },
+    "expected_snr_by_filter": {
+     "box4": {
+      "snr": 14.593666076660156,
+      "t": 135819,
+      "chan": 0
+     },
+     "box8": {
+      "snr": 18.72488021850586,
+      "t": 135820,
+      "chan": 0
+     },
+     "box16": {
+      "snr": 22.05435562133789,
+      "t": 135822,
+      "chan": 0
+     },
+     "box32": {
+      "snr": 22.58976936340332,
+      "t": 135827,
+      "chan": 0
+     },
+     "box64": {
+      "snr": 19.194612503051758,
+      "t": 135837,
+      "chan": 0
+     },
+     "box128": {
+      "snr": 13.961823463439941,
+      "t": 135834,
+      "chan": 0
+     },
+     "box256": {
+      "snr": 9.8695650100708,
+      "t": 135770,
+      "chan": 0
+     },
+     "box512": {
+      "snr": 6.977611064910889,
+      "t": 135642,
+      "chan": 0
+     },
+     "fred2x8": {
+      "snr": 23.825159072875977,
+      "t": 135817,
+      "chan": 0
+     },
+     "fred4x16": {
+      "snr": 25.349071502685547,
+      "t": 135817,
+      "chan": 0
+     },
+     "fred8x32": {
+      "snr": 23.850881576538086,
+      "t": 135817,
+      "chan": 0
+     }
+    },
+    "recovery_by_filter": {
+     "box4": {
+      "expected_snr": 14.593666076660156,
+      "expected_t_bin": 135819,
+      "expected_chan": 0,
+      "recovered_snr": null,
+      "snr_ratio_vs_ideal": null,
+      "delta_t_bins_vs_ideal": null,
+      "delta_chan_vs_ideal": null,
+      "clears_nominal_5sigma": null,
+      "clears_null_gate": null,
+      "clears_null_gate_p99": null
+     },
+     "box8": {
+      "expected_snr": 18.72488021850586,
+      "expected_t_bin": 135820,
+      "expected_chan": 0,
+      "recovered_snr": null,
+      "snr_ratio_vs_ideal": null,
+      "delta_t_bins_vs_ideal": null,
+      "delta_chan_vs_ideal": null,
+      "clears_nominal_5sigma": null,
+      "clears_null_gate": null,
+      "clears_null_gate_p99": null
+     },
+     "box16": {
+      "expected_snr": 22.05435562133789,
+      "expected_t_bin": 135822,
+      "expected_chan": 0,
+      "recovered_snr": null,
+      "snr_ratio_vs_ideal": null,
+      "delta_t_bins_vs_ideal": null,
+      "delta_chan_vs_ideal": null,
+      "clears_nominal_5sigma": null,
+      "clears_null_gate": null,
+      "clears_null_gate_p99": null
+     },
+     "box32": {
+      "expected_snr": 22.58976936340332,
+      "expected_t_bin": 135827,
+      "expected_chan": 0,
+      "recovered_snr": null,
+      "snr_ratio_vs_ideal": null,
+      "delta_t_bins_vs_ideal": null,
+      "delta_chan_vs_ideal": null,
+      "clears_nominal_5sigma": null,
+      "clears_null_gate": null,
+      "clears_null_gate_p99": null
+     },
+     "box64": {
+      "expected_snr": 19.194612503051758,
+      "expected_t_bin": 135837,
+      "expected_chan": 0,
+      "recovered_snr": null,
+      "snr_ratio_vs_ideal": null,
+      "delta_t_bins_vs_ideal": null,
+      "delta_chan_vs_ideal": null,
+      "clears_nominal_5sigma": null,
+      "clears_null_gate": null,
+      "clears_null_gate_p99": null
+     },
+     "box128": {
+      "expected_snr": 13.961823463439941,
+      "expected_t_bin": 135834,
+      "expected_chan": 0,
+      "recovered_snr": null,
+      "snr_ratio_vs_ideal": null,
+      "delta_t_bins_vs_ideal": null,
+      "delta_chan_vs_ideal": null,
+      "clears_nominal_5sigma": null,
+      "clears_null_gate": null,
+      "clears_null_gate_p99": null
+     },
+     "box256": {
+      "expected_snr": 9.8695650100708,
+      "expected_t_bin": 135770,
+      "expected_chan": 0,
+      "recovered_snr": null,
+      "snr_ratio_vs_ideal": null,
+      "delta_t_bins_vs_ideal": null,
+      "delta_chan_vs_ideal": null,
+      "clears_nominal_5sigma": null,
+      "clears_null_gate": null,
+      "clears_null_gate_p99": null
+     },
+     "box512": {
+      "expected_snr": 6.977611064910889,
+      "expected_t_bin": 135642,
+      "expected_chan": 0,
+      "recovered_snr": null,
+      "snr_ratio_vs_ideal": null,
+      "delta_t_bins_vs_ideal": null,
+      "delta_chan_vs_ideal": null,
+      "clears_nominal_5sigma": null,
+      "clears_null_gate": null,
+      "clears_null_gate_p99": null
+     },
+     "fred2x8": {
+      "expected_snr": 23.825159072875977,
+      "expected_t_bin": 135817,
+      "expected_chan": 0,
+      "recovered_snr": null,
+      "snr_ratio_vs_ideal": null,
+      "delta_t_bins_vs_ideal": null,
+      "delta_chan_vs_ideal": null,
+      "clears_nominal_5sigma": null,
+      "clears_null_gate": null,
+      "clears_null_gate_p99": null
+     },
+     "fred4x16": {
+      "expected_snr": 25.349071502685547,
+      "expected_t_bin": 135817,
+      "expected_chan": 0,
+      "recovered_snr": 22.722192764282227,
+      "snr_ratio_vs_ideal": 0.8963717965715224,
+      "delta_t_bins_vs_ideal": -133772,
+      "delta_chan_vs_ideal": 0,
+      "clears_nominal_5sigma": true,
+      "clears_null_gate": true,
+      "clears_null_gate_p99": true
+     },
+     "fred8x32": {
+      "expected_snr": 23.850881576538086,
+      "expected_t_bin": 135817,
+      "expected_chan": 0,
+      "recovered_snr": 30.64921760559082,
+      "snr_ratio_vs_ideal": 1.2850349999532178,
+      "delta_t_bins_vs_ideal": -133772,
+      "delta_chan_vs_ideal": 1,
+      "clears_nominal_5sigma": true,
+      "clears_null_gate": true,
+      "clears_null_gate_p99": true
+     }
+    },
+    "best_filter": "fred8x32",
+    "ideal_response": {
+     "fwhm_ideal_by_filter": {
+      "box4": 16.0,
+      "box8": 18.0,
+      "box16": 24.0,
+      "box32": 36.0,
+      "box64": 65.0,
+      "box128": 128.0,
+      "box256": 256.0,
+      "box512": 512.0,
+      "fred2x8": 22.0,
+      "fred4x16": 31.0,
+      "fred8x32": 45.0
+     }
+    },
+    "n_candidates_in_window": 64,
+    "promotion_whole_scan": {
+     "appears_in_whole_scan_candidate_list": true,
+     "whole_scan_candidate_count": 87,
+     "window_candidate_count": 64,
+     "note": "the whole-scan list is a per-channel top-8 over 184320 bins; under this heavy-tailed background an injected burst can be outranked by RFI spikes elsewhere in the scan, which is stated here rather than counted as a non-detection"
+    },
+    "clean_site_control": {
+     "n_candidates_nominal_gt5_in_window": 91,
+     "max_snr_in_window": 25.29037094116211,
+     "note": "same detector, same window, no injection"
+    },
+    "characterized": {
+     "scan_t": 2045,
+     "t_peak_bin": 2045,
+     "t_peak_s": 1.04704,
+     "t_peak_mjd": 59754.04901321481,
+     "t_centre_bin": 2041.0,
+     "t_centre_s": 1.044992,
+     "timing_convention": "response peak = FRED decay onset",
+     "t_report_s": 1.04704,
+     "filt_key": "fred8x32",
+     "filt_n": 185,
+     "filt_kind": "fred",
+     "snr_nominal": 30.64921760559082,
+     "sigma_tail": 6.447671154572918,
+     "snr_tail_calibrated": 4.753532999872878,
+     "snr_by_filter": {
+      "box4": 7.467555522918701,
+      "box8": 11.47304630279541,
+      "box16": 18.264617919921875,
+      "box32": 22.91337776184082,
+      "box64": 24.79094696044922,
+      "box128": 23.46502685546875,
+      "box256": 22.82775115966797,
+      "box512": 21.033740997314453,
+      "fred2x8": 23.899877548217773,
+      "fred4x16": 28.716493606567383,
+      "fred8x32": 30.64921760559082
+     },
+     "chan": 1,
+     "peak_freq_MHz": 903.5,
+     "chan_lo": 0,
+     "chan_hi": 63,
+     "freq_lo_MHz": 902.5,
+     "freq_hi_MHz": 965.5,
+     "bandwidth_MHz": 63.0,
+     "fwhm_single_channel_bins": 67,
+     "fwhm_single_channel_ms": 34.304,
+     "fwhm_ridge_bins": 10,
+     "fwhm_ridge_ms": 5.119999999999999,
+     "drift_ch_per_bin": 0.540000000000001,
+     "drift_err_ch_per_bin": 0.020000000000000018,
+     "drift_signif": 22.92385509964773,
+     "drift_zero_drift": false,
+     "drift_MHz_per_s": 1054.687500000002,
+     "drift_null_signif_max": 8.865776678309922,
+     "rho_feed_sigma": 22.47371443782714,
+     "rho_ref_sigma": 3.189656051659584,
+     "rho_feed_over_ref": 7.045811232886388,
+     "frac_wideband_masked_in_window": 0.0,
+     "n_kept_channels_in_footprint": 64,
+     "polarisation_note": "payload carries pol 3 (RI total power, used as the carrier) and pol 0 (AA feed power); there is no RR/LL pair, so rho_feed is a stream-imbalance in sigma_hat units, never a polarisation fraction"
+    },
+    "delta_t_bins_vs_truth": -3.0,
+    "delta_t_ms_vs_truth": -1.5360000000015361,
+    "delta_f_MHz_vs_injected_channel": -30.0,
+    "fwhm_single_channel_bins": 67,
+    "fwhm_ideal_single_channel_bins": 45.0,
+    "fwhm_ratio_vs_ideal": 1.488888888888889,
+    "snr_measured_over_injected_amp": 3.8311522006988525,
+    "verdict": {
+     "passes_nominal_5sigma": true,
+     "passes_null_gate": true,
+     "passes_null_gate_p99": true,
+     "passes_tail_calibrated_5sigma": false,
+     "null_gate_used": 13.764161109924316,
+     "snr_nominal": 30.64921760559082,
+     "snr_tail_calibrated": 4.753532999872878
+    },
+    "wideband_mask_interaction": {
+     "wb_k_sigma": 8.0,
+     "wb_flag_frac_at_peak_bin_after_injection": 0.1875,
+     "wb_flag_frac_at_peak_bin_clean": 0.0,
+     "would_be_excised_as_RFI": false,
+     "note": "the wideband mask is computed on the CLEAN scan and reused, so this states what would happen if the burst were present in the data"
+    }
+   }
+  },
+  "inj_B": {
+   "spec": {
+    "amp": 12.0,
+    "sigma_t": 4.0,
+    "drift": 0.25
+   },
+   "n_scans": 4,
+   "n_scans_passing_null_gate": 1,
+   "drift_recovery": {
+    "truth_ch_per_bin": 0.25,
+    "n_scans": 4,
+    "n_scans_measured": 3,
+    "n_scans_within_3sigma": 2,
+    "estimates": [
+     {
+      "drift_ch_per_bin": 0.2690110726654951,
+      "err_ch_per_bin": 0.024371750353863544,
+      "n_channels_used": 3,
+      "n_channels_vetoed_rfi": 1
+     },
+     {
+      "drift_ch_per_bin": 0.2569392034043971,
+      "err_ch_per_bin": 0.03298238343106343,
+      "n_channels_used": 5,
+      "n_channels_vetoed_rfi": 0
+     },
+     {
+      "drift_ch_per_bin": 0.30033774376315375,
+      "err_ch_per_bin": 0.012388103827371846,
+      "n_channels_used": 4,
+      "n_channels_vetoed_rfi": 3
+     }
+    ],
+    "pipeline_dedrift_value_ch_per_bin": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "note": "the detector's own de-drift ridge integrator spans 2*FWHM bins, too narrow to accumulate a sigma_t=4 burst sweeping 0.25 ch/bin, so it returns 0 drift; the width-matched per-channel peak-time fit recovers the injected slope where enough clean channels survive the RFI veto, i.e. the drift is present and the miss is an estimator limitation of the pipeline, not a lost property of the burst"
+   },
+   "scans": [
+    {
+     "scan": "220622_180623",
+     "truth": {
+      "kind": "drifting Gaussian",
+      "amp_nominal_mad_sigma": 12.0,
+      "sigma_t_bins": 4.0,
+      "sigma_f_bins": 2.0,
+      "t_peak_bin": 171901,
+      "chan": 31,
+      "drift_ch_per_bin": 0.25,
+      "injected_peak_measured": 12.0
+     },
+     "expected_snr_by_filter": {
+      "box4": {
+       "snr": 17.35858917236328,
+       "t": 171901,
+       "chan": 31
+      },
+      "box8": {
+       "snr": 15.739056587219238,
+       "t": 171901,
+       "chan": 31
+      },
+      "box16": {
+       "snr": 11.129605293273926,
+       "t": 171897,
+       "chan": 31
+      },
+      "box32": {
+       "snr": 7.869725704193115,
+       "t": 171889,
+       "chan": 31
+      },
+      "box64": {
+       "snr": 5.565969467163086,
+       "t": 171873,
+       "chan": 31
+      },
+      "box128": {
+       "snr": 3.938793420791626,
+       "t": 171841,
+       "chan": 31
+      },
+      "box256": {
+       "snr": 2.7843196392059326,
+       "t": 171777,
+       "chan": 31
+      },
+      "box512": {
+       "snr": 1.9684655666351318,
+       "t": 171649,
+       "chan": 31
+      },
+      "fred2x8": {
+       "snr": 15.557024955749512,
+       "t": 171900,
+       "chan": 31
+      },
+      "fred4x16": {
+       "snr": 12.40765380859375,
+       "t": 171900,
+       "chan": 31
+      },
+      "fred8x32": {
+       "snr": 9.341296195983887,
+       "t": 171900,
+       "chan": 31
+      }
+     },
+     "recovery_by_filter": {
+      "box4": {
+       "expected_snr": 17.35858917236328,
+       "expected_t_bin": 171901,
+       "expected_chan": 31,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box8": {
+       "expected_snr": 15.739056587219238,
+       "expected_t_bin": 171901,
+       "expected_chan": 31,
+       "recovered_snr": 14.653447151184082,
+       "snr_ratio_vs_ideal": 0.9310244912063715,
+       "delta_t_bins_vs_ideal": -169854,
+       "delta_chan_vs_ideal": 0,
+       "clears_nominal_5sigma": true,
+       "clears_null_gate": false,
+       "clears_null_gate_p99": true
+      },
+      "box16": {
+       "expected_snr": 11.129605293273926,
+       "expected_t_bin": 171897,
+       "expected_chan": 31,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box32": {
+       "expected_snr": 7.869725704193115,
+       "expected_t_bin": 171889,
+       "expected_chan": 31,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box64": {
+       "expected_snr": 5.565969467163086,
+       "expected_t_bin": 171873,
+       "expected_chan": 31,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box128": {
+       "expected_snr": 3.938793420791626,
+       "expected_t_bin": 171841,
+       "expected_chan": 31,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box256": {
+       "expected_snr": 2.7843196392059326,
+       "expected_t_bin": 171777,
+       "expected_chan": 31,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box512": {
+       "expected_snr": 1.9684655666351318,
+       "expected_t_bin": 171649,
+       "expected_chan": 31,
+       "recovered_snr": 12.053767204284668,
+       "snr_ratio_vs_ideal": 6.123433098649124,
+       "delta_t_bins_vs_ideal": -169722,
+       "delta_chan_vs_ideal": 2,
+       "clears_nominal_5sigma": true,
+       "clears_null_gate": false,
+       "clears_null_gate_p99": false
+      },
+      "fred2x8": {
+       "expected_snr": 15.557024955749512,
+       "expected_t_bin": 171900,
+       "expected_chan": 31,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "fred4x16": {
+       "expected_snr": 12.40765380859375,
+       "expected_t_bin": 171900,
+       "expected_chan": 31,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "fred8x32": {
+       "expected_snr": 9.341296195983887,
+       "expected_t_bin": 171900,
+       "expected_chan": 31,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      }
+     },
+     "best_filter": "box8",
+     "ideal_response": {
+      "fwhm_ideal_by_filter": {
+       "box4": 4.0,
+       "box8": 8.0,
+       "box16": 16.0,
+       "box32": 32.0,
+       "box64": 64.0,
+       "box128": 128.0,
+       "box256": 256.0,
+       "box512": 512.0,
+       "fred2x8": 10.0,
+       "fred4x16": 17.0,
+       "fred8x32": 31.0
+      }
+     },
+     "n_candidates_in_window": 102,
+     "promotion_whole_scan": {
+      "appears_in_whole_scan_candidate_list": false,
+      "whole_scan_candidate_count": 101,
+      "window_candidate_count": 102,
+      "note": "the whole-scan list is a per-channel top-8 over 184320 bins; under this heavy-tailed background an injected burst can be outranked by RFI spikes elsewhere in the scan, which is stated here rather than counted as a non-detection"
+     },
+     "clean_site_control": {
+      "n_candidates_nominal_gt5_in_window": 101,
+      "max_snr_in_window": 19.675029754638672,
+      "note": "same detector, same window, no injection"
+     },
+     "characterized": {
+      "scan_t": 2047,
+      "t_peak_bin": 2047,
+      "t_peak_s": 1.0480639999999999,
+      "t_peak_mjd": 59753.802618233334,
+      "t_centre_bin": 2048.5,
+      "t_centre_s": 1.048832,
+      "timing_convention": "half-max midpoint (flat boxcar plateau: argmax is its left edge)",
+      "t_report_s": 1.048832,
+      "filt_key": "box8",
+      "filt_n": 8,
+      "filt_kind": "box",
+      "snr_nominal": 14.653447151184082,
+      "sigma_tail": 2.119014537640867,
+      "snr_tail_calibrated": 6.915217848150301,
+      "snr_by_filter": {
+       "box4": 13.828217506408691,
+       "box8": 14.653447151184082,
+       "box16": 9.37777042388916,
+       "box32": 6.380880832672119,
+       "box64": 2.929243326187134,
+       "box128": 0.06989151239395142,
+       "box256": -3.2796878814697266,
+       "box512": -2.2769744396209717,
+       "fred2x8": 14.304909706115723,
+       "fred4x16": 10.452674865722656,
+       "fred8x32": 6.504619121551514
+      },
+      "chan": 31,
+      "peak_freq_MHz": 933.5,
+      "chan_lo": 30,
+      "chan_hi": 32,
+      "freq_lo_MHz": 932.5,
+      "freq_hi_MHz": 934.5,
+      "bandwidth_MHz": 2.0,
+      "fwhm_single_channel_bins": 8,
+      "fwhm_single_channel_ms": 4.096,
+      "fwhm_ridge_bins": 10,
+      "fwhm_ridge_ms": 5.119999999999999,
+      "drift_ch_per_bin": 0.0,
+      "drift_err_ch_per_bin": 0.39000000000000035,
+      "drift_signif": 0.5415285226100004,
+      "drift_zero_drift": true,
+      "drift_MHz_per_s": 0.0,
+      "drift_null_signif_max": 6.069450345294244,
+      "rho_feed_sigma": 12.079633904666565,
+      "rho_ref_sigma": 1.9945663083940743,
+      "rho_feed_over_ref": 6.0562709065272875,
+      "frac_wideband_masked_in_window": 0.0,
+      "n_kept_channels_in_footprint": 3,
+      "polarisation_note": "payload carries pol 3 (RI total power, used as the carrier) and pol 0 (AA feed power); there is no RR/LL pair, so rho_feed is a stream-imbalance in sigma_hat units, never a polarisation fraction",
+      "drift_footprint_matched": {
+       "method": "per-channel parabolic peak time vs channel, flux^2-weighted OLS (peak-time variance ~ 1/SNR^2), one 3-sigma rejection pass",
+       "n_channels_fit": 3,
+       "n_channels_used": 3,
+       "n_channels_vetoed": 1,
+       "vetoed_channels": [
+        [
+         32.0,
+         3.44
+        ]
+       ],
+       "channels": [
+        30,
+        31,
+        33
+       ],
+       "peak_time_bin": [
+        171897.69,
+        171900.916,
+        171908.972
+       ],
+       "peak_sigma": [
+        6.05,
+        11.33,
+        3.65
+       ],
+       "rejected_channels": [],
+       "slope_bins_per_ch": 3.7173191054609913,
+       "err_slope_bins_per_ch": 0.33678008985376306,
+       "drift_ch_per_bin": 0.2690110726654951,
+       "err_ch_per_bin": 0.024371750353863544
+      }
+     },
+     "delta_t_bins_vs_truth": 0.5000000000291038,
+     "delta_t_ms_vs_truth": 0.25600000000736145,
+     "delta_f_MHz_vs_injected_channel": 0.0,
+     "fwhm_single_channel_bins": 8,
+     "fwhm_ideal_single_channel_bins": 8.0,
+     "fwhm_ratio_vs_ideal": 1.0,
+     "snr_measured_over_injected_amp": 1.2211205959320068,
+     "verdict": {
+      "passes_nominal_5sigma": true,
+      "passes_null_gate": false,
+      "passes_null_gate_p99": true,
+      "passes_tail_calibrated_5sigma": true,
+      "null_gate_used": 17.791584014892578,
+      "snr_nominal": 14.653447151184082,
+      "snr_tail_calibrated": 6.915217848150301
+     },
+     "drift_check": {
+      "truth_ch_per_bin": 0.25,
+      "recovered": 0.0,
+      "err": 0.39000000000000035,
+      "signif": 0.5415285226100004,
+      "truth_MHz_per_s": 488.28125,
+      "recovered_MHz_per_s": 0.0,
+      "delta_ch_per_bin": -0.25,
+      "footprint_matched": {
+       "method": "per-channel parabolic peak time vs channel, flux^2-weighted OLS (peak-time variance ~ 1/SNR^2), one 3-sigma rejection pass",
+       "n_channels_fit": 3,
+       "n_channels_used": 3,
+       "n_channels_vetoed": 1,
+       "vetoed_channels": [
+        [
+         32.0,
+         3.44
+        ]
+       ],
+       "channels": [
+        30,
+        31,
+        33
+       ],
+       "peak_time_bin": [
+        171897.69,
+        171900.916,
+        171908.972
+       ],
+       "peak_sigma": [
+        6.05,
+        11.33,
+        3.65
+       ],
+       "rejected_channels": [],
+       "slope_bins_per_ch": 3.7173191054609913,
+       "err_slope_bins_per_ch": 0.33678008985376306,
+       "drift_ch_per_bin": 0.2690110726654951,
+       "err_ch_per_bin": 0.024371750353863544
+      },
+      "note": "pipeline value = de-drift ridge integrator over +-2*FWHM bins; footprint_matched = width-matched per-channel peak-time fit"
+     },
+     "wideband_mask_interaction": {
+      "wb_k_sigma": 8.0,
+      "wb_flag_frac_at_peak_bin_after_injection": 0.0078125,
+      "wb_flag_frac_at_peak_bin_clean": 0.0,
+      "would_be_excised_as_RFI": false,
+      "note": "the wideband mask is computed on the CLEAN scan and reused, so this states what would happen if the burst were present in the data"
+     }
+    },
+    {
+     "scan": "220622_191114",
+     "truth": {
+      "kind": "drifting Gaussian",
+      "amp_nominal_mad_sigma": 12.0,
+      "sigma_t_bins": 4.0,
+      "sigma_f_bins": 2.0,
+      "t_peak_bin": 146399,
+      "chan": 31,
+      "drift_ch_per_bin": 0.25,
+      "injected_peak_measured": 12.0
+     },
+     "expected_snr_by_filter": {
+      "box4": {
+       "snr": 17.35858917236328,
+       "t": 146399,
+       "chan": 31
+      },
+      "box8": {
+       "snr": 15.739056587219238,
+       "t": 146399,
+       "chan": 31
+      },
+      "box16": {
+       "snr": 11.129605293273926,
+       "t": 146395,
+       "chan": 31
+      },
+      "box32": {
+       "snr": 7.869725704193115,
+       "t": 146387,
+       "chan": 31
+      },
+      "box64": {
+       "snr": 5.565969467163086,
+       "t": 146371,
+       "chan": 31
+      },
+      "box128": {
+       "snr": 3.938793420791626,
+       "t": 146339,
+       "chan": 31
+      },
+      "box256": {
+       "snr": 2.7843196392059326,
+       "t": 146275,
+       "chan": 31
+      },
+      "box512": {
+       "snr": 1.9684655666351318,
+       "t": 146147,
+       "chan": 31
+      },
+      "fred2x8": {
+       "snr": 15.557024955749512,
+       "t": 146398,
+       "chan": 31
+      },
+      "fred4x16": {
+       "snr": 12.40765380859375,
+       "t": 146398,
+       "chan": 31
+      },
+      "fred8x32": {
+       "snr": 9.341296195983887,
+       "t": 146398,
+       "chan": 31
+      }
+     },
+     "recovery_by_filter": {
+      "box4": {
+       "expected_snr": 17.35858917236328,
+       "expected_t_bin": 146399,
+       "expected_chan": 31,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box8": {
+       "expected_snr": 15.739056587219238,
+       "expected_t_bin": 146399,
+       "expected_chan": 31,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box16": {
+       "expected_snr": 11.129605293273926,
+       "expected_t_bin": 146395,
+       "expected_chan": 31,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box32": {
+       "expected_snr": 7.869725704193115,
+       "expected_t_bin": 146387,
+       "expected_chan": 31,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box64": {
+       "expected_snr": 5.565969467163086,
+       "expected_t_bin": 146371,
+       "expected_chan": 31,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box128": {
+       "expected_snr": 3.938793420791626,
+       "expected_t_bin": 146339,
+       "expected_chan": 31,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box256": {
+       "expected_snr": 2.7843196392059326,
+       "expected_t_bin": 146275,
+       "expected_chan": 31,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box512": {
+       "expected_snr": 1.9684655666351318,
+       "expected_t_bin": 146147,
+       "expected_chan": 31,
+       "recovered_snr": 14.373758316040039,
+       "snr_ratio_vs_ideal": 7.302011556448176,
+       "delta_t_bins_vs_ideal": -144345,
+       "delta_chan_vs_ideal": 2,
+       "clears_nominal_5sigma": true,
+       "clears_null_gate": true,
+       "clears_null_gate_p99": true
+      },
+      "fred2x8": {
+       "expected_snr": 15.557024955749512,
+       "expected_t_bin": 146398,
+       "expected_chan": 31,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "fred4x16": {
+       "expected_snr": 12.40765380859375,
+       "expected_t_bin": 146398,
+       "expected_chan": 31,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "fred8x32": {
+       "expected_snr": 9.341296195983887,
+       "expected_t_bin": 146398,
+       "expected_chan": 31,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      }
+     },
+     "best_filter": "box512",
+     "ideal_response": {
+      "fwhm_ideal_by_filter": {
+       "box4": 4.0,
+       "box8": 8.0,
+       "box16": 16.0,
+       "box32": 32.0,
+       "box64": 64.0,
+       "box128": 128.0,
+       "box256": 256.0,
+       "box512": 512.0,
+       "fred2x8": 10.0,
+       "fred4x16": 17.0,
+       "fred8x32": 31.0
+      }
+     },
+     "n_candidates_in_window": 101,
+     "promotion_whole_scan": {
+      "appears_in_whole_scan_candidate_list": false,
+      "whole_scan_candidate_count": 94,
+      "window_candidate_count": 101,
+      "note": "the whole-scan list is a per-channel top-8 over 184320 bins; under this heavy-tailed background an injected burst can be outranked by RFI spikes elsewhere in the scan, which is stated here rather than counted as a non-detection"
+     },
+     "clean_site_control": {
+      "n_candidates_nominal_gt5_in_window": 100,
+      "max_snr_in_window": 33.586483001708984,
+      "note": "same detector, same window, no injection"
+     },
+     "characterized": {
+      "scan_t": 1802,
+      "t_peak_bin": 1802,
+      "t_peak_s": 0.922624,
+      "t_peak_mjd": 59753.72221295555,
+      "t_centre_bin": 1731.5,
+      "t_centre_s": 0.886528,
+      "timing_convention": "half-max midpoint (flat boxcar plateau: argmax is its left edge)",
+      "t_report_s": 0.886528,
+      "filt_key": "box512",
+      "filt_n": 512,
+      "filt_kind": "box",
+      "snr_nominal": 14.373758316040039,
+      "sigma_tail": 14.309999247623864,
+      "snr_tail_calibrated": 1.0044555605708199,
+      "snr_by_filter": {
+       "box4": 0.9497621059417725,
+       "box8": 2.100573778152466,
+       "box16": 3.583299398422241,
+       "box32": 4.991694927215576,
+       "box64": 5.713037490844727,
+       "box128": 6.9639201164245605,
+       "box256": 10.389537811279297,
+       "box512": 14.373758316040039,
+       "fred2x8": 3.996751308441162,
+       "fred4x16": 4.975973606109619,
+       "fred8x32": 6.163406848907471
+      },
+      "chan": 33,
+      "peak_freq_MHz": 935.5,
+      "chan_lo": 27,
+      "chan_hi": 63,
+      "freq_lo_MHz": 929.5,
+      "freq_hi_MHz": 965.5,
+      "bandwidth_MHz": 36.0,
+      "fwhm_single_channel_bins": 482,
+      "fwhm_single_channel_ms": 246.78399999999996,
+      "fwhm_ridge_bins": 765,
+      "fwhm_ridge_ms": 391.67999999999995,
+      "drift_ch_per_bin": 0.0,
+      "drift_err_ch_per_bin": 0.020000000000000018,
+      "drift_signif": 2.2539750972947883,
+      "drift_zero_drift": true,
+      "drift_MHz_per_s": 0.0,
+      "drift_null_signif_max": 6.31971155774243,
+      "rho_feed_sigma": 19.180257952693577,
+      "rho_ref_sigma": 10.147553640604018,
+      "rho_feed_over_ref": 1.8901361482777932,
+      "frac_wideband_masked_in_window": 0.0,
+      "n_kept_channels_in_footprint": 37,
+      "polarisation_note": "payload carries pol 3 (RI total power, used as the carrier) and pol 0 (AA feed power); there is no RR/LL pair, so rho_feed is a stream-imbalance in sigma_hat units, never a polarisation fraction",
+      "drift_footprint_matched": {
+       "method": "per-channel parabolic peak time vs channel, flux^2-weighted OLS (peak-time variance ~ 1/SNR^2), one 3-sigma rejection pass",
+       "n_channels_fit": 5,
+       "n_channels_used": 5,
+       "n_channels_vetoed": 0,
+       "vetoed_channels": [],
+       "channels": [
+        29,
+        30,
+        31,
+        32,
+        33
+       ],
+       "peak_time_bin": [
+        146387.95,
+        146395.817,
+        146398.87,
+        146402.7,
+        146405.649
+       ],
+       "peak_sigma": [
+        3.04,
+        6.24,
+        11.66,
+        7.28,
+        3.36
+       ],
+       "rejected_channels": [],
+       "slope_bins_per_ch": 3.8919712786144904,
+       "err_slope_bins_per_ch": 0.4995986883788733,
+       "drift_ch_per_bin": 0.2569392034043971,
+       "err_ch_per_bin": 0.03298238343106343
+      }
+     },
+     "delta_t_bins_vs_truth": -316.5,
+     "delta_t_ms_vs_truth": -162.04799999999864,
+     "delta_f_MHz_vs_injected_channel": 2.0,
+     "fwhm_single_channel_bins": 482,
+     "fwhm_ideal_single_channel_bins": 512.0,
+     "fwhm_ratio_vs_ideal": 0.94140625,
+     "snr_measured_over_injected_amp": 1.1978131930033367,
+     "verdict": {
+      "passes_nominal_5sigma": true,
+      "passes_null_gate": true,
+      "passes_null_gate_p99": true,
+      "passes_tail_calibrated_5sigma": false,
+      "null_gate_used": 12.984086036682129,
+      "snr_nominal": 14.373758316040039,
+      "snr_tail_calibrated": 1.0044555605708199
+     },
+     "drift_check": {
+      "truth_ch_per_bin": 0.25,
+      "recovered": 0.0,
+      "err": 0.020000000000000018,
+      "signif": 2.2539750972947883,
+      "truth_MHz_per_s": 488.28125,
+      "recovered_MHz_per_s": 0.0,
+      "delta_ch_per_bin": -0.25,
+      "footprint_matched": {
+       "method": "per-channel parabolic peak time vs channel, flux^2-weighted OLS (peak-time variance ~ 1/SNR^2), one 3-sigma rejection pass",
+       "n_channels_fit": 5,
+       "n_channels_used": 5,
+       "n_channels_vetoed": 0,
+       "vetoed_channels": [],
+       "channels": [
+        29,
+        30,
+        31,
+        32,
+        33
+       ],
+       "peak_time_bin": [
+        146387.95,
+        146395.817,
+        146398.87,
+        146402.7,
+        146405.649
+       ],
+       "peak_sigma": [
+        3.04,
+        6.24,
+        11.66,
+        7.28,
+        3.36
+       ],
+       "rejected_channels": [],
+       "slope_bins_per_ch": 3.8919712786144904,
+       "err_slope_bins_per_ch": 0.4995986883788733,
+       "drift_ch_per_bin": 0.2569392034043971,
+       "err_ch_per_bin": 0.03298238343106343
+      },
+      "note": "pipeline value = de-drift ridge integrator over +-2*FWHM bins; footprint_matched = width-matched per-channel peak-time fit"
+     },
+     "wideband_mask_interaction": {
+      "wb_k_sigma": 8.0,
+      "wb_flag_frac_at_peak_bin_after_injection": 0.0078125,
+      "wb_flag_frac_at_peak_bin_clean": 0.0,
+      "would_be_excised_as_RFI": false,
+      "note": "the wideband mask is computed on the CLEAN scan and reused, so this states what would happen if the burst were present in the data"
+     }
+    },
+    {
+     "scan": "220622_231151",
+     "truth": {
+      "kind": "drifting Gaussian",
+      "amp_nominal_mad_sigma": 12.0,
+      "sigma_t_bins": 4.0,
+      "sigma_f_bins": 2.0,
+      "t_peak_bin": 9229,
+      "chan": 31,
+      "drift_ch_per_bin": 0.25,
+      "injected_peak_measured": 12.0
+     },
+     "expected_snr_by_filter": {
+      "box4": {
+       "snr": 17.35858917236328,
+       "t": 9229,
+       "chan": 31
+      },
+      "box8": {
+       "snr": 15.739056587219238,
+       "t": 9229,
+       "chan": 31
+      },
+      "box16": {
+       "snr": 11.129605293273926,
+       "t": 9225,
+       "chan": 31
+      },
+      "box32": {
+       "snr": 7.869725704193115,
+       "t": 9217,
+       "chan": 31
+      },
+      "box64": {
+       "snr": 5.565969467163086,
+       "t": 9201,
+       "chan": 31
+      },
+      "box128": {
+       "snr": 3.938793420791626,
+       "t": 9169,
+       "chan": 31
+      },
+      "box256": {
+       "snr": 2.7843196392059326,
+       "t": 9105,
+       "chan": 31
+      },
+      "box512": {
+       "snr": 1.9684655666351318,
+       "t": 8977,
+       "chan": 31
+      },
+      "fred2x8": {
+       "snr": 15.557024955749512,
+       "t": 9228,
+       "chan": 31
+      },
+      "fred4x16": {
+       "snr": 12.40765380859375,
+       "t": 9228,
+       "chan": 31
+      },
+      "fred8x32": {
+       "snr": 9.341296195983887,
+       "t": 9228,
+       "chan": 31
+      }
+     },
+     "recovery_by_filter": {
+      "box4": {
+       "expected_snr": 17.35858917236328,
+       "expected_t_bin": 9229,
+       "expected_chan": 31,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box8": {
+       "expected_snr": 15.739056587219238,
+       "expected_t_bin": 9229,
+       "expected_chan": 31,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box16": {
+       "expected_snr": 11.129605293273926,
+       "expected_t_bin": 9225,
+       "expected_chan": 31,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box32": {
+       "expected_snr": 7.869725704193115,
+       "expected_t_bin": 9217,
+       "expected_chan": 31,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box64": {
+       "expected_snr": 5.565969467163086,
+       "expected_t_bin": 9201,
+       "expected_chan": 31,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box128": {
+       "expected_snr": 3.938793420791626,
+       "expected_t_bin": 9169,
+       "expected_chan": 31,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box256": {
+       "expected_snr": 2.7843196392059326,
+       "expected_t_bin": 9105,
+       "expected_chan": 31,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box512": {
+       "expected_snr": 1.9684655666351318,
+       "expected_t_bin": 8977,
+       "expected_chan": 31,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "fred2x8": {
+       "expected_snr": 15.557024955749512,
+       "expected_t_bin": 9228,
+       "expected_chan": 31,
+       "recovered_snr": 16.51983070373535,
+       "snr_ratio_vs_ideal": 1.0618888091215672,
+       "delta_t_bins_vs_ideal": -7183,
+       "delta_chan_vs_ideal": 0,
+       "clears_nominal_5sigma": true,
+       "clears_null_gate": false,
+       "clears_null_gate_p99": true
+      },
+      "fred4x16": {
+       "expected_snr": 12.40765380859375,
+       "expected_t_bin": 9228,
+       "expected_chan": 31,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "fred8x32": {
+       "expected_snr": 9.341296195983887,
+       "expected_t_bin": 9228,
+       "expected_chan": 31,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      }
+     },
+     "best_filter": "fred2x8",
+     "ideal_response": {
+      "fwhm_ideal_by_filter": {
+       "box4": 4.0,
+       "box8": 8.0,
+       "box16": 16.0,
+       "box32": 32.0,
+       "box64": 64.0,
+       "box128": 128.0,
+       "box256": 256.0,
+       "box512": 512.0,
+       "fred2x8": 10.0,
+       "fred4x16": 17.0,
+       "fred8x32": 31.0
+      }
+     },
+     "n_candidates_in_window": 97,
+     "promotion_whole_scan": {
+      "appears_in_whole_scan_candidate_list": false,
+      "whole_scan_candidate_count": 97,
+      "window_candidate_count": 97,
+      "note": "the whole-scan list is a per-channel top-8 over 184320 bins; under this heavy-tailed background an injected burst can be outranked by RFI spikes elsewhere in the scan, which is stated here rather than counted as a non-detection"
+     },
+     "clean_site_control": {
+      "n_candidates_nominal_gt5_in_window": 96,
+      "max_snr_in_window": 23.735746383666992,
+      "note": "same detector, same window, no injection"
+     },
+     "characterized": {
+      "scan_t": 2045,
+      "t_peak_bin": 2045,
+      "t_peak_s": 1.04704,
+      "t_peak_mjd": 59754.01372386296,
+      "t_centre_bin": 2043.5,
+      "t_centre_s": 1.0462719999999999,
+      "timing_convention": "response peak = FRED decay onset",
+      "t_report_s": 1.04704,
+      "filt_key": "fred2x8",
+      "filt_n": 47,
+      "filt_kind": "fred",
+      "snr_nominal": 16.51983070373535,
+      "sigma_tail": 3.25031532510009,
+      "snr_tail_calibrated": 5.082531708897087,
+      "snr_by_filter": {
+       "box4": 4.863068580627441,
+       "box8": 11.417800903320312,
+       "box16": 13.618860244750977,
+       "box32": 12.448758125305176,
+       "box64": 10.433201789855957,
+       "box128": 9.370234489440918,
+       "box256": 7.560245037078857,
+       "box512": 12.918900489807129,
+       "fred2x8": 16.51983070373535,
+       "fred4x16": 15.630208015441895,
+       "fred8x32": 13.930018424987793
+      },
+      "chan": 31,
+      "peak_freq_MHz": 933.5,
+      "chan_lo": 30,
+      "chan_hi": 32,
+      "freq_lo_MHz": 932.5,
+      "freq_hi_MHz": 934.5,
+      "bandwidth_MHz": 2.0,
+      "fwhm_single_channel_bins": 16,
+      "fwhm_single_channel_ms": 8.192,
+      "fwhm_ridge_bins": 18,
+      "fwhm_ridge_ms": 9.216000000000001,
+      "drift_ch_per_bin": 0.0,
+      "drift_err_ch_per_bin": 0.09000000000000008,
+      "drift_signif": 0.4997972767752975,
+      "drift_zero_drift": true,
+      "drift_MHz_per_s": 0.0,
+      "drift_null_signif_max": 2.730600694468663,
+      "rho_feed_sigma": 13.407351175714693,
+      "rho_ref_sigma": 2.7911258069872855,
+      "rho_feed_over_ref": 4.803563903193049,
+      "frac_wideband_masked_in_window": 0.0,
+      "n_kept_channels_in_footprint": 3,
+      "polarisation_note": "payload carries pol 3 (RI total power, used as the carrier) and pol 0 (AA feed power); there is no RR/LL pair, so rho_feed is a stream-imbalance in sigma_hat units, never a polarisation fraction",
+      "drift_footprint_matched": {
+       "method": "per-channel parabolic peak time vs channel, flux^2-weighted OLS (peak-time variance ~ 1/SNR^2), one 3-sigma rejection pass",
+       "n_channels_fit": 4,
+       "n_channels_used": 4,
+       "n_channels_vetoed": 3,
+       "vetoed_channels": [
+        [
+         26.0,
+         3.45
+        ],
+        [
+         29.0,
+         3.43
+        ],
+        [
+         34.0,
+         3.24
+        ]
+       ],
+       "channels": [
+        30,
+        31,
+        32,
+        33
+       ],
+       "peak_time_bin": [
+        9225.364,
+        9228.92,
+        9232.348,
+        9235.103
+       ],
+       "peak_sigma": [
+        7.08,
+        11.55,
+        7.13,
+        4.44
+       ],
+       "rejected_channels": [],
+       "slope_bins_per_ch": 3.3295848449490903,
+       "err_slope_bins_per_ch": 0.13733619439387104,
+       "drift_ch_per_bin": 0.30033774376315375,
+       "err_ch_per_bin": 0.012388103827371846
+      }
+     },
+     "delta_t_bins_vs_truth": -3.0,
+     "delta_t_ms_vs_truth": -1.5359999999997598,
+     "delta_f_MHz_vs_injected_channel": 0.0,
+     "fwhm_single_channel_bins": 16,
+     "fwhm_ideal_single_channel_bins": 10.0,
+     "fwhm_ratio_vs_ideal": 1.6,
+     "snr_measured_over_injected_amp": 1.3766525586446126,
+     "verdict": {
+      "passes_nominal_5sigma": true,
+      "passes_null_gate": false,
+      "passes_null_gate_p99": true,
+      "passes_tail_calibrated_5sigma": true,
+      "null_gate_used": 17.95024299621582,
+      "snr_nominal": 16.51983070373535,
+      "snr_tail_calibrated": 5.082531708897087
+     },
+     "drift_check": {
+      "truth_ch_per_bin": 0.25,
+      "recovered": 0.0,
+      "err": 0.09000000000000008,
+      "signif": 0.4997972767752975,
+      "truth_MHz_per_s": 488.28125,
+      "recovered_MHz_per_s": 0.0,
+      "delta_ch_per_bin": -0.25,
+      "footprint_matched": {
+       "method": "per-channel parabolic peak time vs channel, flux^2-weighted OLS (peak-time variance ~ 1/SNR^2), one 3-sigma rejection pass",
+       "n_channels_fit": 4,
+       "n_channels_used": 4,
+       "n_channels_vetoed": 3,
+       "vetoed_channels": [
+        [
+         26.0,
+         3.45
+        ],
+        [
+         29.0,
+         3.43
+        ],
+        [
+         34.0,
+         3.24
+        ]
+       ],
+       "channels": [
+        30,
+        31,
+        32,
+        33
+       ],
+       "peak_time_bin": [
+        9225.364,
+        9228.92,
+        9232.348,
+        9235.103
+       ],
+       "peak_sigma": [
+        7.08,
+        11.55,
+        7.13,
+        4.44
+       ],
+       "rejected_channels": [],
+       "slope_bins_per_ch": 3.3295848449490903,
+       "err_slope_bins_per_ch": 0.13733619439387104,
+       "drift_ch_per_bin": 0.30033774376315375,
+       "err_ch_per_bin": 0.012388103827371846
+      },
+      "note": "pipeline value = de-drift ridge integrator over +-2*FWHM bins; footprint_matched = width-matched per-channel peak-time fit"
+     },
+     "wideband_mask_interaction": {
+      "wb_k_sigma": 8.0,
+      "wb_flag_frac_at_peak_bin_after_injection": 0.0078125,
+      "wb_flag_frac_at_peak_bin_clean": 0.0,
+      "would_be_excised_as_RFI": false,
+      "note": "the wideband mask is computed on the CLEAN scan and reused, so this states what would happen if the burst were present in the data"
+     }
+    },
+    {
+     "scan": "220623_000240",
+     "truth": {
+      "kind": "drifting Gaussian",
+      "amp_nominal_mad_sigma": 12.0,
+      "sigma_t_bins": 4.0,
+      "sigma_f_bins": 2.0,
+      "t_peak_bin": 135817,
+      "chan": 31,
+      "drift_ch_per_bin": 0.25,
+      "injected_peak_measured": 12.0
+     },
+     "expected_snr_by_filter": {
+      "box4": {
+       "snr": 17.35858917236328,
+       "t": 135817,
+       "chan": 31
+      },
+      "box8": {
+       "snr": 15.739056587219238,
+       "t": 135817,
+       "chan": 31
+      },
+      "box16": {
+       "snr": 11.129605293273926,
+       "t": 135813,
+       "chan": 31
+      },
+      "box32": {
+       "snr": 7.869725704193115,
+       "t": 135805,
+       "chan": 31
+      },
+      "box64": {
+       "snr": 5.565969467163086,
+       "t": 135789,
+       "chan": 31
+      },
+      "box128": {
+       "snr": 3.938793420791626,
+       "t": 135757,
+       "chan": 31
+      },
+      "box256": {
+       "snr": 2.7843196392059326,
+       "t": 135693,
+       "chan": 31
+      },
+      "box512": {
+       "snr": 1.9684655666351318,
+       "t": 135565,
+       "chan": 31
+      },
+      "fred2x8": {
+       "snr": 15.557024955749512,
+       "t": 135816,
+       "chan": 31
+      },
+      "fred4x16": {
+       "snr": 12.40765380859375,
+       "t": 135816,
+       "chan": 31
+      },
+      "fred8x32": {
+       "snr": 9.341296195983887,
+       "t": 135816,
+       "chan": 31
+      }
+     },
+     "recovery_by_filter": {
+      "box4": {
+       "expected_snr": 17.35858917236328,
+       "expected_t_bin": 135817,
+       "expected_chan": 31,
+       "recovered_snr": 17.72930335998535,
+       "snr_ratio_vs_ideal": 1.0213562394927975,
+       "delta_t_bins_vs_ideal": -133769,
+       "delta_chan_vs_ideal": 0,
+       "clears_nominal_5sigma": true,
+       "clears_null_gate": false,
+       "clears_null_gate_p99": true
+      },
+      "box8": {
+       "expected_snr": 15.739056587219238,
+       "expected_t_bin": 135817,
+       "expected_chan": 31,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box16": {
+       "expected_snr": 11.129605293273926,
+       "expected_t_bin": 135813,
+       "expected_chan": 31,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box32": {
+       "expected_snr": 7.869725704193115,
+       "expected_t_bin": 135805,
+       "expected_chan": 31,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box64": {
+       "expected_snr": 5.565969467163086,
+       "expected_t_bin": 135789,
+       "expected_chan": 31,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box128": {
+       "expected_snr": 3.938793420791626,
+       "expected_t_bin": 135757,
+       "expected_chan": 31,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box256": {
+       "expected_snr": 2.7843196392059326,
+       "expected_t_bin": 135693,
+       "expected_chan": 31,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "box512": {
+       "expected_snr": 1.9684655666351318,
+       "expected_t_bin": 135565,
+       "expected_chan": 31,
+       "recovered_snr": 14.574527740478516,
+       "snr_ratio_vs_ideal": 7.404004412122897,
+       "delta_t_bins_vs_ideal": -133776,
+       "delta_chan_vs_ideal": 3,
+       "clears_nominal_5sigma": true,
+       "clears_null_gate": true,
+       "clears_null_gate_p99": true
+      },
+      "fred2x8": {
+       "expected_snr": 15.557024955749512,
+       "expected_t_bin": 135816,
+       "expected_chan": 31,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "fred4x16": {
+       "expected_snr": 12.40765380859375,
+       "expected_t_bin": 135816,
+       "expected_chan": 31,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      },
+      "fred8x32": {
+       "expected_snr": 9.341296195983887,
+       "expected_t_bin": 135816,
+       "expected_chan": 31,
+       "recovered_snr": null,
+       "snr_ratio_vs_ideal": null,
+       "delta_t_bins_vs_ideal": null,
+       "delta_chan_vs_ideal": null,
+       "clears_nominal_5sigma": null,
+       "clears_null_gate": null,
+       "clears_null_gate_p99": null
+      }
+     },
+     "best_filter": "box4",
+     "ideal_response": {
+      "fwhm_ideal_by_filter": {
+       "box4": 4.0,
+       "box8": 8.0,
+       "box16": 16.0,
+       "box32": 32.0,
+       "box64": 64.0,
+       "box128": 128.0,
+       "box256": 256.0,
+       "box512": 512.0,
+       "fred2x8": 10.0,
+       "fred4x16": 17.0,
+       "fred8x32": 31.0
+      }
+     },
+     "n_candidates_in_window": 91,
+     "promotion_whole_scan": {
+      "appears_in_whole_scan_candidate_list": false,
+      "whole_scan_candidate_count": 100,
+      "window_candidate_count": 91,
+      "note": "the whole-scan list is a per-channel top-8 over 184320 bins; under this heavy-tailed background an injected burst can be outranked by RFI spikes elsewhere in the scan, which is stated here rather than counted as a non-detection"
+     },
+     "clean_site_control": {
+      "n_candidates_nominal_gt5_in_window": 91,
+      "max_snr_in_window": 25.29037094116211,
+      "note": "same detector, same window, no injection"
+     },
+     "characterized": {
+      "scan_t": 2048,
+      "t_peak_bin": 2048,
+      "t_peak_s": 1.048576,
+      "t_peak_mjd": 59754.050549214815,
+      "t_centre_bin": 2048.5,
+      "t_centre_s": 1.048832,
+      "timing_convention": "half-max midpoint (flat boxcar plateau: argmax is its left edge)",
+      "t_report_s": 1.048832,
+      "filt_key": "box4",
+      "filt_n": 4,
+      "filt_kind": "box",
+      "snr_nominal": 17.72930335998535,
+      "sigma_tail": 1.5988935084691005,
+      "snr_tail_calibrated": 11.08848292026697,
+      "snr_by_filter": {
+       "box4": 17.72930335998535,
+       "box8": 16.12019157409668,
+       "box16": 12.898285865783691,
+       "box32": 8.358068466186523,
+       "box64": 4.833077907562256,
+       "box128": 0.7137138247489929,
+       "box256": 3.9052574634552,
+       "box512": 10.968802452087402,
+       "fred2x8": 15.24497127532959,
+       "fred4x16": 12.92004680633545,
+       "fred8x32": 10.734972953796387
+      },
+      "chan": 31,
+      "peak_freq_MHz": 933.5,
+      "chan_lo": 30,
+      "chan_hi": 32,
+      "freq_lo_MHz": 932.5,
+      "freq_hi_MHz": 934.5,
+      "bandwidth_MHz": 2.0,
+      "fwhm_single_channel_bins": 4,
+      "fwhm_single_channel_ms": 2.048,
+      "fwhm_ridge_bins": 12,
+      "fwhm_ridge_ms": 6.144,
+      "drift_ch_per_bin": 0.0,
+      "drift_err_ch_per_bin": 0.3200000000000003,
+      "drift_signif": 0.0,
+      "drift_zero_drift": true,
+      "drift_MHz_per_s": 0.0,
+      "drift_null_signif_max": 8.865776678309922,
+      "rho_feed_sigma": 14.072246539418426,
+      "rho_ref_sigma": 1.5489305392205714,
+      "rho_feed_over_ref": 9.08513724992448,
+      "frac_wideband_masked_in_window": 0.0,
+      "n_kept_channels_in_footprint": 3,
+      "polarisation_note": "payload carries pol 3 (RI total power, used as the carrier) and pol 0 (AA feed power); there is no RR/LL pair, so rho_feed is a stream-imbalance in sigma_hat units, never a polarisation fraction"
+     },
+     "delta_t_bins_vs_truth": 0.5,
+     "delta_t_ms_vs_truth": 0.25600000000736145,
+     "delta_f_MHz_vs_injected_channel": 0.0,
+     "fwhm_single_channel_bins": 4,
+     "fwhm_ideal_single_channel_bins": 4.0,
+     "fwhm_ratio_vs_ideal": 1.0,
+     "snr_measured_over_injected_amp": 1.477441946665446,
+     "verdict": {
+      "passes_nominal_5sigma": true,
+      "passes_null_gate": false,
+      "passes_null_gate_p99": true,
+      "passes_tail_calibrated_5sigma": true,
+      "null_gate_used": 19.322031021118164,
+      "snr_nominal": 17.72930335998535,
+      "snr_tail_calibrated": 11.08848292026697
+     },
+     "drift_check": {
+      "truth_ch_per_bin": 0.25,
+      "recovered": 0.0,
+      "err": 0.3200000000000003,
+      "signif": 0.0,
+      "truth_MHz_per_s": 488.28125,
+      "recovered_MHz_per_s": 0.0,
+      "delta_ch_per_bin": -0.25,
+      "footprint_matched": null,
+      "note": "pipeline value = de-drift ridge integrator over +-2*FWHM bins; footprint_matched = width-matched per-channel peak-time fit"
+     },
+     "wideband_mask_interaction": {
+      "wb_k_sigma": 8.0,
+      "wb_flag_frac_at_peak_bin_after_injection": 0.0078125,
+      "wb_flag_frac_at_peak_bin_clean": 0.0,
+      "would_be_excised_as_RFI": false,
+      "note": "the wideband mask is computed on the CLEAN scan and reused, so this states what would happen if the burst were present in the data"
+     }
+    }
+   ],
+   "passes_nominal_5sigma": true,
+   "passes_empirical_null_gate": false,
+   "best": {
+    "truth": {
+     "kind": "drifting Gaussian",
+     "amp_nominal_mad_sigma": 12.0,
+     "sigma_t_bins": 4.0,
+     "sigma_f_bins": 2.0,
+     "t_peak_bin": 135817,
+     "chan": 31,
+     "drift_ch_per_bin": 0.25,
+     "injected_peak_measured": 12.0
+    },
+    "expected_snr_by_filter": {
+     "box4": {
+      "snr": 17.35858917236328,
+      "t": 135817,
+      "chan": 31
+     },
+     "box8": {
+      "snr": 15.739056587219238,
+      "t": 135817,
+      "chan": 31
+     },
+     "box16": {
+      "snr": 11.129605293273926,
+      "t": 135813,
+      "chan": 31
+     },
+     "box32": {
+      "snr": 7.869725704193115,
+      "t": 135805,
+      "chan": 31
+     },
+     "box64": {
+      "snr": 5.565969467163086,
+      "t": 135789,
+      "chan": 31
+     },
+     "box128": {
+      "snr": 3.938793420791626,
+      "t": 135757,
+      "chan": 31
+     },
+     "box256": {
+      "snr": 2.7843196392059326,
+      "t": 135693,
+      "chan": 31
+     },
+     "box512": {
+      "snr": 1.9684655666351318,
+      "t": 135565,
+      "chan": 31
+     },
+     "fred2x8": {
+      "snr": 15.557024955749512,
+      "t": 135816,
+      "chan": 31
+     },
+     "fred4x16": {
+      "snr": 12.40765380859375,
+      "t": 135816,
+      "chan": 31
+     },
+     "fred8x32": {
+      "snr": 9.341296195983887,
+      "t": 135816,
+      "chan": 31
+     }
+    },
+    "recovery_by_filter": {
+     "box4": {
+      "expected_snr": 17.35858917236328,
+      "expected_t_bin": 135817,
+      "expected_chan": 31,
+      "recovered_snr": 17.72930335998535,
+      "snr_ratio_vs_ideal": 1.0213562394927975,
+      "delta_t_bins_vs_ideal": -133769,
+      "delta_chan_vs_ideal": 0,
+      "clears_nominal_5sigma": true,
+      "clears_null_gate": false,
+      "clears_null_gate_p99": true
+     },
+     "box8": {
+      "expected_snr": 15.739056587219238,
+      "expected_t_bin": 135817,
+      "expected_chan": 31,
+      "recovered_snr": null,
+      "snr_ratio_vs_ideal": null,
+      "delta_t_bins_vs_ideal": null,
+      "delta_chan_vs_ideal": null,
+      "clears_nominal_5sigma": null,
+      "clears_null_gate": null,
+      "clears_null_gate_p99": null
+     },
+     "box16": {
+      "expected_snr": 11.129605293273926,
+      "expected_t_bin": 135813,
+      "expected_chan": 31,
+      "recovered_snr": null,
+      "snr_ratio_vs_ideal": null,
+      "delta_t_bins_vs_ideal": null,
+      "delta_chan_vs_ideal": null,
+      "clears_nominal_5sigma": null,
+      "clears_null_gate": null,
+      "clears_null_gate_p99": null
+     },
+     "box32": {
+      "expected_snr": 7.869725704193115,
+      "expected_t_bin": 135805,
+      "expected_chan": 31,
+      "recovered_snr": null,
+      "snr_ratio_vs_ideal": null,
+      "delta_t_bins_vs_ideal": null,
+      "delta_chan_vs_ideal": null,
+      "clears_nominal_5sigma": null,
+      "clears_null_gate": null,
+      "clears_null_gate_p99": null
+     },
+     "box64": {
+      "expected_snr": 5.565969467163086,
+      "expected_t_bin": 135789,
+      "expected_chan": 31,
+      "recovered_snr": null,
+      "snr_ratio_vs_ideal": null,
+      "delta_t_bins_vs_ideal": null,
+      "delta_chan_vs_ideal": null,
+      "clears_nominal_5sigma": null,
+      "clears_null_gate": null,
+      "clears_null_gate_p99": null
+     },
+     "box128": {
+      "expected_snr": 3.938793420791626,
+      "expected_t_bin": 135757,
+      "expected_chan": 31,
+      "recovered_snr": null,
+      "snr_ratio_vs_ideal": null,
+      "delta_t_bins_vs_ideal": null,
+      "delta_chan_vs_ideal": null,
+      "clears_nominal_5sigma": null,
+      "clears_null_gate": null,
+      "clears_null_gate_p99": null
+     },
+     "box256": {
+      "expected_snr": 2.7843196392059326,
+      "expected_t_bin": 135693,
+      "expected_chan": 31,
+      "recovered_snr": null,
+      "snr_ratio_vs_ideal": null,
+      "delta_t_bins_vs_ideal": null,
+      "delta_chan_vs_ideal": null,
+      "clears_nominal_5sigma": null,
+      "clears_null_gate": null,
+      "clears_null_gate_p99": null
+     },
+     "box512": {
+      "expected_snr": 1.9684655666351318,
+      "expected_t_bin": 135565,
+      "expected_chan": 31,
+      "recovered_snr": 14.574527740478516,
+      "snr_ratio_vs_ideal": 7.404004412122897,
+      "delta_t_bins_vs_ideal": -133776,
+      "delta_chan_vs_ideal": 3,
+      "clears_nominal_5sigma": true,
+      "clears_null_gate": true,
+      "clears_null_gate_p99": true
+     },
+     "fred2x8": {
+      "expected_snr": 15.557024955749512,
+      "expected_t_bin": 135816,
+      "expected_chan": 31,
+      "recovered_snr": null,
+      "snr_ratio_vs_ideal": null,
+      "delta_t_bins_vs_ideal": null,
+      "delta_chan_vs_ideal": null,
+      "clears_nominal_5sigma": null,
+      "clears_null_gate": null,
+      "clears_null_gate_p99": null
+     },
+     "fred4x16": {
+      "expected_snr": 12.40765380859375,
+      "expected_t_bin": 135816,
+      "expected_chan": 31,
+      "recovered_snr": null,
+      "snr_ratio_vs_ideal": null,
+      "delta_t_bins_vs_ideal": null,
+      "delta_chan_vs_ideal": null,
+      "clears_nominal_5sigma": null,
+      "clears_null_gate": null,
+      "clears_null_gate_p99": null
+     },
+     "fred8x32": {
+      "expected_snr": 9.341296195983887,
+      "expected_t_bin": 135816,
+      "expected_chan": 31,
+      "recovered_snr": null,
+      "snr_ratio_vs_ideal": null,
+      "delta_t_bins_vs_ideal": null,
+      "delta_chan_vs_ideal": null,
+      "clears_nominal_5sigma": null,
+      "clears_null_gate": null,
+      "clears_null_gate_p99": null
+     }
+    },
+    "best_filter": "box4",
+    "ideal_response": {
+     "fwhm_ideal_by_filter": {
+      "box4": 4.0,
+      "box8": 8.0,
+      "box16": 16.0,
+      "box32": 32.0,
+      "box64": 64.0,
+      "box128": 128.0,
+      "box256": 256.0,
+      "box512": 512.0,
+      "fred2x8": 10.0,
+      "fred4x16": 17.0,
+      "fred8x32": 31.0
+     }
+    },
+    "n_candidates_in_window": 91,
+    "promotion_whole_scan": {
+     "appears_in_whole_scan_candidate_list": false,
+     "whole_scan_candidate_count": 100,
+     "window_candidate_count": 91,
+     "note": "the whole-scan list is a per-channel top-8 over 184320 bins; under this heavy-tailed background an injected burst can be outranked by RFI spikes elsewhere in the scan, which is stated here rather than counted as a non-detection"
+    },
+    "clean_site_control": {
+     "n_candidates_nominal_gt5_in_window": 91,
+     "max_snr_in_window": 25.29037094116211,
+     "note": "same detector, same window, no injection"
+    },
+    "characterized": {
+     "scan_t": 2048,
+     "t_peak_bin": 2048,
+     "t_peak_s": 1.048576,
+     "t_peak_mjd": 59754.050549214815,
+     "t_centre_bin": 2048.5,
+     "t_centre_s": 1.048832,
+     "timing_convention": "half-max midpoint (flat boxcar plateau: argmax is its left edge)",
+     "t_report_s": 1.048832,
+     "filt_key": "box4",
+     "filt_n": 4,
+     "filt_kind": "box",
+     "snr_nominal": 17.72930335998535,
+     "sigma_tail": 1.5988935084691005,
+     "snr_tail_calibrated": 11.08848292026697,
+     "snr_by_filter": {
+      "box4": 17.72930335998535,
+      "box8": 16.12019157409668,
+      "box16": 12.898285865783691,
+      "box32": 8.358068466186523,
+      "box64": 4.833077907562256,
+      "box128": 0.7137138247489929,
+      "box256": 3.9052574634552,
+      "box512": 10.968802452087402,
+      "fred2x8": 15.24497127532959,
+      "fred4x16": 12.92004680633545,
+      "fred8x32": 10.734972953796387
+     },
+     "chan": 31,
+     "peak_freq_MHz": 933.5,
+     "chan_lo": 30,
+     "chan_hi": 32,
+     "freq_lo_MHz": 932.5,
+     "freq_hi_MHz": 934.5,
+     "bandwidth_MHz": 2.0,
+     "fwhm_single_channel_bins": 4,
+     "fwhm_single_channel_ms": 2.048,
+     "fwhm_ridge_bins": 12,
+     "fwhm_ridge_ms": 6.144,
+     "drift_ch_per_bin": 0.0,
+     "drift_err_ch_per_bin": 0.3200000000000003,
+     "drift_signif": 0.0,
+     "drift_zero_drift": true,
+     "drift_MHz_per_s": 0.0,
+     "drift_null_signif_max": 8.865776678309922,
+     "rho_feed_sigma": 14.072246539418426,
+     "rho_ref_sigma": 1.5489305392205714,
+     "rho_feed_over_ref": 9.08513724992448,
+     "frac_wideband_masked_in_window": 0.0,
+     "n_kept_channels_in_footprint": 3,
+     "polarisation_note": "payload carries pol 3 (RI total power, used as the carrier) and pol 0 (AA feed power); there is no RR/LL pair, so rho_feed is a stream-imbalance in sigma_hat units, never a polarisation fraction"
+    },
+    "delta_t_bins_vs_truth": 0.5,
+    "delta_t_ms_vs_truth": 0.25600000000736145,
+    "delta_f_MHz_vs_injected_channel": 0.0,
+    "fwhm_single_channel_bins": 4,
+    "fwhm_ideal_single_channel_bins": 4.0,
+    "fwhm_ratio_vs_ideal": 1.0,
+    "snr_measured_over_injected_amp": 1.477441946665446,
+    "verdict": {
+     "passes_nominal_5sigma": true,
+     "passes_null_gate": false,
+     "passes_null_gate_p99": true,
+     "passes_tail_calibrated_5sigma": true,
+     "null_gate_used": 19.322031021118164,
+     "snr_nominal": 17.72930335998535,
+     "snr_tail_calibrated": 11.08848292026697
+    },
+    "drift_check": {
+     "truth_ch_per_bin": 0.25,
+     "recovered": 0.0,
+     "err": 0.3200000000000003,
+     "signif": 0.0,
+     "truth_MHz_per_s": 488.28125,
+     "recovered_MHz_per_s": 0.0,
+     "delta_ch_per_bin": -0.25,
+     "footprint_matched": null,
+     "note": "pipeline value = de-drift ridge integrator over +-2*FWHM bins; footprint_matched = width-matched per-channel peak-time fit"
+    },
+    "wideband_mask_interaction": {
+     "wb_k_sigma": 8.0,
+     "wb_flag_frac_at_peak_bin_after_injection": 0.0078125,
+     "wb_flag_frac_at_peak_bin_clean": 0.0,
+     "would_be_excised_as_RFI": false,
+     "note": "the wideband mask is computed on the CLEAN scan and reused, so this states what would happen if the burst were present in the data"
+    }
+   }
+  },
+  "statement": "the 8 sigma undrifted FRED burst: best SNR 30.6 on fred8x32, nominal 5 sigma PASS, its per-filter null gate 13.8 PASS; the 12 sigma drifting Gaussian: best SNR 17.7 on box4, nominal 5 sigma PASS, its per-filter null gate 19.3 FAIL (per-scan null-gate passes: A 4/4, B 1/4). The injected drift is recovered by the width-matched fit in 2/4 scans (the pipeline de-drift estimator returns 0 for all of them). The gate is the empirical maximum of the shuffled real background and was NOT lowered to force a pass; a drifting burst with sigma_t=4 bins sweeps only ~1 channel inside its own core, so its SNR is spread over filters and it is the harder positive control."
+ },
+ "real_burst_search": {
+  "detector": "matched-filter bank (boxcars 8..512, FRED tau_r/tau_d 2/8..16/128), calibration c_f applied, candidates = best excursion per kept channel above SNR 5.0, wideband bins excluded",
+  "n_nominal_candidates_gt5sigma": 392,
+  "n_catalogue_records": 34,
+  "n_null_surviving": 10,
+  "n_null_surviving_shuffle_only": 367,
+  "n_null_surviving_all_three_nulls": 0,
+  "n_distinct_events": 4,
+  "n_claimed_bursts": 0,
+  "physical_screen": {
+   "calibration": "every bound below is the value the two injected bursts themselves measure when passed through the identical detector and characterizer",
+   "injection_reference": {
+    "frac_wideband_masked_in_window": {
+     "inj_A": 0.0,
+     "inj_B": 0.0
+    },
+    "n_kept_channels_in_footprint": {
+     "inj_A": 64,
+     "inj_B": 3
+    },
+    "rho_feed_over_ref": {
+     "inj_A": 7.045811232886388,
+     "inj_B": 9.08513724992448
+    },
+    "drift_null_signif_max": {
+     "inj_A": 8.865776678309922,
+     "inj_B": 8.865776678309922
+    },
+    "fwhm_ratio_vs_ideal": {
+     "inj_A": 1.488888888888889,
+     "inj_B": 1.0
+    }
+   },
+   "rules": [
+    {
+     "id": "R1_wideband_containment",
+     "field": "frac_wideband_masked_in_window",
+     "op": "<=",
+     "thr": 0.05,
+     "bound": "<=0.050",
+     "injection_reference": {
+      "inj_A": 0.0,
+      "inj_B": 0.0
+     },
+     "calibration": "strong: both injected bursts measure 0.000 containment inside the wideband-RFI mask, so any containment is anomalous",
+     "rationale": "an excursion whose own detection window lies inside the wideband RFI mask is mask leakage / RFI, not an astrophysical burst"
+    },
+    {
+     "id": "R2_multichannel_footprint",
+     "field": "n_kept_channels_in_footprint",
+     "op": ">=",
+     "thr": 3.0,
+     "bound": ">=3",
+     "injection_reference": {
+      "inj_A": 64,
+      "inj_B": 3
+     },
+     "calibration": "moderate: the narrowest genuine burst injected here (the 12 sigma drifting one, whose core sweeps ~1 channel) still keeps 3 clean channels",
+     "rationale": "single-channel gain steps and incoherent RFI spikes occupy one channel; a coherent astrophysical burst must keep at least as many channels as the injected bursts do"
+    },
+    {
+     "id": "N5_negative_tail_null",
+     "field": "snr_nominal",
+     "op": ">",
+     "thr": 91.43088133557995,
+     "bound": "> 91.4 (largest opposite-sign excursion anywhere in the calibrated array: 44 scan x filter images)",
+     "injection_reference": {
+      "inj_A": 30.64921760559082,
+      "inj_B": 17.72930335998535,
+      "array_wide_bound": 91.43088133557995
+     },
+     "calibration": "decisive and multiple-comparison-corrected: bursts are positive-only, so the negative excursions of the same calibrated array are a same-coherence null for them, and a candidate could have appeared in any of the 44 scan x filter images, so the claim bound is the largest of them (91.4 sigma). The array's own largest POSITIVE excursion is 80.2 sigma, so the background tail is not lighter on the signal side; the injected 8 sigma FRED burst recovers at 30.6 sigma and the 12 sigma drifting one at 17.7 sigma, both below that bound (0/4 and 0/4 scans pass it), so this dataset cannot support an amplitude-only burst claim at any amplitude that can be injected into it.",
+     "rationale": "an excursion no larger than the background's own opposite-sign excursions cannot be separated from that background by any amplitude argument, whatever its nominal MAD-SNR"
+    }
+   ],
+   "non_discriminating": [
+    {
+     "field": "rho_feed_over_ref",
+     "injection_reference": {
+      "inj_A": 7.045811232886388,
+      "inj_B": 9.08513724992448
+     },
+     "reason": "NOT applied as a veto: the two injected astrophysical bursts measure 7.0 and 9.1, so carrier/feed imbalance cannot separate a burst from this background (the two receiver streams share no absolute scale; the background floor is measured per scan instead)"
+    },
+    {
+     "field": "drift_null_signif_max",
+     "injection_reference": {
+      "inj_A": 8.865776678309922,
+      "inj_B": 8.865776678309922
+     },
+     "reason": "NOT applied: it is a footprint-geometry noise floor, identical for both injections, so it carries no discriminating information"
+    },
+    {
+     "field": "snr_tail_calibrated",
+     "injection_reference": {
+      "inj_A": 4.753532999872878,
+      "inj_B": 11.08848292026697
+     },
+     "reason": "NOT applied as a >5 veto: the injected 8 sigma FRED burst itself sits below 5 on its best filter, so that cut would delete known-real bursts; reported per event as honest severity"
+    }
+   ],
+   "events": [
+    {
+     "scan": "220622_231151",
+     "filt_key_best": "box256",
+     "n_detections": 1,
+     "filters": [
+      "box256"
+     ],
+     "snr_nominal": 79.6243896484375,
+     "snr_tail_calibrated": 7.492355797413902,
+     "t_centre_bin": 144542.5,
+     "t_centre_s": 74.00576,
+     "t_peak_mjd": 59826.960923862964,
+     "chan_lo": 56,
+     "chan_hi": 56,
+     "freq_lo_MHz": 958.5,
+     "freq_hi_MHz": 958.5,
+     "null_gate_shuffle_N123": 12.059388160705566,
+     "null_gate_interscan_N4": 55.12394332885742,
+     "null_gate_negtail_N5_own_image": 45.92316204365413,
+     "null_gate_negtail_N5_array_wide": 91.43088133557995,
+     "frac_wideband_masked_in_window": 0.0,
+     "n_kept_channels_in_footprint": 1,
+     "rho_feed_over_ref": 3.8483140202234596,
+     "drift_null_signif_max": 2.730600694468663,
+     "fwhm_single_channel_bins": 304,
+     "fwhm_ridge_bins": 247,
+     "drift_ch_per_bin": -0.019999999999999463,
+     "drift_MHz_per_s": -39.062499999998956,
+     "sigma_tail": 10.627417036964667,
+     "screen": [
+      {
+       "rule": "R1_wideband_containment",
+       "field": "frac_wideband_masked_in_window",
+       "bound": "<=0.050",
+       "value": 0.0,
+       "threshold": 0.05,
+       "passes": true
+      },
+      {
+       "rule": "R2_multichannel_footprint",
+       "field": "n_kept_channels_in_footprint",
+       "bound": ">=3",
+       "value": 1,
+       "threshold": 3.0,
+       "passes": false
+      },
+      {
+       "rule": "N5_negative_tail_null",
+       "field": "snr_nominal",
+       "bound": "> 91.4 (largest opposite-sign excursion anywhere in the calibrated array: 44 scan x filter images)",
+       "value": 79.6243896484375,
+       "threshold": 91.43088133557995,
+       "passes": false,
+       "own_image_bound": 45.92316204365413
+      }
+     ],
+     "claimed": false,
+     "vetoed_by": [
+      "R2_multichannel_footprint",
+      "N5_negative_tail_null"
+     ]
+    },
+    {
+     "scan": "220622_231151",
+     "filt_key_best": "box512",
+     "n_detections": 6,
+     "filters": [
+      "box512",
+      "box512",
+      "box512",
+      "box512",
+      "box512",
+      "box256"
+     ],
+     "snr_nominal": 71.5625228881836,
+     "snr_tail_calibrated": 5.399914489621154,
+     "t_centre_bin": 181954.5,
+     "t_centre_s": 93.160704,
+     "t_peak_mjd": 59846.058523862965,
+     "chan_lo": 10,
+     "chan_hi": 41,
+     "freq_lo_MHz": 912.5,
+     "freq_hi_MHz": 943.5,
+     "null_gate_shuffle_N123": 12.984086036682129,
+     "null_gate_interscan_N4": 69.88038635253906,
+     "null_gate_negtail_N5_own_image": 63.30293336779218,
+     "null_gate_negtail_N5_array_wide": 91.43088133557995,
+     "frac_wideband_masked_in_window": 0.0,
+     "n_kept_channels_in_footprint": 12,
+     "rho_feed_over_ref": 2.9503250468744455,
+     "drift_null_signif_max": 2.730600694468663,
+     "fwhm_single_channel_bins": 3382,
+     "fwhm_ridge_bins": 3374,
+     "drift_ch_per_bin": null,
+     "drift_MHz_per_s": null,
+     "sigma_tail": 13.252528910546555,
+     "screen": [
+      {
+       "rule": "R1_wideband_containment",
+       "field": "frac_wideband_masked_in_window",
+       "bound": "<=0.050",
+       "value": 0.0,
+       "threshold": 0.05,
+       "passes": true
+      },
+      {
+       "rule": "R2_multichannel_footprint",
+       "field": "n_kept_channels_in_footprint",
+       "bound": ">=3",
+       "value": 12,
+       "threshold": 3.0,
+       "passes": true
+      },
+      {
+       "rule": "N5_negative_tail_null",
+       "field": "snr_nominal",
+       "bound": "> 91.4 (largest opposite-sign excursion anywhere in the calibrated array: 44 scan x filter images)",
+       "value": 71.5625228881836,
+       "threshold": 91.43088133557995,
+       "passes": false,
+       "own_image_bound": 63.30293336779218
+      }
+     ],
+     "claimed": false,
+     "vetoed_by": [
+      "N5_negative_tail_null"
+     ]
+    },
+    {
+     "scan": "220622_231151",
+     "filt_key_best": "box256",
+     "n_detections": 1,
+     "filters": [
+      "box256"
+     ],
+     "snr_nominal": 56.97389221191406,
+     "snr_tail_calibrated": 5.361029120598674,
+     "t_centre_bin": 71530.5,
+     "t_centre_s": 36.623616,
+     "t_peak_mjd": 59789.60130786296,
+     "chan_lo": 0,
+     "chan_hi": 0,
+     "freq_lo_MHz": 902.5,
+     "freq_hi_MHz": 902.5,
+     "null_gate_shuffle_N123": 12.059388160705566,
+     "null_gate_interscan_N4": 55.12394332885742,
+     "null_gate_negtail_N5_own_image": 45.92316204365413,
+     "null_gate_negtail_N5_array_wide": 91.43088133557995,
+     "frac_wideband_masked_in_window": 0.0,
+     "n_kept_channels_in_footprint": 1,
+     "rho_feed_over_ref": 4.891730789012333,
+     "drift_null_signif_max": 2.730600694468663,
+     "fwhm_single_channel_bins": 244,
+     "fwhm_ridge_bins": 37,
+     "drift_ch_per_bin": -0.03999999999999948,
+     "drift_MHz_per_s": -78.12499999999899,
+     "sigma_tail": 10.627417036964667,
+     "screen": [
+      {
+       "rule": "R1_wideband_containment",
+       "field": "frac_wideband_masked_in_window",
+       "bound": "<=0.050",
+       "value": 0.0,
+       "threshold": 0.05,
+       "passes": true
+      },
+      {
+       "rule": "R2_multichannel_footprint",
+       "field": "n_kept_channels_in_footprint",
+       "bound": ">=3",
+       "value": 1,
+       "threshold": 3.0,
+       "passes": false
+      },
+      {
+       "rule": "N5_negative_tail_null",
+       "field": "snr_nominal",
+       "bound": "> 91.4 (largest opposite-sign excursion anywhere in the calibrated array: 44 scan x filter images)",
+       "value": 56.97389221191406,
+       "threshold": 91.43088133557995,
+       "passes": false,
+       "own_image_bound": 45.92316204365413
+      }
+     ],
+     "claimed": false,
+     "vetoed_by": [
+      "R2_multichannel_footprint",
+      "N5_negative_tail_null"
+     ]
+    },
+    {
+     "scan": "220622_191114",
+     "filt_key_best": "box64",
+     "n_detections": 2,
+     "filters": [
+      "box64",
+      "box64"
+     ],
+     "snr_nominal": 55.009056091308594,
+     "snr_tail_calibrated": 9.081288268922561,
+     "t_centre_bin": 164665.5,
+     "t_centre_s": 84.308736,
+     "t_peak_mjd": 59837.10550895555,
+     "chan_lo": 39,
+     "chan_hi": 52,
+     "freq_lo_MHz": 941.5,
+     "freq_hi_MHz": 954.5,
+     "null_gate_shuffle_N123": 11.885906219482422,
+     "null_gate_interscan_N4": 52.641883850097656,
+     "null_gate_negtail_N5_own_image": 29.291754741242368,
+     "null_gate_negtail_N5_array_wide": 91.43088133557995,
+     "frac_wideband_masked_in_window": 0.0,
+     "n_kept_channels_in_footprint": 1,
+     "rho_feed_over_ref": 6.197943941280375,
+     "drift_null_signif_max": 6.31971155774243,
+     "fwhm_single_channel_bins": 72,
+     "fwhm_ridge_bins": 57,
+     "drift_ch_per_bin": 0.0,
+     "drift_MHz_per_s": 0.0,
+     "sigma_tail": 6.05740666547909,
+     "screen": [
+      {
+       "rule": "R1_wideband_containment",
+       "field": "frac_wideband_masked_in_window",
+       "bound": "<=0.050",
+       "value": 0.0,
+       "threshold": 0.05,
+       "passes": true
+      },
+      {
+       "rule": "R2_multichannel_footprint",
+       "field": "n_kept_channels_in_footprint",
+       "bound": ">=3",
+       "value": 1,
+       "threshold": 3.0,
+       "passes": false
+      },
+      {
+       "rule": "N5_negative_tail_null",
+       "field": "snr_nominal",
+       "bound": "> 91.4 (largest opposite-sign excursion anywhere in the calibrated array: 44 scan x filter images)",
+       "value": 55.009056091308594,
+       "threshold": 91.43088133557995,
+       "passes": false,
+       "own_image_bound": 29.291754741242368
+      }
+     ],
+     "claimed": false,
+     "vetoed_by": [
+      "R2_multichannel_footprint",
+      "N5_negative_tail_null"
+     ]
+    }
+   ]
+  },
+  "selection_rule": "null-surviving = snr_nominal > 5 AND > gate_N123(filter) AND > gate_N4(scan, filter); CLAIM additionally requires > gate_N5_array_wide (largest opposite-sign excursion of any calibrated scan x filter image, 91.4) plus the injection-calibrated physical screen R1/R2",
+  "null_surviving_bursts": [
+   {
+    "scan": "220622_231151",
+    "scan_t": 144520,
+    "t_peak_bin": 144520,
+    "t_peak_s": 73.99423999999999,
+    "t_peak_mjd": 59826.960923862964,
+    "t_centre_bin": 144542.5,
+    "t_centre_s": 74.00576,
+    "timing_convention": "half-max midpoint (flat boxcar plateau: argmax is its left edge)",
+    "t_report_s": 74.00576,
+    "filt_key": "box256",
+    "filt_n": 256,
+    "filt_kind": "box",
+    "snr_nominal": 79.6243896484375,
+    "sigma_tail": 10.627417036964667,
+    "snr_tail_calibrated": 7.492355797413902,
+    "chan": 56,
+    "peak_freq_MHz": 958.5,
+    "chan_lo": 56,
+    "chan_hi": 56,
+    "freq_lo_MHz": 958.5,
+    "freq_hi_MHz": 958.5,
+    "bandwidth_MHz": 0.0,
+    "fwhm_single_channel_bins": 304,
+    "fwhm_single_channel_ms": 155.64799999999997,
+    "fwhm_ridge_bins": 247,
+    "fwhm_ridge_ms": 126.464,
+    "drift_ch_per_bin": -0.019999999999999463,
+    "drift_err_ch_per_bin": 0.020000000000000018,
+    "drift_signif": 24.828121488115375,
+    "drift_zero_drift": false,
+    "drift_MHz_per_s": -39.062499999998956,
+    "drift_null_signif_max": 2.730600694468663,
+    "rho_feed_sigma": 52.94324557973171,
+    "rho_ref_sigma": 13.757517006540297,
+    "rho_feed_over_ref": 3.8483140202234596,
+    "frac_wideband_masked_in_window": 0.0,
+    "n_kept_channels_in_footprint": 1,
+    "polarisation_note": "payload carries pol 3 (RI total power, used as the carrier) and pol 0 (AA feed power); there is no RR/LL pair, so rho_feed is a stream-imbalance in sigma_hat units, never a polarisation fraction",
+    "null_surviving": true,
+    "null_gate_for_filter": 12.059388160705566,
+    "null_gate_shuffle_N123": 12.059388160705566,
+    "null_gate_interscan_N4": 55.12394332885742,
+    "null_gate_negtail_N5_own_image": 45.92316204365413,
+    "null_gate_negtail_N5_array_wide": 91.43088133557995,
+    "fwhm_start_s": 73.93100799999999,
+    "fwhm_end_s": 74.05747199999999,
+    "null_surviving_shuffle_only": false,
+    "null_surviving_both_gates": true,
+    "null_surviving_all_three_nulls": false
+   },
+   {
+    "scan": "220622_231151",
+    "scan_t": 181820,
+    "t_peak_bin": 181820,
+    "t_peak_s": 93.09183999999999,
+    "t_peak_mjd": 59846.058523862965,
+    "t_centre_bin": 181954.5,
+    "t_centre_s": 93.160704,
+    "timing_convention": "half-max midpoint (flat boxcar plateau: argmax is its left edge)",
+    "t_report_s": 93.160704,
+    "filt_key": "box512",
+    "filt_n": 512,
+    "filt_kind": "box",
+    "snr_nominal": 71.5625228881836,
+    "sigma_tail": 13.252528910546555,
+    "snr_tail_calibrated": 5.399914489621154,
+    "chan": 40,
+    "peak_freq_MHz": 942.5,
+    "chan_lo": 37,
+    "chan_hi": 41,
+    "freq_lo_MHz": 939.5,
+    "freq_hi_MHz": 943.5,
+    "bandwidth_MHz": 4.0,
+    "fwhm_single_channel_bins": 3382,
+    "fwhm_single_channel_ms": 1731.584,
+    "fwhm_ridge_bins": 3374,
+    "fwhm_ridge_ms": 1727.4879999999998,
+    "drift_ch_per_bin": null,
+    "drift_err_ch_per_bin": null,
+    "drift_signif": null,
+    "drift_zero_drift": null,
+    "drift_MHz_per_s": null,
+    "drift_null_signif_max": null,
+    "rho_feed_sigma": 66.24212762611877,
+    "rho_ref_sigma": 22.45248458175659,
+    "rho_feed_over_ref": 2.9503250468744455,
+    "frac_wideband_masked_in_window": 0.0,
+    "n_kept_channels_in_footprint": 5,
+    "polarisation_note": "payload carries pol 3 (RI total power, used as the carrier) and pol 0 (AA feed power); there is no RR/LL pair, so rho_feed is a stream-imbalance in sigma_hat units, never a polarisation fraction",
+    "null_surviving": true,
+    "null_gate_for_filter": 12.984086036682129,
+    "null_gate_shuffle_N123": 12.984086036682129,
+    "null_gate_interscan_N4": 69.88038635253906,
+    "null_gate_negtail_N5_own_image": 63.30293336779218,
+    "null_gate_negtail_N5_array_wide": 91.43088133557995,
+    "fwhm_start_s": 92.228096,
+    "fwhm_end_s": 93.95558399999999,
+    "null_surviving_shuffle_only": false,
+    "null_surviving_both_gates": true,
+    "null_surviving_all_three_nulls": false
+   },
+   {
+    "scan": "220622_231151",
+    "scan_t": 181804,
+    "t_peak_bin": 181804,
+    "t_peak_s": 93.083648,
+    "t_peak_mjd": 59846.05033186296,
+    "t_centre_bin": 181949.0,
+    "t_centre_s": 93.157888,
+    "timing_convention": "half-max midpoint (flat boxcar plateau: argmax is its left edge)",
+    "t_report_s": 93.157888,
+    "filt_key": "box512",
+    "filt_n": 512,
+    "filt_kind": "box",
+    "snr_nominal": 71.52812957763672,
+    "sigma_tail": 13.252528910546555,
+    "snr_tail_calibrated": 5.397319263398368,
+    "chan": 40,
+    "peak_freq_MHz": 942.5,
+    "chan_lo": 37,
+    "chan_hi": 41,
+    "freq_lo_MHz": 939.5,
+    "freq_hi_MHz": 943.5,
+    "bandwidth_MHz": 4.0,
+    "fwhm_single_channel_bins": 3371,
+    "fwhm_single_channel_ms": 1725.952,
+    "fwhm_ridge_bins": 3374,
+    "fwhm_ridge_ms": 1727.4879999999998,
+    "drift_ch_per_bin": null,
+    "drift_err_ch_per_bin": null,
+    "drift_signif": null,
+    "drift_zero_drift": null,
+    "drift_MHz_per_s": null,
+    "drift_null_signif_max": null,
+    "rho_feed_sigma": 66.27162637397893,
+    "rho_ref_sigma": 22.460421607875823,
+    "rho_feed_over_ref": 2.950595831680228,
+    "frac_wideband_masked_in_window": 0.0,
+    "n_kept_channels_in_footprint": 5,
+    "polarisation_note": "payload carries pol 3 (RI total power, used as the carrier) and pol 0 (AA feed power); there is no RR/LL pair, so rho_feed is a stream-imbalance in sigma_hat units, never a polarisation fraction",
+    "null_surviving": true,
+    "null_gate_for_filter": 12.984086036682129,
+    "null_gate_shuffle_N123": 12.984086036682129,
+    "null_gate_interscan_N4": 69.88038635253906,
+    "null_gate_negtail_N5_own_image": 63.30293336779218,
+    "null_gate_negtail_N5_array_wide": 91.43088133557995,
+    "fwhm_start_s": 92.219904,
+    "fwhm_end_s": 93.947392,
+    "null_surviving_shuffle_only": false,
+    "null_surviving_both_gates": true,
+    "null_surviving_all_three_nulls": false
+   },
+   {
+    "scan": "220622_231151",
+    "scan_t": 181248,
+    "t_peak_bin": 181248,
+    "t_peak_s": 92.798976,
+    "t_peak_mjd": 59845.76565986296,
+    "t_centre_bin": 181749.5,
+    "t_centre_s": 93.05574399999999,
+    "timing_convention": "half-max midpoint (flat boxcar plateau: argmax is its left edge)",
+    "t_report_s": 93.05574399999999,
+    "filt_key": "box512",
+    "filt_n": 512,
+    "filt_kind": "box",
+    "snr_nominal": 70.3934555053711,
+    "sigma_tail": 13.252528910546555,
+    "snr_tail_calibrated": 5.311699825785776,
+    "chan": 12,
+    "peak_freq_MHz": 914.5,
+    "chan_lo": 10,
+    "chan_hi": 21,
+    "freq_lo_MHz": 912.5,
+    "freq_hi_MHz": 923.5,
+    "bandwidth_MHz": 11.0,
+    "fwhm_single_channel_bins": 3068,
+    "fwhm_single_channel_ms": 1570.816,
+    "fwhm_ridge_bins": 2729,
+    "fwhm_ridge_ms": 1397.248,
+    "drift_ch_per_bin": null,
+    "drift_err_ch_per_bin": null,
+    "drift_signif": null,
+    "drift_zero_drift": null,
+    "drift_MHz_per_s": null,
+    "drift_null_signif_max": null,
+    "rho_feed_sigma": 37.535582720153975,
+    "rho_ref_sigma": 19.13351675720215,
+    "rho_feed_over_ref": 1.9617712308964326,
+    "frac_wideband_masked_in_window": 0.0,
+    "n_kept_channels_in_footprint": 12,
+    "polarisation_note": "payload carries pol 3 (RI total power, used as the carrier) and pol 0 (AA feed power); there is no RR/LL pair, so rho_feed is a stream-imbalance in sigma_hat units, never a polarisation fraction",
+    "null_surviving": true,
+    "null_gate_for_filter": 12.984086036682129,
+    "null_gate_shuffle_N123": 12.984086036682129,
+    "null_gate_interscan_N4": 69.88038635253906,
+    "null_gate_negtail_N5_own_image": 63.30293336779218,
+    "null_gate_negtail_N5_array_wide": 91.43088133557995,
+    "fwhm_start_s": 92.100352,
+    "fwhm_end_s": 93.49759999999999,
+    "null_surviving_shuffle_only": false,
+    "null_surviving_both_gates": true,
+    "null_surviving_all_three_nulls": false
+   },
+   {
+    "scan": "220622_231151",
+    "scan_t": 181123,
+    "t_peak_bin": 181123,
+    "t_peak_s": 92.73497599999999,
+    "t_peak_mjd": 59845.70165986296,
+    "t_centre_bin": 181683.5,
+    "t_centre_s": 93.021952,
+    "timing_convention": "half-max midpoint (flat boxcar plateau: argmax is its left edge)",
+    "t_report_s": 93.021952,
+    "filt_key": "box512",
+    "filt_n": 512,
+    "filt_kind": "box",
+    "snr_nominal": 70.3431167602539,
+    "sigma_tail": 13.252528910546555,
+    "snr_tail_calibrated": 5.307901400182861,
+    "chan": 12,
+    "peak_freq_MHz": 914.5,
+    "chan_lo": 10,
+    "chan_hi": 21,
+    "freq_lo_MHz": 912.5,
+    "freq_hi_MHz": 923.5,
+    "bandwidth_MHz": 11.0,
+    "fwhm_single_channel_bins": 2936,
+    "fwhm_single_channel_ms": 1503.232,
+    "fwhm_ridge_bins": 2638,
+    "fwhm_ridge_ms": 1350.656,
+    "drift_ch_per_bin": null,
+    "drift_err_ch_per_bin": null,
+    "drift_signif": null,
+    "drift_zero_drift": null,
+    "drift_MHz_per_s": null,
+    "drift_null_signif_max": null,
+    "rho_feed_sigma": 38.02478827149047,
+    "rho_ref_sigma": 18.42893407487869,
+    "rho_feed_over_ref": 2.063320000874265,
+    "frac_wideband_masked_in_window": 0.0,
+    "n_kept_channels_in_footprint": 12,
+    "polarisation_note": "payload carries pol 3 (RI total power, used as the carrier) and pol 0 (AA feed power); there is no RR/LL pair, so rho_feed is a stream-imbalance in sigma_hat units, never a polarisation fraction",
+    "null_surviving": true,
+    "null_gate_for_filter": 12.984086036682129,
+    "null_gate_shuffle_N123": 12.984086036682129,
+    "null_gate_interscan_N4": 69.88038635253906,
+    "null_gate_negtail_N5_own_image": 63.30293336779218,
+    "null_gate_negtail_N5_array_wide": 91.43088133557995,
+    "fwhm_start_s": 92.059648,
+    "fwhm_end_s": 93.41030399999998,
+    "null_surviving_shuffle_only": false,
+    "null_surviving_both_gates": true,
+    "null_surviving_all_three_nulls": false
+   },
+   {
+    "scan": "220622_231151",
+    "scan_t": 181199,
+    "t_peak_bin": 181199,
+    "t_peak_s": 92.773888,
+    "t_peak_mjd": 59845.74057186297,
+    "t_centre_bin": 181724.5,
+    "t_centre_s": 93.04294399999999,
+    "timing_convention": "half-max midpoint (flat boxcar plateau: argmax is its left edge)",
+    "t_report_s": 93.04294399999999,
+    "filt_key": "box512",
+    "filt_n": 512,
+    "filt_kind": "box",
+    "snr_nominal": 70.3431167602539,
+    "sigma_tail": 13.252528910546555,
+    "snr_tail_calibrated": 5.307901400182861,
+    "chan": 12,
+    "peak_freq_MHz": 914.5,
+    "chan_lo": 10,
+    "chan_hi": 21,
+    "freq_lo_MHz": 912.5,
+    "freq_hi_MHz": 923.5,
+    "bandwidth_MHz": 11.0,
+    "fwhm_single_channel_bins": 3018,
+    "fwhm_single_channel_ms": 1545.216,
+    "fwhm_ridge_bins": 2697,
+    "fwhm_ridge_ms": 1380.8639999999998,
+    "drift_ch_per_bin": null,
+    "drift_err_ch_per_bin": null,
+    "drift_signif": null,
+    "drift_zero_drift": null,
+    "drift_MHz_per_s": null,
+    "drift_null_signif_max": null,
+    "rho_feed_sigma": 37.76413597590928,
+    "rho_ref_sigma": 18.940032746028898,
+    "rho_feed_over_ref": 1.9938791279981907,
+    "frac_wideband_masked_in_window": 0.0,
+    "n_kept_channels_in_footprint": 12,
+    "polarisation_note": "payload carries pol 3 (RI total power, used as the carrier) and pol 0 (AA feed power); there is no RR/LL pair, so rho_feed is a stream-imbalance in sigma_hat units, never a polarisation fraction",
+    "null_surviving": true,
+    "null_gate_for_filter": 12.984086036682129,
+    "null_gate_shuffle_N123": 12.984086036682129,
+    "null_gate_interscan_N4": 69.88038635253906,
+    "null_gate_negtail_N5_own_image": 63.30293336779218,
+    "null_gate_negtail_N5_array_wide": 91.43088133557995,
+    "fwhm_start_s": 92.083456,
+    "fwhm_end_s": 93.46432,
+    "null_surviving_shuffle_only": false,
+    "null_surviving_both_gates": true,
+    "null_surviving_all_three_nulls": false
+   },
+   {
+    "scan": "220622_231151",
+    "scan_t": 180093,
+    "t_peak_bin": 180093,
+    "t_peak_s": 92.207616,
+    "t_peak_mjd": 59845.17429986296,
+    "t_centre_bin": 180077.0,
+    "t_centre_s": 92.199424,
+    "timing_convention": "half-max midpoint (flat boxcar plateau: argmax is its left edge)",
+    "t_report_s": 92.199424,
+    "filt_key": "box256",
+    "filt_n": 256,
+    "filt_kind": "box",
+    "snr_nominal": 63.91021728515625,
+    "sigma_tail": 10.627417036964667,
+    "snr_tail_calibrated": 6.013711239792455,
+    "chan": 39,
+    "peak_freq_MHz": 941.5,
+    "chan_lo": 38,
+    "chan_hi": 41,
+    "freq_lo_MHz": 940.5,
+    "freq_hi_MHz": 943.5,
+    "bandwidth_MHz": 3.0,
+    "fwhm_single_channel_bins": 275,
+    "fwhm_single_channel_ms": 140.79999999999998,
+    "fwhm_ridge_bins": 971,
+    "fwhm_ridge_ms": 497.152,
+    "drift_ch_per_bin": 0.0,
+    "drift_err_ch_per_bin": 0.020000000000000018,
+    "drift_signif": 0.0,
+    "drift_zero_drift": true,
+    "drift_MHz_per_s": 0.0,
+    "drift_null_signif_max": 2.730600694468663,
+    "rho_feed_sigma": 42.277124419641204,
+    "rho_ref_sigma": 9.78073641757965,
+    "rho_feed_over_ref": 4.322488881681073,
+    "frac_wideband_masked_in_window": 0.0,
+    "n_kept_channels_in_footprint": 4,
+    "polarisation_note": "payload carries pol 3 (RI total power, used as the carrier) and pol 0 (AA feed power); there is no RR/LL pair, so rho_feed is a stream-imbalance in sigma_hat units, never a polarisation fraction",
+    "null_surviving": true,
+    "null_gate_for_filter": 12.059388160705566,
+    "null_gate_shuffle_N123": 12.059388160705566,
+    "null_gate_interscan_N4": 55.12394332885742,
+    "null_gate_negtail_N5_own_image": 45.92316204365413,
+    "null_gate_negtail_N5_array_wide": 91.43088133557995,
+    "fwhm_start_s": 91.95904,
+    "fwhm_end_s": 92.456192,
+    "null_surviving_shuffle_only": false,
+    "null_surviving_both_gates": true,
+    "null_surviving_all_three_nulls": false
+   },
+   {
+    "scan": "220622_231151",
+    "scan_t": 71552,
+    "t_peak_bin": 71552,
+    "t_peak_s": 36.634623999999995,
+    "t_peak_mjd": 59789.60130786296,
+    "t_centre_bin": 71530.5,
+    "t_centre_s": 36.623616,
+    "timing_convention": "half-max midpoint (flat boxcar plateau: argmax is its left edge)",
+    "t_report_s": 36.623616,
+    "filt_key": "box256",
+    "filt_n": 256,
+    "filt_kind": "box",
+    "snr_nominal": 56.97389221191406,
+    "sigma_tail": 10.627417036964667,
+    "snr_tail_calibrated": 5.361029120598674,
+    "chan": 0,
+    "peak_freq_MHz": 902.5,
+    "chan_lo": 0,
+    "chan_hi": 0,
+    "freq_lo_MHz": 902.5,
+    "freq_hi_MHz": 902.5,
+    "bandwidth_MHz": 0.0,
+    "fwhm_single_channel_bins": 244,
+    "fwhm_single_channel_ms": 124.928,
+    "fwhm_ridge_bins": 37,
+    "fwhm_ridge_ms": 18.944,
+    "drift_ch_per_bin": -0.03999999999999948,
+    "drift_err_ch_per_bin": 0.020000000000000018,
+    "drift_signif": 8.47245296377618,
+    "drift_zero_drift": false,
+    "drift_MHz_per_s": -78.12499999999899,
+    "drift_null_signif_max": 2.730600694468663,
+    "rho_feed_sigma": 44.22366211960095,
+    "rho_ref_sigma": 9.040493851161003,
+    "rho_feed_over_ref": 4.891730789012333,
+    "frac_wideband_masked_in_window": 0.0,
+    "n_kept_channels_in_footprint": 1,
+    "polarisation_note": "payload carries pol 3 (RI total power, used as the carrier) and pol 0 (AA feed power); there is no RR/LL pair, so rho_feed is a stream-imbalance in sigma_hat units, never a polarisation fraction",
+    "null_surviving": true,
+    "null_gate_for_filter": 12.059388160705566,
+    "null_gate_shuffle_N123": 12.059388160705566,
+    "null_gate_interscan_N4": 55.12394332885742,
+    "null_gate_negtail_N5_own_image": 45.92316204365413,
+    "null_gate_negtail_N5_array_wide": 91.43088133557995,
+    "fwhm_start_s": 36.62515199999999,
+    "fwhm_end_s": 36.644096,
+    "null_surviving_shuffle_only": false,
+    "null_surviving_both_gates": true,
+    "null_surviving_all_three_nulls": false
+   },
+   {
+    "scan": "220622_191114",
+    "scan_t": 164660,
+    "t_peak_bin": 164660,
+    "t_peak_s": 84.30592,
+    "t_peak_mjd": 59837.10550895555,
+    "t_centre_bin": 164665.5,
+    "t_centre_s": 84.308736,
+    "timing_convention": "half-max midpoint (flat boxcar plateau: argmax is its left edge)",
+    "t_report_s": 84.308736,
+    "filt_key": "box64",
+    "filt_n": 64,
+    "filt_kind": "box",
+    "snr_nominal": 55.009056091308594,
+    "sigma_tail": 6.05740666547909,
+    "snr_tail_calibrated": 9.081288268922561,
+    "chan": 39,
+    "peak_freq_MHz": 941.5,
+    "chan_lo": 39,
+    "chan_hi": 39,
+    "freq_lo_MHz": 941.5,
+    "freq_hi_MHz": 941.5,
+    "bandwidth_MHz": 0.0,
+    "fwhm_single_channel_bins": 72,
+    "fwhm_single_channel_ms": 36.864000000000004,
+    "fwhm_ridge_bins": 57,
+    "fwhm_ridge_ms": 29.183999999999997,
+    "drift_ch_per_bin": 0.0,
+    "drift_err_ch_per_bin": 0.020000000000000018,
+    "drift_signif": 2.992824392638571,
+    "drift_zero_drift": true,
+    "drift_MHz_per_s": 0.0,
+    "drift_null_signif_max": 6.31971155774243,
+    "rho_feed_sigma": 39.16201795058576,
+    "rho_ref_sigma": 6.318549880671501,
+    "rho_feed_over_ref": 6.197943941280375,
+    "frac_wideband_masked_in_window": 0.0,
+    "n_kept_channels_in_footprint": 1,
+    "polarisation_note": "payload carries pol 3 (RI total power, used as the carrier) and pol 0 (AA feed power); there is no RR/LL pair, so rho_feed is a stream-imbalance in sigma_hat units, never a polarisation fraction",
+    "null_surviving": true,
+    "null_gate_for_filter": 11.885906219482422,
+    "null_gate_shuffle_N123": 11.885906219482422,
+    "null_gate_interscan_N4": 52.641883850097656,
+    "null_gate_negtail_N5_own_image": 29.291754741242368,
+    "null_gate_negtail_N5_array_wide": 91.43088133557995,
+    "fwhm_start_s": 84.29132800000001,
+    "fwhm_end_s": 84.320512,
+    "null_surviving_shuffle_only": false,
+    "null_surviving_both_gates": true,
+    "null_surviving_all_three_nulls": false
+   },
+   {
+    "scan": "220622_191114",
+    "scan_t": 164658,
+    "t_peak_bin": 164658,
+    "t_peak_s": 84.304896,
+    "t_peak_mjd": 59837.104484955555,
+    "t_centre_bin": 164665.0,
+    "t_centre_s": 84.30848,
+    "timing_convention": "half-max midpoint (flat boxcar plateau: argmax is its left edge)",
+    "t_report_s": 84.30848,
+    "filt_key": "box64",
+    "filt_n": 64,
+    "filt_kind": "box",
+    "snr_nominal": 53.32426071166992,
+    "sigma_tail": 6.05740666547909,
+    "snr_tail_calibrated": 8.803150202142227,
+    "chan": 52,
+    "peak_freq_MHz": 954.5,
+    "chan_lo": 52,
+    "chan_hi": 52,
+    "freq_lo_MHz": 954.5,
+    "freq_hi_MHz": 954.5,
+    "bandwidth_MHz": 0.0,
+    "fwhm_single_channel_bins": 69,
+    "fwhm_single_channel_ms": 35.327999999999996,
+    "fwhm_ridge_bins": 61,
+    "fwhm_ridge_ms": 31.232,
+    "drift_ch_per_bin": 0.0,
+    "drift_err_ch_per_bin": 0.020000000000000018,
+    "drift_signif": 3.919070081676844,
+    "drift_zero_drift": true,
+    "drift_MHz_per_s": 0.0,
+    "drift_null_signif_max": 6.31971155774243,
+    "rho_feed_sigma": 38.04547702145956,
+    "rho_ref_sigma": 6.432092142856121,
+    "rho_feed_over_ref": 5.914945895747968,
+    "frac_wideband_masked_in_window": 0.0,
+    "n_kept_channels_in_footprint": 1,
+    "polarisation_note": "payload carries pol 3 (RI total power, used as the carrier) and pol 0 (AA feed power); there is no RR/LL pair, so rho_feed is a stream-imbalance in sigma_hat units, never a polarisation fraction",
+    "null_surviving": true,
+    "null_gate_for_filter": 11.885906219482422,
+    "null_gate_shuffle_N123": 11.885906219482422,
+    "null_gate_interscan_N4": 52.641883850097656,
+    "null_gate_negtail_N5_own_image": 29.291754741242368,
+    "null_gate_negtail_N5_array_wide": 91.43088133557995,
+    "fwhm_start_s": 84.28928,
+    "fwhm_end_s": 84.320512,
+    "null_surviving_shuffle_only": false,
+    "null_surviving_both_gates": true,
+    "null_surviving_all_three_nulls": false
+   }
+  ],
+  "top_sub_threshold_excursions": [
+   {
+    "scan": "220622_191114",
+    "scan_t": 181296,
+    "t_peak_bin": 181296,
+    "t_peak_s": 92.82355199999999,
+    "t_peak_mjd": 59845.623140955555,
+    "t_centre_bin": 181738.0,
+    "t_centre_s": 93.04985599999999,
+    "timing_convention": "half-max midpoint (flat boxcar plateau: argmax is its left edge)",
+    "t_report_s": 93.04985599999999,
+    "filt_key": "box512",
+    "filt_n": 512,
+    "filt_kind": "box",
+    "snr_nominal": 69.77582550048828,
+    "sigma_tail": 14.309999247623864,
+    "snr_tail_calibrated": 4.876018809859432,
+    "chan": 10,
+    "peak_freq_MHz": 912.5,
+    "chan_lo": 8,
+    "chan_hi": 11,
+    "freq_lo_MHz": 910.5,
+    "freq_hi_MHz": 913.5,
+    "bandwidth_MHz": 3.0,
+    "fwhm_single_channel_bins": 2919,
+    "fwhm_single_channel_ms": 1494.5279999999998,
+    "fwhm_ridge_bins": 1807,
+    "fwhm_ridge_ms": 925.184,
+    "drift_ch_per_bin": null,
+    "drift_err_ch_per_bin": null,
+    "drift_signif": null,
+    "drift_zero_drift": null,
+    "drift_MHz_per_s": null,
+    "drift_null_signif_max": null,
+    "rho_feed_sigma": 51.09768414237133,
+    "rho_ref_sigma": 10.23273452848792,
+    "rho_feed_over_ref": 4.993551235020847,
+    "frac_wideband_masked_in_window": 0.0,
+    "n_kept_channels_in_footprint": 4,
+    "polarisation_note": "payload carries pol 3 (RI total power, used as the carrier) and pol 0 (AA feed power); there is no RR/LL pair, so rho_feed is a stream-imbalance in sigma_hat units, never a polarisation fraction",
+    "null_surviving": true,
+    "null_gate_for_filter": 12.984086036682129,
+    "null_gate_shuffle_N123": 12.984086036682129,
+    "null_gate_interscan_N4": 71.65634155273438,
+    "null_gate_negtail_N5_own_image": 78.62109799865648,
+    "null_gate_negtail_N5_array_wide": 91.43088133557995,
+    "fwhm_start_s": 92.36095999999999,
+    "fwhm_end_s": 93.286144,
+    "null_surviving_shuffle_only": true,
+    "null_surviving_both_gates": false,
+    "null_surviving_all_three_nulls": false
+   },
+   {
+    "scan": "220622_231151",
+    "scan_t": 119966,
+    "t_peak_bin": 119966,
+    "t_peak_s": 61.422591999999995,
+    "t_peak_mjd": 59814.389275862966,
+    "t_centre_bin": 120003.5,
+    "t_centre_s": 61.441792,
+    "timing_convention": "half-max midpoint (flat boxcar plateau: argmax is its left edge)",
+    "t_report_s": 61.441792,
+    "filt_key": "box512",
+    "filt_n": 512,
+    "filt_kind": "box",
+    "snr_nominal": 66.53343200683594,
+    "sigma_tail": 13.252528910546555,
+    "snr_tail_calibrated": 5.020432889143722,
+    "chan": 4,
+    "peak_freq_MHz": 906.5,
+    "chan_lo": 4,
+    "chan_hi": 5,
+    "freq_lo_MHz": 906.5,
+    "freq_hi_MHz": 907.5,
+    "bandwidth_MHz": 1.0,
+    "fwhm_single_channel_bins": 650,
+    "fwhm_single_channel_ms": 332.8,
+    "fwhm_ridge_bins": 1614,
+    "fwhm_ridge_ms": 826.3679999999999,
+    "drift_ch_per_bin": 0.0,
+    "drift_err_ch_per_bin": 0.020000000000000018,
+    "drift_signif": 0.0,
+    "drift_zero_drift": true,
+    "drift_MHz_per_s": 0.0,
+    "drift_null_signif_max": 2.730600694468663,
+    "rho_feed_sigma": 49.36355897247375,
+    "rho_ref_sigma": 11.91965166656971,
+    "rho_feed_over_ref": 4.141359190128063,
+    "frac_wideband_masked_in_window": 0.0,
+    "n_kept_channels_in_footprint": 2,
+    "polarisation_note": "payload carries pol 3 (RI total power, used as the carrier) and pol 0 (AA feed power); there is no RR/LL pair, so rho_feed is a stream-imbalance in sigma_hat units, never a polarisation fraction",
+    "null_surviving": true,
+    "null_gate_for_filter": 12.984086036682129,
+    "null_gate_shuffle_N123": 12.984086036682129,
+    "null_gate_interscan_N4": 69.88038635253906,
+    "null_gate_negtail_N5_own_image": 63.30293336779218,
+    "null_gate_negtail_N5_array_wide": 91.43088133557995,
+    "fwhm_start_s": 61.00940799999999,
+    "fwhm_end_s": 61.835775999999996,
+    "null_surviving_shuffle_only": true,
+    "null_surviving_both_gates": false,
+    "null_surviving_all_three_nulls": false
+   },
+   {
+    "scan": "220622_191114",
+    "scan_t": 181574,
+    "t_peak_bin": 181574,
+    "t_peak_s": 92.96588799999999,
+    "t_peak_mjd": 59845.76547695555,
+    "t_centre_bin": 181894.0,
+    "t_centre_s": 93.129728,
+    "timing_convention": "half-max midpoint (flat boxcar plateau: argmax is its left edge)",
+    "t_report_s": 93.129728,
+    "filt_key": "box512",
+    "filt_n": 512,
+    "filt_kind": "box",
+    "snr_nominal": 64.38646697998047,
+    "sigma_tail": 14.309999247623864,
+    "snr_tail_calibrated": 4.499403938869645,
+    "chan": 61,
+    "peak_freq_MHz": 963.5,
+    "chan_lo": 59,
+    "chan_hi": 63,
+    "freq_lo_MHz": 961.5,
+    "freq_hi_MHz": 965.5,
+    "bandwidth_MHz": 4.0,
+    "fwhm_single_channel_bins": 3085,
+    "fwhm_single_channel_ms": 1579.52,
+    "fwhm_ridge_bins": 2941,
+    "fwhm_ridge_ms": 1505.792,
+    "drift_ch_per_bin": null,
+    "drift_err_ch_per_bin": null,
+    "drift_signif": null,
+    "drift_zero_drift": null,
+    "drift_MHz_per_s": null,
+    "drift_null_signif_max": null,
+    "rho_feed_sigma": 106.37103897827728,
+    "rho_ref_sigma": 29.32514256105423,
+    "rho_feed_over_ref": 3.6272982733780537,
+    "frac_wideband_masked_in_window": 0.0,
+    "n_kept_channels_in_footprint": 5,
+    "polarisation_note": "payload carries pol 3 (RI total power, used as the carrier) and pol 0 (AA feed power); there is no RR/LL pair, so rho_feed is a stream-imbalance in sigma_hat units, never a polarisation fraction",
+    "null_surviving": true,
+    "null_gate_for_filter": 12.984086036682129,
+    "null_gate_shuffle_N123": 12.984086036682129,
+    "null_gate_interscan_N4": 71.65634155273438,
+    "null_gate_negtail_N5_own_image": 78.62109799865648,
+    "null_gate_negtail_N5_array_wide": 91.43088133557995,
+    "fwhm_start_s": 92.21299199999999,
+    "fwhm_end_s": 93.718784,
+    "null_surviving_shuffle_only": true,
+    "null_surviving_both_gates": false,
+    "null_surviving_all_three_nulls": false
+   },
+   {
+    "scan": "220622_191114",
+    "scan_t": 181525,
+    "t_peak_bin": 181525,
+    "t_peak_s": 92.9408,
+    "t_peak_mjd": 59845.74038895555,
+    "t_centre_bin": 181881.5,
+    "t_centre_s": 93.123328,
+    "timing_convention": "half-max midpoint (flat boxcar plateau: argmax is its left edge)",
+    "t_report_s": 93.123328,
+    "filt_key": "box512",
+    "filt_n": 512,
+    "filt_kind": "box",
+    "snr_nominal": 64.32405853271484,
+    "sigma_tail": 14.309999247623864,
+    "snr_tail_calibrated": 4.495042761333176,
+    "chan": 61,
+    "peak_freq_MHz": 963.5,
+    "chan_lo": 59,
+    "chan_hi": 63,
+    "freq_lo_MHz": 961.5,
+    "freq_hi_MHz": 965.5,
+    "bandwidth_MHz": 4.0,
+    "fwhm_single_channel_bins": 3060,
+    "fwhm_single_channel_ms": 1566.7199999999998,
+    "fwhm_ridge_bins": 2930,
+    "fwhm_ridge_ms": 1500.1599999999999,
+    "drift_ch_per_bin": null,
+    "drift_err_ch_per_bin": null,
+    "drift_signif": null,
+    "drift_zero_drift": null,
+    "drift_MHz_per_s": null,
+    "drift_null_signif_max": null,
+    "rho_feed_sigma": 106.29463786869503,
+    "rho_ref_sigma": 28.758358514928815,
+    "rho_feed_over_ref": 3.6961302159689047,
+    "frac_wideband_masked_in_window": 0.0,
+    "n_kept_channels_in_footprint": 5,
+    "polarisation_note": "payload carries pol 3 (RI total power, used as the carrier) and pol 0 (AA feed power); there is no RR/LL pair, so rho_feed is a stream-imbalance in sigma_hat units, never a polarisation fraction",
+    "null_surviving": true,
+    "null_gate_for_filter": 12.984086036682129,
+    "null_gate_shuffle_N123": 12.984086036682129,
+    "null_gate_interscan_N4": 71.65634155273438,
+    "null_gate_negtail_N5_own_image": 78.62109799865648,
+    "null_gate_negtail_N5_array_wide": 91.43088133557995,
+    "fwhm_start_s": 92.19072,
+    "fwhm_end_s": 93.69087999999999,
+    "null_surviving_shuffle_only": true,
+    "null_surviving_both_gates": false,
+    "null_surviving_all_three_nulls": false
+   },
+   {
+    "scan": "220622_231151",
+    "scan_t": 181306,
+    "t_peak_bin": 181306,
+    "t_peak_s": 92.828672,
+    "t_peak_mjd": 59845.79535586297,
+    "t_centre_bin": 181752.5,
+    "t_centre_s": 93.05727999999999,
+    "timing_convention": "half-max midpoint (flat boxcar plateau: argmax is its left edge)",
+    "t_report_s": 93.05727999999999,
+    "filt_key": "box512",
+    "filt_n": 512,
+    "filt_kind": "box",
+    "snr_nominal": 64.13923645019531,
+    "sigma_tail": 13.252528910546555,
+    "snr_tail_calibrated": 4.839773365757563,
+    "chan": 41,
+    "peak_freq_MHz": 943.5,
+    "chan_lo": 37,
+    "chan_hi": 41,
+    "freq_lo_MHz": 939.5,
+    "freq_hi_MHz": 943.5,
+    "bandwidth_MHz": 4.0,
+    "fwhm_single_channel_bins": 3010,
+    "fwhm_single_channel_ms": 1541.12,
+    "fwhm_ridge_bins": 3103,
+    "fwhm_ridge_ms": 1588.7359999999999,
+    "drift_ch_per_bin": null,
+    "drift_err_ch_per_bin": null,
+    "drift_signif": null,
+    "drift_zero_drift": null,
+    "drift_MHz_per_s": null,
+    "drift_null_signif_max": null,
+    "rho_feed_sigma": 39.77858067818978,
+    "rho_ref_sigma": 19.448191175651548,
+    "rho_feed_over_ref": 2.0453614590127627,
+    "frac_wideband_masked_in_window": 0.0,
+    "n_kept_channels_in_footprint": 5,
+    "polarisation_note": "payload carries pol 3 (RI total power, used as the carrier) and pol 0 (AA feed power); there is no RR/LL pair, so rho_feed is a stream-imbalance in sigma_hat units, never a polarisation fraction",
+    "null_surviving": true,
+    "null_gate_for_filter": 12.984086036682129,
+    "null_gate_shuffle_N123": 12.984086036682129,
+    "null_gate_interscan_N4": 69.88038635253906,
+    "null_gate_negtail_N5_own_image": 63.30293336779218,
+    "null_gate_negtail_N5_array_wide": 91.43088133557995,
+    "fwhm_start_s": 92.03430399999999,
+    "fwhm_end_s": 93.62304,
+    "null_surviving_shuffle_only": true,
+    "null_surviving_both_gates": false,
+    "null_surviving_all_three_nulls": false
+   }
+  ],
+  "burst_rate_per_hour": 95.367431640625,
+  "claimed_burst_rate_per_hour": 0.0,
+  "wait_time_s": 34.317032727272725
+ },
+ "verdict": "ZERO established astrophysical bursts: 392 nominal >5 sigma MAD excursions, 367 clear the shuffled-background gate (19.3) but only 10 also exceed the coherence-preserving inter-scan null (gates 19.6-80.2, whose own resolution is FAP >= 1/4); those 10 sit at the 20-80 MAD-sigma image-maximum level that all 4 scans reach independently and have tail-calibrated SNR 5.3-9.1 (<5), i.e. residual baseline/RFI structure rather than bursts, and the injected 8 sigma FRED burst also fails that gate (recovers at SNR 30.6 below it); and none of them exceeds the array-wide opposite-sign envelope of 91.4 sigma (the array's own largest positive excursion is 80.2 sigma), so no amplitude-only claim survives and 5 sigma MAD-scaled is NOT null-safe here. Those 10 null-surviving candidates collapse to 4 distinct time-localised events; the sign-flip negative-tail null (own scan+filter, array range 17.3-91.4) leaves 0 of them standing, and the injection-calibrated physical screen (R1_wideband_containment <=0.050, R2_multichannel_footprint >=3, N5_negative_tail_null > 91.4 (largest opposite-sign excursion anywhere in the calibrated array: 44 scan x filter images)) leaves 0 CLAIMED astrophysical bursts.",
+ "summary": {
+  "target": "UV Ceti B (GJ 65B)",
+  "sha256_prefix": "e01a997bc419",
+  "f_clean": 0.953125,
+  "sigma_tail_range": [
+   1.5988940162446679,
+   13.739417080840804
+  ],
+  "SNR_null_gate": 19.322031021118164,
+  "SNR_null_gate_negtail_N5_own_image": [
+   17.255038550855026,
+   91.43088133557995
+  ],
+  "SNR_null_gate_negtail_N5_array_wide": 91.43088133557995,
+  "array_wide_max_pos_excursion": 80.2312083997748,
+  "n_null_surviving_all_three_nulls": 0,
+  "inj_A_8sigma_null_gate_N5_pass": false,
+  "inj_B_12sigma_null_gate_N5_pass": false,
+  "n_distinct_events": 4,
+  "n_claimed_bursts": 0,
+  "SNR_null_gate_N4": [
+   19.6215877532959,
+   80.23120880126953
+  ],
+  "inj_A_8sigma_nominal_pass": true,
+  "inj_A_8sigma_null_gate_pass": true,
+  "inj_B_12sigma_nominal_pass": true,
+  "inj_B_12sigma_null_gate_pass": false,
+  "n_nominal_gt5": 392,
+  "n_null_surviving": 10,
+  "n_null_surviving_shuffle_only": 367,
+  "inj_A_8sigma_null_gate_N4_pass": false,
+  "inj_B_12sigma_null_gate_N4_pass": false
+ }
+}
