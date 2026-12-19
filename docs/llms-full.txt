@@ -3487,6 +3487,14 @@ object scores <!--fact:zmax-a-->24.193<!--/fact-->, above the best Grade X score
 (<!--fact:zmax-x-->21.609<!--/fact-->), so one high score cannot certify a single object by
 itself. That is why every survivor also faces an artefact screen.
 
+![Grade A lens: raw Euclid VIS cutout, recovered foreground galaxy, and subtraction residual with the Einstein radius marked](assets/euclid_grade_a_lens.png)
+*Figure 1. One field, three stages, for <!--fact:ga-tid-->EUCL-DR1-L000942<!--/fact-->: the raw VIS cutout;
+the smooth elliptical model of its foreground galaxy; the residual after
+subtraction with the recovered Einstein radius (<!--fact:ga-theta-->2.5<!--/fact-->″) as a dashed
+circle and a <!--fact:psf-->0.16<!--/fact--> PSF scale note. Its arc score, <!--fact:zmax-a-->24.193<!--/fact-->, clears
+the Grade-X floor <!--fact:floor-z-->21.609<!--/fact-->: a known lens, recovered from behind its own
+glare.*
+
 ### Why fake arcs were planted
 A search that finds nothing proves nothing unless it can find something it
 deliberately hid. Synthetic arcs were injected into real image frames:
@@ -3510,6 +3518,14 @@ centre was put — the signature of a chance alignment of light, not a lens.
 It was killed as an artefact, with the receipt verdict:
 *<!--fact:art-verdict-->gate exceedance is center-fit dependent; NOT reportable<!--/fact-->*. Surviving new lenses: <!--fact:leg2-candidates-->0<!--/fact-->.
 
+![The single statistical gate clearer: raw cutout, arc residual, and the centre-jitter rescore that killed it](assets/euclid_artefact_candidate.png)
+*Figure 2. The one field that cleared the <!--fact:gate-->21.609<!--/fact--> gate — and why it did
+not survive. The residual shows a coherent arc at <!--fact:art-theta-min-->1.4<!--/fact-->″–
+<!--fact:art-theta-max-->2.2<!--/fact-->″, but re-scoring the detector at the recorded jittered
+centres (bars; solid line = the gate, dotted = the best jittered score) leaves
+<!--fact:art-clears-->1<!--/fact--> of <!--fact:art-centers-->5<!--/fact--> clearings: the signal tracks the fit
+window, not the sky.*
+
 ### Why finding nothing is still a result
 The receipt states the outcome verbatim:
 > <!--fact:leg2-verdict-->HONEST NULL: 0 Leg-2 candidates survive the combined gate and artifact screen<!--/fact-->
@@ -3517,6 +3533,16 @@ The receipt states the outcome verbatim:
 A negative from a detector that separates known lenses, recovers planted arcs
 and kills its own best candidate is evidence the search was honest — that is
 what the pilot was built to be able to say.
+
+![A planted arc recovered on a quiet Leg 2 field, recovery rate by planted brightness, and every real Leg 2 field scored against the gate](assets/euclid_injection_and_scorecard.png)
+*Figure 3. Top: the brightest recovered planted arc — amplitude
+<!--fact:inj-show-amp-->12<!--/fact-->× noise planted at radius <!--fact:inj-show-r-->16<!--/fact--> px into field
+<!--fact:inj-show-tid-->L2-38<!--/fact-->, re-scored at <!--fact:inj-show-rhat-->15<!--/fact--> px (dashed) with score
+<!--fact:inj-show-z-->11.95<!--/fact-->, far above that quiet field’s own shuffle gate
+<!--fact:inj-show-gate-->4.4<!--/fact-->. Bottom-left: localisation rate by planted amplitude;
+bottom-right: all <!--fact:leg2-analyzed-->44<!--/fact--> real fields against the binding gate
+<!--fact:gate-->21.609<!--/fact--> — the amber bar is the artefact of Figure 2; nothing else
+clears.*
 
 ## Part II — engineering record
 
@@ -3633,8 +3659,15 @@ Tallies parsed from logs vendored verbatim under
 <!--fact:harness-checks-->22<!--/fact--> checks; mutation controls <!--fact:mutants-pass-->5<!--/fact--> of
 <!--fact:mutants-total-->5<!--/fact--> caught — strict NaN rejection, budget-cap breach,
 fabricated injection recovery, sub-gate candidate promotion, plus the clean
-control. Snapshot tree digest <!--fact:tree-digest-->5e7e218042e4<!--/fact-->; sealed from the
+control. Snapshot tree digest <!--fact:tree-digest-->3786eacacff0<!--/fact-->; sealed from the
 <!--fact:run-id-->euclid-pilot-2026-12-18<!--/fact--> receipts with host paths redacted. All JSON parsed
 strict (NaN and Infinity rejected).
+
+### Figures
+The three figures render by `--figures` from sealed pixel arrays under
+`harness/vendor/euclid_lenses_pilot/arrays/`. `derivation.json` binds every
+array to the cutout path, SHA-256 and receipt score it came from; the PNG
+digests are pinned in `pin.json`, checksummed in `SHA256SUMS`, and re-checked
+against the served files by `docs_gate.sh`.
 
 
