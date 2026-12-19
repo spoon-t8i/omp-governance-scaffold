@@ -127,8 +127,9 @@
 #       blind-euclid-page strips the fact spans; stale-euclid-region and stale-euclid-llms drift
 #       the derived artifacts; stripped-euclid-marker deletes the region markers;
 #       vendor-drift-euclid flips a vendored receipt numeral; pin-stale-euclid rewrites the pin
-#       tree digest. Euclid publishes no figures, so there is no figure arm. Each requires the
-#       matching refusal, and each keeps its untouched control green.
+#       tree digest; figure-digest-euclid rewrites a pinned figure digest while SHA256SUMS stay
+#       true; array-byte-euclid flips one byte inside a sealed .npy under an intact checksum.
+#       Each requires the matching refusal, and each keeps its untouched control green.
 #   --sync-euclid             : refresh harness/vendor/euclid_lenses_pilot/ from the live pilot
 #       and its log dir, re-pin SHA256SUMS and re-splice the three derived artifacts. Writes only
 #       with a live campaign present.
@@ -321,9 +322,11 @@ case "${1:-}" in
   --mutant-stripped-euclid-marker) MODE=eucmarker ;;
   --mutant-vendor-drift-euclid) MODE=eucvendor ;;
   --mutant-pin-stale-euclid)    MODE=eucpin ;;
+  --mutant-figure-digest-euclid) MODE=eucfig ;;
+  --mutant-array-byte-euclid)   MODE=eucarr ;;
   --sync-euclid)                MODE=eucsync ;;
   --mutant-partial-sync)        MODE=partialsync ;;
-  *) echo "usage: $0 [--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat|--mutant-partial-sync|--mutant-stale-scint|--mutant-fact-drift-scint|--mutant-blind-scint-page|--mutant-stale-scint-region|--mutant-stale-scint-llms|--mutant-stripped-scint-marker|--mutant-vendor-drift-scint|--mutant-pin-stale-scint|--mutant-figure-digest-scint|--sync-scint|--mutant-stale-euclid|--mutant-fact-drift-euclid|--mutant-blind-euclid-page|--mutant-stale-euclid-region|--mutant-stale-euclid-llms|--mutant-stripped-euclid-marker|--mutant-vendor-drift-euclid|--mutant-pin-stale-euclid|--sync-euclid]"
+  *) echo "usage: $0 [--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat|--mutant-partial-sync|--mutant-stale-scint|--mutant-fact-drift-scint|--mutant-blind-scint-page|--mutant-stale-scint-region|--mutant-stale-scint-llms|--mutant-stripped-scint-marker|--mutant-vendor-drift-scint|--mutant-pin-stale-scint|--mutant-figure-digest-scint|--sync-scint|--mutant-stale-euclid|--mutant-fact-drift-euclid|--mutant-blind-euclid-page|--mutant-stale-euclid-region|--mutant-stale-euclid-llms|--mutant-stripped-euclid-marker|--mutant-vendor-drift-euclid|--mutant-pin-stale-euclid|--mutant-figure-digest-euclid|--mutant-array-byte-euclid|--sync-euclid]"
      echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2 ;;
 esac
 
@@ -588,6 +591,25 @@ PY
   fi
   yes_ 'euclid_docs_gen --check current (page + projects.md region + llms.txt line)' \
        "$(yesrc python3 "$EGEN" --check)"
+  yes_ 'euclid figure and sealed-array files are listed in SHA256SUMS' \
+       "$( [ -s "$EVEND/SHA256SUMS" ] \
+           && grep -q ' figs/euclid_grade_a_lens.png$' "$EVEND/SHA256SUMS" \
+           && grep -q ' figs/euclid_artefact_candidate.png$' "$EVEND/SHA256SUMS" \
+           && grep -q ' figs/euclid_injection_and_scorecard.png$' "$EVEND/SHA256SUMS" \
+           && grep -q ' arrays/derivation.json$' "$EVEND/SHA256SUMS" && printf yes || printf no )"
+  yes_ 'euclid served figures match the digests pinned in the snapshot' \
+       "$(yesrc python3 - "$EVEND/pin.json" "$DOCS/assets" <<'PY'
+import hashlib, json, pathlib, sys
+pin = json.loads(pathlib.Path(sys.argv[1]).read_text())
+figs = pin.get('figures') or {}
+rc = 0 if figs else 1
+for name, meta in figs.items():
+    p = pathlib.Path(sys.argv[2]) / name
+    if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest() != meta['sha256']:
+        rc = 1
+sys.exit(rc)
+PY
+)"
 
   # 8 the bundle over the freshly generated pages is current. (No separate
   # "rebuilt bundle == committed bundle" check: the copy's bundle IS the committed
@@ -647,6 +669,7 @@ PY
            --mutant-stale-euclid-region --mutant-stale-euclid-llms \
            --mutant-stripped-euclid-marker --mutant-vendor-drift-euclid \
            --mutant-pin-stale-euclid \
+           --mutant-figure-digest-euclid --mutant-array-byte-euclid \
            --mutant-partial-sync; do
     out="$TMP/${m#--}.out"; r=0; bash "harness/docs_gate.sh" "$m" >"$out" 2>&1 || r=$?
     chk "mutant arm $m rejects (rc=1)" "$r" 1
@@ -1715,6 +1738,61 @@ PY
 fi
 
 
+# --------------------------------- mutant: a stale euclid figure digest
+# The false-green this row exists to kill: SHA256SUMS stay true for a figure file whose pin.json
+# digest was rewritten, so a sums check alone would sail past a pin that no longer vouches for
+# the asset the page serves. The arm rewrites one pinned figure digest; the control arm keeps
+# the untouched pin-vs-vendored check green.
+if [ "$MODE" = eucfig ]; then
+  eucopy
+  python3 - "$TMPS/v/pin.json" <<'PY' || { echo "euclid mutant: no figure pin to rewrite"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import json, pathlib, sys
+f = pathlib.Path(sys.argv[1]); d = json.loads(f.read_text())
+figs = d.get('figures') or {}
+if not figs:
+    raise SystemExit(1)
+name = sorted(figs)[0]
+h = figs[name]['sha256']
+figs[name]['sha256'] = ('0' if h[0] != '0' else '1') + h[1:]
+f.write_text(json.dumps(d, indent=1, sort_keys=True, allow_nan=False) + '\n')
+PY
+  yes=no
+  out="$(python3 "$EGEN" --vendor-root "$TMPS/v" --verify-vendor --live-euclid "$ELIVE" --logs "$ELOGS" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"FIGURE-DRIFT"* ]] && yes=yes || yes=no
+  yes_ 'euclid_docs_gen refuses a figure pin that contradicts the vendored file' "$yes"
+  yes=no
+  out="$(python3 "$EGEN" --verify-vendor --live-euclid "$ELIVE" --logs "$ELOGS" 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"VENDOR-VERIFY PASS"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed figure pins match their vendored files' "$yes"
+fi
+
+# --------------------------------- mutant: a flipped byte in a sealed euclid pixel array
+# The false-green this row exists to kill: figures regenerate from the sealed arrays, so a .npy
+# whose vendored copy no longer matches its recorded digest silently re-derives different
+# figures while every other row stays green. The arm flips one byte inside a vendored .npy;
+# the sums walk must catch it.
+if [ "$MODE" = eucarr ]; then
+  eucopy
+  python3 - "$TMPS/v" <<'PY' || { echo "euclid mutant: no vendored arrays to tamper"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import pathlib, sys
+npys = sorted((pathlib.Path(sys.argv[1]) / 'arrays').glob('*.npy'))
+if not npys:
+    raise SystemExit(1)
+b = bytearray(npys[0].read_bytes())
+b[len(b) // 2] ^= 0xFF
+npys[0].write_bytes(bytes(b))
+PY
+  yes=no
+  out="$(python3 "$EGEN" --vendor-root "$TMPS/v" --verify-vendor --live-euclid "$ELIVE" --logs "$ELOGS" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"SUMS-DRIFT arrays/"* ]] && yes=yes || yes=no
+  yes_ 'euclid_docs_gen refuses a sealed pixel array that contradicts SHA256SUMS' "$yes"
+  yes=no
+  out="$(python3 "$EGEN" --verify-vendor --live-euclid "$ELIVE" --logs "$ELOGS" 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"VENDOR-VERIFY PASS"* ]] && yes=yes || yes=no
+  yes_ 'control: the sealed arrays match their recorded digests' "$yes"
+fi
+
+
 # --------------------------------- mutant: a sync arm's output reaches HEAD only partially
 # The false-green this gate row exists to kill: --sync-* rewrites the vendored snapshot and the
 # derived pages, the operator commits the snapshot half, and every derived-region row keeps passing
@@ -1803,6 +1881,7 @@ if [ "$MODE" = numeral ] || [ "$MODE" = bundle ] || [ "$MODE" = asset ] \
    || [ "$MODE" = euc ] || [ "$MODE" = eucfact ] || [ "$MODE" = eucblind ] \
    || [ "$MODE" = eucregion ] || [ "$MODE" = eucllms ] || [ "$MODE" = eucmarker ] \
    || [ "$MODE" = eucvendor ] || [ "$MODE" = eucpin ] \
+   || [ "$MODE" = eucfig ] || [ "$MODE" = eucarr ] \
    || [ "$MODE" = partialsync ]; then
   # A mutant arm exits 1 only when its control fired. A control that did not fire
   # exits 0: a blind control certifies a proof out of nothing, and the positive arm

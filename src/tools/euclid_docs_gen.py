@@ -12,6 +12,8 @@ Modes:
   --vendor           seal redacted snapshot from the live pilot tree
   --verify-vendor    re-hash snapshot; cross-check live tree when present
   --emit-facts       print the bound facts as JSON
+  --compute-arrays   regenerate the sealed pixel arrays from the live cutouts (needs live)
+  --figures          render the three page figures from the sealed arrays
   --live-file PATH   render from the live pilot tree to --out (no vendor write)
 """
 import argparse
@@ -39,6 +41,38 @@ SCRIPT_NAMES = ('euclid_harness.py', 'fetch_targets.py', 'fits_cutout.py',
 LOGMAP = {'logs/preflight_gate.log': 'preflight_gate.log',
           'logs/euclid_harness.log': 'euclid_harness.log',
           'logs/euclid_mutants.log': 'harness_mutants_raw.log'}
+
+
+FIG_NAMES = ('euclid_grade_a_lens.png', 'euclid_artefact_candidate.png',
+             'euclid_injection_and_scorecard.png')
+
+
+def _arrdir():
+    return Path(os.environ.get('EUCLID_ARR_DIR', '/tmp/euclid_arrays'))
+
+
+def _live_dir():
+    return Path(os.path.expanduser(os.environ.get(
+        'EUCLID_LIVE', '~/tmp/euclid_lenses_pilot')))
+
+
+def _showcase(r):
+    # Highest-scoring recovered injection trial: the planted arc shown in Figure 3.
+    best = None
+    for x in r['leg2']['injection_rows']:
+        for t in x['injection']:
+            if t['recovered'] and t['z'] is not None and \
+                    (best is None or (t['z'], -t['R_inj_px']) > (best['z'], -best['R_inj_px'])):
+                best = dict(t, tid=x['tid'])
+    if best is None:
+        die('SHOWCASE-MISSING no recovered injection trial')
+    return best
+
+
+def _grade_a_best(r):
+    return max((x for x in r['leg1']['rows']
+                if x.get('grade') == 'A' and x.get('z') is not None),
+               key=lambda x: (x['z'], x['tid']))
 
 
 def die(msg):
@@ -231,6 +265,18 @@ def facts(r, b, art, L, tal, pin):
     add('harness-checks', tal['h_checks'], 'logs/euclid_harness.log')
     add('mutants-pass', tal['m_pass'], 'logs/euclid_mutants.log')
     add('mutants-total', tal['m_total'], 'logs/euclid_mutants.log')
+    ga = _grade_a_best(r)
+    add('ga-tid', ga['tid'], R + 'leg1.rows[grade=A].z max')
+    add('ga-theta', ga['theta_E_arcsec'], R + 'leg1.rows[grade=A].theta_E_arcsec')
+    show = _showcase(r)
+    SRC = R + 'leg2.injection_rows[].injection[] recovered z max'
+    add('inj-show-tid', show['tid'], SRC)
+    add('inj-show-amp', show['amp_mad'], SRC + '.amp_mad')
+    add('inj-show-r', show['R_inj_px'], SRC + '.R_inj_px')
+    add('inj-show-theta', show['theta_E_inj_arcsec'], SRC + '.theta_E_inj_arcsec')
+    add('inj-show-rhat', show['R_hat_px'], SRC + '.R_hat_px')
+    add('inj-show-z', show['z'], SRC + '.z')
+    add('inj-show-gate', show['gate_null_p995'], SRC + '.gate_null_p995')
     if pin.get('tree_digest'):
         add('tree-digest', pin['tree_digest'][:12], 'pin.json#tree_digest')
     return F
@@ -243,6 +289,9 @@ def guards(D):
     def g(why, cond):
         if not cond:
             die('GUARD: ' + why)
+    show = _showcase(D['r'])
+    g('injection showcase localised', abs(show['R_hat_px'] - show['R_inj_px']) <= 2
+      and show['z'] > show['gate_null_p995'])
 
     m, bd, l1, l2 = r['meta'], r['budget'], r['leg1'], r['leg2']
     bench, ng, jf = l1['bench'], l2['null_gate'], l2['injection_flags']
@@ -360,6 +409,14 @@ def render(D):
     w(f'object scores {N(F, "zmax-a")}, above the best Grade X score')
     w(f'({N(F, "zmax-x")}), so one high score cannot certify a single object by')
     w('itself. That is why every survivor also faces an artefact screen.\n')
+    w('![Grade A lens: raw Euclid VIS cutout, recovered foreground galaxy, and '
+      'subtraction residual with the Einstein radius marked](assets/euclid_grade_a_lens.png)')
+    w(f'*Figure 1. One field, three stages, for {N(F, "ga-tid")}: the raw VIS cutout;')
+    w(f'the smooth elliptical model of its foreground galaxy; the residual after')
+    w(f'subtraction with the recovered Einstein radius ({N(F, "ga-theta")}″) as a dashed')
+    w(f'circle and a {N(F, "psf")} PSF scale note. Its arc score, {N(F, "zmax-a")}, clears')
+    w(f'the Grade-X floor {N(F, "floor-z")}: a known lens, recovered from behind its own')
+    w('glare.*\n')
     w('### Why fake arcs were planted')
     w('A search that finds nothing proves nothing unless it can find something it')
     w('deliberately hid. Synthetic arcs were injected into real image frames:')
@@ -381,12 +438,30 @@ def render(D):
     w('centre was put — the signature of a chance alignment of light, not a lens.')
     w('It was killed as an artefact, with the receipt verdict:')
     w(f'*{N(F, "art-verdict")}*. Surviving new lenses: {N(F, "leg2-candidates")}.\n')
+    w('![The single statistical gate clearer: raw cutout, arc residual, and the '
+      'centre-jitter rescore that killed it](assets/euclid_artefact_candidate.png)')
+    w(f'*Figure 2. The one field that cleared the {N(F, "gate")} gate — and why it did')
+    w(f'not survive. The residual shows a coherent arc at {N(F, "art-theta-min")}″–')
+    w(f'{N(F, "art-theta-max")}″, but re-scoring the detector at the recorded jittered')
+    w(f'centres (bars; solid line = the gate, dotted = the best jittered score) leaves')
+    w(f'{N(F, "art-clears")} of {N(F, "art-centers")} clearings: the signal tracks the fit')
+    w('window, not the sky.*\n')
     w('### Why finding nothing is still a result')
     w('The receipt states the outcome verbatim:')
     w(f'> {N(F, "leg2-verdict")}\n')
     w('A negative from a detector that separates known lenses, recovers planted arcs')
     w('and kills its own best candidate is evidence the search was honest — that is')
     w('what the pilot was built to be able to say.\n')
+    w('![A planted arc recovered on a quiet Leg 2 field, recovery rate by planted '
+      'brightness, and every real Leg 2 field scored against the gate](assets/euclid_injection_and_scorecard.png)')
+    w(f'*Figure 3. Top: the brightest recovered planted arc — amplitude')
+    w(f'{N(F, "inj-show-amp")}× noise planted at radius {N(F, "inj-show-r")} px into field')
+    w(f'{N(F, "inj-show-tid")}, re-scored at {N(F, "inj-show-rhat")} px (dashed) with score')
+    w(f'{N(F, "inj-show-z")}, far above that quiet field\u2019s own shuffle gate')
+    w(f'{N(F, "inj-show-gate")}. Bottom-left: localisation rate by planted amplitude;')
+    w(f'bottom-right: all {N(F, "leg2-analyzed")} real fields against the binding gate')
+    w(f'{N(F, "gate")} — the amber bar is the artefact of Figure 2; nothing else')
+    w('clears.*\n')
     w('## Part II — engineering record\n')
     w('### Claim boundary')
     w(f'No new strong lens is claimed ({N(F, "leg2-candidates")} candidates')
@@ -496,12 +571,24 @@ def render(D):
     w(f'control. Snapshot tree digest {N(F, "tree-digest")}; sealed from the')
     w(f'{N(F, "run-id")} receipts with host paths redacted. All JSON parsed')
     w('strict (NaN and Infinity rejected).')
+    w('')
+    w('### Figures')
+    w('The three figures render by `--figures` from sealed pixel arrays under')
+    w('`harness/vendor/euclid_lenses_pilot/arrays/`. `derivation.json` binds every')
+    w('array to the cutout path, SHA-256 and receipt score it came from; the PNG')
+    w('digests are pinned in `pin.json`, checksummed in `SHA256SUMS`, and re-checked')
+    w('against the served files by `docs_gate.sh`.')
     return '\n'.join(p) + '\n'
 
 
 def _vend_files():
-    return (['run/' + n for n in JSON_NAMES] + sorted(LOGMAP)
+    base = (['run/' + n for n in JSON_NAMES] + sorted(LOGMAP)
             + ['scripts/' + n for n in SCRIPT_NAMES])
+    for sub in ('figs', 'arrays'):
+        d = VROOT / sub
+        if d.is_dir():
+            base += [f'{sub}/{p.name}' for p in sorted(d.iterdir()) if p.is_file()]
+    return base
 
 
 def _write(dest, text):
@@ -598,11 +685,29 @@ def cmd_vendor(a):
     for name in SCRIPT_NAMES:
         _write(VROOT / 'scripts' / name, vendable((live / 'scripts' / name).read_bytes()))
         written += 1
+    arr = _arrdir()
+    if not (arr / 'derivation.json').is_file():
+        die(f'ARRAYS-MISSING run --compute-arrays first ({_redact(str(arr))})')
+    (VROOT / 'arrays').mkdir(parents=True, exist_ok=True)
+    for p in sorted(arr.iterdir()):
+        if p.is_file() and p.suffix in ('.npy', '.json'):
+            (VROOT / 'arrays' / p.name).write_bytes(p.read_bytes())
+            written += 1
+    (VROOT / 'figs').mkdir(parents=True, exist_ok=True)
+    figs = {}
+    for name in FIG_NAMES:
+        srcp = DOCS / 'assets' / name
+        if not srcp.is_file():
+            die(f'FIG-MISSING {name}: run --figures first')
+        (VROOT / 'figs' / name).write_bytes(srcp.read_bytes())
+        figs[name] = {'sha256': sha(srcp), 'bytes': srcp.stat().st_size}
+        written += 1
     pin = {'generated_utc': None,
            'tree_digest': sha_tree(VROOT, _vend_files()),
            'scaffold_commit': scaffold_commit(),
            'pilot_receipt_sha256': hashlib.sha256(
-               vendable((rund / JSON_NAMES[0]).read_bytes()).encode()).hexdigest()}
+               vendable((rund / JSON_NAMES[0]).read_bytes()).encode()).hexdigest(),
+           'figures': figs}
     (VROOT / 'pin.json').write_text(json.dumps(pin, indent=1, allow_nan=False) + '\n')
     lines = []
     for p in sorted(VROOT.rglob('*')):
@@ -655,6 +760,14 @@ def cmd_verify(a):
             vp = vroot / 'scripts' / name
             if v is None or not vp.is_file() or v != vp.read_text():
                 print(f'VENDOR-DRIFT scripts/{name}'); rc = 1
+    for name in FIG_NAMES:
+        vp = vroot / 'figs' / name
+        if not vp.is_file():
+            print(f'FIGURE-MISSING figs/{name}'); rc = 1
+        elif (pin.get('figures') or {}).get(name, {}).get('sha256') != sha(vp):
+            print(f'FIGURE-DRIFT figs/{name}'); rc = 1
+    if not (vroot / 'arrays' / 'derivation.json').is_file():
+        print('ARRAYS-MISSING arrays/derivation.json'); rc = 1
     try:
         td = sha_tree(vroot, _vend_files())
     except OSError:
@@ -673,9 +786,216 @@ def cmd_verify(a):
     return rc
 
 
+def _load_pipeline():
+    import importlib
+    for base in (VROOT / 'scripts', _live_dir() / 'scripts'):
+        if (base / 'lens_analysis.py').is_file():
+            sys.path.insert(0, str(base))
+            return importlib.import_module('lens_analysis')
+    die('PIPELINE-MISSING lens_analysis.py not found in snapshot or live tree')
+
+
+def cmd_compute_arrays(a):
+    # Rebuild the figure pixel arrays from the live pilot cutouts, sealing every
+    # array against its cutout path, SHA-256 and receipt score.
+    import numpy as np
+    la = _load_pipeline()
+    live = Path(os.path.expanduser(a.live_euclid))
+    rund = live / RUN_SUB
+    if not (rund / JSON_NAMES[0]).is_file():
+        die(f'pilot receipts absent under {_redact(str(rund))}')
+    r = strict(rund / JSON_NAMES[0])
+    art = strict(rund / JSON_NAMES[2])
+    ga = _grade_a_best(r)
+    sd = r['leg2']['subthreshold_documented'][0]
+    show = _showcase(r)
+
+    def field(mode, tid):
+        # The fetch manifest was transient; the cutout filename IS the target id, so
+        # each figure field binds to its on-disk path plus the digest sealed at render time.
+        sp = rund / f'cutouts_{mode}' / f'{tid}_sci.fits'
+        if not sp.is_file():
+            die(f'FIELD-MISSING {mode}/{tid}: no cutout on disk')
+        img, hdr = la.read_fits(sp)
+        mask = ~np.isfinite(img)
+        rms_p = sp.with_name(sp.name.replace('_sci.fits', '_rms.fits'))
+        if rms_p.exists():
+            rimg, _ = la.read_fits(rms_p)
+            mask |= ~np.isfinite(rimg) | (rimg <= 0)
+        img0 = np.where(np.isfinite(img), img, 0.0)
+        res, xc, yc, ell = la.elliptical_subtract(img0, mask)
+        res = la.conv2(res, la.SIG_PSF)
+        return img0, res, float(xc), float(yc), hdr, '/'.join(sp.parts[-2:]), sha(sp)
+
+    arr = _arrdir()
+    arr.mkdir(parents=True, exist_ok=True)
+    spec = []
+    img, res, xc, yc, hdr, rel, s = field('leg1', ga['tid'])
+    np.save(arr / 'fig1_raw.npy', img)
+    np.save(arr / 'fig1_res.npy', res)
+    spec.append({'fig': 'fig1', 'kind': 'grade_a', 'tid': ga['tid'], 'cutout': rel,
+                 'sha256': s, 'z': ga['z'],
+                 'theta_E_arcsec': ga['theta_E_arcsec'], 'xc': xc, 'yc': yc,
+                 'ra': hdr.get('CRVAL1'), 'dec': hdr.get('CRVAL2')})
+    img, res, xc, yc, hdr, rel, s = field('leg2', sd['tid'])
+    np.save(arr / 'fig2_raw.npy', img)
+    np.save(arr / 'fig2_res.npy', res)
+    spec.append({'fig': 'fig2', 'kind': 'artefact', 'tid': sd['tid'], 'cutout': rel,
+                 'sha256': s, 'z': sd['z'], 'ra': sd['ra'], 'dec': sd['dec'],
+                 'gate': art['gate'], 'min_z': art['min_z'],
+                 'theta_E_arcsec': sd['theta_E_arcsec'], 'xc': xc, 'yc': yc,
+                 'jitter': art['jitter']})
+    img, res, xc, yc, hdr, rel, s = field('leg2', show['tid'])
+    b, mads = la.prep_b(la.ring_cube(res, xc, yc))
+    sig = np.maximum(mads, 1.4826 * np.median(np.abs(res)) + 1e-12)
+    amp = show['amp_mad'] * sig[show['R_inj_px'] - la.RG[0]]
+    res2, _ = la.inject_arc(res, xc, yc, show['R_inj_px'], amp)
+    np.save(arr / 'fig3_raw.npy', img)
+    np.save(arr / 'fig3_res.npy', res2)
+    spec.append({'fig': 'fig3', 'kind': 'injection', 'tid': show['tid'], 'cutout': rel,
+                 'sha256': s, 'xc': xc, 'yc': yc,
+                 'trial': {k: show[k] for k in ('R_inj_px', 'amp_mad', 'R_hat_px', 'z',
+                                                'theta_E_inj_arcsec', 'gate_null_p995')},
+                 'sens': {k: {'z_clears': v['z_clears'], 'localized': v['localized'],
+                              'trials': v['trials']}
+                          for k, v in r['leg2']['injection_sensitivity'].items()},
+                 'scorecard': {'gate': r['leg2']['null_gate']['snr_lens_null_gate'],
+                               'flag_tid': sd['tid'],
+                               'fields': [{'tid': x['tid'], 'z': x['z']}
+                                          for x in r['leg2']['rows'] if 'z' in x]}})
+    deriv = {'note': 'figure pixel arrays sealed from the pilot cutouts; each bound '
+                     'to its cutout path, SHA-256 and receipt score',
+             'pipeline': 'elliptical_subtract + conv2(SIG_PSF) (vendored '
+                         'scripts/lens_analysis.py), injection amplitude amp_mad x sig',
+             'pixel_scale_arcsec': 0.1, 'figures': spec}
+    (arr / 'derivation.json').write_text(json.dumps(deriv, indent=1, allow_nan=False) + '\n')
+    print(f'compute-arrays: {len(spec)} fields -> {_redact(str(arr))}')
+    return 0
+
+
+def cmd_figures(a):
+    import numpy as np
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    arr = _arrdir()
+    if not (arr / 'derivation.json').is_file():
+        die(f'ARRAYS-MISSING run --compute-arrays first ({_redact(str(arr))})')
+    deriv = strict(arr / 'derivation.json')
+    S = {s['fig']: s for s in deriv['figures']}
+    out = DOCS / 'assets'
+    out.mkdir(parents=True, exist_ok=True)
+    ACC, GATE, OK, WARN, MUT = '#56B4E9', '#D55E00', '#009E73', '#E69F00', '#8A8F98'
+
+    def panels(vals):
+        v = np.sort(np.abs(np.asarray(vals)).ravel())
+        s = max(v[int(0.997 * (v.size - 1))], 1e-12)
+        return np.arcsinh(np.asarray(vals) / (s / 8.0))
+
+    def frame(ax, vals, title):
+        ax.imshow(panels(vals), cmap='gray', origin='lower')
+        ax.set_title(title, fontsize=9)
+        ax.set_xticks([]); ax.set_yticks([])
+
+    def circle(ax, s, r_px, ls='--', color=ACC):
+        th = np.linspace(0, 2 * np.pi, 240)
+        ax.plot(s['xc'] + r_px * np.cos(th), s['yc'] + r_px * np.sin(th),
+                ls, color=color, lw=1.2)
+
+    def scale_bar(ax, arcsec):
+        x0, y0 = 6, 6
+        ax.plot([x0, x0 + arcsec / 0.1], [y0, y0], color='white', lw=2)
+        ax.text(x0, y0 + 3, f'{arcsec}\u2033', color='white', fontsize=7)
+
+    def coords(s):
+        s = {k: float(s[k]) for k in ('ra', 'dec') if s.get(k) is not None}
+        return (f"RA {s['ra']:.4f}° Dec {s['dec']:.4f}°"
+                if s.get('ra') is not None and s.get('dec') is not None else '')
+
+    s = S['fig1']
+    raw = np.load(arr / 'fig1_raw.npy'); res = np.load(arr / 'fig1_res.npy')
+    fig, axs = plt.subplots(1, 3, figsize=(9.4, 3.5), constrained_layout=True)
+    frame(axs[0], raw, 'raw VIS cutout')
+    frame(axs[1], raw - res, 'foreground galaxy (raw minus residual)')
+    frame(axs[2], res, 'residual: arc survives')
+    circle(axs[2], s, s['theta_E_arcsec'] / 0.1)
+    scale_bar(axs[0], 2.0)
+    fig.suptitle(f"Grade A lens {s['tid']}: arc score {s['z']}, Einstein radius "
+                 f"{s['theta_E_arcsec']}\u2033  {coords(s)}", fontsize=10)
+    fig.savefig(out / 'euclid_grade_a_lens.png', dpi=220)
+    plt.close(fig)
+
+    s = S['fig2']
+    raw = np.load(arr / 'fig2_raw.npy'); res = np.load(arr / 'fig2_res.npy')
+    jit = s['jitter']
+    fig, axs = plt.subplots(1, 3, figsize=(9.4, 3.5), constrained_layout=True)
+    frame(axs[0], raw, 'raw VIS cutout')
+    frame(axs[1], res, 'residual: arc at the fitted centre')
+    circle(axs[1], s, jit[0]['R'], ls=':')
+    ax = axs[2]
+    xs = range(1, len(jit) + 1)
+    zs = [j['z'] for j in jit]
+    ax.bar(xs, zs, color=[OK if z >= s['gate'] else MUT for z in zs], width=0.7)
+    ax.axhline(s['gate'], color=GATE, lw=1.2)
+    ax.axhline(s['min_z'], color='black', lw=0.8, ls=':')
+    ax.set_xticks(list(xs))
+    ax.set_xticklabels([f"({j['dx']:+g},{j['dy']:+g})" for j in jit], fontsize=7)
+    n_clear = sum(1 for z in zs if z >= s['gate'])
+    ax.set_title(f"jittered-centre rescore: {n_clear}/{len(jit)} clear the gate", fontsize=9)
+    fig.suptitle(f"Stat-gate clearer {s['tid']} killed by the artefact screen: "
+                 f"score {s['z']} vs gate {s['gate']}  {coords(s)}", fontsize=10)
+    fig.savefig(out / 'euclid_artefact_candidate.png', dpi=220)
+    plt.close(fig)
+
+    s = S['fig3']
+    raw = np.load(arr / 'fig3_raw.npy'); res = np.load(arr / 'fig3_res.npy')
+    t = s['trial']
+    fig = plt.figure(figsize=(9.4, 6.2), constrained_layout=True)
+    gs = fig.add_gridspec(2, 3, width_ratios=[1, 1, 1.1])
+    a0 = fig.add_subplot(gs[0, 0]); frame(a0, raw, 'raw quiet field')
+    a1 = fig.add_subplot(gs[0, 1]); frame(a1, res, 'planted arc in residual')
+    circle(a1, s, t['R_inj_px'], ls='-', color=GATE)
+    circle(a1, s, t['R_hat_px'], ls='--', color=ACC)
+    a1.text(4, 92, f"planted {t['R_inj_px']} px / found {t['R_hat_px']} px",
+            color='white', fontsize=7)
+    ax = fig.add_subplot(gs[1, :2])
+    sens = s['sens']
+    lv = sorted(sens, key=int)
+    rates = [100.0 * sens[k]['localized'] / sens[k]['trials'] for k in lv]
+    ax.bar([f'{k}x' for k in lv], rates, color=[MUT if r < 100 else OK for r in rates],
+           width=0.55)
+    for x, k in zip(range(len(lv)), lv):
+        ax.text(x, rates[x] + 2, f"{sens[k]['localized']}/{sens[k]['trials']}",
+                ha='center', fontsize=8)
+    ax.set_ylim(0, 115); ax.set_ylabel('% localised at R_inj', fontsize=8)
+    ax.set_xlabel('planted arc amplitude (MAD units)', fontsize=8)
+    ax.tick_params(labelsize=8)
+    ax2 = fig.add_subplot(gs[:, 2])
+    sc = s['scorecard']
+    fl = sorted(sc['fields'], key=lambda x: -(x['z'] if x['z'] is not None else -99))
+    zs = [x['z'] if x['z'] is not None else 0 for x in fl]
+    ax2.barh(range(len(fl))[::-1], zs,
+             color=[WARN if x['tid'] == sc['flag_tid'] else MUT for x in fl], height=0.75)
+    ax2.axvline(sc['gate'], color=GATE, lw=1.2)
+    ax2.set_ylabel('field score z (sorted)', fontsize=8)
+    ax2.set_xlabel(f"binding gate {sc['gate']}", fontsize=8)
+    ax2.tick_params(labelsize=6); ax2.set_yticks([])
+    fig.suptitle(f"Recovery control: planted arc in quiet field {s['tid']} scores "
+                 f"{t['z']} over its own gate {t['gate_null_p995']}; then all real fields",
+                 fontsize=10)
+    fig.savefig(out / 'euclid_injection_and_scorecard.png', dpi=220)
+    plt.close(fig)
+    for name in FIG_NAMES:
+        p = out / name
+        print(f'figure {name} {sha(p)[:12]} {p.stat().st_size:,} B')
+    return 0
+
+
 def cmd_sync(a):
     if not (VROOT / 'run').is_dir():
         die('vendored snapshot missing; --vendor first')
+    cmd_compute_arrays(a)
+    cmd_figures(a)
     cmd_vendor(a)
     D = load()
     page = render(D)
@@ -757,12 +1077,18 @@ def main():
     ap.add_argument('--vendor', action='store_true')
     ap.add_argument('--verify-vendor', action='store_true')
     ap.add_argument('--emit-facts', action='store_true')
+    ap.add_argument('--compute-arrays', action='store_true')
+    ap.add_argument('--figures', action='store_true')
     ap.add_argument('--vendor-root', default=None)
     ap.add_argument('--live-file', dest='live', default=None)
     ap.add_argument('--docs', default=None)
     a = ap.parse_args()
     if a.docs:
         DOCS = Path(os.path.expanduser(a.docs))
+    if a.compute_arrays:
+        sys.exit(cmd_compute_arrays(a))
+    if a.figures:
+        sys.exit(cmd_figures(a))
     if a.check:
         sys.exit(cmd_check(a))
     if a.sync_euclid:

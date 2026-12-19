@@ -1,6 +1,20 @@
 {
  "generated_utc": null,
- "tree_digest": "5e7e218042e49a38ec7751a8e3454617c7e1f676d01181dc016669f817f3545d",
- "scaffold_commit": "59d3d3c9a25f8923e30108909895e1b4c8712fd7",
- "pilot_receipt_sha256": "88f7e57d987754dd26f4645d20a20043e3e8669782b4f74ccafeb00d502559cf"
+ "tree_digest": "3786eacacff0330c75656a34993cc2d9d7a6863857a7cc036574eb1d91abbb9f",
+ "scaffold_commit": "5e0f75904396f4193ce381456737e036e06388b9",
+ "pilot_receipt_sha256": "88f7e57d987754dd26f4645d20a20043e3e8669782b4f74ccafeb00d502559cf",
+ "figures": {
+  "euclid_grade_a_lens.png": {
+   "sha256": "2098624a6879e33a36b6192f57eaf76a188f9ec0b263239613668aad5e1a4736",
+   "bytes": 134028
+  },
+  "euclid_artefact_candidate.png": {
+   "sha256": "ed6a84420b9db2f5c1a1964d129c64faed20647c65c1b2289a607c06e1c95aa8",
+   "bytes": 65850
+  },
+  "euclid_injection_and_scorecard.png": {
+   "sha256": "6ead3cf87496177b97b4bd40e0f8761bf20bc84b12f4dcffe7b8a0f14b685698",
+   "bytes": 122376
+  }
+ }
 }
