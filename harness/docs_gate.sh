@@ -108,6 +108,18 @@
 #   --sync-mdwarf               : refresh harness/vendor/mdwarf_flares/ (sealed pilot receipt, the
 #       harness log, the analysis scripts, pin.json) from the live campaign, re-pin SHA256SUMS and
 #       re-splice the three derived artifacts. The only arm that writes them.
+#   --mutant-*-scint (rc=1) : docs/radio-scint.md, its projects.md region, its llms.txt line and
+#       its three real-data figures all re-derive from harness/vendor/scint_arcs_pilot/ (sealed
+#       scintillation pilot receipt, per-epoch Leg 1/Leg 2 receipts, harness and preflight-gate
+#       logs, sealed scripts, figure digests, pin.json). stale-scint bumps a published fact
+#       numeral; fact-drift-scint re-pins a table fact; blind-scint-page strips the fact spans;
+#       stale-scint-region and stale-scint-llms drift the derived artifacts; stripped-scint-marker
+#       deletes the region markers; vendor-drift-scint flips a vendored receipt byte;
+#       pin-stale-scint rewrites the pin tree digest; figure-digest-scint rewrites a pinned figure
+#       digest. Each requires the matching refusal, and each keeps its untouched control green.
+#   --sync-scint              : refresh harness/vendor/scint_arcs_pilot/ from the live pilot and
+#       its log dir, re-pin SHA256SUMS and re-splice the three derived artifacts. Writes only
+#       with a live campaign present.
 #   --mutant-partial-sync (rc=1) : in a throwaway clone, commit only the vendored half of a
 #       simulated sync and leave the re-spliced docs half dirty, and require the clean-worktree row
 #       to refuse the half-commit while accepting the same sync committed whole.
@@ -185,6 +197,10 @@ MDLIVE="${MDWARF_LIVE:-$HOME/tmp/mdwarf_flares}"
 # src/tools/mdwarf_docs_gen.py --verify-vendor grades it and these five files against the snapshot.
 MDFILES="run/mdwarf-pilot-2026-12-17/mdwarf_pilot_receipt.json logs/mdwarf_harness.log
  scripts/mdwarf_common.py scripts/mdwarf_phase34.py scripts/mdwarf_harness.py"
+SGEN=src/tools/scint_docs_gen.py
+SVEND=harness/vendor/scint_arcs_pilot
+SLIVE="${SCINT_LIVE:-$HOME/tmp/scint_arcs_pilot}"
+SLOGS="${SCINT_LOG_DIR:-/tmp/scint_legs}"
 # rg_render_fixture <out.html>: the committed page's generated <table>, wrapped the way a built
 # page wraps it. The offline stand-in for what the host serves, so the render-grading arm is
 # graded inside the gate and not only by hand after a push.
@@ -233,7 +249,9 @@ tree_digest(){ (cd "$1" && find . -type f | sort | xargs -d '\n' sha256sum | sha
 # blanket "never work dirty" demand on prose a sync arm never touches.
 SYNC_SET=(harness/vendor docs/cfs-gate4.md docs/chemgym-v2.md docs/guppi-gate5.md
           docs/guppi-gate6.md docs/radio-rrat.md docs/radio-mathew.md docs/projects.md
-          docs/llms.txt docs/llms-full.txt)
+          docs/llms.txt docs/llms-full.txt docs/radio-scint.md
+          docs/assets/scint_j0437_secondary.png docs/assets/scint_eta_detection_compare.png
+          docs/assets/scint_leg2_summary_and_budget.png)
 sync_drift(){ git -C "$1" status --porcelain -- "${SYNC_SET[@]}" 2>/dev/null; }
 gen(){ python3 "$GEN" --receipts "$VEND/receipts.json" --chemgym-receipts "$CGVEND/receipts.json" \
        --guppi5-receipts "$G5VEND/receipts.json" --docs "$1"; }
@@ -269,8 +287,18 @@ case "${1:-}" in
   --mutant-blind-mdwarf-page)   MODE=mdwarfblind ;;
   --mutant-stripped-mdwarf-marker) MODE=mdwarfmarker ;;
   --sync-mdwarf)                MODE=mdwarfsync ;;
+  --mutant-stale-scint)         MODE=scint ;;
+  --mutant-fact-drift-scint)    MODE=scintfact ;;
+  --mutant-blind-scint-page)    MODE=scintblind ;;
+  --mutant-stale-scint-region)  MODE=scintregion ;;
+  --mutant-stale-scint-llms)    MODE=scintllms ;;
+  --mutant-stripped-scint-marker) MODE=scintmarker ;;
+  --mutant-vendor-drift-scint)  MODE=scintvendor ;;
+  --mutant-pin-stale-scint)     MODE=scintpin ;;
+  --mutant-figure-digest-scint) MODE=scintfig ;;
+  --sync-scint)                 MODE=scintsync ;;
   --mutant-partial-sync)        MODE=partialsync ;;
-  *) echo "usage: $0 [--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat|--mutant-partial-sync]"
+  *) echo "usage: $0 [--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat|--mutant-partial-sync|--mutant-stale-scint|--mutant-fact-drift-scint|--mutant-blind-scint-page|--mutant-stale-scint-region|--mutant-stale-scint-llms|--mutant-stripped-scint-marker|--mutant-vendor-drift-scint|--mutant-pin-stale-scint|--mutant-figure-digest-scint|--sync-scint]"
      echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2 ;;
 esac
 
@@ -485,6 +513,39 @@ PY
     printf 'INFO the mdwarf live campaign is absent here: pin-vs-live byte-diff not graded\n'
   fi
 
+  # 7i the interstellar-scintillation pilot page, its projects region, its llms line and its
+  # three figure digests all re-derive from harness/vendor/scint_arcs_pilot/, whose pin ties the
+  # published numerals and the figures to the sealed pilot receipt.
+  yes_ 'scint snapshot receipts, logs and pin are listed in SHA256SUMS' \
+       "$( [ -s "$SVEND/SHA256SUMS" ] \
+           && grep -q ' run/scint_pilot_receipt.json$' "$SVEND/SHA256SUMS" \
+           && grep -q ' logs/scint_harness.log$' "$SVEND/SHA256SUMS" \
+           && grep -q ' logs/preflight_gate.log$' "$SVEND/SHA256SUMS" \
+           && grep -q ' pin.json$' "$SVEND/SHA256SUMS" && printf yes || printf no )"
+  yes_ 'scint figure files match the vendored pin digests' \
+       "$(yesrc python3 - "$SVEND/pin.json" "$DOCS/assets" <<'PY'
+import hashlib, json, pathlib, sys
+pin = json.loads(pathlib.Path(sys.argv[1]).read_text())
+figs = pin.get('figures') or {}
+rc = 0 if figs else 1
+for name, meta in figs.items():
+    p = pathlib.Path(sys.argv[2]) / name
+    if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest() != meta['sha256']:
+        rc = 1
+sys.exit(rc)
+PY
+)"
+  if [ -d "$SLIVE/run/scint-pilot-2026-12-18" ] && [ -d "$SLOGS" ]; then
+    yes_ 'scint served page re-derives from the LIVE pilot artifacts, not just the snapshot' \
+         "$(yesrc python3 "$SGEN" --live-file "$DOCS/radio-scint.md")"
+    yes_ 'scint snapshot byte-identical to live receipts, scripts, logs, figures and pin' \
+         "$(yesrc python3 "$SGEN" --verify-vendor --live-scint "$SLIVE" --logs "$SLOGS")"
+  else
+    printf 'INFO the live scint pilot or its log dir is absent here: pin-vs-live rows not graded\n'
+  fi
+  yes_ 'scint_docs_gen --check current (page + projects.md region + llms.txt line + figures)' \
+       "$(yesrc python3 "$SGEN" --check)"
+
   # 8 the bundle over the freshly generated pages is current. (No separate
   # "rebuilt bundle == committed bundle" check: the copy's bundle IS the committed
   # bundle, so that comparison could only fail if the generator wrote the bundle,
@@ -492,7 +553,7 @@ PY
   yes_ 'bundle_docs --check current on fresh copy' "$(yesrc python3 "$BUND" --docs "$TMP/a" --check)"
   # 9 leak guard, independent of the generator's own assertion.
   yes_ 'generated pages carry no placeholder or null leak' \
-       "$(yesrc python3 - "$TMP/a/cfs-gate4.md" "$TMP/a/omp-governance.md" "$TMP/a/chemgym-v2.md" "$TMP/a/cfs-g5.md" "$TMP/a/cfs-g6.md" "$TMP/a/cfs-g9.md" "$TMP/a/radio-mdwarf.md" <<'PY'
+       "$(yesrc python3 - "$TMP/a/cfs-gate4.md" "$TMP/a/omp-governance.md" "$TMP/a/chemgym-v2.md" "$TMP/a/cfs-g5.md" "$TMP/a/cfs-g6.md" "$TMP/a/cfs-g9.md" "$TMP/a/radio-mdwarf.md" "$TMP/a/radio-scint.md" <<'PY'
 import pathlib, re, sys
 bad = []
 for p in sys.argv[1:]:
@@ -535,6 +596,10 @@ PY
            --mutant-stale-mdwarf-llms --mutant-fact-drift-mdwarf \
            --mutant-vendor-drift-mdwarf --mutant-pin-stale-mdwarf \
            --mutant-blind-mdwarf-page --mutant-stripped-mdwarf-marker \
+           --mutant-stale-scint --mutant-fact-drift-scint --mutant-blind-scint-page \
+           --mutant-stale-scint-region --mutant-stale-scint-llms \
+           --mutant-stripped-scint-marker --mutant-vendor-drift-scint \
+           --mutant-pin-stale-scint --mutant-figure-digest-scint \
            --mutant-partial-sync; do
     out="$TMP/${m#--}.out"; r=0; bash "harness/docs_gate.sh" "$m" >"$out" 2>&1 || r=$?
     chk "mutant arm $m rejects (rc=1)" "$r" 1
@@ -1209,6 +1274,213 @@ if [ "$MODE" = mdwarfsync ]; then
   echo " commit harness/vendor/mdwarf_flares and the re-spliced docs/ artifacts"
 fi
 
+if [ "$MODE" = scintsync ]; then
+  [ -d "$SLIVE/run/scint-pilot-2026-12-18" ] \
+    || { echo "sync-scint: no live pilot at $SLIVE"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  python3 "$SGEN" --sync-scint >/dev/null \
+    || { echo "sync-scint: sync refused"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  python3 src/tools/bundle_docs.py >/dev/null \
+    || { echo "sync-scint: bundle rebuild failed"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  yes_ 'freshly vendored scint snapshot verifies against digests, pin and live sources' \
+       "$(yesrc python3 "$SGEN" --verify-vendor --live-scint "$SLIVE" --logs "$SLOGS")"
+  yes_ 'derived scint artifacts current after the re-vendor' "$(yesrc python3 "$SGEN" --check)"
+  site_currency
+  echo " commit harness/vendor/scint_arcs_pilot and the re-spliced docs/ artifacts"
+fi
+
+
+# --------------------------- scintillation-arc pilot mutant controls (--mutant-*-scint)
+# docs/radio-scint.md, its projects.md region, its llms.txt line and its three figures come off
+# ONE vendored scintillation snapshot. Nine arms, each fired by its perturbation and kept green
+# by its untouched control.
+sciguard() {  # writable copy of the derived artifacts + figures, graded off the REAL snapshot
+  TMPS="$(mktemp -d)"; trap 'rm -rf "$TMPS"' EXIT
+  mkdir -p "$TMPS/r/assets"
+  cp "$DOCS"/*.md "$DOCS"/llms*.txt "$TMPS/r/"
+  cp "$DOCS"/assets/scint_*.png "$TMPS/r/assets/"
+}
+scipatch() {  # scipatch <fact-id> <file>: bump the last digit of that fact's published value
+  python3 - "$1" "$2" <<'PY' || { echo "scint mutant: fact $1 absent, nothing to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import pathlib, re, sys
+f = pathlib.Path(sys.argv[2]); t = f.read_text()
+m = re.search(r'<!--fact:' + re.escape(sys.argv[1]) + r'-->[^<]*<!--/fact-->', t)
+if not m:
+    raise SystemExit(1)
+v = m.group(0).split('-->')[1].split('<!--')[0]
+nv = v[:-1] + ('8' if v[-1] != '8' else '9')
+out = m.group(0).replace('>' + v + '<', '>' + nv + '<')
+if out == m.group(0):
+    raise SystemExit(1)
+f.write_text(t[:m.start()] + out + t[m.end():])
+PY
+}
+scicopy() {  # writable copy of the vendored snapshot itself
+  TMPS="$(mktemp -d)"; trap 'rm -rf "$TMPS"' EXIT
+  cp -r "$SVEND" "$TMPS/v"
+}
+if [ "$MODE" = scint ]; then
+  sciguard
+  scipatch l1a_z "$TMPS/r/radio-scint.md"
+  yes=no
+  out="$(python3 "$SGEN" --docs "$TMPS/r" --check 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"radio-scint.md does not match"* ]] && yes=yes || yes=no
+  yes_ 'scint_docs_gen --check refuses a published numeral the receipts do not carry' "$yes"
+  yes=no
+  out="$(python3 "$SGEN" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK PASS"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed scint page, region, line and figures are accepted' "$yes"
+fi
+if [ "$MODE" = scintfact ]; then
+  sciguard
+  scipatch l1a_gate "$TMPS/r/radio-scint.md"
+  yes=no
+  out="$(python3 "$SGEN" --docs "$TMPS/r" --check 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"radio-scint.md does not match"* ]] && yes=yes || yes=no
+  yes_ 'scint_docs_gen refuses a table fact re-pinned to a value the gate receipt lacks' "$yes"
+  yes=no
+  out="$(python3 "$SGEN" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK PASS"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed table facts match their receipt bindings' "$yes"
+fi
+if [ "$MODE" = scintblind ]; then
+  sciguard
+  python3 - "$TMPS/r/radio-scint.md" <<'PY' || { echo "scint mutant: no fact spans to strip"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import pathlib, re, sys
+f = pathlib.Path(sys.argv[1]); t = f.read_text()
+t2 = re.sub(r'<!--/?fact:[A-Za-z0-9_]+-->', '', t)
+if t2 == t:
+    raise SystemExit(1)
+f.write_text(t2)
+PY
+  yes=no
+  out="$(python3 "$SGEN" --docs "$TMPS/r" --check 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"radio-scint.md does not match"* ]] && yes=yes || yes=no
+  yes_ 'scint_docs_gen refuses a page stripped of its fact bindings' "$yes"
+  yes=no
+  out="$(python3 "$SGEN" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK PASS"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed page carries every fact span regeneration emits' "$yes"
+fi
+if [ "$MODE" = scintregion ]; then
+  sciguard
+  grep -q 'GENERATED: scint-entry' "$TMPS/r/projects.md" \
+    || { echo "scint mutant: no projects.md region"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  python3 - "$TMPS/r/projects.md" <<'PY' || { echo "scint mutant: region has no numeral to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import pathlib, re, sys
+f = pathlib.Path(sys.argv[1]); t = f.read_text()
+m = re.search(r'(BEGIN GENERATED: scint-entry -->\n.*?)([0-9]+\.[0-9])', t, re.S)
+if not m:
+    raise SystemExit(1)
+v = m.group(2); nv = v[:-1] + ('8' if v[-1] != '8' else '9')
+f.write_text(t[:m.start(2)] + nv + t[m.end(2):])
+PY
+  yes=no
+  out="$(python3 "$SGEN" --docs "$TMPS/r" --check 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"projects.md scint region stale"* ]] && yes=yes || yes=no
+  yes_ 'scint_docs_gen refuses a projects.md region whose numerals drifted from the snapshot' "$yes"
+  yes=no
+  out="$(python3 "$SGEN" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK PASS"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed projects.md scint region matches regeneration' "$yes"
+fi
+if [ "$MODE" = scintllms ]; then
+  sciguard
+  python3 - "$TMPS/r/llms.txt" <<'PY' || { echo "scint mutant: llms line has no numeral"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import pathlib, re, sys
+f = pathlib.Path(sys.argv[1]); lines = f.read_text().split('\n')
+for i, ln in enumerate(lines):
+    if ln.startswith('- [Interstellar Scintillation Arc Pilot]('):
+        m = re.search(r'([0-9]+\.[0-9])', ln)
+        if not m:
+            raise SystemExit(1)
+        v = m.group(1); nv = v[:-1] + ('8' if v[-1] != '8' else '9')
+        lines[i] = ln[:m.start(1)] + nv + ln[m.end(1):]
+        f.write_text('\n'.join(lines))
+        raise SystemExit(0)
+raise SystemExit(1)
+PY
+  yes=no
+  out="$(python3 "$SGEN" --docs "$TMPS/r" --check 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"llms.txt scint line stale"* ]] && yes=yes || yes=no
+  yes_ 'scint_docs_gen refuses an llms.txt line whose summary numeral drifted' "$yes"
+  yes=no
+  out="$(python3 "$SGEN" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK PASS"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed llms.txt scint line matches the snapshot summary' "$yes"
+fi
+if [ "$MODE" = scintmarker ]; then
+  sciguard
+  sed -i '/GENERATED: scint-entry/d' "$TMPS/r/projects.md"
+  yes=no
+  out="$(python3 "$SGEN" --docs "$TMPS/r" --check 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"projects.md scint region stale"* ]] && yes=yes || yes=no
+  yes_ 'scint_docs_gen refuses a projects.md whose scint region markers are gone' "$yes"
+  yes=no
+  out="$(python3 "$SGEN" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK PASS"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed markers bracket exactly the regenerated region body' "$yes"
+fi
+if [ "$MODE" = scintvendor ]; then
+  scicopy
+  python3 - "$TMPS/v/run/leg2_j1057.json" <<'PY' || { echo "scint mutant: no z_max to flip"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import pathlib, re, sys
+f = pathlib.Path(sys.argv[1]); t = f.read_text()
+m = re.search(r'("z_max": )([0-9.]+)', t)
+if not m:
+    raise SystemExit(1)
+f.write_text(t[:m.start(2)] + str(float(m.group(2)) + 1.0) + t[m.end(2):])
+PY
+  yes=no
+  out="$(python3 "$SGEN" --vendor-root "$TMPS/v" --verify-vendor --live-scint "$SLIVE" --logs "$SLOGS" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"VENDOR-DRIFT"* ]] && yes=yes || yes=no
+  yes_ 'scint_docs_gen --verify-vendor refuses a snapshot whose receipt drifted from live' "$yes"
+  yes=no
+  out="$(python3 "$SGEN" --verify-vendor --live-scint "$SLIVE" --logs "$SLOGS" 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"VERIFY PASS"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed snapshot byte-matches the live pilot' "$yes"
+fi
+if [ "$MODE" = scintpin ]; then
+  scicopy
+  python3 - "$TMPS/v/pin.json" <<'PY' || { echo "scint mutant: no pin tree digest to rewrite"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import json, pathlib, sys
+f = pathlib.Path(sys.argv[1]); d = json.loads(f.read_text())
+t = d.get('tree_digest') or ''
+if len(t) != 64:
+    raise SystemExit(1)
+d['tree_digest'] = ('0' if t[0] != '0' else '1') + t[1:]
+f.write_text(json.dumps(d, indent=1, sort_keys=True, allow_nan=False) + '\n')
+PY
+  yes=no
+  out="$(python3 "$SGEN" --vendor-root "$TMPS/v" --verify-vendor --live-scint "$SLIVE" --logs "$SLOGS" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"PIN-DRIFT"* ]] && yes=yes || yes=no
+  yes_ 'scint_docs_gen refuses a snapshot whose pin contradicts the tree it vouches for' "$yes"
+  yes=no
+  out="$(python3 "$SGEN" --verify-vendor --live-scint "$SLIVE" --logs "$SLOGS" 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"VERIFY PASS"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed pin matches its vendored tree' "$yes"
+fi
+if [ "$MODE" = scintfig ]; then
+  scicopy
+  python3 - "$TMPS/v/pin.json" <<'PY' || { echo "scint mutant: no pinned figure digest"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import json, pathlib, sys
+f = pathlib.Path(sys.argv[1]); d = json.loads(f.read_text())
+figs = d.get('figures') or {}
+if not figs:
+    raise SystemExit(1)
+k = sorted(figs)[0]
+h = figs[k]['sha256']
+figs[k]['sha256'] = ('0' if h[0] != '0' else '1') + h[1:]
+f.write_text(json.dumps(d, indent=1, sort_keys=True, allow_nan=False) + '\n')
+PY
+  yes=no
+  out="$(python3 "$SGEN" --vendor-root "$TMPS/v" --verify-vendor --live-scint "$SLIVE" --logs "$SLOGS" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"FIGURE-DRIFT"* ]] && yes=yes || yes=no
+  yes_ 'scint_docs_gen refuses a pin whose figure digest contradicts the served PNG' "$yes"
+  yes=no
+  out="$(python3 "$SGEN" --verify-vendor --live-scint "$SLIVE" --logs "$SLOGS" 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"VERIFY PASS"* ]] && yes=yes || yes=no
+  yes_ 'control: every served figure matches its pinned digest' "$yes"
+fi
 
 # --------------------------------- mutant: a sync arm's output reaches HEAD only partially
 # The false-green this gate row exists to kill: --sync-* rewrites the vendored snapshot and the
@@ -1292,6 +1564,9 @@ if [ "$MODE" = numeral ] || [ "$MODE" = bundle ] || [ "$MODE" = asset ] \
    || [ "$MODE" = mdwarf ] || [ "$MODE" = mdwarfregion ] || [ "$MODE" = mdwarllms ] \
    || [ "$MODE" = mdwarfvendor ] || [ "$MODE" = mdwarfpin ] || [ "$MODE" = mdwarffact ] \
    || [ "$MODE" = mdwarfblind ] || [ "$MODE" = mdwarfmarker ] \
+   || [ "$MODE" = scint ] || [ "$MODE" = scintfact ] || [ "$MODE" = scintblind ] \
+   || [ "$MODE" = scintregion ] || [ "$MODE" = scintllms ] || [ "$MODE" = scintmarker ] \
+   || [ "$MODE" = scintvendor ] || [ "$MODE" = scintpin ] || [ "$MODE" = scintfig ] \
    || [ "$MODE" = partialsync ]; then
   # A mutant arm exits 1 only when its control fired. A control that did not fire
   # exits 0: a blind control certifies a proof out of nothing, and the positive arm

@@ -1,0 +1,16 @@
+PASS oversize_cap_exits_nonzero rc=2
+PASS oversize_no_body_bytes 
+PASS oversize_zero_spend 0
+PASS oversize_recorded 
+PASS cal_cf_exits_nonzero rc=4
+PASS cal_cf_no_file 
+PASS cal_fits_exits_nonzero rc=4
+PASS zip_exits_nonzero rc=4
+PASS good_exits_zero 
+PASS good_sha256_recorded 
+PASS good_exact_bytes 27885
+PASS accumulated_refused rc=2
+PASS nolength_no_guard_nonzero rc=3
+PASS nolength_guarded_zero 
+PASS receipt_strict_json 
+== 15/15 pass

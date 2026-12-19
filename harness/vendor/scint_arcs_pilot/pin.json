@@ -1,0 +1,20 @@
+{
+ "generated_utc": null,
+ "tree_digest": "f18d2099c7d69c8c7b7536a0c8ff47d9f69baedd77160193d95bd719a49de95e",
+ "figures": {
+  "scint_j0437_secondary.png": {
+   "sha256": "d9415f9c856e392b3102660905fa0e672e620a0bfd7a6c29de8c82ae059d51ef",
+   "size_bytes": 294490
+  },
+  "scint_eta_detection_compare.png": {
+   "sha256": "f7bd8f921f59e62978d6860112ebea18099e65c0e98ec13148f0ece1243043c5",
+   "size_bytes": 310115
+  },
+  "scint_leg2_summary_and_budget.png": {
+   "sha256": "57879886890b25b85e358b6fa1129a97aa7b85622fd3e9044368cf1d2795c35a",
+   "size_bytes": 211464
+  }
+ },
+ "scaffold_commit": "70c60cb02f91f89581e88e4593d4874bb08757f0",
+ "pilot_receipt_sha256": "23b9525cd3bbcb5c25c576b0f1c30d93aec5100a8def0888097e252ee0b9f90d"
+}
