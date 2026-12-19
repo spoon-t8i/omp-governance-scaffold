@@ -1,0 +1,23 @@
+PASS budget: gated==ledger non-disclosed
+PASS budget: <=500MB cap
+PASS budget: max file <=150MB and ==ledger
+PASS budget: counts match ledger
+PASS budget: no file >150MB on disk
+PASS ungated probe: disclosed length==ledger, sha None, zero retained
+PASS provenance[leg1]: 20 full sha recomputed + 12-hex manifest prefix lineage
+PASS provenance[leg2]: 44 full sha recomputed + 12-hex manifest prefix lineage
+PASS leg1: rows==primary
+PASS leg1: bench z lists==primary
+PASS leg1: bench stats recomputed
+PASS leg1: separation_pass recomputed
+PASS leg1: grades complete & finite
+PASS leg2: rows==primary (z,p99.5,T,f_clean)
+PASS leg2: injection trials==primary
+PASS leg2: gate==max(X floor, emp p99.5)
+PASS leg2: every stat-pass filed (reported or documented)
+PASS leg2[L2-15]: documented artifact reject matches artifact file
+PASS leg2: candidates clear gate+screen
+PASS leg2: injection verdict recomputed
+PASS leg2: verdict consistent with candidate count
+PASS leg2: f_clean bounds match primary
+HARNESS PASS: 22 checks

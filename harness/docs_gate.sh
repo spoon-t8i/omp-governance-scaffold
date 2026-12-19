@@ -120,6 +120,18 @@
 #   --sync-scint              : refresh harness/vendor/scint_arcs_pilot/ from the live pilot and
 #       its log dir, re-pin SHA256SUMS and re-splice the three derived artifacts. Writes only
 #       with a live campaign present.
+#   --mutant-*-euclid (rc=1) : docs/euclid-lenses.md, its projects.md region and its llms.txt line
+#       all re-derive from harness/vendor/euclid_lenses_pilot/ (sealed Euclid pilot receipt, budget
+#       ledger, L2-15 artifact receipt, gate/harness/mutant logs, sealed scripts, pin.json).
+#       stale-euclid bumps a published fact numeral; fact-drift-euclid re-pins a table fact;
+#       blind-euclid-page strips the fact spans; stale-euclid-region and stale-euclid-llms drift
+#       the derived artifacts; stripped-euclid-marker deletes the region markers;
+#       vendor-drift-euclid flips a vendored receipt numeral; pin-stale-euclid rewrites the pin
+#       tree digest. Euclid publishes no figures, so there is no figure arm. Each requires the
+#       matching refusal, and each keeps its untouched control green.
+#   --sync-euclid             : refresh harness/vendor/euclid_lenses_pilot/ from the live pilot
+#       and its log dir, re-pin SHA256SUMS and re-splice the three derived artifacts. Writes only
+#       with a live campaign present.
 #   --mutant-partial-sync (rc=1) : in a throwaway clone, commit only the vendored half of a
 #       simulated sync and leave the re-spliced docs half dirty, and require the clean-worktree row
 #       to refuse the half-commit while accepting the same sync committed whole.
@@ -201,6 +213,10 @@ SGEN=src/tools/scint_docs_gen.py
 SVEND=harness/vendor/scint_arcs_pilot
 SLIVE="${SCINT_LIVE:-$HOME/tmp/scint_arcs_pilot}"
 SLOGS="${SCINT_LOG_DIR:-/tmp/scint_legs}"
+EGEN=src/tools/euclid_docs_gen.py
+EVEND=harness/vendor/euclid_lenses_pilot
+ELIVE="${EUCLID_LIVE:-$HOME/tmp/euclid_lenses_pilot}"
+ELOGS="${EUCLID_LOG_DIR:-/tmp/euclid_logs}"
 # rg_render_fixture <out.html>: the committed page's generated <table>, wrapped the way a built
 # page wraps it. The offline stand-in for what the host serves, so the render-grading arm is
 # graded inside the gate and not only by hand after a push.
@@ -249,7 +265,7 @@ tree_digest(){ (cd "$1" && find . -type f | sort | xargs -d '\n' sha256sum | sha
 # blanket "never work dirty" demand on prose a sync arm never touches.
 SYNC_SET=(harness/vendor docs/cfs-gate4.md docs/chemgym-v2.md docs/guppi-gate5.md
           docs/guppi-gate6.md docs/radio-rrat.md docs/radio-mathew.md docs/projects.md
-          docs/llms.txt docs/llms-full.txt docs/radio-scint.md
+          docs/llms.txt docs/llms-full.txt docs/radio-scint.md docs/euclid-lenses.md
           docs/assets/scint_j0437_secondary.png docs/assets/scint_eta_detection_compare.png
           docs/assets/scint_leg2_summary_and_budget.png)
 sync_drift(){ git -C "$1" status --porcelain -- "${SYNC_SET[@]}" 2>/dev/null; }
@@ -297,8 +313,17 @@ case "${1:-}" in
   --mutant-pin-stale-scint)     MODE=scintpin ;;
   --mutant-figure-digest-scint) MODE=scintfig ;;
   --sync-scint)                 MODE=scintsync ;;
+  --mutant-stale-euclid)        MODE=euc ;;
+  --mutant-fact-drift-euclid)   MODE=eucfact ;;
+  --mutant-blind-euclid-page)   MODE=eucblind ;;
+  --mutant-stale-euclid-region) MODE=eucregion ;;
+  --mutant-stale-euclid-llms)   MODE=eucllms ;;
+  --mutant-stripped-euclid-marker) MODE=eucmarker ;;
+  --mutant-vendor-drift-euclid) MODE=eucvendor ;;
+  --mutant-pin-stale-euclid)    MODE=eucpin ;;
+  --sync-euclid)                MODE=eucsync ;;
   --mutant-partial-sync)        MODE=partialsync ;;
-  *) echo "usage: $0 [--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat|--mutant-partial-sync|--mutant-stale-scint|--mutant-fact-drift-scint|--mutant-blind-scint-page|--mutant-stale-scint-region|--mutant-stale-scint-llms|--mutant-stripped-scint-marker|--mutant-vendor-drift-scint|--mutant-pin-stale-scint|--mutant-figure-digest-scint|--sync-scint]"
+  *) echo "usage: $0 [--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat|--mutant-partial-sync|--mutant-stale-scint|--mutant-fact-drift-scint|--mutant-blind-scint-page|--mutant-stale-scint-region|--mutant-stale-scint-llms|--mutant-stripped-scint-marker|--mutant-vendor-drift-scint|--mutant-pin-stale-scint|--mutant-figure-digest-scint|--sync-scint|--mutant-stale-euclid|--mutant-fact-drift-euclid|--mutant-blind-euclid-page|--mutant-stale-euclid-region|--mutant-stale-euclid-llms|--mutant-stripped-euclid-marker|--mutant-vendor-drift-euclid|--mutant-pin-stale-euclid|--sync-euclid]"
      echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2 ;;
 esac
 
@@ -545,6 +570,24 @@ PY
   fi
   yes_ 'scint_docs_gen --check current (page + projects.md region + llms.txt line + figures)' \
        "$(yesrc python3 "$SGEN" --check)"
+  # 7j the Euclid strong-lens pilot page, its projects region and its llms line all re-derive
+  # from harness/vendor/euclid_lenses_pilot/, whose pin ties the tree digest to the snapshot.
+  yes_ 'euclid snapshot receipts, logs, scripts and pin are listed in SHA256SUMS' \
+       "$( [ -s "$EVEND/SHA256SUMS" ] \
+           && grep -q ' run/euclid_pilot_receipt.json$' "$EVEND/SHA256SUMS" \
+           && grep -q ' logs/euclid_harness.log$' "$EVEND/SHA256SUMS" \
+           && grep -q ' logs/preflight_gate.log$' "$EVEND/SHA256SUMS" \
+           && grep -q ' pin.json$' "$EVEND/SHA256SUMS" && printf yes || printf no )"
+  if [ -d "$ELIVE/run/euclid-pilot-2026-12-18" ] && [ -d "$ELOGS" ]; then
+    yes_ 'euclid served page re-derives from the LIVE pilot artifacts, not just the snapshot' \
+         "$(yesrc python3 "$EGEN" --live-file "$DOCS/euclid-lenses.md")"
+    yes_ 'euclid snapshot byte-identical to live receipts, scripts and logs' \
+         "$(yesrc python3 "$EGEN" --verify-vendor --live-euclid "$ELIVE" --logs "$ELOGS")"
+  else
+    printf 'INFO the live euclid pilot or its log dir is absent here: pin-vs-live rows not graded\n'
+  fi
+  yes_ 'euclid_docs_gen --check current (page + projects.md region + llms.txt line)' \
+       "$(yesrc python3 "$EGEN" --check)"
 
   # 8 the bundle over the freshly generated pages is current. (No separate
   # "rebuilt bundle == committed bundle" check: the copy's bundle IS the committed
@@ -553,7 +596,7 @@ PY
   yes_ 'bundle_docs --check current on fresh copy' "$(yesrc python3 "$BUND" --docs "$TMP/a" --check)"
   # 9 leak guard, independent of the generator's own assertion.
   yes_ 'generated pages carry no placeholder or null leak' \
-       "$(yesrc python3 - "$TMP/a/cfs-gate4.md" "$TMP/a/omp-governance.md" "$TMP/a/chemgym-v2.md" "$TMP/a/cfs-g5.md" "$TMP/a/cfs-g6.md" "$TMP/a/cfs-g9.md" "$TMP/a/radio-mdwarf.md" "$TMP/a/radio-scint.md" <<'PY'
+       "$(yesrc python3 - "$TMP/a/cfs-gate4.md" "$TMP/a/omp-governance.md" "$TMP/a/chemgym-v2.md" "$TMP/a/cfs-g5.md" "$TMP/a/cfs-g6.md" "$TMP/a/cfs-g9.md" "$TMP/a/radio-mdwarf.md" "$TMP/a/radio-scint.md" "$TMP/a/euclid-lenses.md" <<'PY'
 import pathlib, re, sys
 bad = []
 for p in sys.argv[1:]:
@@ -600,6 +643,10 @@ PY
            --mutant-stale-scint-region --mutant-stale-scint-llms \
            --mutant-stripped-scint-marker --mutant-vendor-drift-scint \
            --mutant-pin-stale-scint --mutant-figure-digest-scint \
+           --mutant-stale-euclid --mutant-fact-drift-euclid --mutant-blind-euclid-page \
+           --mutant-stale-euclid-region --mutant-stale-euclid-llms \
+           --mutant-stripped-euclid-marker --mutant-vendor-drift-euclid \
+           --mutant-pin-stale-euclid \
            --mutant-partial-sync; do
     out="$TMP/${m#--}.out"; r=0; bash "harness/docs_gate.sh" "$m" >"$out" 2>&1 || r=$?
     chk "mutant arm $m rejects (rc=1)" "$r" 1
@@ -1482,6 +1529,192 @@ PY
   yes_ 'control: every served figure matches its pinned digest' "$yes"
 fi
 
+if [ "$MODE" = eucsync ]; then
+  [ -d "$ELIVE/run/euclid-pilot-2026-12-18" ] \
+    || { echo "sync-euclid: no live pilot at $ELIVE"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  python3 "$EGEN" --sync-euclid >/dev/null \
+    || { echo "sync-euclid: sync refused"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  python3 src/tools/bundle_docs.py >/dev/null \
+    || { echo "sync-euclid: bundle rebuild failed"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  yes_ 'freshly vendored euclid snapshot verifies against digests, pin and live sources' \
+       "$(yesrc python3 "$EGEN" --verify-vendor --live-euclid "$ELIVE" --logs "$ELOGS")"
+  yes_ 'derived euclid artifacts current after the re-vendor' "$(yesrc python3 "$EGEN" --check)"
+  site_currency
+  echo " commit harness/vendor/euclid_lenses_pilot and the re-spliced docs/ artifacts"
+fi
+
+
+# --------------------------- Euclid strong-lens pilot mutant controls (--mutant-*-euclid)
+# docs/euclid-lenses.md, its projects.md region and its llms.txt line come off ONE vendored
+# euclid pilot snapshot. Eight arms, each fired by its perturbation and kept green by its
+# untouched control.
+euguard() {  # writable copy of the derived artifacts, graded off the REAL snapshot
+  TMPS="$(mktemp -d)"; trap 'rm -rf "$TMPS"' EXIT
+  mkdir -p "$TMPS/r"
+  cp "$DOCS"/*.md "$DOCS"/llms*.txt "$TMPS/r/"
+}
+eupatch() {  # eupatch <fact-id> <file>: bump the last digit of that fact's published value
+  python3 - "$1" "$2" <<'PY' || { echo "euclid mutant: fact $1 absent, nothing to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import pathlib, re, sys
+f = pathlib.Path(sys.argv[2]); t = f.read_text()
+m = re.search(r'<!--fact:' + re.escape(sys.argv[1]) + r'-->[^<]*<!--/fact-->', t)
+if not m:
+    raise SystemExit(1)
+v = m.group(0).split('-->')[1].split('<!--')[0]
+nv = v[:-1] + ('8' if v[-1] != '8' else '9')
+out = m.group(0).replace('>' + v + '<', '>' + nv + '<')
+if out == m.group(0):
+    raise SystemExit(1)
+f.write_text(t[:m.start()] + out + t[m.end():])
+PY
+}
+eucopy() {  # writable copy of the vendored snapshot itself
+  TMPS="$(mktemp -d)"; trap 'rm -rf "$TMPS"' EXIT
+  cp -r "$EVEND" "$TMPS/v"
+}
+if [ "$MODE" = euc ]; then
+  euguard
+  eupatch mw-p "$TMPS/r/euclid-lenses.md"
+  yes=no
+  out="$(python3 "$EGEN" --docs "$TMPS/r" --check 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"euclid-lenses.md does not match"* ]] && yes=yes || yes=no
+  yes_ 'euclid_docs_gen --check refuses a published numeral the receipts do not carry' "$yes"
+  yes=no
+  out="$(python3 "$EGEN" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK PASS"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed euclid page, region and line are accepted' "$yes"
+fi
+if [ "$MODE" = eucfact ]; then
+  euguard
+  eupatch gate "$TMPS/r/euclid-lenses.md"
+  yes=no
+  out="$(python3 "$EGEN" --docs "$TMPS/r" --check 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"euclid-lenses.md does not match"* ]] && yes=yes || yes=no
+  yes_ 'euclid_docs_gen refuses a table fact re-pinned to a value the null-gate receipt lacks' "$yes"
+  yes=no
+  out="$(python3 "$EGEN" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK PASS"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed table facts match their receipt bindings' "$yes"
+fi
+if [ "$MODE" = eucblind ]; then
+  euguard
+  python3 - "$TMPS/r/euclid-lenses.md" <<'PY' || { echo "euclid mutant: no fact spans to strip"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import pathlib, re, sys
+f = pathlib.Path(sys.argv[1]); t = f.read_text()
+t2 = re.sub(r'<!--/?fact:[A-Za-z0-9_.-]+-->', '', t)
+if t2 == t:
+    raise SystemExit(1)
+f.write_text(t2)
+PY
+  yes=no
+  out="$(python3 "$EGEN" --docs "$TMPS/r" --check 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"euclid-lenses.md does not match"* ]] && yes=yes || yes=no
+  yes_ 'euclid_docs_gen refuses a page stripped of its fact bindings' "$yes"
+  yes=no
+  out="$(python3 "$EGEN" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK PASS"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed page carries every fact span regeneration emits' "$yes"
+fi
+if [ "$MODE" = eucregion ]; then
+  euguard
+  grep -q 'GENERATED: euclid-entry' "$TMPS/r/projects.md" \
+    || { echo "euclid mutant: no projects.md region"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  python3 - "$TMPS/r/projects.md" <<'PY' || { echo "euclid mutant: region has no numeral to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import pathlib, re, sys
+f = pathlib.Path(sys.argv[1]); t = f.read_text()
+m = re.search(r'(BEGIN GENERATED: euclid-entry -->\n.*?)([0-9]+\.[0-9])', t, re.S)
+if not m:
+    raise SystemExit(1)
+v = m.group(2); nv = v[:-1] + ('8' if v[-1] != '8' else '9')
+f.write_text(t[:m.start(2)] + nv + t[m.end(2):])
+PY
+  yes=no
+  out="$(python3 "$EGEN" --docs "$TMPS/r" --check 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"projects.md euclid region stale"* ]] && yes=yes || yes=no
+  yes_ 'euclid_docs_gen refuses a projects.md region whose numerals drifted from the snapshot' "$yes"
+  yes=no
+  out="$(python3 "$EGEN" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK PASS"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed projects.md euclid region matches regeneration' "$yes"
+fi
+if [ "$MODE" = eucllms ]; then
+  euguard
+  python3 - "$TMPS/r/llms.txt" <<'PY' || { echo "euclid mutant: llms line has no numeral"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import pathlib, re, sys
+f = pathlib.Path(sys.argv[1]); lines = f.read_text().split('\n')
+for i, ln in enumerate(lines):
+    if ln.startswith('- [Euclid DR1 Strong Lens Pilot]('):
+        m = re.search(r'([0-9]+\.[0-9])', ln)
+        if not m:
+            raise SystemExit(1)
+        v = m.group(1); nv = v[:-1] + ('8' if v[-1] != '8' else '9')
+        lines[i] = ln[:m.start(1)] + nv + ln[m.end(1):]
+        f.write_text('\n'.join(lines))
+        raise SystemExit(0)
+raise SystemExit(1)
+PY
+  yes=no
+  out="$(python3 "$EGEN" --docs "$TMPS/r" --check 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"llms.txt euclid line stale"* ]] && yes=yes || yes=no
+  yes_ 'euclid_docs_gen refuses an llms.txt line whose summary numeral drifted' "$yes"
+  yes=no
+  out="$(python3 "$EGEN" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK PASS"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed llms.txt euclid line matches the snapshot summary' "$yes"
+fi
+if [ "$MODE" = eucmarker ]; then
+  euguard
+  sed -i '/GENERATED: euclid-entry/d' "$TMPS/r/projects.md"
+  yes=no
+  out="$(python3 "$EGEN" --docs "$TMPS/r" --check 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"projects.md euclid region stale"* ]] && yes=yes || yes=no
+  yes_ 'euclid_docs_gen refuses a projects.md whose euclid region markers are gone' "$yes"
+  yes=no
+  out="$(python3 "$EGEN" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK PASS"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed markers bracket exactly the regenerated region body' "$yes"
+fi
+if [ "$MODE" = eucvendor ]; then
+  eucopy
+  python3 - "$TMPS/v/run/euclid_pilot_receipt.json" <<'PY' || { echo "euclid mutant: no floor z to flip"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import pathlib, re, sys
+f = pathlib.Path(sys.argv[1]); t = f.read_text()
+m = re.search(r'("grade_x_floor_z": )([0-9.]+)', t)
+if not m:
+    raise SystemExit(1)
+f.write_text(t[:m.start(2)] + str(float(m.group(2)) + 1.0) + t[m.end(2):])
+PY
+  yes=no
+  out="$(python3 "$EGEN" --vendor-root "$TMPS/v" --verify-vendor --live-euclid "$ELIVE" --logs "$ELOGS" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"VENDOR-DRIFT"* ]] && yes=yes || yes=no
+  yes_ 'euclid_docs_gen --verify-vendor refuses a snapshot whose receipt drifted from live' "$yes"
+  yes=no
+  out="$(python3 "$EGEN" --verify-vendor --live-euclid "$ELIVE" --logs "$ELOGS" 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"VERIFY PASS"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed snapshot byte-matches the live pilot' "$yes"
+fi
+if [ "$MODE" = eucpin ]; then
+  eucopy
+  python3 - "$TMPS/v/pin.json" <<'PY' || { echo "euclid mutant: no pin tree digest to rewrite"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import json, pathlib, sys
+f = pathlib.Path(sys.argv[1]); d = json.loads(f.read_text())
+t = d.get('tree_digest') or ''
+if len(t) != 64:
+    raise SystemExit(1)
+d['tree_digest'] = ('0' if t[0] != '0' else '1') + t[1:]
+f.write_text(json.dumps(d, indent=1, sort_keys=True, allow_nan=False) + '\n')
+PY
+  yes=no
+  out="$(python3 "$EGEN" --vendor-root "$TMPS/v" --verify-vendor --live-euclid "$ELIVE" --logs "$ELOGS" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"PIN-DRIFT"* ]] && yes=yes || yes=no
+  yes_ 'euclid_docs_gen refuses a snapshot whose pin contradicts the tree it vouches for' "$yes"
+  yes=no
+  out="$(python3 "$EGEN" --verify-vendor --live-euclid "$ELIVE" --logs "$ELOGS" 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"VERIFY PASS"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed pin matches its vendored tree' "$yes"
+fi
+
+
 # --------------------------------- mutant: a sync arm's output reaches HEAD only partially
 # The false-green this gate row exists to kill: --sync-* rewrites the vendored snapshot and the
 # derived pages, the operator commits the snapshot half, and every derived-region row keeps passing
@@ -1567,6 +1800,9 @@ if [ "$MODE" = numeral ] || [ "$MODE" = bundle ] || [ "$MODE" = asset ] \
    || [ "$MODE" = scint ] || [ "$MODE" = scintfact ] || [ "$MODE" = scintblind ] \
    || [ "$MODE" = scintregion ] || [ "$MODE" = scintllms ] || [ "$MODE" = scintmarker ] \
    || [ "$MODE" = scintvendor ] || [ "$MODE" = scintpin ] || [ "$MODE" = scintfig ] \
+   || [ "$MODE" = euc ] || [ "$MODE" = eucfact ] || [ "$MODE" = eucblind ] \
+   || [ "$MODE" = eucregion ] || [ "$MODE" = eucllms ] || [ "$MODE" = eucmarker ] \
+   || [ "$MODE" = eucvendor ] || [ "$MODE" = eucpin ] \
    || [ "$MODE" = partialsync ]; then
   # A mutant arm exits 1 only when its control fired. A control that did not fire
   # exits 0: a blind control certifies a proof out of nothing, and the positive arm

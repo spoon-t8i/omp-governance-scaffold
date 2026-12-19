@@ -1,0 +1,60 @@
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 44588)
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 488, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "$HOME/tmp/euclid_lenses_pilot/scripts/test_preflight_gate.py", line 104, in do_GET
+    self.wfile.write(IGNORERANGES)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+----------------------------------------
+PASS full-tile-1.4GB refused (rc=7) REFUSED file-cap: 1400000000>150000000
+PASS full-tile-1.4GB zero GET 
+PASS >500MB file refused (rc=7) REFUSED file-cap: 500000001>150000000
+PASS >500MB zero GET 
+PASS small cutout accepted (rc=0) 
+PASS cumulative >500MB refused (rc=2) REFUSED budget: 400092160+140000000>500000000
+PASS cumulative breach zero GET 
+PASS mid-stream overflow aborted (rc=6) ABORT mid-stream cap 20000>4096
+PASS mid-stream partial file removed 
+PASS no-length no-guard refused (rc=3) REFUSED no Content-Length, no capped-stream guard
+PASS full-tile geometry refused (rc=8) REFUSED full-tile-geometry:NAXIS1=8192,NAXIS2=8192
+PASS catalog CSV accepted (rc=0) 
+PASS csv sha256 in receipt 
+PASS zip refused (rc=4) REFUSED rejected-extension:.zip
+PASS mosaic-name refused (rc=4) REFUSED full-tile-filename-token
+PASS zip/mosaic zero GET 
+PASS small zip accepted under --allow-zip (rc=0) 
+PASS 4GB zip refused despite --allow-zip (rc=7) REFUSED file-cap: 7000000000>150000000
+PASS 4GB zip zero GET with --allow-zip 
+PASS range multi-range cutout accepted (rc=0) 
+PASS range reassembly byte-exact 
+PASS range entry sha + source size recorded 
+PASS range budget counts only transferred bytes 
+PASS dropped-ranges refused (rc=5) ABORT single-part-for-multi-request
+PASS dropped-ranges no output file 
+PASS range-ignored 200 aborted (rc=6) ABORT ranges ignored (200 full body)
+PASS range-ignored file never written 
+PASS range budget breach refused (rc=2) REFUSED budget (ranges): 499900000+200000>500000000
+PASS range total > file-cap refused (rc=7) REFUSED file-cap (ranges): 200000001>150000000
+PASS range caps zero extra GET 
+PASS receipt strict JSON (no NaN) 
+PASS receipt total_bytes exact 
+PASS caps recorded 
+ALL GATE TESTS PASS

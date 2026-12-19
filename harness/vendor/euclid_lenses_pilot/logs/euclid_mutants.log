@@ -1,0 +1,6 @@
+PASS clean
+PASS M1 NaN strict-parse
+PASS M2 budget cap breach
+PASS M3 fabricated injection recovery
+PASS M4 sub-gate candidate promoted
+MUTATIONS PASS 5/5
