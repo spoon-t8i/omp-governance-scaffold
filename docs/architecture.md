@@ -9,6 +9,64 @@ title: OMP Architecture & Core Source
 
 Think of an AI coding assistant like a brilliant but forgetful contractor working on a complex house renovation. If you only leave sticky notes on the wall, the contractor eventually loses track of which rooms are off-limits and starts guessing measurements. Instead of writing longer sticky notes, we put a **laminated one-page checklist** at the top of the clipboard and hire an **independent building inspector** (automated Python/Bash checks) who measures every wall with a tape measure before signing off.
 
+### Why a Better Model Alone Doesn't Last for Hours
+
+There is a failure that no amount of model smartness (or cheapness) removes: a multi-hour
+conversation simply stops fitting in the model's head. The working memory of a model is a fixed
+budget of text, and when it overflows, the runtime squeezes the older conversation into a summary -
+a step we call **compaction**. Summaries are themselves written by the model, so they can quietly
+change a hyphen-exact command-line flag into a plausible wrong one, drop a "do not touch this
+directory" rule as unimportant, and state a guess as a confident fact that every later step then
+trusts. We have watched this happen on real runs - see the flag-drift and self-certifying-test
+incidents in [Attractors](attractors.html) - which is why this scaffold carries the
+[pre-compaction sieve](compaction-sieve.html) instead of trusting any summary.
+
+So the job gets split into three parts that cannot vouch for each other:
+
+1. **The model drafts.** It proposes ideas, writes code, and writes prose - but it cannot declare
+   victory. Only a gate can do that.
+2. **Standalone checkers grade.** Independent scripts re-run the work and refuse to exit clean when
+   it fails. And to prove a checker actually catches mistakes rather than waving everything
+   through, we feed it deliberately broken inputs - "mutants" - and require it to reject them; the
+   [ChemGym-v2 benches](chemgym-v2.html) required 23/23 mutant controls to trip. A checker that
+   never fails is treated as broken, not reassuring
+   ([How Mutant Gates Work](mutant-gates.html), [Gate Contracts](gate-contracts.html)).
+3. **An outside ledger and sealed receipts remember.** The real numbers, rules, and history live on
+   disk - not in the chat - so they survive every squeeze. Every numeral published on this site is
+   machine-emitted from a sealed receipt rather than typed by hand.
+
+Radio astronomy is the ideal place to *see* this working, because real telescope data is mostly
+noise, interference, and instrument limits, and "nothing found here" is a real, valuable answer:
+
+- **The bar is set before the search.** In [CFS Gate 4](cfs-gate4.html), the best candidate fold
+  reached `z=4.7862` against a pre-registered bar of `z_crit=6.0`, and blank-sky trials (41
+  dispersion trials) plus surrogates produced 0 + 0 false locks. "No pulsar" is then a result, not
+  a vibe.
+- **An honest zero that proves the instrument works.** [CFS Gate 9](cfs-g9.html) searched
+  368,640,000 bytes of real GUPPI telescope data and recorded `NEGATIVE_PROVEN`: the best real
+  candidate scored matched-filter SNR `7.9880` against a frozen bar of `25.0`, the blind-sweep
+  gates exited `rc=1` - our exit-code law's only code meaning "the check ran and the claim is
+  false" - while the same pipeline recovered a synthetic injected signal at SNR `583.0657`. The
+  zero means the sky was quiet, not that the detector was broken.
+- **A noise floor that looks like discovery until you null it.** The [UV Ceti burst
+  search](radio-mdwarf.html) found 392 nominal 5-sigma spikes, which fell to 367 under a
+  shuffle-null gate, 10 under inter-scan coherence, and 0 under an array-wide sign-flip null
+  (largest opposite-sign excursion 91.43, larger than the largest positive 80.23) - so 0 bursts
+  were claimed, while an injected 8-sigma burst did recover at SNR 30.65, showing the search was
+  not blind.
+- **Interference gets called interference.** The [RRAT pilot](radio-rrat.html) recovers the known
+  Vela pulsar at S/N 37.6592 (the pipeline works) and rejects all 7 zero-dispersion RFI peaks in
+  the control field by name (`FAIL_DM0_ratio`).
+- **Claims we liked get falsified too.** [SEAM-02](plain-english/seam-02.html) tested a
+  sidechannel claim - an "erased" pulsar surviving inside its clipper mask: it worked on clean
+  simulations but collapsed under clustered radio interference, with a false-alarm rate of 0.73
+  against a 0.02 limit, so the machine stamped the claim `SIDECHANNEL-FALSIFIED`. A system that
+  only says *no* to other people's claims is theatre; ours says it to its own favourites.
+
+That is the whole trick for multi-hour work: the model imagines, the scripts grade, and the ledger
+remembers. Any one of the three alone fails - the model forgets, an untested checker rots, and a
+ledger without fresh receipts just launders old mistakes.
+
 ---
 
 ## Tier 2: Systems Engineering & Deterministic Control Loop
