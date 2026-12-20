@@ -3804,7 +3804,7 @@ The continuum is fitted on the reddened-rayleighleigh interpolant of the release
 | --- | --- |
 | Pilot receipt schema | <!--fact:schema-->spherex-ice-pilot-receipt-v2<!--/fact--> |
 | Vendored-tree digest (SHA-256) | <!--fact:tree-digest-->853e2fd3c678fc7febcebc7775a968967ccc02d89701f6041386d1764231394a<!--/fact--> |
-| Scaffold commit at page build time | <!--fact:scaffold-commit-->465f930<!--/fact--> |
+| Sealed scaffold commit (snapshot provenance) | <!--fact:scaffold-commit-->d4e9916<!--/fact--> |
 | Harness | <!--fact:harness-n-->45<!--/fact-->/<!--fact:harness-tot-->45<!--/fact--> checks, script SHA-256 <!--fact:harness-sha-->0ca641248738cbb6<!--/fact--> |
 | Mutation harness | <!--fact:mut-pass-->4<!--/fact-->/<!--fact:mut-tot-->4<!--/fact--> arms |
 | Claim ledger | <!--fact:entail-claims-->17 tagged claims: 17 supported, 0 partial, 0 unanchored, 0 uncheckable<!--/fact--> claims / 232 bound facts, tool SHA-256 <!--fact:entail-tool-->entail_check.py<!--/fact-->, record SHA-256 <!--fact:entail-record-->55 claims over 18 artifacts: 54 ENTAILED, 0 CONTRADICTED, 0 UNBOUND, 1 DECLARED (disk census); 87 of 88 numerals sit in a paragraph that names its source<!--/fact--> |
