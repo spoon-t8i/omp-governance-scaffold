@@ -23,7 +23,8 @@ Question: does LoTSS DR3 miss a population of novel compact low-frequency source
 ## Completeness ladder
 
 | SNR | recovered fraction |
-|---|---|| 5 | 0.50 |
+|---|---|
+| 5 | 0.50 |
 | 6 | 0.82 |
 | 7 | 0.99 |
 | 8 | 1.00 |

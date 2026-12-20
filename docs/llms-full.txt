@@ -3989,7 +3989,14 @@ description: "Plain-English account of the VG2 Uranus partial-release audit: rea
 We audited the release like flight-data recorders: timing, gaps, switching artifacts. The "lead-time" fingerprint is real (median ratio 1.02x main archive, p = 0.00029; 3.51x in the UKR branch, p = 0.53) - the archive does carry instrumental memory of how it was taken. But real structure is not a discovery: the science leg had to show injected signals could be *recovered* through the releases corruption, and they could not.
 
 ## The recovery ladder (median clearance of injected signals)
-| Injected width | Repeated-pattern leg | Blank-field leg ||---|---|---|| 2.0 | 0.667 | 0.000 || 3.0 | 1.000 | 0.000 || 4.0 | 1.000 | 0.000 || 5.0 | 1.000 | 0.000 || 6.0 | 1.000 | 0.000 |
+
+| Injected width | Repeated-pattern leg | Blank-field leg |
+|---|---|---|
+| 2.0 | 0.667 | 0.000 |
+| 3.0 | 1.000 | 0.000 |
+| 4.0 | 1.000 | 0.000 |
+| 5.0 | 1.000 | 0.000 |
+| 6.0 | 1.000 | 0.000 |
 
 The pattern leg wakes up at its own injection scale (control FAR 0.01, blank-field leg flat at 0.00) - the pipeline sees what is really there and hallucinates nothing. But at high cadence (60 ms) the releases own corruption erases clearance; the null gate (153,600 surrogates, p999 = 2.75) plus vetoes killed all 200 raw candidates: 12815 below the p999 bar, 93 broadband (solar/UKR pattern), 30087 repeating artifacts. Claims: 0.
 
@@ -4122,14 +4129,16 @@ Question: does the VG2 "early" partial release hide recoverable, publication-gra
 ## Leg 1 - latency fingerprint (real, p < 1e-11)
 
 | Slice | Median ratio | p (exact) |
-|---|---|---|| LHC main | 1.0186 | 0.00029 |
+|---|---|---|
+| LHC main | 1.0186 | 0.00029 |
 | LHC/UKR | 3.5075 | 0.53 |
 
 The fingerprint is instrumental memory, not science; it anchors the corruption model used downstream.
 ## Leg 2 - recovery ladder (median clearance vs injected mu)
 
 | mu | 2c repeated-pattern |
-|---|---|| 2.0 | 0.667 |
+|---|---|
+| 2.0 | 0.667 |
 | 3.0 | 1.000 |
 | 4.0 | 1.000 |
 | 5.0 | 1.000 |
@@ -4175,7 +4184,8 @@ Question: does LoTSS DR3 miss a population of novel compact low-frequency source
 ## Completeness ladder
 
 | SNR | recovered fraction |
-|---|---|| 5 | 0.50 |
+|---|---|
+| 5 | 0.50 |
 | 6 | 0.82 |
 | 7 | 0.99 |
 | 8 | 1.00 |
@@ -4269,7 +4279,8 @@ SNR 14 dB, clipper k = 8, rho = 2: mask_clear 1.0000 (target 0.9), data_clear 0.
 ## Leg 2 - stress grid (60 cells)
 
 | k | RFI axis | mask_clear @ RFI 5 | jitter worst (%s) |
-|---|---|---|---|| 10 | 0.0, 5.0, 20.0, 50.0 | 0.365 | 0.552 |
+|---|---|---|---|
+| 10 | 0.0, 5.0, 20.0, 50.0 | 0.365 | 0.552 |
 | 6 | 0.0, 5.0, 20.0, 50.0 | 0.427 | 0.927 |
 | 8 | 0.0, 5.0, 20.0, 50.0 | 0.531 | 0.979 |
 
@@ -4277,7 +4288,8 @@ Grid minimum over jitter <= 0.2: 0.5521 (k=6). Null cell (no signal): mask_clear
 ## Stress FAR vs the 0.02 limit
 
 | Scenario | raw max | filtered max |
-|---|---|---|| clock (no RFI) | 1.000 | 0.253 |
+|---|---|---|
+| clock (no RFI) | 1.000 | 0.253 |
 | clock + heavy RFI | - | 0.647 |
 | clustered storms (worst cell) | 0.873 | 0.728 |
 

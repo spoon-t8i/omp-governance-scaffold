@@ -22,14 +22,16 @@ Question: does the VG2 "early" partial release hide recoverable, publication-gra
 ## Leg 1 - latency fingerprint (real, p < 1e-11)
 
 | Slice | Median ratio | p (exact) |
-|---|---|---|| LHC main | 1.0186 | 0.00029 |
+|---|---|---|
+| LHC main | 1.0186 | 0.00029 |
 | LHC/UKR | 3.5075 | 0.53 |
 
 The fingerprint is instrumental memory, not science; it anchors the corruption model used downstream.
 ## Leg 2 - recovery ladder (median clearance vs injected mu)
 
 | mu | 2c repeated-pattern |
-|---|---|| 2.0 | 0.667 |
+|---|---|
+| 2.0 | 0.667 |
 | 3.0 | 1.000 |
 | 4.0 | 1.000 |
 | 5.0 | 1.000 |

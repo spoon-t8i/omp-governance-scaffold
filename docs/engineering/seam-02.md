@@ -23,7 +23,8 @@ SNR 14 dB, clipper k = 8, rho = 2: mask_clear 1.0000 (target 0.9), data_clear 0.
 ## Leg 2 - stress grid (60 cells)
 
 | k | RFI axis | mask_clear @ RFI 5 | jitter worst (%s) |
-|---|---|---|---|| 10 | 0.0, 5.0, 20.0, 50.0 | 0.365 | 0.552 |
+|---|---|---|---|
+| 10 | 0.0, 5.0, 20.0, 50.0 | 0.365 | 0.552 |
 | 6 | 0.0, 5.0, 20.0, 50.0 | 0.427 | 0.927 |
 | 8 | 0.0, 5.0, 20.0, 50.0 | 0.531 | 0.979 |
 
@@ -31,7 +32,8 @@ Grid minimum over jitter <= 0.2: 0.5521 (k=6). Null cell (no signal): mask_clear
 ## Stress FAR vs the 0.02 limit
 
 | Scenario | raw max | filtered max |
-|---|---|---|| clock (no RFI) | 1.000 | 0.253 |
+|---|---|---|
+| clock (no RFI) | 1.000 | 0.253 |
 | clock + heavy RFI | - | 0.647 |
 | clustered storms (worst cell) | 0.873 | 0.728 |
 

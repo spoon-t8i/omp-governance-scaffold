@@ -543,10 +543,10 @@ def page_vg2(F):
                 % (fx(v['lhc_ratio'], 2), sci(v['lhc_p']), fx(v['ukr_ratio'], 2),
                    sci(v['rhc_p'])))
     body.append('\n## The recovery ladder (median clearance of injected signals)\n')
-    body.append('| Injected width | Repeated-pattern leg | Blank-field leg |')
-    body.append('|---|---|---|')
+    body.append('| Injected width | Repeated-pattern leg | Blank-field leg |\n')
+    body.append('|---|---|---|\n')
     for (m2c, c2c), (m2a, c2a) in zip(lad2c, v['ladder'][0][1]):
-        body.append('| %s | %s | %s |' % (m2c.replace('mu', ''), fx(c2c, 3), fx(c2a, 3)))
+        body.append('| %s | %s | %s |\n' % (m2c.replace('mu', ''), fx(c2c, 3), fx(c2a, 3)))
     body.append('\nThe pattern leg wakes up at its own injection scale (control FAR '
                 '%s, blank-field leg flat at %s) - the pipeline sees what is really '
                 'there and hallucinates nothing. But at high cadence (60 ms) the '
@@ -748,13 +748,13 @@ def page_eng_vg2(F):
         ('harness/vendor/vg2_pra_pilot/run/budget_receipt.json', 'bytes vs cap'),
     ]))
     body.append('\n## Leg 1 - latency fingerprint (real, p < 1e-11)\n')
-    body.append('| Slice | Median ratio | p (exact) |\n|---|---|---|')
+    body.append('| Slice | Median ratio | p (exact) |\n|---|---|---|\n')
     body.append('| LHC main | %s | %s |\n' % (fx(v['lhc_ratio'], 4), sci(v['lhc_p'])))
     body.append('| LHC/UKR | %s | %s |\n' % (fx(v['ukr_ratio'], 4), sci(v['rhc_p'])))
     body.append('\nThe fingerprint is instrumental memory, not science; it anchors the '
                 'corruption model used downstream.\n')
     body.append('## Leg 2 - recovery ladder (median clearance vs injected mu)\n')
-    body.append('| mu | 2c repeated-pattern |\n|---|---|')
+    body.append('| mu | 2c repeated-pattern |\n|---|---|\n')
     for m, c in lad:
         body.append('| %s | %s |\n' % (m.replace('mu', ''), fx(c, 3)))
     body.append('\nBlank-field leg 2a flat at %s; FAR row 2c %s; neg-control %s. '
@@ -804,7 +804,7 @@ def page_eng_lotss(F):
                    fx(lo['matched_frac'] * 100, 1), fx(lo['gate_p99'], 3),
                    n(lo['surrogates']), sci(lo['far_thr5'], 2)))
     body.append('\n## Completeness ladder\n')
-    body.append('| SNR | recovered fraction |\n|---|---|')
+    body.append('| SNR | recovered fraction |\n|---|---|\n')
     for snr, fr in lo['ladder']:
         body.append('| %d | %s |\n' % (snr, fx(fr, 2)))
     body.append('\n## Candidate disposition\n')
@@ -917,7 +917,7 @@ def page_eng_seam02(F):
                    sci(s['mwu_p']), sci(s['period_err'], 3), fx(s['mean_zc'], 2),
                    s['n_real']))
     body.append('## Leg 2 - stress grid (%d cells)\n' % s['grid_cells'])
-    body.append('| k | RFI axis | mask_clear @ RFI 5 | jitter worst (%s) |\n|---|---|---|---|')
+    body.append('| k | RFI axis | mask_clear @ RFI 5 | jitter worst (%s) |\n|---|---|---|---|\n')
     for k in sorted(s['breakdown']):
         b = s['breakdown'][k]
         body.append('| %s | %s | %s | %s |\n' % (
@@ -928,7 +928,7 @@ def page_eng_seam02(F):
                 % (fx(0.2, 1), fx(s['jit_min'], 4), fx(s['null_mask'], 4),
                    fx(s['null_z'], 3), n(s['null_n']), fx(s['null_q99'], 3)))
     body.append('## Stress FAR vs the %s limit\n' % fx(s['far_limit'], 2))
-    body.append('| Scenario | raw max | filtered max |\n|---|---|---|')
+    body.append('| Scenario | raw max | filtered max |\n|---|---|---|\n')
     body.append('| clock (no RFI) | %s | %s |\n' % (fx(s['clock_raw'], 3), fx(s['clock_filt'], 3)))
     body.append('| clock + heavy RFI | - | %s |\n' % fx(s['clock_rfi'], 3))
     body.append('| clustered storms (worst cell) | %s | %s |\n' % (fx(s['storm_raw_max'], 3), fx(s['storm_filt_max'], 3)))
