@@ -3572,6 +3572,7 @@ this page is bound to a receipt path in hidden fact spans;
 `harness/vendor/euclid_lenses_pilot/` and fails the gate on any drift.
 
 ### Budget and transfer ledger
+
 | Item | Value |
 |---|---|
 | Budget cap | <!--fact:budget-cap-->500,000,000<!--/fact--> B |
@@ -3579,26 +3580,23 @@ this page is bound to a receipt path in hidden fact spans;
 | Completed transfers | <!--fact:transfers-->522<!--/fact--> of <!--fact:ledger-entries-->559<!--/fact--> ledger rows (<!--fact:err-count-->29<!--/fact--> recorded transfer errors) |
 | Largest single file | <!--fact:max-file-->3,660,518<!--/fact--> B (per-file ceiling <!--fact:file-ceiling-->150,000,000<!--/fact--> B) |
 | Hosts | <!--fact:hosts-list-->eas.euclid.esac.esa.int; irsa.ipac.caltech.edu; nasa-irsa-euclid-dr1.s3.amazonaws.com; soar.esac.esa.int; zenodo.org<!--/fact--> |
-| Ungated probe | full-tile probe answered <!--fact:probe-answered-->1,864,972,768<!--/fact--> B with no
-Content-Length; not completed (<!--fact:probe-decision-->cap-breach-disclosed<!--/fact-->),
-<!--fact:probe-retained-->0<!--/fact--> B retained |
-| Operator waiver (<!--fact:waiver-date-->2026-12-18<!--/fact-->) | exempts <!--fact:waiver-exempt-->1,864,972,768<!--/fact--> B:
-<!--fact:waiver-terms-->diagnostic ungated leak excluded from cap; all pilot data via gate<!--/fact--> |
+| Ungated probe | full-tile probe answered <!--fact:probe-answered-->1,864,972,768<!--/fact--> B with no Content-Length; not completed (<!--fact:probe-decision-->cap-breach-disclosed<!--/fact-->), <!--fact:probe-retained-->0<!--/fact--> B retained |
+| Operator waiver (<!--fact:waiver-date-->2026-12-18<!--/fact-->) | exempts <!--fact:waiver-exempt-->1,864,972,768<!--/fact--> B: <!--fact:waiver-terms-->diagnostic ungated leak excluded from cap; all pilot data via gate<!--/fact--> |
 
 ### Detector <!--fact:detector-->v8<!--/fact-->
+
 | Parameter | Value |
 |---|---|
 | Cutout | <!--fact:cutout-px-->100×100<!--/fact--> px at <!--fact:pixel-scale-->0.1<!--/fact-->"/px, PSF <!--fact:psf-->0.16<!--/fact-->" FWHM |
 | Einstein-radius bank | <!--fact:theta-min-->0.6<!--/fact-->" – <!--fact:theta-max-->3.5<!--/fact-->" |
 | Azimuthal annulus | <!--fact:annulus-bins-->72<!--/fact--> bins, R ∈ [<!--fact:r-min-->6<!--/fact-->, <!--fact:r-max-->35<!--/fact-->] px |
 | Null distribution | <!--fact:shuffles-->200<!--/fact--> azimuthal-shuffle draws |
-| Arc acceptance | T ≤ <!--fact:t-max-->1.0<!--/fact-->, symmetry ≤ <!--fact:sym-max-->0.5<!--/fact-->,
-coverage <!--fact:cov-min-->15<!--/fact-->° – <!--fact:cov-max-->140<!--/fact-->° |
-| Artefact screen | <!--fact:screen-k-->3.0<!--/fact-->σ centre-jitter re-centring; smooth-noise
-unit QSM = <!--fact:smooth-noise-->0.307<!--/fact--> |
+| Arc acceptance | T ≤ <!--fact:t-max-->1.0<!--/fact-->, symmetry ≤ <!--fact:sym-max-->0.5<!--/fact-->, coverage <!--fact:cov-min-->15<!--/fact-->° – <!--fact:cov-max-->140<!--/fact-->° |
+| Artefact screen | <!--fact:screen-k-->3.0<!--/fact-->σ centre-jitter re-centring; smooth-noise unit QSM = <!--fact:smooth-noise-->0.307<!--/fact--> |
 | Seed | <!--fact:seed-->20261218<!--/fact--> |
 
 ### Leg 1 — ECLIPSE Grade A vs Grade X benchmark
+
 | Statistic | Value |
 |---|---|
 | Sample | <!--fact:leg1-n-->20<!--/fact--> objects: <!--fact:grade-a-n-->10<!--/fact--> Grade A + <!--fact:grade-x-n-->10<!--/fact--> Grade X |
@@ -3614,6 +3612,7 @@ one-to-one identifier, which is why Leg 2 adds an artefact screen.
 
 ### Positive control — synthetic arc injections
 <!--fact:inj-trials-->27<!--/fact--> trials; per level of <!--fact:inj-amps-->6/12/24<!--/fact-->× noise:
+
 | Amplitude (MAD) | Cleared gate | Localised among clears |
 |---|---|---|
 | <!--fact:inj-amp-6-->6<!--/fact--> | <!--fact:inj-m6-clears-->2/9<!--/fact--> | <!--fact:inj-m6-rate-->0.222<!--/fact--> |
@@ -3792,7 +3791,7 @@ And nothing clears the gate: at the physical ceiling of peak tau <!--fact:inj-ce
 
 The secondary CO2 band does produce <!--fact:sec-all-->49<!--/fact--> peaks above its gate across all legs (<!--fact:sec-leg2-->39<!--/fact--> of them in Leg 2, largest $z$ <!--fact:sec-zmax-->2.302<!--/fact-->, largest band tau <!--fact:sec-tau-max-->7.33<!--/fact-->) — and <!--fact:sec-rule-->measured and reported, not claimable: the CO2_4.27, CO_4.67 band is a pure extrapolation of the ln-ln continuum (curvature lever 1.14 vs 0.56 for H2O_3.0), so its floor is 2-5x the claimable band's and a candidate there is reported without a claim<!--/fact-->
 
-![Two panels measured on the ice-free controls: left, leave-one-out matched-template $z_{\mathrm{ice}}$ excursions for the H2O, CO2 and CO bands; right, the continuum curvature lever arm $|C_{\mathrm{out}}/C_{\mathrm{in}}|$ per band, small where the band sits inside the anchored continuum and several times larger where it is extrapolated](assets/spherex_extrapolation_trap.png)
+![Two panels measured on the ice-free controls: left, leave-one-out matched-template $z_{\mathrm{ice}}$ excursions for the H2O, CO2 and CO bands; right, the continuum curvature lever arm (outer-to-inner continuum curvature ratio) per band, small where the band sits inside the anchored continuum and several times larger where it is extrapolated](assets/spherex_extrapolation_trap.png)
 *Why the CO2 and CO peaks are not ice: on those same ice-free sightlines the curvature lever arm is <!--fact:lever-med-h2o-->0.5356<!--/fact--> for the claimable H2O band against <!--fact:lever-med-co2-->1.0983<!--/fact--> for CO2 and <!--fact:lever-med-co-->1.4076<!--/fact--> for CO, so a peak in either extrapolated band is continuum curvature leaking into $\tau$.*
 
 :::note An honest zero is the physically correct answer here
@@ -3817,7 +3816,7 @@ The continuum is fitted on the reddened-rayleighleigh interpolant of the release
 | --- | --- |
 | Pilot receipt schema | <!--fact:schema-->spherex-ice-pilot-receipt-v2<!--/fact--> |
 | Vendored-tree digest (SHA-256) | <!--fact:tree-digest-->853e2fd3c678fc7febcebc7775a968967ccc02d89701f6041386d1764231394a<!--/fact--> |
-| Sealed scaffold commit (snapshot provenance) | <!--fact:scaffold-commit-->d4e9916<!--/fact--> |
+| Sealed scaffold commit (snapshot provenance) | <!--fact:scaffold-commit-->42ca6e2<!--/fact--> |
 | Harness | <!--fact:harness-n-->45<!--/fact-->/<!--fact:harness-tot-->45<!--/fact--> checks, script SHA-256 <!--fact:harness-sha-->0ca641248738cbb6<!--/fact--> |
 | Mutation harness | <!--fact:mut-pass-->4<!--/fact-->/<!--fact:mut-tot-->4<!--/fact--> arms |
 | Claim ledger | <!--fact:entail-claims-->17 tagged claims: 17 supported, 0 partial, 0 unanchored, 0 uncheckable<!--/fact--> claims / 232 bound facts, tool SHA-256 <!--fact:entail-tool-->entail_check.py<!--/fact-->, record SHA-256 <!--fact:entail-record-->55 claims over 18 artifacts: 54 ENTAILED, 0 CONTRADICTED, 0 UNBOUND, 1 DECLARED (disk census); 87 of 88 numerals sit in a paragraph that names its source<!--/fact--> |

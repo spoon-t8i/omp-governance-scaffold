@@ -97,7 +97,7 @@ And nothing clears the gate: at the physical ceiling of peak tau <!--fact:inj-ce
 
 The secondary CO2 band does produce <!--fact:sec-all-->49<!--/fact--> peaks above its gate across all legs (<!--fact:sec-leg2-->39<!--/fact--> of them in Leg 2, largest $z$ <!--fact:sec-zmax-->2.302<!--/fact-->, largest band tau <!--fact:sec-tau-max-->7.33<!--/fact-->) — and <!--fact:sec-rule-->measured and reported, not claimable: the CO2_4.27, CO_4.67 band is a pure extrapolation of the ln-ln continuum (curvature lever 1.14 vs 0.56 for H2O_3.0), so its floor is 2-5x the claimable band's and a candidate there is reported without a claim<!--/fact-->
 
-![Two panels measured on the ice-free controls: left, leave-one-out matched-template $z_{\mathrm{ice}}$ excursions for the H2O, CO2 and CO bands; right, the continuum curvature lever arm $|C_{\mathrm{out}}/C_{\mathrm{in}}|$ per band, small where the band sits inside the anchored continuum and several times larger where it is extrapolated](assets/spherex_extrapolation_trap.png)
+![Two panels measured on the ice-free controls: left, leave-one-out matched-template $z_{\mathrm{ice}}$ excursions for the H2O, CO2 and CO bands; right, the continuum curvature lever arm (outer-to-inner continuum curvature ratio) per band, small where the band sits inside the anchored continuum and several times larger where it is extrapolated](assets/spherex_extrapolation_trap.png)
 *Why the CO2 and CO peaks are not ice: on those same ice-free sightlines the curvature lever arm is <!--fact:lever-med-h2o-->0.5356<!--/fact--> for the claimable H2O band against <!--fact:lever-med-co2-->1.0983<!--/fact--> for CO2 and <!--fact:lever-med-co-->1.4076<!--/fact--> for CO, so a peak in either extrapolated band is continuum curvature leaking into $\tau$.*
 
 :::note An honest zero is the physically correct answer here
@@ -122,7 +122,7 @@ The continuum is fitted on the reddened-rayleighleigh interpolant of the release
 | --- | --- |
 | Pilot receipt schema | <!--fact:schema-->spherex-ice-pilot-receipt-v2<!--/fact--> |
 | Vendored-tree digest (SHA-256) | <!--fact:tree-digest-->853e2fd3c678fc7febcebc7775a968967ccc02d89701f6041386d1764231394a<!--/fact--> |
-| Sealed scaffold commit (snapshot provenance) | <!--fact:scaffold-commit-->d4e9916<!--/fact--> |
+| Sealed scaffold commit (snapshot provenance) | <!--fact:scaffold-commit-->42ca6e2<!--/fact--> |
 | Harness | <!--fact:harness-n-->45<!--/fact-->/<!--fact:harness-tot-->45<!--/fact--> checks, script SHA-256 <!--fact:harness-sha-->0ca641248738cbb6<!--/fact--> |
 | Mutation harness | <!--fact:mut-pass-->4<!--/fact-->/<!--fact:mut-tot-->4<!--/fact--> arms |
 | Claim ledger | <!--fact:entail-claims-->17 tagged claims: 17 supported, 0 partial, 0 unanchored, 0 uncheckable<!--/fact--> claims / 232 bound facts, tool SHA-256 <!--fact:entail-tool-->entail_check.py<!--/fact-->, record SHA-256 <!--fact:entail-record-->55 claims over 18 artifacts: 54 ENTAILED, 0 CONTRADICTED, 0 UNBOUND, 1 DECLARED (disk census); 87 of 88 numerals sit in a paragraph that names its source<!--/fact--> |

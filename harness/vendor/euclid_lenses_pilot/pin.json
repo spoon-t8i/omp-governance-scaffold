@@ -1,7 +1,7 @@
 {
  "generated_utc": null,
  "tree_digest": "3786eacacff0330c75656a34993cc2d9d7a6863857a7cc036574eb1d91abbb9f",
- "scaffold_commit": "5e0f75904396f4193ce381456737e036e06388b9",
+ "scaffold_commit": "42ca6e282cd5bf8024641f6542ffc8f0994c0ac8",
  "pilot_receipt_sha256": "88f7e57d987754dd26f4645d20a20043e3e8669782b4f74ccafeb00d502559cf",
  "figures": {
   "euclid_grade_a_lens.png": {

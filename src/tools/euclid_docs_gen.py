@@ -367,6 +367,31 @@ def load(vroot=None, logs_dir=None):
     return build(r, b, art, logs, strict(pinp) if pinp.is_file() else {})
 
 
+def norm_tables(md):
+    """Kramdown parses a pipe table only at block boundaries: a table abutting
+    a heading or prose line renders as raw escaped pipes, and a row split over
+    two physical lines silently truncates the table. Guarantee one blank line
+    before every table header row and after every table block; fenced blocks
+    are left alone."""
+    lines = md.split('\n')
+    out = []
+    fence = False
+    for i, ln in enumerate(lines):
+        if ln.startswith('```'):
+            fence = not fence
+        if fence:
+            out.append(ln)
+            continue
+        if (out and ln.startswith('|') and i + 1 < len(lines)
+                and lines[i + 1].startswith('|---') and out[-1].strip() != ''):
+            out.append('')
+        if (out and out[-1].startswith('|') and ln.strip() != ''
+                and not ln.startswith('|')):
+            out.append('')
+        out.append(ln)
+    return '\n'.join(out)
+
+
 def render(D):
     F = D['facts']
     p = []
@@ -479,11 +504,11 @@ def render(D):
       f' ({N(F, "err-count")} recorded transfer errors) |')
     w(f'| Largest single file | {N(F, "max-file")} B (per-file ceiling {N(F, "file-ceiling")} B) |')
     w(f'| Hosts | {N(F, "hosts-list")} |')
-    w(f'| Ungated probe | full-tile probe answered {N(F, "probe-answered")} B with no')
-    w(f'Content-Length; not completed ({N(F, "probe-decision")}),')
-    w(f'{N(F, "probe-retained")} B retained |')
-    w(f'| Operator waiver ({N(F, "waiver-date")}) | exempts {N(F, "waiver-exempt")} B:')
-    w(f'{N(F, "waiver-terms")} |\n')
+    w(f'| Ungated probe | full-tile probe answered {N(F, "probe-answered")} B with no '
+      f'Content-Length; not completed ({N(F, "probe-decision")}), '
+      f'{N(F, "probe-retained")} B retained |')
+    w(f'| Operator waiver ({N(F, "waiver-date")}) | exempts {N(F, "waiver-exempt")} B: '
+      f'{N(F, "waiver-terms")} |\n')
     w(f'### Detector {N(F, "detector")}')
     w('| Parameter | Value |')
     w('|---|---|')
@@ -492,10 +517,10 @@ def render(D):
     w(f'| Azimuthal annulus | {N(F, "annulus-bins")} bins, R ∈ [{N(F, "r-min")},'
       f' {N(F, "r-max")}] px |')
     w(f'| Null distribution | {N(F, "shuffles")} azimuthal-shuffle draws |')
-    w(f'| Arc acceptance | T ≤ {N(F, "t-max")}, symmetry ≤ {N(F, "sym-max")},')
-    w(f'coverage {N(F, "cov-min")}° – {N(F, "cov-max")}° |')
-    w(f'| Artefact screen | {N(F, "screen-k")}σ centre-jitter re-centring; smooth-noise')
-    w(f'unit QSM = {N(F, "smooth-noise")} |')
+    w(f'| Arc acceptance | T ≤ {N(F, "t-max")}, symmetry ≤ {N(F, "sym-max")}, '
+      f'coverage {N(F, "cov-min")}° – {N(F, "cov-max")}° |')
+    w(f'| Artefact screen | {N(F, "screen-k")}σ centre-jitter re-centring; smooth-noise '
+      f'unit QSM = {N(F, "smooth-noise")} |')
     w(f'| Seed | {N(F, "seed")} |\n')
     w('### Leg 1 — ECLIPSE Grade A vs Grade X benchmark')
     w('| Statistic | Value |')
@@ -578,7 +603,7 @@ def render(D):
     w('array to the cutout path, SHA-256 and receipt score it came from; the PNG')
     w('digests are pinned in `pin.json`, checksummed in `SHA256SUMS`, and re-checked')
     w('against the served files by `docs_gate.sh`.')
-    return '\n'.join(p) + '\n'
+    return norm_tables('\n'.join(p) + '\n')
 
 
 def _vend_files():

@@ -1390,7 +1390,7 @@ def render(D):
          '',
          '![Two panels measured on the ice-free controls: left, leave-one-out matched-'
          'template $z_{\\mathrm{ice}}$ excursions for the H2O, CO2 and CO bands; right, '
-         'the continuum curvature lever arm $|C_{\\mathrm{out}}/C_{\\mathrm{in}}|$ per '
+         'the continuum curvature lever arm (outer-to-inner continuum curvature ratio) per '
          'band, small where the band sits inside the anchored continuum and several times '
          'larger where it is extrapolated](assets/spherex_extrapolation_trap.png)',
          '*Why the CO2 and CO peaks are not ice: on those same ice-free sightlines the '

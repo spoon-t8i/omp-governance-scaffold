@@ -106,6 +106,7 @@ this page is bound to a receipt path in hidden fact spans;
 `harness/vendor/euclid_lenses_pilot/` and fails the gate on any drift.
 
 ### Budget and transfer ledger
+
 | Item | Value |
 |---|---|
 | Budget cap | <!--fact:budget-cap-->500,000,000<!--/fact--> B |
@@ -113,26 +114,23 @@ this page is bound to a receipt path in hidden fact spans;
 | Completed transfers | <!--fact:transfers-->522<!--/fact--> of <!--fact:ledger-entries-->559<!--/fact--> ledger rows (<!--fact:err-count-->29<!--/fact--> recorded transfer errors) |
 | Largest single file | <!--fact:max-file-->3,660,518<!--/fact--> B (per-file ceiling <!--fact:file-ceiling-->150,000,000<!--/fact--> B) |
 | Hosts | <!--fact:hosts-list-->eas.euclid.esac.esa.int; irsa.ipac.caltech.edu; nasa-irsa-euclid-dr1.s3.amazonaws.com; soar.esac.esa.int; zenodo.org<!--/fact--> |
-| Ungated probe | full-tile probe answered <!--fact:probe-answered-->1,864,972,768<!--/fact--> B with no
-Content-Length; not completed (<!--fact:probe-decision-->cap-breach-disclosed<!--/fact-->),
-<!--fact:probe-retained-->0<!--/fact--> B retained |
-| Operator waiver (<!--fact:waiver-date-->2026-12-18<!--/fact-->) | exempts <!--fact:waiver-exempt-->1,864,972,768<!--/fact--> B:
-<!--fact:waiver-terms-->diagnostic ungated leak excluded from cap; all pilot data via gate<!--/fact--> |
+| Ungated probe | full-tile probe answered <!--fact:probe-answered-->1,864,972,768<!--/fact--> B with no Content-Length; not completed (<!--fact:probe-decision-->cap-breach-disclosed<!--/fact-->), <!--fact:probe-retained-->0<!--/fact--> B retained |
+| Operator waiver (<!--fact:waiver-date-->2026-12-18<!--/fact-->) | exempts <!--fact:waiver-exempt-->1,864,972,768<!--/fact--> B: <!--fact:waiver-terms-->diagnostic ungated leak excluded from cap; all pilot data via gate<!--/fact--> |
 
 ### Detector <!--fact:detector-->v8<!--/fact-->
+
 | Parameter | Value |
 |---|---|
 | Cutout | <!--fact:cutout-px-->100×100<!--/fact--> px at <!--fact:pixel-scale-->0.1<!--/fact-->"/px, PSF <!--fact:psf-->0.16<!--/fact-->" FWHM |
 | Einstein-radius bank | <!--fact:theta-min-->0.6<!--/fact-->" – <!--fact:theta-max-->3.5<!--/fact-->" |
 | Azimuthal annulus | <!--fact:annulus-bins-->72<!--/fact--> bins, R ∈ [<!--fact:r-min-->6<!--/fact-->, <!--fact:r-max-->35<!--/fact-->] px |
 | Null distribution | <!--fact:shuffles-->200<!--/fact--> azimuthal-shuffle draws |
-| Arc acceptance | T ≤ <!--fact:t-max-->1.0<!--/fact-->, symmetry ≤ <!--fact:sym-max-->0.5<!--/fact-->,
-coverage <!--fact:cov-min-->15<!--/fact-->° – <!--fact:cov-max-->140<!--/fact-->° |
-| Artefact screen | <!--fact:screen-k-->3.0<!--/fact-->σ centre-jitter re-centring; smooth-noise
-unit QSM = <!--fact:smooth-noise-->0.307<!--/fact--> |
+| Arc acceptance | T ≤ <!--fact:t-max-->1.0<!--/fact-->, symmetry ≤ <!--fact:sym-max-->0.5<!--/fact-->, coverage <!--fact:cov-min-->15<!--/fact-->° – <!--fact:cov-max-->140<!--/fact-->° |
+| Artefact screen | <!--fact:screen-k-->3.0<!--/fact-->σ centre-jitter re-centring; smooth-noise unit QSM = <!--fact:smooth-noise-->0.307<!--/fact--> |
 | Seed | <!--fact:seed-->20261218<!--/fact--> |
 
 ### Leg 1 — ECLIPSE Grade A vs Grade X benchmark
+
 | Statistic | Value |
 |---|---|
 | Sample | <!--fact:leg1-n-->20<!--/fact--> objects: <!--fact:grade-a-n-->10<!--/fact--> Grade A + <!--fact:grade-x-n-->10<!--/fact--> Grade X |
@@ -148,6 +146,7 @@ one-to-one identifier, which is why Leg 2 adds an artefact screen.
 
 ### Positive control — synthetic arc injections
 <!--fact:inj-trials-->27<!--/fact--> trials; per level of <!--fact:inj-amps-->6/12/24<!--/fact-->× noise:
+
 | Amplitude (MAD) | Cleared gate | Localised among clears |
 |---|---|---|
 | <!--fact:inj-amp-6-->6<!--/fact--> | <!--fact:inj-m6-clears-->2/9<!--/fact--> | <!--fact:inj-m6-rate-->0.222<!--/fact--> |
