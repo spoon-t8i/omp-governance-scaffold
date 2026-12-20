@@ -128,6 +128,19 @@ def _logs(vroot):
             for name in [p.name[:-4]]}
 
 
+def sealed_commit():
+    """The scaffold commit the vendored snapshot was sealed at, from its own pin.
+
+    Reading live HEAD instead makes the page stale on the next commit: a page that
+    pins the commit that built it cannot be checked against itself after it is
+    committed, so every control row downstream reports a false drift.
+    """
+    try:
+        return str(json.loads((VROOT / 'pin.json').read_text())['scaffold_commit'])
+    except (OSError, KeyError, ValueError):
+        return 'unknown'
+
+
 def scaffold_commit():
     try:
         return subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], cwd=str(SCAFFOLD),
@@ -456,7 +469,7 @@ def facts(vroot):
     # The digest names the sealed vendored snapshot; the live run stages the same receipts
     # host-path-redacted, so a live render must pin the snapshot's digest, not the staging dir's.
     add('tree-digest', sha_tree(VROOT, names=set(JSON_NAMES.values())), 'vendor tree digest')
-    add('scaffold-commit', scaffold_commit(), 'git rev-parse HEAD')
+    add('scaffold-commit', sealed_commit(), 'pin.json scaffold_commit')
     return R
 
 
@@ -1442,7 +1455,7 @@ def render(D):
          '| --- | --- |',
          '| Pilot receipt schema | %s |' % N('schema'),
          '| Vendored-tree digest (SHA-256) | %s |' % N('tree-digest'),
-         '| Scaffold commit at page build time | %s |' % N('scaffold-commit'),
+         '| Sealed scaffold commit (snapshot provenance) | %s |' % N('scaffold-commit'),
          '| Harness | %s/%s checks, script SHA-256 %s |' % (
              N('harness-n'), N('harness-tot'), N('harness-sha')),
          '| Mutation harness | %s/%s arms |' % (N('mut-pass'), N('mut-tot')),
