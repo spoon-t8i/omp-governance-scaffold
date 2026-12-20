@@ -3990,6 +3990,7 @@ We audited the release like flight-data recorders: timing, gaps, switching artif
 
 ## The recovery ladder (median clearance of injected signals)
 | Injected width | Repeated-pattern leg | Blank-field leg ||---|---|---|| 2.0 | 0.667 | 0.000 || 3.0 | 1.000 | 0.000 || 4.0 | 1.000 | 0.000 || 5.0 | 1.000 | 0.000 || 6.0 | 1.000 | 0.000 |
+
 The pattern leg wakes up at its own injection scale (control FAR 0.01, blank-field leg flat at 0.00) - the pipeline sees what is really there and hallucinates nothing. But at high cadence (60 ms) the releases own corruption erases clearance; the null gate (153,600 surrogates, p999 = 2.75) plus vetoes killed all 200 raw candidates: 12815 below the p999 bar, 93 broadband (solar/UKR pattern), 30087 repeating artifacts. Claims: 0.
 
 ## What we did *not* find
@@ -4086,6 +4087,7 @@ The setup: hide a pulsar in noise at SNR 14 dB with an amplitude clipper at k = 
 | RFI spikes/record | k=6 | k=8 | k=10 |
 |---|---|---|---|
 | 5 | 0.427 | 0.531 | 0.365 |
+
 Clipped against a 2% floor, jitter alone degrades recovery to 0.552 - still usable. Add clustered storms and the FAR explodes: raw 0.873 filtered 0.728 (worst cell) against a 0.02 limit, and even the clean "clock" scenario filters down to 0.253. The mask is not a safe witness: it carries the interference, not just the signal. Fail-closed harness M1-M4 (strict JSON, zero-byte offline, mask-only recovery, post-clip erasure consistency) all hold: 9 checks.
 
 Detail: [engineering page](../engineering/seam-02.html).

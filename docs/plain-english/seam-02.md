@@ -21,6 +21,7 @@ The setup: hide a pulsar in noise at SNR 14 dB with an amplitude clipper at k = 
 | RFI spikes/record | k=6 | k=8 | k=10 |
 |---|---|---|---|
 | 5 | 0.427 | 0.531 | 0.365 |
+
 Clipped against a 2% floor, jitter alone degrades recovery to 0.552 - still usable. Add clustered storms and the FAR explodes: raw 0.873 filtered 0.728 (worst cell) against a 0.02 limit, and even the clean "clock" scenario filters down to 0.253. The mask is not a safe witness: it carries the interference, not just the signal. Fail-closed harness M1-M4 (strict JSON, zero-byte offline, mask-only recovery, post-clip erasure consistency) all hold: 9 checks.
 
 Detail: [engineering page](../engineering/seam-02.html).

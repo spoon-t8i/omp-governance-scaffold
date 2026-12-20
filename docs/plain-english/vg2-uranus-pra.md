@@ -17,6 +17,7 @@ We audited the release like flight-data recorders: timing, gaps, switching artif
 
 ## The recovery ladder (median clearance of injected signals)
 | Injected width | Repeated-pattern leg | Blank-field leg ||---|---|---|| 2.0 | 0.667 | 0.000 || 3.0 | 1.000 | 0.000 || 4.0 | 1.000 | 0.000 || 5.0 | 1.000 | 0.000 || 6.0 | 1.000 | 0.000 |
+
 The pattern leg wakes up at its own injection scale (control FAR 0.01, blank-field leg flat at 0.00) - the pipeline sees what is really there and hallucinates nothing. But at high cadence (60 ms) the releases own corruption erases clearance; the null gate (153,600 surrogates, p999 = 2.75) plus vetoes killed all 200 raw candidates: 12815 below the p999 bar, 93 broadband (solar/UKR pattern), 30087 repeating artifacts. Claims: 0.
 
 ## What we did *not* find

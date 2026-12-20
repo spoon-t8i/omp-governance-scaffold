@@ -1069,14 +1069,19 @@ def index_block():
 
 
 def norm_tables(md):
-    """Kramdown only parses a pipe table at a block boundary: a header row
-    directly under a heading or paragraph renders as raw escaped pipes.
-    Guarantee one blank line before every table header row."""
+    """Kramdown only parses a pipe table bounded by block breaks: a table
+    abutting a heading, paragraph or prose line renders as raw escaped
+    pipes (and its |---| row gets smart-dashed to em-dashes in the process).
+    Guarantee one blank line before every table header row and after every
+    table block."""
     lines = md.split('\n')
     out = []
     for i, ln in enumerate(lines):
         if (out and ln.startswith('|') and i + 1 < len(lines)
                 and lines[i + 1].startswith('|---') and out[-1].strip() != ''):
+            out.append('')
+        if (out and out[-1].startswith('|') and ln.strip() != ''
+                and not ln.startswith('|')):
             out.append('')
         out.append(ln)
     return '\n'.join(out)
