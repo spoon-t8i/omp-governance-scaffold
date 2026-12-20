@@ -350,3 +350,16 @@ The second lane is where the instructive failure lived. Local decode is CPU-hung
 <!-- BEGIN GENERATED: spherex-entry -->
 - **[SPHEREx DR1 Interstellar-Ice Pilot](spherex-ice.html)** — six-band optical-depth ice detector ($\tau = <!--fact:tau-formula-->tau_peak = tau_band / K_DIL(band)<!--/fact-->$, $R\approx$<!--fact:s-resolution-->3.08<!--/fact-->) benchmarked on <!--fact:n-leg1-->185<!--/fact--> dense-cloud sightlines against <!--fact:n-ctrl-->1647<!--/fact--> ice-free control sightlines: exact one-sided Mann-Whitney p = <!--fact:mw-p-h2o-->0.000156795<!--/fact--> on the claimable H2O 3.0 micron band, then an honest-null search of <!--fact:n-leg2-->616<!--/fact--> uncatalogued translucent-cloud sightlines against a <!--fact:n-surrogates-->1048320<!--/fact-->-draw surrogate null (gate z = <!--fact:gate-h2o-->1.7766<!--/fact-->) and a synthetic-ice injection ladder: <!--fact:n-ice-claims-->0<!--/fact--> claims, <!--fact:n-artifact-->24<!--/fact--> artifact-flagged peaks, <!--fact:n-sed-unphys-->26<!--/fact--> unphysical-continuum peaks, and gate clearance on only <!--fact:inj-clear-max-pct-->4.5<!--/fact-->% of sightlines even at the physical optical-depth ceiling of <!--fact:inj-ceiling-->3.0<!--/fact--> - all numerals generator-emitted from vendored receipts, SHA-256 pin <!--fact:tree-di.
 <!-- END GENERATED: spherex-entry -->
+
+<!-- BEGIN GENERATED: six-pilots-entry -->
+### Six-Pilot Gallery (plain-English + engineering tracks)
+
+Hub: [pilots.html](pilots.html). All numerals derived from vendored receipts (`harness/vendor/*_pilot/`), figures byte-pinned in `harness/vendor/six_pilots/fig_manifest.json`.
+
+- Euclid DR1 strong lenses - `HONEST NULL`, claims 0, bytes 16,126,609, harness n/a
+- SPHEREx DR1 interstellar ice - `HONEST NULL`, claims 0, bytes 430,079,564, harness n/a
+- VG2 Uranus partial-release audit - `HONEST NULL`, claims 0, bytes 87,067,996, harness 8
+- LoTSS DR3 low-frequency survey - `HONEST NULL`, claims 0, bytes 324,500,000, harness 7
+- SEAM-01 stat-seam refutation - `SEAM-FALSIFIED`, claims 0, bytes 0, harness 4
+- SEAM-02 RFI-clip sidechannel - `SIDECHANNEL-FALSIFIED`, claims 0, bytes 0, harness 9
+<!-- END GENERATED: six-pilots-entry -->

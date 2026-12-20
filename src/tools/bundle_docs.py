@@ -7,7 +7,7 @@ asserting an older page body than the page it claims to contain. This rebuilds t
 bundle from the pages and can run as a staleness gate.
 
 Contract
-  - every `docs/*.md` appears exactly once, in ORDER; a page missing from ORDER or a
+  - every `docs/**/*.md` appears exactly once, in ORDER; a page missing from ORDER or a
     stale entry is a hard failure, never a silent skip;
   - section framing is byte-identical to the historical bundle: 80 `=` rules around a
     `FILE: docs/<name>` line, three blank lines after the header and between sections;
@@ -25,13 +25,20 @@ ORDER = ['architecture.md', 'compaction-sieve.md', 'attractors.md', 'workstation
          'projects.md', 'theory.md', 'influences.md', 'omp-governance.md', 'gate-contracts.md',
 'mutant-gates.md',
          'cfs-gate4.md', 'chemgym-v2.md', 'cfs-g5.md', 'cfs-g6.md', 'cfs-g9.md', 'radio-guppi.md', 'radio-rrat.md', 'radio-mdwarf.md', 'radio-scint.md',
-    'euclid-lenses.md', 'spherex-ice.md']
+    'euclid-lenses.md', 'spherex-ice.md',
+    'pilots.md',
+    'plain-english/six-pilots-overview.md', 'plain-english/euclid-dr1.md',
+    'plain-english/spherex-dr1.md', 'plain-english/vg2-uranus-pra.md',
+    'plain-english/lotss-dr3-low.md', 'plain-english/seam-01.md',
+    'plain-english/seam-02.md',
+    'engineering/vg2-pra.md', 'engineering/lotss-dr3.md', 'engineering/seam-01.md',
+    'engineering/seam-02.md', 'engineering/six-pilots-audit.md']
 SEP = '=' * 80
 HEADER = '# OMP Governance Scaffold \u2014 Complete Documentation Bundle (llms-full.txt)\n\n\n'
 
 
 def build(docs: pathlib.Path) -> str:
-    present = sorted(p.name for p in docs.glob('*.md'))
+    present = sorted(p.relative_to(docs).as_posix() for p in docs.rglob('*.md'))
     missing = [n for n in present if n not in ORDER]
     absent = [n for n in ORDER if n not in present]
     if missing or absent:

@@ -1,0 +1,16 @@
+{
+  "files": {
+    "run/artifacts.json": "0580175c239da42bff7452f61f6a0dafb93219558bdfe36e6b5d3067fa704ea9",
+    "run/budget_receipt.json": "6c4e3a459945dabb6eeabaec119fbcd06e5a40d65eb9cd88953277de05c964b8",
+    "run/hr60gate.json": "1fd5f58310428df999cd39be8de6500366648f1862e995f29b64b1b3f8b38c50",
+    "run/injection.json": "dc7e16383cbe4319d1cbb249180e5775f80a8673ab7dac7766dd91c4d0c1d1e4",
+    "run/leg1.json": "e7036ac60bae912deba8818dae18e9929ddb3236f24b7ade7b8272b7b266dcc0",
+    "run/leg2_claims.json": "618c41fd1c4a3fe3a779248d5bf1763f032dbbd0f501ea30e06f61eecb6c1030",
+    "run/nullgate.json": "9b74dff80c19f6235d8b917123140055674c81ba9bf701dd94b7d986de7fe048",
+    "run/receipt.json": "ced8ff606caefd26631e8bad723b4f68757a847f3bf80e6c1e1f71ccd6428460"
+  },
+  "generated_utc": null,
+  "pilot": "vg2_pra_pilot",
+  "scaffold_commit": "74f97b65e81194d259ec9a63c66974310a2dd88a",
+  "tree_digest": "456b218ad73692f2335077dd3fdda113460257ef9781a2cec2773749f3a2c15f"
+}

@@ -1,0 +1,11 @@
+{
+  "files": {
+    "assets/pilots/fig_00_six_pilot_scorecard.png": "4f3c19575f6b4e1ca3dac00e52e460a94d318dedde3e95963559eb4093bf490a",
+    "assets/pilots/fig_01_vg2_pra.png": "c156d913446596b32a1f77615941078c96143364e66f797e7c21c50e2de56832",
+    "assets/pilots/fig_02_lotss_dr3.png": "b9f0975236b027c0d9fda467c706136c51b5caef924144755fcb6df975ed5ada",
+    "assets/pilots/fig_03_seam01.png": "22eede67440ea4dd86dbde02a07bc3b0b89aa03c44dd750bca06245c8ea651ad",
+    "assets/pilots/fig_04_seam02.png": "673ca4e543aeda9408e8ed3104cd127a06032a29d5a8defc64e20fb2f6c79e4a",
+    "assets/pilots/fig_05_null_calibration.png": "504bbee4bddcc156eb688a2b1f31d1b05d42f64bac11444c46f616388d9acd6e"
+  },
+  "tool": "build_pilot_figures.py"
+}

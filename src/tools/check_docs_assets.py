@@ -25,6 +25,7 @@ Usage
 """
 import argparse
 import pathlib
+import posixpath
 import re
 import sys
 
@@ -33,25 +34,34 @@ SITE = 'https://spoon-t8i.github.io/omp-governance-scaffold/'
 
 
 def pages(docs: pathlib.Path):
-    """The page names the site publishes, derived from the sources on disk."""
-    return {p.stem + '.html' for p in docs.glob('*.md')} | {'index.html'}
+    """Site-relative page paths the site publishes, derived from the sources on disk.
+
+    Subdirectory pages publish under their subdirectory: docs/plain-english/x.md
+    becomes plain-english/x.html.
+    """
+    return {p.relative_to(docs).with_suffix('.html').as_posix()
+            for p in docs.rglob('*.md')} | {'index.html'}
 
 
 def broken(docs: pathlib.Path):
     """Unresolved image and page references, as '<page>: <ref> (<why>)'."""
     pub = pages(docs)
     out = []
-    for p in sorted(list(docs.glob('*.md')) + [docs / 'index.html']):
+    for p in sorted(list(docs.rglob('*.md')) + [docs / 'index.html']):
         if not p.is_file():
             continue
         t = p.read_text()
-        rel = p.relative_to(docs)
+        rel = p.relative_to(docs).as_posix()
+        base = posixpath.dirname(rel)  # a subdirectory page resolves refs against itself
         imgs = (re.findall(r'!\[[^\]]*\]\(([^)\s]+)', t)
                 + re.findall(r'<img[^>]*\bsrc="([^"]+)"', t))
         for r in imgs:
             if r.startswith(('http://', 'https://', 'data:', '/')):
                 continue
-            if not (docs / r).exists():
+            tgt = posixpath.normpath(posixpath.join(base, r))
+            if tgt.startswith('..'):
+                out.append(f'{rel}: {r} (escapes docs/)')
+            elif not (docs / tgt).exists():
                 out.append(f'{rel}: {r} (no asset under docs/)')
         hrefs = ([m for m in re.findall(r'(?<!!)\[[^\]]*\]\(([^)\s]+)\)', t) if not m.startswith('!')]
                  + re.findall(r'\shref="([^"]+)"', t))
@@ -59,11 +69,16 @@ def broken(docs: pathlib.Path):
             if r.startswith(('http://', 'https://', 'data:', '#', 'mailto:', '/')):
                 continue
             name = r.split('#')[0]
-            if not name or name in pub:
+            if not name:
                 continue
-            if name.endswith('.md'):
-                out.append(f'{rel}: {r} (the site serves {name[:-3]}.html, never {name})')
-            elif not (docs / name).exists():
+            tgt = posixpath.normpath(posixpath.join(base, name))
+            if tgt in pub:
+                continue
+            if tgt.endswith('.md'):
+                out.append(f'{rel}: {r} (the site serves {tgt[:-3]}.html, never {tgt})')
+            elif tgt.startswith('..'):
+                out.append(f'{rel}: {r} (escapes docs/)')
+            elif not (docs / tgt).exists():
                 out.append(f'{rel}: {r} (no page or asset under docs/)')
     return out
 

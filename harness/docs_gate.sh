@@ -239,6 +239,9 @@ ELOGS="${EUCLID_LOG_DIR:-/tmp/euclid_logs}"
 # detector/null/injection verdicts + logs + scripts + figures + sealed arrays) is the only source
 # this gate reads; the live campaign tree is read-only and consulted for byte parity only.
 SPGEN=src/tools/spherex_docs_gen.py
+SIXV=src/tools/six_pilot_vendor.py
+SPFIG=src/tools/build_pilot_figures.py
+SPDOC=src/tools/build_six_pilot_docs.py
 SPVEND=harness/vendor/spherex_ice_pilot
 SPLIVE="${SPHEREX_LIVE:-$HOME/tmp/spherex_ice_pilot}"
 SPRUN=run/spherex-pilot-2026-12-19
@@ -363,8 +366,13 @@ case "${1:-}" in
   --mutant-live-drift-spherex)   MODE=splive ;;
   --mutant-unembedded-spherex-figure) MODE=spembed ;;
   --sync-spherex)                MODE=spsync ;;
+  --mutant-vendor-drift-six)     MODE=sixvendor ;;
+  --mutant-pin-stale-six)        MODE=sixpin ;;
+  --mutant-stale-six-figure)     MODE=sixfig ;;
+  --mutant-stale-six-page)       MODE=sixpage ;;
+  --mutant-six-path-leak)        MODE=sixleak ;;
   --mutant-partial-sync)        MODE=partialsync ;;
-  *) echo "usage: $0 [--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat|--mutant-partial-sync|--mutant-stale-scint|--mutant-fact-drift-scint|--mutant-blind-scint-page|--mutant-stale-scint-region|--mutant-stale-scint-llms|--mutant-stripped-scint-marker|--mutant-vendor-drift-scint|--mutant-pin-stale-scint|--mutant-figure-digest-scint|--sync-scint|--mutant-stale-euclid|--mutant-fact-drift-euclid|--mutant-blind-euclid-page|--mutant-stale-euclid-region|--mutant-stale-euclid-llms|--mutant-stripped-euclid-marker|--mutant-vendor-drift-euclid|--mutant-pin-stale-euclid|--mutant-figure-digest-euclid|--mutant-array-byte-euclid|--sync-euclid|--sync-spherex|--mutant-stale-spherex|--mutant-fact-drift-spherex|--mutant-blind-spherex-page|--mutant-stale-spherex-region|--mutant-stale-spherex-llms|--mutant-stripped-spherex-marker|--mutant-vendor-drift-spherex|--mutant-pin-stale-spherex|--mutant-figure-digest-spherex|--mutant-array-byte-spherex|--mutant-unembedded-spherex-figure|--mutant-live-drift-spherex]"
+  *) echo "usage: $0 [--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat|--mutant-partial-sync|--mutant-vendor-drift-six|--mutant-pin-stale-six|--mutant-stale-six-figure|--mutant-stale-six-page|--mutant-six-path-leak|--mutant-stale-scint|--mutant-fact-drift-scint|--mutant-blind-scint-page|--mutant-stale-scint-region|--mutant-stale-scint-llms|--mutant-stripped-scint-marker|--mutant-vendor-drift-scint|--mutant-pin-stale-scint|--mutant-figure-digest-scint|--sync-scint|--mutant-stale-euclid|--mutant-fact-drift-euclid|--mutant-blind-euclid-page|--mutant-stale-euclid-region|--mutant-stale-euclid-llms|--mutant-stripped-euclid-marker|--mutant-vendor-drift-euclid|--mutant-pin-stale-euclid|--mutant-figure-digest-euclid|--mutant-array-byte-euclid|--sync-euclid|--sync-spherex|--mutant-stale-spherex|--mutant-fact-drift-spherex|--mutant-blind-spherex-page|--mutant-stale-spherex-region|--mutant-stale-spherex-llms|--mutant-stripped-spherex-marker|--mutant-vendor-drift-spherex|--mutant-pin-stale-spherex|--mutant-figure-digest-spherex|--mutant-array-byte-spherex|--mutant-unembedded-spherex-figure|--mutant-live-drift-spherex]"
      echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2 ;;
 esac
 
@@ -772,6 +780,9 @@ PY
            --mutant-figure-digest-spherex --mutant-array-byte-spherex \
            --mutant-live-drift-spherex \
            --mutant-unembedded-spherex-figure \
+           --mutant-vendor-drift-six --mutant-pin-stale-six \
+           --mutant-stale-six-figure --mutant-stale-six-page \
+           --mutant-six-path-leak \
            --mutant-partial-sync; do
     out="$TMP/${m#--}.out"; r=0; bash "harness/docs_gate.sh" "$m" >"$out" 2>&1 || r=$?
     chk "mutant arm $m rejects (rc=1)" "$r" 1
@@ -811,6 +822,19 @@ PY
     yes_ 'mdwarf campaign receipts and scripts untouched by this run' \
          "$([ "$(for f in $MDFILES; do sha "$MDLIVE/$f"; done | sha256sum)" = "$MDLIVE_BEFORE" ] && printf yes || printf no)"
   fi
+  # 3l the six-pilot gallery: four vendored pilot snapshots feed the hub, both
+  # tracks, the llms/projects/index regions and the six figures. The figures must
+  # re-render byte-stable, the pages must equal their generator, and no personal
+  # home path may reach the served tree.
+  yes_ 'six_pilot_vendor verifies the four vendored pilot snapshots end to end' \
+       "$(yesrc python3 "$SIXV" --verify-vendor)"
+  yes_ 'six-pilot figures re-render byte-stable and match manifest and committed PNGs' \
+       "$(yesrc python3 "$SPFIG" --check)"
+  yes_ 'six-pilot docs current (13 pages + llms.txt + projects.md + index.html regions)' \
+       "$(yesrc python3 "$SPDOC" --check)"
+  yes_ 'no personal home path leaks into the served six-pilot docs and vendor trees' \
+       "$( grep -rIl '/home/snoop' docs harness/vendor/vg2_pra_pilot harness/vendor/lotss_dr3_pilot harness/vendor/seam01_pilot harness/vendor/seam02_pilot 2>/dev/null | grep -q . && printf no || printf yes )"
+
 fi
 
 # ------------------------------------------------- mutant: stale generated numeral
@@ -2277,6 +2301,141 @@ if [ "$MODE" = sync ]; then
   yes_ 're-pinned guppi9 SHA256SUMS verifies'  "$( (cd "$G9VEND" && yesrc sha256sum -c --status "$REPO/$G9SUMS") )"
 fi
 
+# ------------------------ six-pilot gallery mutant controls (--mutant-*-six)
+# The hub, both tracks, the derived regions and the six figures come off four
+# vendored pilot snapshots plus one figure manifest. Five arms: a flipped receipt
+# byte, a rewritten pin tree digest, a stale committed PNG, a hand-edited page
+# numeral, and a planted home path hidden behind a consistent sums/pin rewrite.
+# Each requires the matching refusal, and each keeps its untouched control green.
+sixcopy() {  # writable copy of the four vendored snapshots + figure manifest
+  rm -rf "$TMP/six"; mkdir -p "$TMP/six"
+  cp -a harness/vendor/vg2_pra_pilot harness/vendor/lotss_dr3_pilot \
+        harness/vendor/seam01_pilot harness/vendor/seam02_pilot \
+        harness/vendor/six_pilots "$TMP/six/"
+}
+
+if [ "$MODE" = sixvendor ]; then
+  sixcopy
+  python3 - "$TMP/six/vg2_pra_pilot/run/leg1.json" <<'PY' || { echo "six mutant: no numeral to flip"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import pathlib, re, sys
+f = pathlib.Path(sys.argv[1]); t = f.read_text()
+m = re.search(r'([0-9]+\.[0-9]{4,})', t)
+if not m:
+    raise SystemExit(1)
+w = str(float(m.group(1)) + 1.0)
+if w == m.group(1):
+    raise SystemExit(1)
+f.write_text(t[:m.start(1)] + w + t[m.end(1):])
+PY
+  yes=no
+  out="$(python3 "$SIXV" --verify-vendor --root "$TMP/six" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"VENDOR-DRIFT"* ]] && yes=yes || yes=no
+  yes_ 'six_pilot_vendor refuses a vendored receipt whose bytes drifted from its pin' "$yes"
+  yes=no
+  out="$(python3 "$SIXV" --verify-vendor 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"VERIFY-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed six-pilot snapshots match pins, sums and live pilots' "$yes"
+fi
+
+if [ "$MODE" = sixpin ]; then
+  sixcopy
+  python3 - "$TMP/six/vg2_pra_pilot/pin.json" <<'PY' || { echo "six mutant: no pin tree digest to rewrite"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import json, pathlib, sys
+f = pathlib.Path(sys.argv[1]); d = json.loads(f.read_text())
+t = d.get('tree_digest') or ''
+if len(t) != 64:
+    raise SystemExit(1)
+d['tree_digest'] = ('0' if t[0] != '0' else '1') + t[1:]
+f.write_bytes(json.dumps(d, sort_keys=True, indent=2, allow_nan=False).encode('utf-8') + b'\n')
+PY
+  yes=no
+  out="$(python3 "$SIXV" --verify-vendor --root "$TMP/six" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"PIN-STALE"* ]] && yes=yes || yes=no
+  yes_ 'six_pilot_vendor refuses a pin whose tree digest contradicts the tree' "$yes"
+  yes=no
+  out="$(python3 "$SIXV" --verify-vendor 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"VERIFY-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed six-pilot pins match the trees they vouch for' "$yes"
+fi
+
+if [ "$MODE" = sixfig ]; then
+  rm -rf "$TMP/fr"; mkdir -p "$TMP/fr/docs/assets/pilots" "$TMP/fr/harness/vendor/six_pilots"
+  cp docs/assets/pilots/*.png "$TMP/fr/docs/assets/pilots/"
+  cp harness/vendor/six_pilots/fig_manifest.json "$TMP/fr/harness/vendor/six_pilots/"
+  python3 - "$TMP/fr/docs/assets/pilots/fig_00_six_pilot_scorecard.png" <<'PY' || { echo "six mutant: no committed figure to flip"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import pathlib, sys
+f = pathlib.Path(sys.argv[1]); b = bytearray(f.read_bytes())
+if len(b) < 64:
+    raise SystemExit(1)
+b[len(b) // 2] ^= 0xFF
+f.write_bytes(bytes(b))
+PY
+  yes=no
+  out="$(python3 "$SPFIG" --check --root "$TMP/fr" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"FIG-STALE"* ]] && yes=yes || yes=no
+  yes_ 'build_pilot_figures refuses a committed PNG that no longer matches its manifest' "$yes"
+  yes=no
+  out="$(python3 "$SPFIG" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed six-pilot figures match their manifest digests' "$yes"
+fi
+
+if [ "$MODE" = sixpage ]; then
+  rm -rf "$TMP/dr"; mkdir -p "$TMP/dr"; cp -a docs "$TMP/dr/docs"
+  python3 - "$TMP/dr/docs/plain-english/seam-01.md" <<'PY' || { echo "six mutant: no numeral to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import pathlib, re, sys
+f = pathlib.Path(sys.argv[1]); t = f.read_text()
+m = re.search(r'([0-9]+\.[0-9]{2,})', t)
+if not m:
+    raise SystemExit(1)
+v = m.group(1); w = v[:-1] + (str(int(v[-1]) + 1) if v[-1] not in '89' else str(int(v[-1]) - 1))
+if w == v:
+    raise SystemExit(1)
+f.write_text(t[:m.start(1)] + w + t[m.end(1):])
+PY
+  yes=no
+  out="$(python3 "$SPDOC" --check --root "$TMP/dr" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"drift"* ]] && yes=yes || yes=no
+  yes_ 'build_six_pilot_docs refuses a published page whose numeral was hand-edited' "$yes"
+  yes=no
+  out="$(python3 "$SPDOC" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: every committed six-pilot page equals its regeneration' "$yes"
+fi
+
+if [ "$MODE" = sixleak ]; then
+  sixcopy
+  # Plant a home path in a receipt AND keep sums, pin.files and the tree digest
+  # consistent, so only the privacy scan can fire: the false-green this row kills
+  # is a snapshot that passes every integrity row while serving a personal path.
+  python3 - "$TMP/six/seam02_pilot" <<'PY' || { echo "six mutant: cannot plant leak consistently"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import hashlib, json, pathlib, sys
+root = pathlib.Path(sys.argv[1])
+f = root / 'run' / 'leg1.json'
+data = f.read_bytes()
+i = data.index(b'{')
+f.write_bytes(data[:i + 1] + b'"leak": "/home/snoop/ghost",' + data[i + 1:])
+entries = {str(q.relative_to(root)): hashlib.sha256(q.read_bytes()).hexdigest()
+           for q in root.rglob('*') if q.is_file() and q.name not in ('SHA256SUMS', 'pin.json')}
+(root / 'SHA256SUMS').write_text(''.join(f'{entries[r]}  {r}\n' for r in sorted(entries)), encoding='utf-8')
+pin = json.loads((root / 'pin.json').read_text())
+pin['files'] = entries
+h = hashlib.sha256()
+for r in sorted(entries):
+    h.update(f'{r} {entries[r]}\n'.encode('utf-8'))
+pin['tree_digest'] = h.hexdigest()
+(root / 'pin.json').write_bytes(json.dumps(pin, sort_keys=True, indent=2, allow_nan=False).encode('utf-8') + b'\n')
+PY
+  yes=no
+  out="$(python3 "$SIXV" --verify-vendor --root "$TMP/six" 2>&1)"; rc=$?
+  [ $rc -eq 5 ] && [[ "$out" == *"HOME-LEAK"* ]] && yes=yes || yes=no
+  yes_ 'six_pilot_vendor refuses a snapshot carrying a personal home path under intact pins' "$yes"
+  yes=no
+  out="$(python3 "$SIXV" --verify-vendor 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"VERIFY-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: no personal path appears in any committed vendored byte' "$yes"
+fi
+
 echo "passed: $PASS failed: $FAIL"
 echo "checks: $N"
 if [ "$MODE" = numeral ] || [ "$MODE" = bundle ] || [ "$MODE" = asset ] \
@@ -2299,6 +2458,8 @@ if [ "$MODE" = numeral ] || [ "$MODE" = bundle ] || [ "$MODE" = asset ] \
    || [ "$MODE" = spvendor ] || [ "$MODE" = sppin ] || [ "$MODE" = spfig ] \
    || [ "$MODE" = sparr ] || [ "$MODE" = splive ] \
    || [ "$MODE" = spembed ] \
+   || [ "$MODE" = sixvendor ] || [ "$MODE" = sixpin ] \
+   || [ "$MODE" = sixfig ] || [ "$MODE" = sixpage ] || [ "$MODE" = sixleak ] \
    || [ "$MODE" = partialsync ]; then
   # A mutant arm exits 1 only when its control fired. A control that did not fire
   # exits 0: a blind control certifies a proof out of nothing, and the positive arm
