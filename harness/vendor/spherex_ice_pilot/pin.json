@@ -23,11 +23,11 @@
    "sha256": "978171620e86e8fab7be648a05bde910bc9d1dd576eae5245365d314c5d95f3f"
   }
  },
- "generated_utc": "2026-12-20T02:14:25Z",
+ "generated_utc": "2026-12-20T02:40:37Z",
  "pilot_receipt_sha256": "1e990166461bbc02d3c3c82e137b39f20e5fc6ad879f65a032794e841d9f21d4",
- "scaffold_commit": "5a028c1",
+ "scaffold_commit": "465f930",
  "site": "https://spoon-t8i.github.io/omp-governance-scaffold/spherex-ice.html",
  "tool": "scripts/spherex_docs_gen.py",
- "tool_sha256": "72e5119d8661c94b76a85f669a1a685a36d3f908723c50e00d148aaa740f9cd3",
+ "tool_sha256": "4f3f2270747d13f1f1e946339243c0fc32f6e77d1123eda64d3a8579bd535adb",
  "tree_digest": "42f06665396cec9d6a2d9af9ff8185950a0904f9039325734281504865a24c8a"
 }

@@ -133,6 +133,23 @@
 #   --sync-euclid             : refresh harness/vendor/euclid_lenses_pilot/ from the live pilot
 #       and its log dir, re-pin SHA256SUMS and re-splice the three derived artifacts. Writes only
 #       with a live campaign present.
+#   --mutant-*-spherex (rc=1) : docs/spherex-ice.md, its projects.md region, its llms.txt line,
+#       its three real-data figures and its five sealed derivation arrays all re-derive from
+#       harness/vendor/spherex_ice_pilot/ (sealed SPHEREx ice pilot receipt, budget ledger,
+#       detector/null/injection verdicts, preflight-gate and harness logs, sealed scripts, figure
+#       and array digests, pin.json). stale-spherex bumps a published fact numeral;
+#       fact-drift-spherex re-pins a table fact; blind-spherex-page strips the fact spans;
+#       stale-spherex-region and stale-spherex-llms drift the derived artifacts;
+#       stripped-spherex-marker deletes the region markers; vendor-drift-spherex flips a vendored
+#       null-gate numeral; pin-stale-spherex rewrites the pin tree digest;
+#       figure-digest-spherex rewrites a pinned figure digest while SHA256SUMS stay true;
+#       array-byte-spherex flips one byte inside a sealed derivation array under an intact
+#       SHA256SUMS line; unembedded-spherex-figure strips a served figure's embed from the page
+#       template while the PNG stays shipped, the form the page would ship with a dead panel.
+#       Each requires the matching refusal, and each keeps its untouched control green.
+#   --sync-spherex            : refresh harness/vendor/spherex_ice_pilot/ from the live pilot
+#       and its log dir, re-pin SHA256SUMS and re-splice the three derived artifacts. Writes only
+#       with a live campaign present.
 #   --mutant-partial-sync (rc=1) : in a throwaway clone, commit only the vendored half of a
 #       simulated sync and leave the re-spliced docs half dirty, and require the clean-worktree row
 #       to refuse the half-commit while accepting the same sync committed whole.
@@ -218,6 +235,14 @@ EGEN=src/tools/euclid_docs_gen.py
 EVEND=harness/vendor/euclid_lenses_pilot
 ELIVE="${EUCLID_LIVE:-$HOME/tmp/euclid_lenses_pilot}"
 ELOGS="${EUCLID_LOG_DIR:-/tmp/euclid_logs}"
+# SPHEREx interstellar-ice pilot: one vendored snapshot (sealed receipt + budget ledger +
+# detector/null/injection verdicts + logs + scripts + figures + sealed arrays) is the only source
+# this gate reads; the live campaign tree is read-only and consulted for byte parity only.
+SPGEN=src/tools/spherex_docs_gen.py
+SPVEND=harness/vendor/spherex_ice_pilot
+SPLIVE="${SPHEREX_LIVE:-$HOME/tmp/spherex_ice_pilot}"
+SPRUN=run/spherex-pilot-2026-12-19
+SPLOGS="${SPHEREX_LOG_DIR:-$SPLIVE/$SPRUN}"
 # rg_render_fixture <out.html>: the committed page's generated <table>, wrapped the way a built
 # page wraps it. The offline stand-in for what the host serves, so the render-grading arm is
 # graded inside the gate and not only by hand after a push.
@@ -325,8 +350,21 @@ case "${1:-}" in
   --mutant-figure-digest-euclid) MODE=eucfig ;;
   --mutant-array-byte-euclid)   MODE=eucarr ;;
   --sync-euclid)                MODE=eucsync ;;
+  --mutant-stale-spherex)        MODE=sp ;;
+  --mutant-fact-drift-spherex)   MODE=spfact ;;
+  --mutant-blind-spherex-page)   MODE=spblind ;;
+  --mutant-stale-spherex-region) MODE=spregion ;;
+  --mutant-stale-spherex-llms)   MODE=spllms ;;
+  --mutant-stripped-spherex-marker) MODE=spmarker ;;
+  --mutant-vendor-drift-spherex) MODE=spvendor ;;
+  --mutant-pin-stale-spherex)    MODE=sppin ;;
+  --mutant-figure-digest-spherex) MODE=spfig ;;
+  --mutant-array-byte-spherex)   MODE=sparr ;;
+  --mutant-live-drift-spherex)   MODE=splive ;;
+  --mutant-unembedded-spherex-figure) MODE=spembed ;;
+  --sync-spherex)                MODE=spsync ;;
   --mutant-partial-sync)        MODE=partialsync ;;
-  *) echo "usage: $0 [--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat|--mutant-partial-sync|--mutant-stale-scint|--mutant-fact-drift-scint|--mutant-blind-scint-page|--mutant-stale-scint-region|--mutant-stale-scint-llms|--mutant-stripped-scint-marker|--mutant-vendor-drift-scint|--mutant-pin-stale-scint|--mutant-figure-digest-scint|--sync-scint|--mutant-stale-euclid|--mutant-fact-drift-euclid|--mutant-blind-euclid-page|--mutant-stale-euclid-region|--mutant-stale-euclid-llms|--mutant-stripped-euclid-marker|--mutant-vendor-drift-euclid|--mutant-pin-stale-euclid|--mutant-figure-digest-euclid|--mutant-array-byte-euclid|--sync-euclid]"
+  *) echo "usage: $0 [--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat|--mutant-partial-sync|--mutant-stale-scint|--mutant-fact-drift-scint|--mutant-blind-scint-page|--mutant-stale-scint-region|--mutant-stale-scint-llms|--mutant-stripped-scint-marker|--mutant-vendor-drift-scint|--mutant-pin-stale-scint|--mutant-figure-digest-scint|--sync-scint|--mutant-stale-euclid|--mutant-fact-drift-euclid|--mutant-blind-euclid-page|--mutant-stale-euclid-region|--mutant-stale-euclid-llms|--mutant-stripped-euclid-marker|--mutant-vendor-drift-euclid|--mutant-pin-stale-euclid|--mutant-figure-digest-euclid|--mutant-array-byte-euclid|--sync-euclid|--sync-spherex|--mutant-stale-spherex|--mutant-fact-drift-spherex|--mutant-blind-spherex-page|--mutant-stale-spherex-region|--mutant-stale-spherex-llms|--mutant-stripped-spherex-marker|--mutant-vendor-drift-spherex|--mutant-pin-stale-spherex|--mutant-figure-digest-spherex|--mutant-array-byte-spherex|--mutant-unembedded-spherex-figure|--mutant-live-drift-spherex]"
      echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2 ;;
 esac
 
@@ -610,6 +648,63 @@ for name, meta in figs.items():
 sys.exit(rc)
 PY
 )"
+  # 7k the SPHEREx interstellar-ice pilot page, its projects.md region, its llms.txt line, its
+  # three served figures and its five sealed derivation arrays all re-derive from
+  # harness/vendor/spherex_ice_pilot/ (sealed pilot receipt, budget ledger, detector/null/
+  # injection verdicts, preflight-gate and harness logs, sealed scripts, pin.json). This is a
+  # claim about real 102-band infrared spectra, so a page whose numerals no longer come from that
+  # snapshot is a fabrication about the sky, not a typo.
+  yes_ 'spherex snapshot lists every vendored artifact in SHA256SUMS' \
+       "$( if [ ! -s "$SPVEND/SHA256SUMS" ]; then printf no; else
+             miss=0
+             while IFS= read -r f; do
+               grep -qF "  ${f#./}" "$SPVEND/SHA256SUMS" || miss=$((miss + 1))
+             done < <(cd "$SPVEND" && find . -type f ! -name SHA256SUMS ! -name pin.json)
+             [ "$miss" -eq 0 ] && printf yes || printf no
+           fi )"
+  if [ -d "$SPLIVE/$SPRUN" ]; then
+    yes_ 'spherex served page re-derives from the LIVE pilot artifacts, not just the snapshot' \
+         "$(yesrc python3 "$SPGEN" --live-file "$SPLIVE" --logs "$SPLOGS")"
+    yes_ 'spherex snapshot byte-identical to live receipts, scripts and logs' \
+         "$(yesrc python3 "$SPGEN" --verify-vendor --live-spherex "$SPLIVE" --logs "$SPLOGS")"
+  else
+    printf 'INFO the live spherex pilot tree is absent here: pin-vs-live rows not graded\n'
+  fi
+  yes_ 'spherex_docs_gen --check current (page + projects.md region + llms.txt line + figures)' \
+       "$(yesrc python3 "$SPGEN" --check)"
+  yes_ 'spherex figures and sealed derivation arrays are listed in SHA256SUMS' \
+       "$( [ -s "$SPVEND/SHA256SUMS" ] \
+           && grep -q ' figs/spherex_leg1_h2o.png$' "$SPVEND/SHA256SUMS" \
+           && grep -q ' figs/spherex_extrapolation_trap.png$' "$SPVEND/SHA256SUMS" \
+           && grep -q ' figs/spherex_sensitivity_scorecard.png$' "$SPVEND/SHA256SUMS" \
+           && grep -q ' arrays/spherex_curvature.json$' "$SPVEND/SHA256SUMS" \
+           && grep -q ' arrays/derivation.json$' "$SPVEND/SHA256SUMS" && printf yes || printf no )"
+  yes_ 'spherex served figures match the digests pinned in the snapshot' \
+       "$(yesrc python3 - "$SPVEND/pin.json" "$DOCS/assets" <<'PY'
+import hashlib, json, pathlib, sys
+pin = json.loads(pathlib.Path(sys.argv[1]).read_text())
+figs = pin.get('figures') or {}
+rc = 0 if figs else 1
+for name, meta in figs.items():
+    p = pathlib.Path(sys.argv[2]) / name
+    if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest() != meta['sha256']:
+        rc = 1
+sys.exit(rc)
+PY
+)"
+  yes_ 'spherex sealed derivation arrays match the digests pinned in the snapshot' \
+       "$(yesrc python3 - "$SPVEND/pin.json" "$SPVEND/arrays" <<'PY'
+import hashlib, json, pathlib, sys
+pin = json.loads(pathlib.Path(sys.argv[1]).read_text())
+arrs = pin.get('arrays') or {}
+rc = 0 if len(arrs) >= 5 else 1
+for name, want in arrs.items():
+    p = pathlib.Path(sys.argv[2]) / name
+    if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest() != want:
+        rc = 1
+sys.exit(rc)
+PY
+)"
 
   # 8 the bundle over the freshly generated pages is current. (No separate
   # "rebuilt bundle == committed bundle" check: the copy's bundle IS the committed
@@ -670,6 +765,13 @@ PY
            --mutant-stripped-euclid-marker --mutant-vendor-drift-euclid \
            --mutant-pin-stale-euclid \
            --mutant-figure-digest-euclid --mutant-array-byte-euclid \
+           --mutant-stale-spherex --mutant-fact-drift-spherex --mutant-blind-spherex-page \
+           --mutant-stale-spherex-region --mutant-stale-spherex-llms \
+           --mutant-stripped-spherex-marker --mutant-vendor-drift-spherex \
+           --mutant-pin-stale-spherex \
+           --mutant-figure-digest-spherex --mutant-array-byte-spherex \
+           --mutant-live-drift-spherex \
+           --mutant-unembedded-spherex-figure \
            --mutant-partial-sync; do
     out="$TMP/${m#--}.out"; r=0; bash "harness/docs_gate.sh" "$m" >"$out" 2>&1 || r=$?
     chk "mutant arm $m rejects (rc=1)" "$r" 1
@@ -1793,6 +1895,316 @@ PY
 fi
 
 
+# ------------------------ SPHEREx interstellar-ice pilot mutant controls (--mutant-*-spherex)
+# docs/spherex-ice.md, its projects.md region, its llms.txt line, its three served figures and its
+# five sealed derivation arrays come off ONE vendored SPHEREx pilot snapshot. Ten arms, each fired
+# by its perturbation and kept green by its untouched control.
+
+if [ "$MODE" = spsync ]; then
+  [ -d "$SPLIVE/$SPRUN" ] \
+    || { echo "sync-spherex: no live pilot at $SPLIVE"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  python3 "$SPGEN" --sync-spherex >/dev/null \
+    || { echo "sync-spherex: sync refused"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  python3 src/tools/bundle_docs.py >/dev/null \
+    || { echo "sync-spherex: bundle rebuild failed"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  yes_ 'freshly vendored spherex snapshot verifies against digests, pin, arrays and live sources' \
+       "$(yesrc python3 "$SPGEN" --verify-vendor --live-spherex "$SPLIVE" --logs "$SPLOGS")"
+  yes_ 'derived spherex artifacts current after the re-vendor' "$(yesrc python3 "$SPGEN" --check)"
+  site_currency
+  echo " commit harness/vendor/spherex_ice_pilot and the re-spliced docs/ artifacts"
+fi
+
+
+spguard() {  # writable copy of the derived artifacts, graded off the REAL snapshot
+  TMPS="$(mktemp -d)"; trap 'rm -rf "$TMPS"' EXIT
+  mkdir -p "$TMPS/r"
+  cp "$DOCS"/*.md "$DOCS"/llms*.txt "$TMPS/r/"
+}
+sppatch() {  # sppatch <fact-id> <file>: bump the last digit of that fact's published value
+  python3 - "$1" "$2" <<'PY' || { echo "spherex mutant: fact $1 absent, nothing to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import pathlib, re, sys
+f = pathlib.Path(sys.argv[2]); t = f.read_text()
+m = re.search(r'<!--fact:' + re.escape(sys.argv[1]) + r'-->[^<]*<!--/fact-->', t)
+if not m:
+    raise SystemExit(1)
+v = m.group(0).split('-->')[1].split('<!--')[0]
+nv = v[:-1] + ('8' if v[-1] != '8' else '9')
+out = m.group(0).replace('>' + v + '<', '>' + nv + '<')
+if out == m.group(0):
+    raise SystemExit(1)
+f.write_text(t[:m.start()] + out + t[m.end():])
+PY
+}
+spcopy() {  # writable copy of the vendored snapshot itself
+  TMPS="$(mktemp -d)"; trap 'rm -rf "$TMPS"' EXIT
+  cp -r "$SPVEND" "$TMPS/v"
+}
+spnum() {  # spnum <file>: bump the last digit of the first decimal numeral that keeps the JSON valid
+  python3 - "$1" <<'PY' || { echo "spherex mutant: no perturbation of $1 kept it valid JSON"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import json, pathlib, re, sys
+f = pathlib.Path(sys.argv[1]); t = f.read_text()
+for m in re.finditer(r'(?<![\w."])[0-9]+\.[0-9]+(?![\w."])', t):
+    v = m.group(0)
+    nv = v[:-1] + ('8' if v[-1] != '8' else '9')
+    cand = t[:m.start()] + nv + t[m.end():]
+    try:
+        json.loads(cand)
+    except Exception:
+        continue
+    f.write_text(cand)
+    break
+else:
+    raise SystemExit(1)
+PY
+}
+
+if [ "$MODE" = sp ]; then
+  spguard
+  sppatch n-leg2 "$TMPS/r/spherex-ice.md"
+  yes=no
+  out="$(python3 "$SPGEN" --docs "$TMPS/r" --check 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"spherex-ice.md does not match"* ]] && yes=yes || yes=no
+  yes_ 'spherex_docs_gen --check refuses a published numeral the receipts do not carry' "$yes"
+  yes=no
+  out="$(python3 "$SPGEN" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK PASS"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed spherex page, region and line are accepted' "$yes"
+fi
+if [ "$MODE" = spfact ]; then
+  spguard
+  sppatch gate-h2o "$TMPS/r/spherex-ice.md"
+  yes=no
+  out="$(python3 "$SPGEN" --docs "$TMPS/r" --check 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"spherex-ice.md does not match"* ]] && yes=yes || yes=no
+  yes_ 'spherex_docs_gen refuses a table fact re-pinned to a value the null-gate receipt lacks' "$yes"
+  yes=no
+  out="$(python3 "$SPGEN" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK PASS"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed table facts match their receipt bindings' "$yes"
+fi
+if [ "$MODE" = spblind ]; then
+  spguard
+  python3 - "$TMPS/r/spherex-ice.md" <<'PY' || { echo "spherex mutant: no fact spans to strip"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import pathlib, re, sys
+f = pathlib.Path(sys.argv[1]); t = f.read_text()
+t2 = re.sub(r'<!--/?fact:[A-Za-z0-9_.-]+-->', '', t)
+if t2 == t:
+    raise SystemExit(1)
+f.write_text(t2)
+PY
+  yes=no
+  out="$(python3 "$SPGEN" --docs "$TMPS/r" --check 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"spherex-ice.md does not match"* ]] && yes=yes || yes=no
+  yes_ 'spherex_docs_gen refuses a page stripped of its fact bindings' "$yes"
+  yes=no
+  out="$(python3 "$SPGEN" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK PASS"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed page carries every fact span regeneration emits' "$yes"
+fi
+if [ "$MODE" = splive ]; then
+  if [ ! -d "$SPLIVE/$SPRUN" ]; then
+    echo "spherex mutant: live pilot run absent under $SPLIVE"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2
+  fi
+  spcopy
+  liver="$TMPS/live/$SPRUN"
+  mkdir -p "$liver"
+  cp "$SPLIVE/$SPRUN"/*.json "$liver/"
+  cp "$SPLIVE/$SPRUN"/intake.log "$liver/"
+  cp -r "$SPLIVE/$SPRUN/log" "$liver/"
+  yes=no
+  out="$(python3 "$SPGEN" --live-file "$TMPS/live" --logs "$liver" 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"match YES"* ]] && yes=yes || yes=no
+  yes_ 'control: the sealed page re-derives byte-for-byte from the live pilot artifacts' "$yes"
+  python3 - "$TMPS/live" "$liver" "$SPGEN" <<'PY' || { echo "spherex mutant: no live numeral reaches the served page"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import json, pathlib, re, subprocess, sys
+root, rund, gen = sys.argv[1], sys.argv[2], sys.argv[3]
+def render():
+    r = subprocess.run([sys.executable, gen, '--live-file', root, '--logs', rund,
+                        '--out', '/tmp/spherex_splive_page.md'], capture_output=True, text=True)
+    return r.returncode, r.stdout + r.stderr
+for name in ('inject.json', 'detector_run.json', 'spherex_pilot_receipt.json',
+             'spherex_verdict.json'):
+    f = pathlib.Path(rund) / name
+    orig = f.read_text()
+    for i, m in enumerate(re.finditer(r'(?<![\w."])-?[0-9]+\.[0-9]+(?![\w."])', orig)):
+        if i >= 40:
+            break
+        v = m.group(0)
+        nv = v[:-1] + ('8' if v[-1] != '8' else '9')
+        cand = orig[:m.start()] + nv + orig[m.end():]
+        try:
+            json.loads(cand)
+        except Exception:
+            continue
+        f.write_text(cand)
+        rc, out = render()
+        if rc != 0 and 'LIVE-PAGE-DRIFT' in out:
+            print('live mutant: %s numeral %s -> %s reaches the served page' % (name, v, nv))
+            raise SystemExit(0)
+        f.write_text(orig)
+raise SystemExit(1)
+PY
+  yes=no
+  out="$(python3 "$SPGEN" --live-file "$TMPS/live" --logs "$liver" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"LIVE-PAGE-DRIFT"* ]] && yes=yes || yes=no
+  yes_ 'spherex_docs_gen refuses a served page the live pilot no longer renders' "$yes"
+fi
+if [ "$MODE" = spembed ]; then
+  TMPS="$(mktemp -d)"; trap 'rm -rf "$TMPS"' EXIT
+  cp "$SPGEN" "$TMPS/gen.py"
+  python3 - "$TMPS/gen.py" <<'PY' || { echo "spherex mutant: no figure embed to delete"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import pathlib, sys
+f = pathlib.Path(sys.argv[1]); t = f.read_text()
+key = '](assets/spherex_extrapolation_trap.png)'
+if t.count(key) != 1:
+    raise SystemExit(1)
+f.write_text(t.replace(key, ']'))
+PY
+  yes=no
+  out="$(python3 "$TMPS/gen.py" --check 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"FIGURE-UNREFERENCED"* ]] && yes=yes || yes=no
+  yes_ 'spherex_docs_gen refuses a page that stopped embedding a figure it still ships' "$yes"
+  yes=no
+  out="$(python3 "$SPGEN" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK PASS"* ]] && yes=yes || yes=no
+  yes_ 'control: every shipped figure is embedded in the served page' "$yes"
+fi
+if [ "$MODE" = spregion ]; then
+  spguard
+  python3 - "$TMPS/r/projects.md" <<'PY' || { echo "spherex mutant: region has no numeral to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import pathlib, re, sys
+f = pathlib.Path(sys.argv[1]); t = f.read_text()
+m = re.search(r'(BEGIN GENERATED: spherex-entry -->\n.*?)([0-9]+\.[0-9])', t, re.S)
+if not m:
+    raise SystemExit(1)
+v = m.group(2); nv = v[:-1] + ('8' if v[-1] != '8' else '9')
+f.write_text(t[:m.start(2)] + nv + t[m.end(2):])
+PY
+  yes=no
+  out="$(python3 "$SPGEN" --docs "$TMPS/r" --check 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"projects.md"* ]] && yes=yes || yes=no
+  yes_ 'index refuses a hand-edited spherex numeral in the projects.md region' "$yes"
+  yes=no
+  out="$(python3 "$SPGEN" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK PASS"* ]] && yes=yes || yes=no
+  yes_ 'control: the projects.md region still matches regeneration' "$yes"
+fi
+if [ "$MODE" = spllms ]; then
+  spguard
+  grep -vx '* [spherex-ice.html](spherex-ice.html): H2O, CO2 and CO ice in SPHEREx DR1' \
+    < "$DOCS/llms.txt" > "$TMPS/r/llms.txt"
+  yes=no
+  out="$(python3 "$SPGEN" --docs "$TMPS/r" --check 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"llms.txt"* ]] && yes=yes || yes=no
+  yes_ 'index refuses a llms.txt missing the spherex ice line' "$yes"
+  yes=no
+  out="$(python3 "$SPGEN" --docs "$DOCS" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK PASS"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed llms.txt still carries the spherex ice line' "$yes"
+fi
+if [ "$MODE" = spmarker ]; then
+  spguard
+  grep -vx '<!-- BEGIN GENERATED: spherex-entry -->' < "$DOCS/projects.md" \
+    | grep -vx '<!-- END GENERATED: spherex-entry -->' > "$TMPS/r/projects.md"
+  yes=no
+  out="$(python3 "$SPGEN" --docs "$TMPS/r" --check 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"markers"* ]] && yes=yes || yes=no
+  yes_ 'index refuses a projects.md whose spherex-region markers were deleted' "$yes"
+  yes=no
+  out="$(python3 "$SPGEN" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK PASS"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed region markers are exactly balanced' "$yes"
+fi
+if [ "$MODE" = spvendor ]; then
+  spcopy
+  spnum "$TMPS/v/nulls.json"
+  yes=no
+  out="$(python3 "$SPGEN" --vendor-root "$TMPS/v" --verify-vendor --live-spherex "$SPLIVE" --logs "$SPLOGS" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"VENDOR-DRIFT"* || "$out" == *"PIN-DRIFT"* || "$out" == *"HOME-LEAK"* ]] && yes=yes || yes=no
+  yes_ 'digest pin refuses a vendored null-gate numeral the live pilot never measured' "$yes"
+  yes=no
+  out="$(python3 "$SPGEN" --verify-vendor --live-spherex "$SPLIVE" --logs "$SPLOGS" 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"VENDOR-VERIFY PASS"* ]] && yes=yes || yes=no
+  yes_ 'control: the snapshot is byte-identical to the live pilot and its pin' "$yes"
+fi
+if [ "$MODE" = sppin ]; then
+  spcopy
+  python3 - "$TMPS/v/pin.json" <<'PY' || { echo "spherex mutant: pin carries no tree digest"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import json, pathlib, sys
+f = pathlib.Path(sys.argv[1]); d = json.loads(f.read_text())
+h = d.get('tree_digest') or ''
+if len(h) != 64:
+    raise SystemExit(1)
+d['tree_digest'] = ('0' if h[0] != '0' else '1') + h[1:]
+f.write_text(json.dumps(d, indent=1, sort_keys=True, allow_nan=False) + '\n')
+PY
+  yes=no
+  out="$(python3 "$SPGEN" --vendor-root "$TMPS/v" --verify-vendor --live-spherex "$SPLIVE" --logs "$SPLOGS" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"PIN-DRIFT"* ]] && yes=yes || yes=no
+  yes_ 'digest pin refuses the same snapshot under a rewritten tree digest' "$yes"
+  yes=no
+  out="$(python3 "$SPGEN" --verify-vendor --live-spherex "$SPLIVE" --logs "$SPLOGS" 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"VENDOR-VERIFY PASS"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed snapshot matches its own tree digest' "$yes"
+fi
+if [ "$MODE" = spfig ]; then
+  spcopy
+  python3 - "$TMPS/v/pin.json" <<'PY' || { echo "spherex mutant: no pinned figure digest"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import json, pathlib, sys
+f = pathlib.Path(sys.argv[1]); d = json.loads(f.read_text())
+figs = d.get('figures') or {}
+if not figs:
+    raise SystemExit(1)
+k = sorted(figs)[0]
+h = figs[k]['sha256']
+figs[k]['sha256'] = ('0' if h[0] != '0' else '1') + h[1:]
+f.write_text(json.dumps(d, indent=1, sort_keys=True, allow_nan=False) + '\n')
+PY
+  yes=no
+  out="$(python3 "$SPGEN" --vendor-root "$TMPS/v" --verify-vendor --live-spherex "$SPLIVE" --logs "$SPLOGS" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"FIGURE-DRIFT"* ]] && yes=yes || yes=no
+  yes_ 'spherex_docs_gen refuses a pin whose figure digest contradicts the served PNG' "$yes"
+  yes=no
+  out="$(python3 "$SPGEN" --verify-vendor --live-spherex "$SPLIVE" --logs "$SPLOGS" 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"VENDOR-VERIFY PASS"* ]] && yes=yes || yes=no
+  yes_ 'control: every served figure matches its pinned digest' "$yes"
+fi
+if [ "$MODE" = sparr ]; then
+  spcopy
+  python3 - "$TMPS/v/SHA256SUMS" "$TMPS/v/arrays/spherex_curvature.json" <<'PY' || { echo "spherex mutant: array untouched"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import hashlib, json, pathlib, re, sys
+sums, arrp = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+t = arrp.read_text()
+for m in re.finditer(r'(?<![\w."])[0-9]+\.[0-9]+(?![\w."])', t):
+    v = m.group(0)
+    nv = v[:-1] + ('8' if v[-1] != '8' else '9')
+    cand = t[:m.start()] + nv + t[m.end():]
+    try:
+        json.loads(cand)
+    except Exception:
+        continue
+    arrp.write_text(cand)
+    break
+else:
+    raise SystemExit(1)
+lines = []
+for ln in sums.read_text().splitlines():
+    if ln.endswith('  arrays/spherex_curvature.json'):
+        ln = '%s  arrays/spherex_curvature.json' % hashlib.sha256(arrp.read_bytes()).hexdigest()
+    lines.append(ln)
+sums.write_text('\n'.join(lines) + '\n')
+PY
+  yes=no
+  out="$(python3 "$SPGEN" --vendor-root "$TMPS/v" --verify-vendor --live-spherex "$SPLIVE" --logs "$SPLOGS" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"ARRAY-DRIFT"* && "$out" == *"DERIV-DRIFT"* ]] && yes=yes || yes=no
+  yes_ 'sealed derivation arrays refuse a tampered numeral hidden by a rewritten checksum' "$yes"
+  yes=no
+  out="$(python3 "$SPGEN" --verify-vendor --live-spherex "$SPLIVE" --logs "$SPLOGS" 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"VENDOR-VERIFY PASS"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed sealed arrays match pin, SHA256SUMS and derivation.json' "$yes"
+fi
+
+
 # --------------------------------- mutant: a sync arm's output reaches HEAD only partially
 # The false-green this gate row exists to kill: --sync-* rewrites the vendored snapshot and the
 # derived pages, the operator commits the snapshot half, and every derived-region row keeps passing
@@ -1882,6 +2294,11 @@ if [ "$MODE" = numeral ] || [ "$MODE" = bundle ] || [ "$MODE" = asset ] \
    || [ "$MODE" = eucregion ] || [ "$MODE" = eucllms ] || [ "$MODE" = eucmarker ] \
    || [ "$MODE" = eucvendor ] || [ "$MODE" = eucpin ] \
    || [ "$MODE" = eucfig ] || [ "$MODE" = eucarr ] \
+   || [ "$MODE" = sp ] || [ "$MODE" = spfact ] || [ "$MODE" = spblind ] \
+   || [ "$MODE" = spregion ] || [ "$MODE" = spllms ] || [ "$MODE" = spmarker ] \
+   || [ "$MODE" = spvendor ] || [ "$MODE" = sppin ] || [ "$MODE" = spfig ] \
+   || [ "$MODE" = sparr ] || [ "$MODE" = splive ] \
+   || [ "$MODE" = spembed ] \
    || [ "$MODE" = partialsync ]; then
   # A mutant arm exits 1 only when its control fired. A control that did not fire
   # exits 0: a blind control certifies a proof out of nothing, and the positive arm

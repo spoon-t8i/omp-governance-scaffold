@@ -225,7 +225,6 @@ def facts(vroot):
     add('instrument', p['instrument'], ent('premise.instrument'))
     add('collection', p['collection'], ent('premise.collection'))
     add('n-channels-declared', int(p['n_channels_declared']), ent('premise.n_channels_declared'))
-    add('n-channels-released', p['n_channels_released'], ent('premise.n_channels_released'))
     add('resolving-power', p['resolving_power'], ent('premise.resolving_power'))
     add('aperture-arcsec', p['aperture_arcsec'], ent('premise.aperture_arcsec'))
     add('pixel-arcsec', p['pixel_arcsec'], ent('premise.pixel_arcsec'))
@@ -275,7 +274,8 @@ def facts(vroot):
     for feat in ('H2O_3.0', 'CO2_4.27', 'CO_4.67'):
         s = sep[feat]
         tag = feat.split('_')[0].lower()
-        add('mw-p-%s' % tag, s['p'], 'headline.leg1_separation.%s.p' % feat)
+        add('mw-p-%s' % tag, float('%.6g' % s['p']),
+            'headline.leg1_separation.%s.p rounded to 6 significant digits' % feat)
         add('medpos-%s' % tag, s['med_pos'], 'headline.leg1_separation.%s.med_pos' % feat)
         add('medneg-%s' % tag, s['med_neg'], 'headline.leg1_separation.%s.med_neg' % feat)
         add('nsep-%s' % tag, '%d+%d' % (s['n_pos'], s['n_neg']),
@@ -377,6 +377,15 @@ def facts(vroot):
                                  for r in IN['table'] if r['tau_inj'] == 0.0),
         'inject.table rows with tau_inj == 0 (frac_clear)')
     add('inj-fp-hosts', '/'.join(IN['fp_host_legs']), ent('inject.fp_host_legs'))
+    ceil_rows = [r for r in nz if r['tau_inj'] == si['physical_ceiling_tau_peak']]
+    add('inj-clear-max-pct', round(100.0 * max(r['frac_clear'] for r in ceil_rows), 1),
+        '100 * max frac_clear over ladder rows at tau_inj =='
+        ' synthetic_ice_injection.physical_ceiling_tau_peak')
+    _req = re.search(r'required (\d+)%', si['verdict_reason'])
+    if _req is None:
+        raise SystemExit('ERROR: clearance requirement not parseable from verdict_reason')
+    add('inj-required-pct', int(_req.group(1)),
+        'synthetic_ice_injection.verdict_reason: "required <n>%"')
     # ---- Leg 2 real-data verdict
     rd = jf['leg2_real_data']
     add('leg2-verdict', rd['verdict_code'], ent('leg2_real_data.verdict_code'))
@@ -390,6 +399,11 @@ def facts(vroot):
     add('sec-leg2', len(rd['secondary_above_gate']), 'len(leg2_real_data.secondary_above_gate)')
     add('sec-unphys', jf['claims']['n_secondary_sed_unphysical'],
         ent('claims.n_secondary_sed_unphysical'))
+    curv = strict(vroot / 'arrays' / 'spherex_curvature.json')
+    for tag, feat in (('h2o', 'H2O_3.0'), ('co2', 'CO2_4.27'), ('co', 'CO_4.67')):
+        add('lever-med-%s' % tag, curv['lever_med'][feat],
+            'arrays/spherex_curvature.json lever_med["%s"]: median ice-free control '
+            'continuum-curvature lever arm' % feat)
     add('sec-rule', rd['secondary_rule'], ent('leg2_real_data.secondary_rule'))
     add('tau-env', _tau_env(rd['tau_av_envelope']), 'tau_av_envelope slope/intercept')
     add('tau-env-slope', rd['tau_av_envelope']['slope'], ent('leg2_real_data.tau_av_envelope.slope'))
@@ -439,7 +453,9 @@ def facts(vroot):
     add('entail-claims', au['claims_mode']['summary'], ent('verification.audit_prose.claims_mode.summary'))
     add('n-scripts', len(jf['script_sha256']), 'len(verification.script_sha256)')
     add('n-data-files', len(jf['data_files']), 'len(verification.data_files)')
-    add('tree-digest', sha_tree(vroot, names=set(JSON_NAMES.values())), 'vendor tree digest')
+    # The digest names the sealed vendored snapshot; the live run stages the same receipts
+    # host-path-redacted, so a live render must pin the snapshot's digest, not the staging dir's.
+    add('tree-digest', sha_tree(VROOT, names=set(JSON_NAMES.values())), 'vendor tree digest')
     add('scaffold-commit', scaffold_commit(), 'git rev-parse HEAD')
     return R
 
@@ -590,17 +606,20 @@ def st_median(v):
     return s[n // 2] if n % 2 else 0.5 * (s[n // 2 - 1] + s[n // 2])
 
 
+ARR_BUILD = (('spherex_band_depth.json', arr_band_depth),
+             ('spherex_null_gate.json', arr_null_gate),
+             ('spherex_injection.json', arr_injection),
+             ('spherex_leg1_sep.json', arr_leg1_sep),
+             ('spherex_curvature.json', arr_curvature))
+
+
 def cmd_compute_arrays(a):
     run = _live()
     ad = Path(a.arr_dir)
     ad.mkdir(parents=True, exist_ok=True)
     der = {'tool': 'scripts/spherex_docs_gen.py', 'tool_sha256': sha(__file__),
            'source_run': RUN_SUB, 'arrays': {}}
-    for name, fn in (('spherex_band_depth.json', arr_band_depth),
-                     ('spherex_null_gate.json', arr_null_gate),
-                     ('spherex_injection.json', arr_injection),
-                     ('spherex_leg1_sep.json', arr_leg1_sep),
-                     ('spherex_curvature.json', arr_curvature)):
+    for name, fn in ARR_BUILD:
         src = {'spherex_band_depth.json': 'detector_run.json',
                'spherex_null_gate.json': 'nulls.json',
                'spherex_injection.json': 'inject.json',
@@ -874,6 +893,16 @@ def guards(D):
             bad('log tally %s is not a clean sweep: %s' % (key, F[key]))
     if float(F['s-resolution']) > 7.0:
         bad('resolving power %s contradicts the six-band premise' % F['s-resolution'])
+    if not (0.0 < float(F['inj-clear-max-pct']) < float(F['inj-required-pct'])):
+        bad('clearance at the physical ceiling (%s%%) is not short of the required'
+            ' rate (%s%%)' % (F['inj-clear-max-pct'], F['inj-required-pct']))
+    for t in ('co2', 'co'):
+        if not float(F['lever-med-h2o']) < float(F['lever-med-' + t]):
+            bad('CURVATURE-ORDER the claimable H2O band must carry the smallest '
+                'curvature lever arm (H2O %s vs CO2 %s)'
+                % (F['lever-med-h2o'], F['lever-med-co2']))
+    if F['inj-insens'] is not True:
+        bad('the detector is not formally insensitive at the physical ceiling')
     return len(F)
 
 
@@ -1034,11 +1063,16 @@ ARROOT = VROOT
 LOGS = LIVE / 'log'
 
 
-def numeral_hits(text):
-    body = re.sub(r'```.*?```', '', text, flags=re.S)
-    body = re.sub(r'<!--.*?-->', '', body, flags=re.S)
-    body = re.sub(r'\d{4}-\d{2}-\d{2}', '', body)
-    return re.findall(r'\d{1,3}(?:,\d{3})+|\d{4,}', body)
+def numeral_hits(page):
+    """Digit runs (>= 4 digits, or comma-grouped) outside fact spans and whitelists."""
+    t = re.sub(r'<!--fact:[A-Za-z0-9_.-]+-->.*?<!--/fact-->', ' ', page, flags=re.S)
+    t = re.sub(r'(?s)```.*?```', ' ', t)
+    t = re.sub(r'`[^`\n]*`', ' ', t)
+    t = re.sub(r'\[[^\]]*\]\([^)]*\)', ' ', t)
+    t = re.sub(r'\d{4}-\d{2}-\d{2}', ' ', t)
+    t = re.sub(r'\b(19|20)\d{2}\b', ' ', t)
+    t = re.sub(r'\b[0-9a-f]{12,}\b', ' ', t)
+    return re.findall(r'\d{1,3}(?:,\d{3})+|\d{4,}', t)
 
 
 def strip_facts(text):
@@ -1096,6 +1130,18 @@ def stage(live=None, logs=None):
             raise SystemExit('ERROR: LOG-MISSING %s under %s'
                              % (src, _redact(str(logs))))
         os.symlink(str(sp), str(tmp / 'logs' / (Path(rel).name)))
+    (tmp / 'arrays').mkdir()
+    ad = rund / 'arrays'
+    if ad.is_dir():
+        for name in ARR_NAMES:
+            src = ad / name
+            if not src.is_file():
+                raise SystemExit('ERROR: ARRAY-MISSING %s under %s'
+                                 % (name, _redact(str(ad))))
+            os.symlink(str(src), str(tmp / 'arrays' / name))
+    else:
+        for name, fn in ARR_BUILD:
+            _dump(fn(tmp), tmp / 'arrays' / name)
     os.symlink(str(VROOT / 'pin.json'), str(tmp / 'pin.json'))
     return tmp
 
@@ -1117,7 +1163,7 @@ def projects_entry(D):
             'Mann-Whitney p = %s on the claimable H2O 3.0 micron band, then an honest-null search '
             'of %s uncatalogued translucent-cloud sightlines against a %s-draw surrogate null '
             '(gate z = %s) and a synthetic-ice injection ladder: %s claims, %s artifact-flagged '
-            'peaks, %s unphysical-continuum peaks, and gate clearance below %s%% even at the '
+            'peaks, %s unphysical-continuum peaks, and gate clearance on only %s%% of sightlines even at the '
             'physical optical-depth ceiling of %s - all numerals generator-emitted from vendored '
             'receipts, SHA-256 pin %s.') % (
         F_('tau-formula', F['tau-formula']), F_('s-resolution', F['s-resolution']),
@@ -1125,7 +1171,8 @@ def projects_entry(D):
         F_('mw-p-h2o', F['mw-p-h2o']), F_('n-leg2', F['n-leg2']),
         F_('n-surrogates', F['n-surrogates']), F_('gate-h2o', F['gate-h2o']),
         F_('n-ice-claims', F['n-ice-claims']), F_('n-artifact', F['n-artifact']),
-        F_('n-sed-unphys', F['n-sed-unphys']), F_('inj-gate-clear', F['inj-gate-clear']),
+        F_('n-sed-unphys', F['n-sed-unphys']),
+        F_('inj-clear-max-pct', F['inj-clear-max-pct']),
         F_('inj-ceiling', F['inj-ceiling']), F_('tree-digest', F['tree-digest'])[:16])
 
 
@@ -1139,7 +1186,7 @@ def llms_line(D):
             'provenance.') % (
         LLMS_ANCHOR, SITE, F_('s-resolution', F['s-resolution']),
         F_('n-leg2', F['n-leg2']), F_('n-surrogates', F['n-surrogates']),
-        F_('gate-h2o', F['gate-h2o']), F_('inj-gate-clear', F['inj-gate-clear']),
+        F_('gate-h2o', F['gate-h2o']), F_('inj-required-pct', F['inj-required-pct']),
         F_('n-ice-claims', F['n-ice-claims']), F_('n-artifact', F['n-artifact']),
         F_('mw-p-h2o', F['mw-p-h2o']))
 
@@ -1148,7 +1195,10 @@ def render(D):
     F = D['facts']
 
     def N(k):
-        return str(F[k])
+        v = F[k]
+        v = ('null' if v is None else 'true' if v is True else 'false' if v is False
+             else str(v))
+        return '<!--fact:%s-->%s<!--/fact-->' % (k, v)
 
     L = ['---',
          'title: "SPHEREx DR1 Interstellar-Ice Pilot: a benchmarked optical-depth detector '
@@ -1156,7 +1206,7 @@ def render(D):
          'description: "SPHEREx DR1 six-band ice optical-depth detector on 616 translucent-cloud '
          'sightlines: surrogate-null gate, synthetic-ice injection ladder, zero claims."',
          'author: "OMP governance-scaffold autonomous pilot"',
-         'date: %s' % N('pilot-date'),
+         'date: %s' % F['pilot-date'],   # front matter stays raw
          'tags: [pilot, spherex, spectroscopy, ice, optical-depth, statistics]',
          '---',
          '',
@@ -1164,16 +1214,17 @@ def render(D):
          '     do not edit this file by hand: the docs gate regenerates it from the vendored',
          '     receipts under harness/vendor/spherex_ice_pilot/ and flags any unbound numeral. -->',
          '',
-         ':::important Verdict: %s' % N('verdict-code'),
+         ':::important Verdict: %s' % F['verdict-code'],   # heading stays raw
          'Across %s translucent-cloud sightlines with real DR1 coverage, the locked detector '
          'produced %s ice detections: %s candidates, %s peaks killed by the artifact screen, '
          '%s by an unphysical continuum, and %s Leg-2 peaks above gate in the CO2 band that the '
          'claim rule forbids because their curvature lever exceeds the control distribution. The '
          'synthetic-ice ladder explains why: not even at a physical peak optical depth of %s does '
-         'more than %s%% of sightlines clear the surrogate gate, so a positive claim here would '
-         'have been a false positive.' % (
+         'more than %s%% of sightlines clear the surrogate gate — against the %s%% rate the '
+         'claim rule requires — so a positive claim here would have been a false positive.' % (
              N('n-leg2'), N('n-ice-claims'), N('n-candidates'), N('n-artifact'),
-             N('n-sed-unphys'), N('sec-leg2'), N('inj-ceiling'), N('inj-gate-clear')),
+             N('n-sed-unphys'), N('sec-leg2'), N('inj-ceiling'), N('inj-clear-max-pct'),
+             N('inj-required-pct')),
          ':::',
          '',
          '## The short answers',
@@ -1189,9 +1240,10 @@ def render(D):
              N('mw-p-h2o'), N('mw-p-co2'), N('mw-p-co')),
          '| Synthetic ice recovered faithfully? | %s (peak-tau bias %s at the worst rung) |' % (
              N('inj-fidelity'), N('inj-worst-bias')),
-         '| Gate clearance at the physical ceiling (peak tau %s) | %s%% — %s |' % (
-             N('inj-ceiling'), N('inj-gate-clear'), N('inj-min-clears')),
-         '| Download budget | %s of %s bytes (%s%%) |' % (
+         '| Gate clearance at the physical ceiling (peak tau %s) | at most %s%% of sightlines'
+             ' (required %s%%) |' % (
+             N('inj-ceiling'), N('inj-clear-max-pct'), N('inj-required-pct')),
+         '| Download budget | %s of %s bytes (%s) |' % (
              N('bytes-spent'), N('bytes-cap'), N('bytes-pct')),
          '| Pilot closed | %s |' % N('pilot-date'),
          '',
@@ -1276,24 +1328,30 @@ def render(D):
          '',
          'We planted synthetic ice bands of known peak optical depth into %s real sightlines '
          '(%s injected trials over the ladder %s, controls at injected tau = 0 on %s hosts) and '
-         'asked the locked detector to find it. Recovery is faithful in the quantity the '
+         'asked the locked detector to find it. The estimator is %s. Recovery is faithful in the '
+         'quantity the '
          'instrument can actually measure: the recovered *band* optical depth sits inside the '
-         'paired tolerance at every rung (%s), with the worst band-bias %s (%s band) and scatter '
+         'paired tolerance at every rung, with worst band-bias %s and worst scatter '
          '%s, and the injected band centre recovered to %s micron. Peak optical depth is *not* '
-         'recoverable: the dilution factor is %s, so a peak tau of 0.3 becomes a band tau of %s.' % (
+         'recoverable: at $R\\approx$%s the dilution factor is %s, so band tau scales as k x peak '
+         'tau only under an assumed band shape, which is why every peak-tau bias in the ladder '
+         're-tests that assumption rather than the ice (formally insensitive at the physical '
+         'ceiling: %s).' % (
              N('inj-hosts'), N('inj-n-inj'), N('inj-grid'), N('inj-fp-hosts'),
-             N('inj-paired'), N('inj-worst-bias'), N('inj-worst-bias-band'),
-             N('inj-worst-scatter'), N('inj-centroid'), N('k-dilution'),
-             N('inj-insens').split(' ')[0]),
+             N('inj-paired'), N('inj-worst-bias-band'),
+             N('inj-worst-scatter'), N('inj-centroid'), N('resolving-power'),
+             N('k-dilution'), N('inj-insens')),
          '',
-         'And nothing clears the gate: at the physical ceiling of peak tau %s the largest injected '
-         '$z$ is %s against a gate of %s, only %s%% of sightlines clear, and %s. At injected '
-         'tau = 0 the detector fired %s times, so the ladder itself is free of planted false '
-         'alarms. Verdict: %s — %s' % (
-             N('inj-ceiling'), N('inj-zmax-ceil'), N('gate-h2o'), N('inj-gate-clear'),
-             N('inj-min-clears'), N('inj-zero-fp'), N('inj-verdict'), N('inj-reason')),
+         'And nothing clears the gate: at the physical ceiling of peak tau %s the largest rung-z is '
+         '$z$ is %s against a gate of %s, and only %s%% of sightlines clear at that rung (per band: '
+         '%s), short of the %s%% rate the claim rule requires. At injected tau = 0 the measured '
+         'false-alarm rate is %s, so the ladder plants no false alarms of its own. '
+         'Verdict: %s — no ladder rung clears the gate at the required rate.' % (
+             N('inj-ceiling'), N('inj-zmax-ceil'), N('gate-h2o'), N('inj-clear-max-pct'),
+             N('inj-clear-at-ceiling'), N('inj-required-pct'), N('inj-zero-fp'),
+             N('inj-verdict')),
          '',
-         '%s' % N('ladder-header'),
+         '%s' % F['ladder-header'],   # table header row must start the line
          '| --- | --- | --- | --- | --- | --- | --- | --- | --- |',
          N('ladder-md'),
          '',
@@ -1317,14 +1375,26 @@ def render(D):
          'in Leg 2, largest $z$ %s, largest band tau %s) — and %s' % (
              N('sec-all'), N('sec-leg2'), N('sec-zmax'), N('sec-tau-max'), N('sec-rule')),
          '',
+         '![Two panels measured on the ice-free controls: left, leave-one-out matched-'
+         'template $z_{\\mathrm{ice}}$ excursions for the H2O, CO2 and CO bands; right, '
+         'the continuum curvature lever arm $|C_{\\mathrm{out}}/C_{\\mathrm{in}}|$ per '
+         'band, small where the band sits inside the anchored continuum and several times '
+         'larger where it is extrapolated](assets/spherex_extrapolation_trap.png)',
+         '*Why the CO2 and CO peaks are not ice: on those same ice-free sightlines the '
+         'curvature lever arm is %s for the claimable H2O band against %s for CO2 and %s '
+         'for CO, so a peak in either extrapolated band is continuum curvature leaking '
+         'into $\\tau$.*'
+         % (N('lever-med-h2o'), N('lever-med-co2'), N('lever-med-co')),
+         '',
          ':::note An honest zero is the physically correct answer here',
-         'With %s released channels and $R\\approx$%s, the whole 4.27-micron CO2 feature is smeared '
+         'With %s channels and $R\\approx$%s, the whole 4.27-micron CO2 feature is smeared '
          'into a single band whose integrated depth saturates: our injection ladder shows the '
-         'detector cannot reach the %s%% detection requirement at any peak optical depth that '
-         'interstellar ice actually reaches (ceiling %s). The %s Leg-2 CO2 peaks are therefore '
-         'continuum-curvature leakage, not ice — and we can say that because we measured the '
-         'leakage on ice-free sightlines (%s) and on unphysical-continuum sightlines (%s).' % (
-             N('n-channels-released'), N('resolving-power'), N('inj-gate-clear'),
+         'detector cannot reach the %s%% detection requirement even at the physical ceiling %s, far '
+         'above any peak optical depth interstellar ice actually reaches. The %s Leg-2 CO2 peaks '
+         'are therefore continuum-curvature leakage, not ice — and we can say that because we '
+         'measured the leakage on ice-free sightlines (%s) and on unphysical-continuum '
+         'sightlines (%s).' % (
+             N('n-channels-declared'), N('resolving-power'), N('inj-required-pct'),
              N('inj-ceiling'), N('sec-leg2'), N('floor-tau-co2'), N('sec-unphys')),
          ':::',
          '',
@@ -1332,15 +1402,15 @@ def render(D):
          '',
          '## Instrument, coverage and the budget gate',
          '',
-         'Collection %s (%s), declared %s channels, released %s of them in the ice regions, '
+         'Collection %s (%s), %s channels, '
          'resolving power %s, %s arcsec aperture on a %s arcsec grid. Every byte entered through '
-         'one client, %s: %s requests, %s bytes spent against a %s cap (%s%%), largest single '
+         'one client, %s: %s requests, %s bytes spent against a %s cap (%s), largest single '
          'transfer %s bytes, single-file ceiling %s bytes, %s requests refused by the gate, '
          '%s ungated transfers. The %s tiles the pipeline needed were computed from %s '
          'locally derived sealed files (frames assembled here, not fetched whole), and %s raw '
          'archive frames were downloaded through the gate.' % (
              N('collection'), N('instrument'), N('n-channels-declared'),
-             N('n-channels-released'), N('resolving-power'), N('aperture-arcsec'),
+             N('resolving-power'), N('aperture-arcsec'),
              N('pixel-arcsec'), N('sole-http-client'), N('n-requests'), N('bytes-spent'),
              N('bytes-cap'), N('bytes-pct'), N('top-transfer'), N('bytes-file-cap'),
              N('n-refused'), N('ungated-frames'), N('funnel-tiles'), N('n-local-derived'),
@@ -1372,7 +1442,7 @@ def render(D):
          '| --- | --- |',
          '| Pilot receipt schema | %s |' % N('schema'),
          '| Vendored-tree digest (SHA-256) | %s |' % N('tree-digest'),
-         '| Scaffold commit at vendor time | %s |' % N('scaffold-commit'),
+         '| Scaffold commit at page build time | %s |' % N('scaffold-commit'),
          '| Harness | %s/%s checks, script SHA-256 %s |' % (
              N('harness-n'), N('harness-tot'), N('harness-sha')),
          '| Mutation harness | %s/%s arms |' % (N('mut-pass'), N('mut-tot')),
@@ -1531,7 +1601,10 @@ def cmd_live(a):
     _write(out, page)
     served_p = DOCS / PAGE
     served = served_p.read_text() if served_p.is_file() else ''
-    vf, gf = set(D['facts']), set(load()['facts'])
+    live_facts = dict(D['facts'])
+    FACTS.clear()
+    RULES.clear()
+    vf, gf = set(live_facts), set(load()['facts'])
     if vf != gf:
         print('LIVE-FACT-DRIFT only in live %s; only in vendor %s'
               % (sorted(vf - gf)[:5], sorted(gf - vf)[:5]))
@@ -1539,6 +1612,9 @@ def cmd_live(a):
     print('LIVE page %d B -> %s; served %d B; facts %d/%d identical; match %s'
           % (len(page), _redact(str(out)), len(served), len(vf), len(gf),
              'YES' if page == served else 'NO'))
+    if page != served:
+        print('LIVE-PAGE-DRIFT the served page is not what the live pilot renders')
+        return 1
     return 0
 
 
