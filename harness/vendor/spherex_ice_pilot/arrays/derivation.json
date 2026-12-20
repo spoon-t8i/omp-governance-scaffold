@@ -1,0 +1,37 @@
+{
+ "arrays": {
+  "spherex_band_depth.json": {
+   "array_sha256": "de447ebb0d12404a394828ba5552982688b610819f807e37734928edebe2fed2",
+   "derived_utc": "2026-12-20T01:58:44Z",
+   "source": "run/spherex-pilot-2026-12-19/detector_run.json",
+   "source_sha256": "6669de61a340ab635a2abd814ab71333a4c05453919de4a2bd3b97ad05514c51"
+  },
+  "spherex_curvature.json": {
+   "array_sha256": "53c747c19f5c269cd9f15e41a27222799f2aeeeacc8bc77992e20ea5236f8d6a",
+   "derived_utc": "2026-12-20T01:58:44Z",
+   "source": "run/spherex-pilot-2026-12-19/detector_run.json",
+   "source_sha256": "6669de61a340ab635a2abd814ab71333a4c05453919de4a2bd3b97ad05514c51"
+  },
+  "spherex_injection.json": {
+   "array_sha256": "e240f04c846bbe494ad5d04bc7e97cd3886c0a2ecd014614a9a2adb4bf93954f",
+   "derived_utc": "2026-12-20T01:58:44Z",
+   "source": "run/spherex-pilot-2026-12-19/inject.json",
+   "source_sha256": "155a9378e229f0919914a209a41d010fe8ede7f8b879aeed950ca205f3b1068a"
+  },
+  "spherex_leg1_sep.json": {
+   "array_sha256": "089c8e8381cb36da1c41793c59dbeba25ed9306e56b8c9c65aba25bb2208cd2f",
+   "derived_utc": "2026-12-20T01:58:44Z",
+   "source": "run/spherex-pilot-2026-12-19/detector_run.json",
+   "source_sha256": "6669de61a340ab635a2abd814ab71333a4c05453919de4a2bd3b97ad05514c51"
+  },
+  "spherex_null_gate.json": {
+   "array_sha256": "e020936e909900450215c44d0ff449cb23c4ec0cf81e5f135696faac44bbec14",
+   "derived_utc": "2026-12-20T01:58:44Z",
+   "source": "run/spherex-pilot-2026-12-19/nulls.json",
+   "source_sha256": "0a48eb321d64045eba69fcb9ce7640e7d17e59c6b069499fd50c31181d6cfa06"
+  }
+ },
+ "source_run": "run/spherex-pilot-2026-12-19",
+ "tool": "scripts/spherex_docs_gen.py",
+ "tool_sha256": "9ceb5bf2f4868eb659bdda40c0d622fdf1c9acdee3d145e007edc14683ccccde"
+}

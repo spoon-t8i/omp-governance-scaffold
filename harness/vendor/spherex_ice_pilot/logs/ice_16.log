@@ -1,0 +1,55 @@
+### run
+Traceback (most recent call last):
+  File "<path>/tmp/spherex_ice_pilot/scripts/ice_analysis.py", line 1011, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "<path>/tmp/spherex_ice_pilot/scripts/ice_analysis.py", line 1000, in main
+    stage_run(rd)
+    ~~~~~~~~~^^^^
+  File "<path>/tmp/spherex_ice_pilot/scripts/ice_analysis.py", line 413, in stage_run
+    calib, floor_doc = ice_floor_real(src)
+                       ~~~~~~~~~~~~~~^^^^^
+  File "<path>/tmp/spherex_ice_pilot/scripts/ice_analysis.py", line 289, in ice_floor_real
+    if tt[f]["tau_raw"] is not None:
+       ~~~~~^^^^^^^^^^^
+KeyError: 'tau_raw'
+STAGE-FAIL run
+### nulls
+Traceback (most recent call last):
+  File "<path>/tmp/spherex_ice_pilot/scripts/ice_analysis.py", line 1011, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "<path>/tmp/spherex_ice_pilot/scripts/ice_analysis.py", line 1002, in main
+    stage_nulls(rd, n_surr=args.n_surr)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<path>/tmp/spherex_ice_pilot/scripts/ice_analysis.py", line 483, in stage_nulls
+    run = json.load(open(os.path.join(rd, "detector_run.json")))
+                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<path>/tmp/spherex_ice_pilot/run/spherex-pilot-2026-12-19/detector_run.json'
+STAGE-FAIL nulls
+### inject
+Traceback (most recent call last):
+  File "<path>/tmp/spherex_ice_pilot/scripts/ice_analysis.py", line 1011, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "<path>/tmp/spherex_ice_pilot/scripts/ice_analysis.py", line 1004, in main
+    stage_inject(rd)
+    ~~~~~~~~~~~~^^^^
+  File "<path>/tmp/spherex_ice_pilot/scripts/ice_analysis.py", line 658, in stage_inject
+    nulls = json.load(open(os.path.join(rd, "nulls.json")))
+                      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<path>/tmp/spherex_ice_pilot/run/spherex-pilot-2026-12-19/nulls.json'
+STAGE-FAIL inject
+### verdict
+Traceback (most recent call last):
+  File "<path>/tmp/spherex_ice_pilot/scripts/ice_analysis.py", line 1011, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "<path>/tmp/spherex_ice_pilot/scripts/ice_analysis.py", line 1006, in main
+    stage_verdict(rd)
+    ~~~~~~~~~~~~~^^^^
+  File "<path>/tmp/spherex_ice_pilot/scripts/ice_analysis.py", line 837, in stage_verdict
+    run = json.load(open(os.path.join(rd, "detector_run.json")))
+                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<path>/tmp/spherex_ice_pilot/run/spherex-pilot-2026-12-19/detector_run.json'
+STAGE-FAIL verdict

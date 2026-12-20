@@ -1,0 +1,33 @@
+{
+ "arrays": {
+  "spherex_band_depth.json": "de447ebb0d12404a394828ba5552982688b610819f807e37734928edebe2fed2",
+  "spherex_curvature.json": "53c747c19f5c269cd9f15e41a27222799f2aeeeacc8bc77992e20ea5236f8d6a",
+  "spherex_injection.json": "e240f04c846bbe494ad5d04bc7e97cd3886c0a2ecd014614a9a2adb4bf93954f",
+  "spherex_leg1_sep.json": "089c8e8381cb36da1c41793c59dbeba25ed9306e56b8c9c65aba25bb2208cd2f",
+  "spherex_null_gate.json": "e020936e909900450215c44d0ff449cb23c4ec0cf81e5f135696faac44bbec14"
+ },
+ "figures": {
+  "spherex_extrapolation_trap.png": {
+   "bytes": 60969,
+   "docs_asset": "spherex_extrapolation_trap.png",
+   "sha256": "efd2feb71c9f46c2d274dd186eaa34d5df457ec95e9f94f4be37658efe38df90"
+  },
+  "spherex_leg1_h2o.png": {
+   "bytes": 71921,
+   "docs_asset": "spherex_leg1_h2o.png",
+   "sha256": "7a25345aca634dd5fc81c3ef4f91b909e97121e03cd68797542a177afde60e57"
+  },
+  "spherex_sensitivity_scorecard.png": {
+   "bytes": 98415,
+   "docs_asset": "spherex_sensitivity_scorecard.png",
+   "sha256": "978171620e86e8fab7be648a05bde910bc9d1dd576eae5245365d314c5d95f3f"
+  }
+ },
+ "generated_utc": "2026-12-20T02:10:42Z",
+ "pilot_receipt_sha256": "36608b36ed06b5ad4e2de10a146bac849146c414eac57b7888235cfc81e47737",
+ "scaffold_commit": "c5432c5",
+ "site": "https://spoon-t8i.github.io/omp-governance-scaffold/spherex-ice.html",
+ "tool": "scripts/spherex_docs_gen.py",
+ "tool_sha256": "72e5119d8661c94b76a85f669a1a685a36d3f908723c50e00d148aaa740f9cd3",
+ "tree_digest": "acaed836ec7f878de2e33e31c8e1c07b8b4b3d027041398e67fae4d5e07828d0"
+}

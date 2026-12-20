@@ -1,0 +1,10 @@
+leg1 fetched 0
+Traceback (most recent call last):
+  File "<path>/tmp/spherex_ice_pilot/scripts/intake_targets.py", line 76, in <module>
+    main()
+    ~~~~^^
+  File "<path>/tmp/spherex_ice_pilot/scripts/intake_targets.py", line 66, in main
+    rows = tap.tap(sel(leg), "intake_%s_raw.csv" % leg, "tap-intake-" + leg, timeout=220)
+  File "<path>/tmp/spherex_ice_pilot/scripts/tap.py", line 41, in tap
+    raise RuntimeError("tap rc=%d tag=%s %s %s" % (rc, tag, so[-200:], se[-200:]))
+RuntimeError: tap rc=5 tag=tap-intake-ctrl  REFUSED head TimeoutError

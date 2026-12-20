@@ -1,0 +1,6 @@
+### nulls
+nulls draws 349440 gate {'H2O_3.0': 1.7766, 'CO2_4.27': 1.4995, 'CO_4.67': 1.5014} (primary 1.7766)
+### inject
+inject hosts 1325 n 9236 verdict FAIL-GATE
+### verdict
+verdict FAIL-INJECTION gate {'H2O_3.0': 1.7766, 'CO2_4.27': 1.4995, 'CO_4.67': 1.5014} leg2_clean 14 flagged 36 secondary 39

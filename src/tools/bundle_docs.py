@@ -25,7 +25,7 @@ ORDER = ['architecture.md', 'compaction-sieve.md', 'attractors.md', 'workstation
          'projects.md', 'theory.md', 'influences.md', 'omp-governance.md', 'gate-contracts.md',
 'mutant-gates.md',
          'cfs-gate4.md', 'chemgym-v2.md', 'cfs-g5.md', 'cfs-g6.md', 'cfs-g9.md', 'radio-guppi.md', 'radio-rrat.md', 'radio-mdwarf.md', 'radio-scint.md',
-    'euclid-lenses.md']
+    'euclid-lenses.md', 'spherex-ice.md']
 SEP = '=' * 80
 HEADER = '# OMP Governance Scaffold \u2014 Complete Documentation Bundle (llms-full.txt)\n\n\n'
 

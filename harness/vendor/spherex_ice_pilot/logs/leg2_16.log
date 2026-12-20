@@ -1,0 +1,17 @@
+{"field": "F01", "forced": 1, "bands": "D1D2D3D4D5D6", "peaks": 200, "above_thresh": 2339, "shape": [175, 175]}
+{"field": "F02", "forced": 1, "bands": "D1D2D3D4D5D6", "peaks": 200, "above_thresh": 1401, "shape": [175, 175]}
+{"field": "F03", "forced": 1, "bands": "D1D2D3D4D5D6", "peaks": 200, "above_thresh": 1299, "shape": [175, 175]}
+{"field": "F04", "forced": 1, "bands": "D1D2D3D4D5D6", "peaks": 200, "above_thresh": 1014, "shape": [175, 175]}
+{"field": "F05", "forced": 1, "bands": "D1D2D3D4D5D6", "peaks": 200, "above_thresh": 1219, "shape": [175, 175]}
+{"field": "F06", "forced": 1, "bands": "D1D2D3D4D5D6", "peaks": 200, "above_thresh": 999, "shape": [175, 175]}
+{"field": "F07", "forced": 1, "bands": "D1D2D3D4D5D6", "peaks": 200, "above_thresh": 2473, "shape": [175, 175]}
+{"field": "F08", "forced": 1, "bands": "D1D2D3D4D5D6", "peaks": 200, "above_thresh": 2239, "shape": [175, 175]}
+{"field": "G01", "forced": 1, "bands": "D1D2D4D5", "peaks": 43, "above_thresh": 506, "shape": [70, 70]}
+{"field": "G02", "forced": 1, "bands": "D1D2D4D5", "peaks": 44, "above_thresh": 490, "shape": [70, 70]}
+{"field": "G03", "forced": 7, "bands": "D2D3D5D6", "peaks": 53, "above_thresh": 463, "shape": [70, 70]}
+{"field": "G04", "forced": 9, "bands": "D2D3D5D6", "peaks": 41, "above_thresh": 523, "shape": [70, 70]}
+{"field": "G05", "forced": 0, "bands": "D1D2D4D5", "peaks": 44, "above_thresh": 336, "shape": [69, 70]}
+{"field": "H01", "forced": 1, "bands": "D1D2D4D5", "peaks": 200, "above_thresh": 3105, "shape": [175, 175]}
+{"field": "H02", "forced": 2, "bands": "D1D2D4D5", "peaks": 200, "above_thresh": 3866, "shape": [175, 175]}
+{"field": "H03", "forced": 3, "bands": "D1D2D4D5", "peaks": 200, "above_thresh": 2990, "shape": [175, 175]}
+{"fields": 16, "sources": 2457, "out": "leg2_channels.json"}
