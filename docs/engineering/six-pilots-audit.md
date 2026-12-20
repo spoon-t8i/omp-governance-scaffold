@@ -23,6 +23,7 @@ Four new pilots ship sanitized receipts under `harness/vendor/`: `lotss_dr3_pilo
 - zero home-path leaks across the tracked tree
 Mutant arms: `--mutant-vendor-drift-six`, `--mutant-pin-stale-six`, `--mutant-stale-six-figure`, `--mutant-stale-six-page`, `--mutant-six-path-leak`.
 ## One-page ledger
+
 | Pilot | Verdict | Claims | Bytes moved | Harness |
 |---|---|---|---|---|
 | [Euclid DR1 strong lenses](../plain-english/euclid-dr1.html) | `HONEST NULL` | <!--fact:euclid-claims-->0<!--/fact--> | <!--fact:euclid-bytes-->16,126,609<!--/fact--> B | n/a |

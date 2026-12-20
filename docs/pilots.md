@@ -6,6 +6,7 @@ title: "Six Pilot Gallery: What Auditing a Claim Looks Like"
 ![Six-pilot scorecard](assets/pilots/fig_00_six_pilot_scorecard.png)
 Six pilots, one method. Every number below is copied out of the machinery's own receipts - the same JSON files the gate re-verifies - not retyped from memory. Each pilot answers one sharp question with a verdict that could have gone either way.
 ## The scorecard
+
 | Pilot | Verdict | Claims | Bytes moved | Harness |
 |---|---|---|---|---|
 | [Euclid DR1 strong lenses](plain-english/euclid-dr1.html) | `HONEST NULL` | <!--fact:euclid-claims-->0<!--/fact--> | <!--fact:euclid-bytes-->16,126,609<!--/fact--> B | n/a |

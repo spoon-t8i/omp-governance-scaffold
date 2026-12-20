@@ -4,6 +4,7 @@ description: "Plain-English account of the Euclid DR1 strong-lens pilot: benchma
 ---
 
 # Did Euclid DR1 hide new strong lenses?
+
 | Question | Answer |
 |---|---|
 | The claim we tested | Automated searches miss a meaningful tail of strong gravitational lenses in Euclid DR1 imaging. |

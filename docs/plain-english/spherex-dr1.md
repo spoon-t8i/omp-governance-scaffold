@@ -4,6 +4,7 @@ description: "Plain-English account of the SPHEREx DR1 ice optical-depth pilot: 
 ---
 
 # Is there interstellar ice hiding in SPHEREx DR1?
+
 | Question | Answer |
 |---|---|
 | The claim we tested | Unrecognized interstellar-ice absorption bands are sitting undetected in SPHEREx DR1 spectra of translucent clouds. |

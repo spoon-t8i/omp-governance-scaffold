@@ -4,6 +4,7 @@ description: "Plain-English account of SEAM-02: the RFI-clipper sidechannel clai
 ---
 
 # Can you erase a pulsar and still find it?
+
 | Question | Answer |
 |---|---|
 | The claim we tested | A clipped/erased pulsar can still be recovered from the *clippers own decision pattern* (the mask) - a sidechannel that survives erasure. |

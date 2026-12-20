@@ -4,6 +4,7 @@ description: "Plain-English account of SEAM-01: the statistical "seam" between s
 ---
 
 # Can a statistic tell where the signal line is?
+
 | Question | Answer |
 |---|---|
 | The claim we tested | A unified detection statistic has a usable "seam" - a zone where it transitions between noise and signal - with a clearance advantage of about 1 decade at matched conditions. |
@@ -15,6 +16,7 @@ description: "Plain-English account of SEAM-01: the statistical "seam" between s
 The seam claim says: between pure noise and clear signal there is a narrow band of ambiguities whose width the statistic can pin. We built matched simulations for three signal classes at five signal-to-noise steps and measured the width directly. The statistic does show a transition - but it is 4.15 decades wide (50% point, union across classes), and 3.80 decades at the 80% point: far too wide to act as a "line". Worse, when we ran the statistic away from its calibration point, clearance collapsed (1.00 matched vs 0.24 mismatched at the VG2 anchor) - the seam is an artifact of matched assumptions.
 
 ## The per-class seam widths (50% point, decades)
+
 | Class | SNR 3 | SNR 6 | SNR 9 | SNR 12 | SNR 15 |
 |---|---|---|---|---|---|
 | impulsive | 3.00 | 3.13 | 3.27 | 3.23 | 3.25 |

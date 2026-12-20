@@ -4,6 +4,7 @@ description: "Plain-English summary of six audited pilots: two survey detectors 
 ---
 
 # Pilot overview: six times we let the data say no
+
 | Question | Answer |
 |---|---|
 | What is this? | Six small experiments ("pilots") that each test one claim about astronomy data or about our own measuring tools. |

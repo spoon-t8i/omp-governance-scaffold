@@ -3858,6 +3858,7 @@ title: "Six Pilot Gallery: What Auditing a Claim Looks Like"
 ![Six-pilot scorecard](assets/pilots/fig_00_six_pilot_scorecard.png)
 Six pilots, one method. Every number below is copied out of the machinery's own receipts - the same JSON files the gate re-verifies - not retyped from memory. Each pilot answers one sharp question with a verdict that could have gone either way.
 ## The scorecard
+
 | Pilot | Verdict | Claims | Bytes moved | Harness |
 |---|---|---|---|---|
 | [Euclid DR1 strong lenses](plain-english/euclid-dr1.html) | `HONEST NULL` | <!--fact:euclid-claims-->0<!--/fact--> | <!--fact:euclid-bytes-->16,126,609<!--/fact--> B | n/a |
@@ -3887,6 +3888,7 @@ description: "Plain-English summary of six audited pilots: two survey detectors 
 ---
 
 # Pilot overview: six times we let the data say no
+
 | Question | Answer |
 |---|---|
 | What is this? | Six small experiments ("pilots") that each test one claim about astronomy data or about our own measuring tools. |
@@ -3916,6 +3918,7 @@ description: "Plain-English account of the Euclid DR1 strong-lens pilot: benchma
 ---
 
 # Did Euclid DR1 hide new strong lenses?
+
 | Question | Answer |
 |---|---|
 | The claim we tested | Automated searches miss a meaningful tail of strong gravitational lenses in Euclid DR1 imaging. |
@@ -3946,6 +3949,7 @@ description: "Plain-English account of the SPHEREx DR1 ice optical-depth pilot: 
 ---
 
 # Is there interstellar ice hiding in SPHEREx DR1?
+
 | Question | Answer |
 |---|---|
 | The claim we tested | Unrecognized interstellar-ice absorption bands are sitting undetected in SPHEREx DR1 spectra of translucent clouds. |
@@ -3973,6 +3977,7 @@ description: "Plain-English account of the VG2 Uranus partial-release audit: rea
 ---
 
 # The Uranus data we could not use
+
 | Question | Answer |
 |---|---|
 | The claim we tested | A partial data release (VG2 "early" products) hides recoverable, publication-grade Uranus observations. |
@@ -4002,6 +4007,7 @@ description: "Plain-English account of the LoTSS DR3 low-frequency pilot: 0 sour
 ---
 
 # Are there unknown radio sources hiding in LoTSS DR3?
+
 | Question | Answer |
 |---|---|
 | The claim we tested | The LoTSS DR3 low-frequency catalogue misses a population of novel compact radio sources. |
@@ -4029,6 +4035,7 @@ description: "Plain-English account of SEAM-01: the statistical "seam" between s
 ---
 
 # Can a statistic tell where the signal line is?
+
 | Question | Answer |
 |---|---|
 | The claim we tested | A unified detection statistic has a usable "seam" - a zone where it transitions between noise and signal - with a clearance advantage of about 1 decade at matched conditions. |
@@ -4040,6 +4047,7 @@ description: "Plain-English account of SEAM-01: the statistical "seam" between s
 The seam claim says: between pure noise and clear signal there is a narrow band of ambiguities whose width the statistic can pin. We built matched simulations for three signal classes at five signal-to-noise steps and measured the width directly. The statistic does show a transition - but it is 4.15 decades wide (50% point, union across classes), and 3.80 decades at the 80% point: far too wide to act as a "line". Worse, when we ran the statistic away from its calibration point, clearance collapsed (1.00 matched vs 0.24 mismatched at the VG2 anchor) - the seam is an artifact of matched assumptions.
 
 ## The per-class seam widths (50% point, decades)
+
 | Class | SNR 3 | SNR 6 | SNR 9 | SNR 12 | SNR 15 |
 |---|---|---|---|---|---|
 | impulsive | 3.00 | 3.13 | 3.27 | 3.23 | 3.25 |
@@ -4061,6 +4069,7 @@ description: "Plain-English account of SEAM-02: the RFI-clipper sidechannel clai
 ---
 
 # Can you erase a pulsar and still find it?
+
 | Question | Answer |
 |---|---|
 | The claim we tested | A clipped/erased pulsar can still be recovered from the *clippers own decision pattern* (the mask) - a sidechannel that survives erasure. |
@@ -4097,6 +4106,7 @@ Question: does the VG2 "early" partial release hide recoverable, publication-gra
 
 ![VG2 panel](../assets/pilots/fig_01_vg2_pra.png)
 ## Provenance (vendored receipts)
+
 | Artifact | Role |
 |---|---|
 | `harness/vendor/vg2_pra_pilot/run/receipt.json` | verdict + harness tally |
@@ -4108,12 +4118,14 @@ Question: does the VG2 "early" partial release hide recoverable, publication-gra
 | `harness/vendor/vg2_pra_pilot/run/budget_receipt.json` | bytes vs cap |
 
 ## Leg 1 - latency fingerprint (real, p < 1e-11)
+
 | Slice | Median ratio | p (exact) |
 |---|---|---|| LHC main | 1.0186 | 0.00029 |
 | LHC/UKR | 3.5075 | 0.53 |
 
 The fingerprint is instrumental memory, not science; it anchors the corruption model used downstream.
 ## Leg 2 - recovery ladder (median clearance vs injected mu)
+
 | mu | 2c repeated-pattern |
 |---|---|| 2.0 | 0.667 |
 | 3.0 | 1.000 |
@@ -4146,6 +4158,7 @@ Question: does LoTSS DR3 miss a population of novel compact low-frequency source
 
 ![LoTSS panel](../assets/pilots/fig_02_lotss_dr3.png)
 ## Provenance
+
 | Artifact | Role |
 |---|---|
 | `harness/vendor/lotss_dr3_pilot/run/summary.json` | survey stats + completeness |
@@ -4158,6 +4171,7 @@ Question: does LoTSS DR3 miss a population of novel compact low-frequency source
 - Re-detection at low frequency; surrogate null gate g(p99) = 4.190 from 99,999 surrogates; FAR(theta>=5) = 0.0001 per beam.
 
 ## Completeness ladder
+
 | SNR | recovered fraction |
 |---|---|| 5 | 0.50 |
 | 6 | 0.82 |
@@ -4187,6 +4201,7 @@ Question: does the unified detection statistic carry a usable signal/noise "seam
 
 ![SEAM-01 panel](../assets/pilots/fig_03_seam01.png)
 ## Provenance
+
 | Artifact | Role |
 |---|---|
 | `harness/vendor/seam01_pilot/run/leg2.json` | seam grid: class x SNR x threshold |
@@ -4197,11 +4212,13 @@ Question: does the unified detection statistic carry a usable signal/noise "seam
 | `harness/vendor/seam01_pilot/run/config.json` | VG2 anchor slice parameters |
 
 ## Seam widths (decades, 50% / 80% clearance points)
+
 | clearance 50% | SNR 3 | SNR 6 | SNR 9 | SNR 12 | SNR 15 |
 |---|---|---|---|---|---|
 | impulsive | 3.00 | 3.13 | 3.27 | 3.23 | 3.25 |
 | narrowband | 2.71 | 2.91 | 3.03 | 3.85 | 3.94 |
 | symbol | 3.04 | 3.48 | 3.83 | 4.14 | 4.44 |
+
 | clearance 80% | SNR 3 | SNR 6 | SNR 9 | SNR 12 | SNR 15 |
 |---|---|---|---|---|---|
 | impulsive | 2.61 | 2.85 | 2.99 | 2.97 | 3.03 |
@@ -4235,6 +4252,7 @@ Question: does the clipper mask preserve recoverable structure after near-total 
 
 ![SEAM-02 panel](../assets/pilots/fig_04_seam02.png)
 ## Provenance
+
 | Artifact | Role |
 |---|---|
 | `harness/vendor/seam02_pilot/run/leg1.json` | mask-only recovery target |
@@ -4247,6 +4265,7 @@ Question: does the clipper mask preserve recoverable structure after near-total 
 ## Leg 1 - clean-condition target (passes)
 SNR 14 dB, clipper k = 8, rho = 2: mask_clear 1.0000 (target 0.9), data_clear 0.01, erasure_frac 0.9979, MWU U = 40,000.0, p = 9.7e-120; period error median 0.00391; mean zero-crossings 64.67 over 200 realizations.
 ## Leg 2 - stress grid (60 cells)
+
 | k | RFI axis | mask_clear @ RFI 5 | jitter worst (%s) |
 |---|---|---|---|| 10 | 0.0, 5.0, 20.0, 50.0 | 0.365 | 0.552 |
 | 6 | 0.0, 5.0, 20.0, 50.0 | 0.427 | 0.927 |
@@ -4254,6 +4273,7 @@ SNR 14 dB, clipper k = 8, rho = 2: mask_clear 1.0000 (target 0.9), data_clear 0.
 
 Grid minimum over jitter <= 0.2: 0.5521 (k=6). Null cell (no signal): mask_clear 0.8675, z_p99 2.861 over 100,800 surrogates, q99 30.013.
 ## Stress FAR vs the 0.02 limit
+
 | Scenario | raw max | filtered max |
 |---|---|---|| clock (no RFI) | 1.000 | 0.253 |
 | clock + heavy RFI | - | 0.647 |
@@ -4297,6 +4317,7 @@ Four new pilots ship sanitized receipts under `harness/vendor/`: `lotss_dr3_pilo
 - zero home-path leaks across the tracked tree
 Mutant arms: `--mutant-vendor-drift-six`, `--mutant-pin-stale-six`, `--mutant-stale-six-figure`, `--mutant-stale-six-page`, `--mutant-six-path-leak`.
 ## One-page ledger
+
 | Pilot | Verdict | Claims | Bytes moved | Harness |
 |---|---|---|---|---|
 | [Euclid DR1 strong lenses](../plain-english/euclid-dr1.html) | `HONEST NULL` | <!--fact:euclid-claims-->0<!--/fact--> | <!--fact:euclid-bytes-->16,126,609<!--/fact--> B | n/a |

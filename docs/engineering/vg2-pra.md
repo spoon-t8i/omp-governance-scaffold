@@ -8,6 +8,7 @@ Question: does the VG2 "early" partial release hide recoverable, publication-gra
 
 ![VG2 panel](../assets/pilots/fig_01_vg2_pra.png)
 ## Provenance (vendored receipts)
+
 | Artifact | Role |
 |---|---|
 | `harness/vendor/vg2_pra_pilot/run/receipt.json` | verdict + harness tally |
@@ -19,12 +20,14 @@ Question: does the VG2 "early" partial release hide recoverable, publication-gra
 | `harness/vendor/vg2_pra_pilot/run/budget_receipt.json` | bytes vs cap |
 
 ## Leg 1 - latency fingerprint (real, p < 1e-11)
+
 | Slice | Median ratio | p (exact) |
 |---|---|---|| LHC main | 1.0186 | 0.00029 |
 | LHC/UKR | 3.5075 | 0.53 |
 
 The fingerprint is instrumental memory, not science; it anchors the corruption model used downstream.
 ## Leg 2 - recovery ladder (median clearance vs injected mu)
+
 | mu | 2c repeated-pattern |
 |---|---|| 2.0 | 0.667 |
 | 3.0 | 1.000 |

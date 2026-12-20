@@ -8,6 +8,7 @@ Question: does the clipper mask preserve recoverable structure after near-total 
 
 ![SEAM-02 panel](../assets/pilots/fig_04_seam02.png)
 ## Provenance
+
 | Artifact | Role |
 |---|---|
 | `harness/vendor/seam02_pilot/run/leg1.json` | mask-only recovery target |
@@ -20,6 +21,7 @@ Question: does the clipper mask preserve recoverable structure after near-total 
 ## Leg 1 - clean-condition target (passes)
 SNR 14 dB, clipper k = 8, rho = 2: mask_clear 1.0000 (target 0.9), data_clear 0.01, erasure_frac 0.9979, MWU U = 40,000.0, p = 9.7e-120; period error median 0.00391; mean zero-crossings 64.67 over 200 realizations.
 ## Leg 2 - stress grid (60 cells)
+
 | k | RFI axis | mask_clear @ RFI 5 | jitter worst (%s) |
 |---|---|---|---|| 10 | 0.0, 5.0, 20.0, 50.0 | 0.365 | 0.552 |
 | 6 | 0.0, 5.0, 20.0, 50.0 | 0.427 | 0.927 |
@@ -27,6 +29,7 @@ SNR 14 dB, clipper k = 8, rho = 2: mask_clear 1.0000 (target 0.9), data_clear 0.
 
 Grid minimum over jitter <= 0.2: 0.5521 (k=6). Null cell (no signal): mask_clear 0.8675, z_p99 2.861 over 100,800 surrogates, q99 30.013.
 ## Stress FAR vs the 0.02 limit
+
 | Scenario | raw max | filtered max |
 |---|---|---|| clock (no RFI) | 1.000 | 0.253 |
 | clock + heavy RFI | - | 0.647 |

@@ -1068,6 +1068,20 @@ def index_block():
     return ('<a href="pilots.html">Six Pilot Gallery</a>')
 
 
+def norm_tables(md):
+    """Kramdown only parses a pipe table at a block boundary: a header row
+    directly under a heading or paragraph renders as raw escaped pipes.
+    Guarantee one blank line before every table header row."""
+    lines = md.split('\n')
+    out = []
+    for i, ln in enumerate(lines):
+        if (out and ln.startswith('|') and i + 1 < len(lines)
+                and lines[i + 1].startswith('|---') and out[-1].strip() != ''):
+            out.append('')
+        out.append(ln)
+    return '\n'.join(out)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--check', action='store_true')
@@ -1081,7 +1095,7 @@ def main():
     bad = []
     for pg in pages:
         fp = root / pg['path']
-        want = pg['md']
+        want = norm_tables(pg['md'])
         have = fp.read_text() if fp.exists() else None
         if have != want:
             bad.append(pg['path'] + (' (missing)' if have is None else ''))

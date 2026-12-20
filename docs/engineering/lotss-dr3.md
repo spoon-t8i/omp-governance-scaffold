@@ -8,6 +8,7 @@ Question: does LoTSS DR3 miss a population of novel compact low-frequency source
 
 ![LoTSS panel](../assets/pilots/fig_02_lotss_dr3.png)
 ## Provenance
+
 | Artifact | Role |
 |---|---|
 | `harness/vendor/lotss_dr3_pilot/run/summary.json` | survey stats + completeness |
@@ -20,6 +21,7 @@ Question: does LoTSS DR3 miss a population of novel compact low-frequency source
 - Re-detection at low frequency; surrogate null gate g(p99) = 4.190 from 99,999 surrogates; FAR(theta>=5) = 0.0001 per beam.
 
 ## Completeness ladder
+
 | SNR | recovered fraction |
 |---|---|| 5 | 0.50 |
 | 6 | 0.82 |

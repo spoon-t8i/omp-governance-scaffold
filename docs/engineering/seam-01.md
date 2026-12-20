@@ -8,6 +8,7 @@ Question: does the unified detection statistic carry a usable signal/noise "seam
 
 ![SEAM-01 panel](../assets/pilots/fig_03_seam01.png)
 ## Provenance
+
 | Artifact | Role |
 |---|---|
 | `harness/vendor/seam01_pilot/run/leg2.json` | seam grid: class x SNR x threshold |
@@ -18,11 +19,13 @@ Question: does the unified detection statistic carry a usable signal/noise "seam
 | `harness/vendor/seam01_pilot/run/config.json` | VG2 anchor slice parameters |
 
 ## Seam widths (decades, 50% / 80% clearance points)
+
 | clearance 50% | SNR 3 | SNR 6 | SNR 9 | SNR 12 | SNR 15 |
 |---|---|---|---|---|---|
 | impulsive | 3.00 | 3.13 | 3.27 | 3.23 | 3.25 |
 | narrowband | 2.71 | 2.91 | 3.03 | 3.85 | 3.94 |
 | symbol | 3.04 | 3.48 | 3.83 | 4.14 | 4.44 |
+
 | clearance 80% | SNR 3 | SNR 6 | SNR 9 | SNR 12 | SNR 15 |
 |---|---|---|---|---|---|
 | impulsive | 2.61 | 2.85 | 2.99 | 2.97 | 3.03 |
