@@ -3800,13 +3800,13 @@ The continuum is fitted on the reddened-rayleighleigh interpolant of the release
 | Artifact | Digest / value |
 | --- | --- |
 | Pilot receipt schema | spherex-ice-pilot-receipt-v2 |
-| Vendored-tree digest (SHA-256) | 956b2a85e5401684205804492f540bc73bb3bad830e1d911543b91818abb2aca |
-| Scaffold commit at vendor time | c5432c5 |
+| Vendored-tree digest (SHA-256) | 853e2fd3c678fc7febcebc7775a968967ccc02d89701f6041386d1764231394a |
+| Scaffold commit at vendor time | 5a028c1 |
 | Harness | 45/45 checks, script SHA-256 0ca641248738cbb6 |
 | Mutation harness | 4/4 arms |
 | Claim ledger | 17 tagged claims: 17 supported, 0 partial, 0 unanchored, 0 uncheckable claims / 228 bound facts, tool SHA-256 entail_check.py, record SHA-256 55 claims over 18 artifacts: 54 ENTAILED, 0 CONTRADICTED, 0 UNBOUND, 1 DECLARED (disk census); 87 of 88 numerals sit in a paragraph that names its source |
 | Sealed check identifiers | SHA-256 f0455a0820e63907 |
-| Vendored scripts | 31 |
+| Vendored scripts | 32 |
 | Vendored data files | 182 |
 
 Tallies self-stamped in the receipt: full harness 45/45, light harness 44/44, mutation arms 4/4. 84 archive frames reached the wire, 0 of them without a gate record, 0 bytes moved outside the gate, over 223 requests (54 refused by the cap).
