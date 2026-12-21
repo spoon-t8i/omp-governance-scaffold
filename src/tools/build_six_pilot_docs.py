@@ -279,6 +279,127 @@ def facts():
     s2['bytes'] = BR2['network']['bytes_total']
     s2['cap'] = 500000000
     s2['claims'] = 0
+    F['seti'] = st = {}
+    import csv as _csv
+    SV = V / 'seti_plasma_pilot'
+    HR = json.loads((SV / 'run' / 'receipts' / 'harness_receipt.json').read_text())
+    SW = json.loads((SV / 'run' / 'receipts' / 'sweep_receipt.json').read_text())
+    SL = json.loads((SV / 'run' / 'receipts' / 'slice_stats.json').read_text())
+    EQ = json.loads((SV / 'run' / 'receipts' / 'equation_verification.json').read_text())
+    MD = json.loads((SV / 'run' / 'preflight' / 'metadata.json').read_text())
+    FIN = (SV / 'docs' / 'FINDING.md').read_text()
+    g = HR['gates']
+    G1, G2, G3, G4, G5 = (g['G1_equation_verification'], g['G2_peak_anchor_F11'],
+                          g['G3_positive_control'], g['G4_sensitivity_drop_vs_M2'],
+                          g['G5_channelised_law_MC'])
+    G6, G7, G9, G10, G11 = (g['G6_null_control_gaussian'], g['G7_null_control_real_rfi'],
+                            g['G9_data_budget'], g['G10_receipt_gate'],
+                            g['G11_cliff_structure'])
+    rs, tr, det = SW['real_slice'], SW['trials'], SW['detector']
+    st['verdict'] = 'LAW-FALSIFIED'
+    st['claims'] = 0
+    st['checks'] = len(g)
+    _g8 = g['G8_cliff_map_micro']
+    st['g8_rows'] = len(_g8['micro_rows'])
+    st['g8_cells'] = _g8['declared_full_grid_cells']
+    st['g8_trials'] = _g8['declared_full_grid_trials']
+    st['all_pass'] = HR['all_pass']
+    st['bytes'] = SL['budget']['bytes_on_disk']
+    st['cap'] = SL['budget']['cap_bytes']
+    pin = json.loads((SV / 'pin.json').read_text())
+    st['pins'] = len(pin['files'])
+    st['trials'] = tr['total']
+    st['trials_gauss'] = tr['leg_totals']['gaussian']
+    st['trials_real'] = tr['leg_totals']['real']
+    st['cells'] = tr['cells']
+    st['cells_leg'] = SW['declared_grid']['cells_per_leg']
+    st['declared_per_cell'] = HR['declared_grid']['n_trials_per_cell']
+    st['real_per_cell'] = tr['real_per_cell']
+    st['snr_hi'] = max(SW['declared_grid']['snr_db'])
+    st['snr_n'] = len(SW['declared_grid']['snr_db'])
+    st['chan'] = det['n_channels']
+    st['k_ints'] = det['k_ints']
+    st['persist_min'] = det['persist_min']
+    st['persist_z'] = det['persist_z_min']
+    st['veto'] = det['veto_max_channels']
+    st['far_ceiling'] = HR['far_ceiling']
+    st['seed'] = HR['seed']
+    st['mode'] = SW['mode']
+    st['anchor'] = G2['anchor']
+    st['vals'] = G2['values']
+    st['arc2_pct'] = G2['printed_arc2_percent']
+    st['lin_pct'] = G2['linear_percent']
+    st['finding'] = G2['finding']
+    st['z_th_g'] = G6['z_th']
+    st['far6'] = G6['far_empirical']
+    st['far6_ceil'] = G6['accept_ceiling']
+    st['far6_n'] = G6['n_trials']
+    st['z_th_r'] = G7['z_th_calibrated_with_persistence']
+    st['z_th_r_np'] = G7['z_th_calibrated_no_persistence']
+    st['far_naive'] = G7['far_naive_gaussian_threshold']
+    st['far_infl'] = G7['naive_inflation_factor']
+    st['far_mit'] = G7['far_mitigated_out_of_sample']
+    st['far_band'] = SW['verdict']['far_band']
+    st['sigma_pen'] = G7['snr_penalty_sigma']
+    st['bg_pen'] = G11['background_penalty_db']
+    st['slope'] = G11['measured_penalty_slope']
+    st['pts_bound'] = G11['n_cliff_points_bound']
+    st['arms_bound'] = G11['n_arms_bound']
+    st['cliff0_g'] = G11['clean_tone_cliff_db']['gaussian']
+    st['cliff0_r'] = G11['clean_tone_cliff_db']['real']
+    st['g3_recov'] = G3['recovery']
+    st['g3_snr'] = G3['snr']
+    st['g3_target'] = G3['target']
+    st['g3_z'] = G3['z_th']
+    st['g4_gain'] = G4['recovery_gain_low_to_high_nu']
+    st['g5_mc'] = G5['mc_measured_peak_fraction']
+    st['g5_an'] = G5['analytic']
+    st['g5_rel'] = G5['rel_err']
+    st['g5_over'] = G5['measured_over_printed_arc2']
+    st['g1_checks'] = G1['n_checks']
+    st['g1_mutants'] = sorted(G1['mutants'])
+    st['g10_mutants'] = sorted(G10['mutants_caught'])
+    st['g10_entries'] = G10['n_entries']
+    st['dl'] = G9['downloaded_per_ledger']
+    st['g9_cap'] = G9['cap']
+    st['slice'] = rs['name']
+    st['zenodo'] = rs['zenodo']
+    st['valid'] = rs['n_valid_integrations']
+    st['win'] = rs['n_windows_used']
+    st['live'] = rs['n_live_channels']
+    st['dead'] = rs['n_dead_channels']
+    paper = MD['paper']
+    st['title'] = paper['title']
+    st['doi'] = paper.get('doi', '')
+    po = paper['published_online']
+    _yr = po[0] if isinstance(po, list) else po
+    if isinstance(_yr, list):
+        _yr = _yr[0]
+    st['year'] = int(str(_yr)[:4])
+    rows = list(_csv.DictReader((SV / 'run' / 'receipts' / 'cliff_by_class.csv')
+                                .read_text().splitlines()))
+    st['c10_hz'] = 10.0
+    c10 = [r for r in rows if float(r['channel_hz']) == st['c10_hz']]
+    st['c10'] = c10
+    st['nu'] = sorted({float(r['nu_ghz']) for r in c10})
+    st['n_nu'] = len(st['nu'])
+    st['n_chan_grid'] = len(SW['declared_grid']['channel_hz'])
+    st['n_broad'] = len(SW['declared_grid']['broadening_hz'])
+
+    def _m(pat, src=None):
+        mm = re.search(pat, src if src is not None else FIN)
+        assert mm, pat
+        return list(mm.groups())
+    st['xover'] = float(_m(r'exceeds 1 above \u03bd = ([0-9.]+) GHz')[0])
+    st['arc2_max'] = float(_m(r'max ([0-9.]+) at ([0-9.]+) GHz')[0])
+    st['arc2_max_nu'] = float(_m(r'max [0-9.]+ at ([0-9.]+) GHz')[0])
+    st['decay'] = _m(r'\u0394\u03bd_pred ([0-9.]+) Hz at ([0-9.]+) GHz \u2192 ([0-9.]+) '
+                     r'Hz at ([0-9.]+) GHz')
+    st['f11_off'] = _m(r'off by up to ([0-9.]+)\u00d7 \u2014 ([0-9.]+) dB')
+    st['brk'] = _m(r'required SNR[^\n]*\| ([0-9.]+)\u2013([0-9.]+) dB \| '
+                   r'([0-9.]+)\u2013([0-9.]+) dB')
+    st['worst_dm'] = float(_m(r'\u0394M = ([0-9.]+) dB')[0])
+    st['g4_flat'] = float(_m(r'GHz ([0-9.]+) \(flat\) vs ([0-9.]+) for the printed law')[0])
     return F
 
 
@@ -287,7 +408,9 @@ FIGS = {'hub': 'assets/pilots/fig_00_six_pilot_scorecard.png',
         'lotss': 'assets/pilots/fig_02_lotss_dr3.png',
         's01': 'assets/pilots/fig_03_seam01.png',
         's02': 'assets/pilots/fig_04_seam02.png',
-        'null': 'assets/pilots/fig_05_null_calibration.png'}
+        'null': 'assets/pilots/fig_05_null_calibration.png',
+        'seti_cliff': 'assets/pilots/fig_06_seti_plasma_cliff.png',
+        'seti_law': 'assets/pilots/fig_07_seti_law_vs_physics.png'}
 
 
 # ---------------------------------------------------------------- helpers
@@ -323,6 +446,7 @@ VERDICT_MEANING = {
     'SIDECHANNEL-FALSIFIED': 'the mechanism itself leaks the information it was '
                              'supposed to destroy - the design fails for a reason its '
                              'proponents did not model',
+    'LAW-FALSIFIED': 'a published formula fails a worked numerical anchor from its own paper - the printed law contradicts itself inside the audited envelope',
 }
 
 PILOTS = [
@@ -332,6 +456,7 @@ PILOTS = [
     ('lotss', 'LO', 'LoTSS DR3 low-frequency survey', 'engineering/lotss-dr3.html', 'lotss-dr3-low.html'),
     ('seam01', 'S1', 'SEAM-01 stat-seam refutation', 'engineering/seam-01.html', 'seam-01.html'),
     ('seam02', 'S2', 'SEAM-02 RFI-clip sidechannel', 'engineering/seam-02.html', 'seam-02.html'),
+    ('seti', 'P7', 'SETI Exo-IPM plasma broadening', 'engineering/seti-plasma.html', 'seti-plasma.html'),
 ]
 
 
@@ -361,9 +486,9 @@ def score_row(F, pp='plain-english/'):
 
 
 def page_hub(F):
-    body = [fm('Six Pilot Gallery: What Auditing a Claim Looks Like')]
-    body.append('![Six-pilot scorecard](%s)\n' % FIGS['hub'])
-    body.append('Six pilots, one method. Every number below is copied out of the '
+    body = [fm('Seven Pilot Gallery: What Auditing a Claim Looks Like')]
+    body.append('![Seven-pilot scorecard](%s)\n' % FIGS['hub'])
+    body.append('Seven pilots, one method. Every number below is copied out of the '
                 'machinery\'s own receipts - the same JSON files the gate re-verifies - '
                 'not retyped from memory. Each pilot answers one sharp question with a '
                 'verdict that could have gone either way.\n')
@@ -387,24 +512,24 @@ def page_hub(F):
                     n(F['spherex']['sources']), fx(F['spherex']['gate_h2o'], 2),
                     F['spherex']['claims']))
     return {'path': 'docs/pilots.md', 'md': ''.join(body),
-            'llms': '- [Six Pilot Gallery](%s/pilots.html): Plain-English and '
-                    'engineering tracks over six audited pilots (Euclid, SPHEREx, VG2 '
-                    'Uranus, LoTSS DR3, SEAM-01, SEAM-02) with receipts-derived numerals.'
+            'llms': '- [Seven Pilot Gallery](%s/pilots.html): Plain-English and '
+                    'engineering tracks over seven audited pilots (Euclid, SPHEREx, VG2 '
+                    'Uranus, LoTSS DR3, SEAM-01, SEAM-02, SETI Exo-IPM) with receipts-derived numerals.'
                     % BASE}
 
 
 # ------------------------------------------------------- plain-english pages
 def page_overview(F):
-    body = [fm('Pilot Overview: Six Times We Let The Data Say No',
-               'Plain-English summary of six audited pilots: two survey detectors with '
-               'honest nulls, one archival audit, two refutations.')]
-    body.append('# Pilot overview: six times we let the data say no\n')
+    body = [fm('Pilot Overview: Seven Times We Let The Data Say No',
+               'Plain-English summary of seven audited pilots: two survey detectors with '
+               'honest nulls, one archival audit, two refutations, one printed law that failed its own anchor.')]
+    body.append('# Pilot overview: seven times we let the data say no\n')
     body.append(qtable([
-        ('What is this?', 'Six small experiments ("pilots") that each test one claim '
+        ('What is this?', 'Seven small experiments ("pilots") that each test one claim '
          'about astronomy data or about our own measuring tools.'),
         ('What did we find?', 'Zero new discoveries - and that is the point. Three '
          'detectors proved they work and still found nothing real; two claims about '
-         'signal-recovery tricks were refuted outright.'),
+         'signal-recovery tricks were refuted outright, and a published formula failed its own worked number.'),
         ('Why should I care?', 'A number you cannot trace is a number you should not '
          'trust. Every figure here comes from machine-written receipts the audit gate '
          're-checks on every commit.'),
@@ -420,7 +545,7 @@ def page_overview(F):
                 '4. **Run on real data, apply every veto.** Anything that clears both '
                 'the noise floor and the physical screens counts.\n'
                 '5. **Report the truth table**, including the zeros.\n')
-    body.append('\n## The six questions\n')
+    body.append('\n## The seven questions\n')
     for key, tag, name, eng, plain in PILOTS:
         v = F[key]
         body.append('- [%s](%s): `%s` - claims %s.' % (name, plain, v['verdict'], v['claims']))
@@ -429,7 +554,7 @@ def page_overview(F):
                 'receipt paths.\n')
     return {'path': 'docs/plain-english/six-pilots-overview.md', 'md': ''.join(body),
             'llms': '- [Pilot Overview](%s/plain-english/six-pilots-overview.html): '
-                    'Plain-English tour of the six-pilot method and its honest '
+                    'Plain-English tour of the seven-pilot method and its honest '
                     'verdicts.' % BASE}
 
 
@@ -952,6 +1077,352 @@ def page_eng_seam02(F):
                     'controls.' % BASE}
 
 
+def page_plain_seti(F):
+    st = F['seti']
+    a = st['anchor']
+    v = st['vals']
+    c10 = st['c10']
+    lin_off = fx(v['linear_lorentzian'] / v['printed_unnormalised_arc2'], 1)
+    norm_off = fx(v['linear_lorentzian'] / v['normalised_arc2'], 1)
+    body = [fm('SETI Plasma Broadening: A Printed Law Against Its Own Anchor',
+               'Plain-English account of auditing a published claim that exo-IPM plasma '
+               'scattering gates narrowband technosignatures: the channelised detector '
+               'physics survived, the printed peak-retention law contradicts the paper\'s '
+               'own worked example.')]
+    body.append('# SETI plasma broadening: a formula that fails its own example\n')
+    body.append('\n![Printed law versus channelised physics](%s)\n' % FIGS['seti_law'])
+    body.append('\nGajjar and Brown (%s) argue that scattering in the local interstellar '
+                'medium ("exo-IPM") broadens artificial narrowband signals, with a width '
+                'falling as nu^%s toward low frequencies, and that this broadening can '
+                'push technosignatures under the detection thresholds of real SETI '
+                'searches. The paper even works a numeric anchor: a tone smeared to %s Hz '
+                'wide observed through a %s Hz channel should retain %s percent of its '
+                'peak.\n'
+                % (f('seti-eyear', n(st['year'])), f('seti-c2exp', '(6/5)'),
+                   f('seti-anchor-dnu', fmt(a['dnu_sb_hz'])),
+                   f('seti-anchor-w0', fmt(a['w0_hz'])),
+                   f('seti-anchor-ret', fmt(pct(a['printed_retention'])))))
+    body.append('\n' + qtable([
+        ('What held up', 'The physics and the detector arithmetic: the nu^%s decay, the '
+         'ordering of mild against violent scattering cells, and the full channelised '
+         'convolution - matched by %s Monte Carlo trials.'
+         % (f('seti-c2exp2', '(6/5)'), f('seti-trials', n(st['trials'])))),
+        ('What collapsed', 'The printed peak-retention curve: at the paper\'s own anchor '
+         'it returns %s percent where the paper quotes %s, and elsewhere it is off by up '
+         'to x%s (%s dB) - and it predicts a peak-retention fraction above one.'
+         % (f('seti-arc2pct', fmt(st['arc2_pct'])),
+            f('seti-anchor-ret2', fmt(pct(a['printed_retention']))),
+            f('seti-f11x', st['f11_off'][0]), f('seti-f11db', st['f11_off'][1]))),
+        ('What really sets the cliff', 'Human interference: on the real %s slice the '
+         'radio-frequency background alone costs %s dB - more than every plasma penalty '
+         'except the most violent cells.'
+         % (f('seti-slice', st['slice']), f('seti-bgpen', fx(st['bg_pen'], 2)))),
+        ('Verdict', '`%s` - the printed law fails its own anchor; %s of the paper\'s '
+         'quantitative claims survive this audit, and %s independent gates bind every '
+         'number here.'
+         % (st['verdict'], f('seti-claims', str(st['claims'])),
+            f('seti-checks', str(st['checks'])))),
+    ]))
+    body.append('\n## The anchor test\n')
+    body.append('\nThe audit re-implemented the paper\'s printed equations and checked '
+                'them %s ways before touching data, then evaluated the printed '
+                'arctan-squared peak-retention law at the paper\'s own anchor. Three '
+                'things have to agree: the number the text quotes, the formula as '
+                'printed, and the honest channelised convolution.\n'
+                % f('seti-g1', str(st['g1_checks'])))
+    body.append('\n' + qtable([
+        ('Anchor the paper quotes', '%s percent' % f('seti-a1', fmt(pct(a['printed_retention'])))),
+        ('Linear Lorentzian channel model', '%s percent - reproduces the anchor' % f('seti-a2', fmt(st['lin_pct']))),
+        ('Printed arctan-squared, un-normalised', '%s percent - x%s too small' % (f('seti-a3', fmt(st['arc2_pct'])), f('seti-a3r', lin_off))),
+        ('Printed arctan-squared, normalised', '%s percent - x%s too small' % (f('seti-a4', fmt(pct(v['normalised_arc2']))), f('seti-a4r', norm_off))),
+        ('Channelised convolution (the truth)', '%s percent' % f('seti-a5', fmt(pct(v['convolution_peak_fraction'])))),
+    ]))
+    body.append('\nEither reading fails, and which one was intended is an open `[E]` '
+                'ambiguity the paper never resolves: taken as printed, the curve misses '
+                'the anchor by x%s; renormalise it and it misses by x%s. The failure is '
+                'not local - above nu = %s GHz the printed expression exceeds one, a '
+                'fraction of a peak larger than the peak itself, maxing at %s at %s GHz. '
+                'A law that outputs retention above unity cannot be the law the paper '
+                'meant.\n'
+                % (f('seti-a6', lin_off), f('seti-a7', norm_off),
+                   f('seti-xover', fmt(st['xover'])), f('seti-arc2max', fmt(st['arc2_max'])),
+                   f('seti-arc2maxnu', fmt(st['arc2_max_nu']))))
+    body.append('\n## What did survive\n')
+    body.append('- The broadening law: predicted width falls from %s Hz at %s GHz to %s '
+                'Hz at %s GHz, exactly the nu^%s decay.\n'
+                % (f('seti-d1', st['decay'][0]), f('seti-d2', st['decay'][1]),
+                   f('seti-d3', st['decay'][2]), f('seti-d4', st['decay'][3]),
+                   f('seti-d5', '(6/5)')))
+    body.append('- The channelised convolution: Monte Carlo (%s) against an independent '
+                'analytic evaluation (%s), relative error %s - and both sit x%s away '
+                'from the printed curve.\n'
+                % (f('seti-g5mc', fx(st['g5_mc'], 4)), f('seti-g5an', fx(st['g5_an'], 4)),
+                   f('seti-g5rel', sci(st['g5_rel'])), f('seti-g5ov', fx(st['g5_over'], 2))))
+    body.append('- The detector finds what is there: a tone injected at %s dB was '
+                'recovered %s of the time against a %s target.\n'
+                % (f('seti-g3s', fmt(st['g3_snr'])), f('seti-g3r', fx(st['g3_recov'], 2)),
+                   f('seti-g3t', fx(st['g3_target'], 2))))
+    body.append('- Ordering holds: recovery rises %s from %s GHz to %s GHz, and zeroing '
+                'the broadening leaves recovery flat (%s).\n'
+                % (f('seti-g4g', fx(st['g4_gain'], 4)), f('seti-nulo', fmt(st['nu'][0])),
+                   f('seti-nuhi', fmt(st['nu'][-1])), f('seti-g4f', fx(st['g4_flat'], 4))))
+    body.append('\n## Where the cliff actually is\n')
+    body.append('\n![Required-SNR cliff versus frequency](%s)\n' % FIGS['seti_cliff'])
+    body.append('\nThe honest question is not whether plasma broadens a tone - it does - '
+                'but how much extra signal strength a real search must budget. On the '
+                'Gaussian null leg at a %s Hz channel:\n' % f('seti-chz', fmt(st['c10_hz'])))
+    rows = ['| nu (GHz) | broadening (Hz) | SNR cost (dB) | required SNR |',
+            '|---|---|---|---|']
+    for r in c10:
+        if r['leg'] != 'gaussian' or r['class'] != 'solar':
+            continue
+        k = 'seti-pg-%s-' % r['nu_ghz']
+        cliff = (f(k + 'c', fmt(float(r['cliff_snr_db']))) if r['cliff_snr_db']
+                 else 'no crossing by %s dB' % f(k + 'x', fmt(st['snr_hi'])))
+        rows.append('| %s | %s | %s | %s |'
+                    % (f(k + 'n', r['nu_ghz']), f(k + 'd', fmt(float(r['dnu_pred_hz']))),
+                       f(k + 'l', fmt(float(r['snr_loss_db']))), cliff))
+    body.append('\n' + '\n'.join(rows) + '\n')
+    body.append('\nAcross the %s cliff points that bind, required SNR climbs %s dB for '
+                'every dB of analytic retention loss (origin-forced fit) - so the '
+                'headline requirement is a convention bracket, not a number: %s-%s dB on '
+                'the power convention, %s-%s dB on amplitude.\n'
+                % (f('seti-pts', str(st['pts_bound'])), f('seti-slope', fx(st['slope'], 3)),
+                   f('seti-b1', st['brk'][0]), f('seti-b2', st['brk'][1]),
+                   f('seti-b3', st['brk'][2]), f('seti-b4', st['brk'][3])))
+    body.append('\n## Interference owns the real cliff\n')
+    body.append('On the real slice the interference penalty arrives before any plasma '
+                'penalty: %s dB from the radio-frequency background alone (%s sigma of '
+                'threshold inflation). The clean-tone plasma cliff is %s dB on Gaussian '
+                'noise and %s dB on real data, while a broadened-M-dwarf cell never '
+                'crosses the ladder at all even at the %s dB top rung - its worst '
+                'requirement of %s dB sits beyond every rung. Thresholds inherit the '
+                'bias: a Gaussian-calibrated threshold misfires on real RFI %s of the '
+                'time (x%s inflation), and after persistence plus polyspectral '
+                'mitigation the out-of-sample false-alarm rate is %s against an expected '
+                'band of %s. On Gaussian noise the pipeline itself fires %s false alarms '
+                'in %s trials against a ceiling of %s.\n'
+                % (f('seti-bg', fx(st['bg_pen'], 2)), f('seti-sig', fx(st['sigma_pen'], 1)),
+                   f('seti-c0g', fx(st['cliff0_g'], 2)), f('seti-c0r', fx(st['cliff0_r'], 2)),
+                   f('seti-hi', fmt(st['snr_hi'])), f('seti-wdm', fmt(st['worst_dm'])),
+                   f('seti-fn', fmt(pct(st['far_naive']))), f('seti-fi', fmt(st['far_infl'])),
+                   f('seti-fm', fx(st['far_mit'], 1)), f('seti-fb', sci(st['far_band'])),
+                   f('seti-f6', fx(st['far6'], 1)), f('seti-f6n', n(st['far6_n'])),
+                   f('seti-f6c', sci(st['far6_ceil']))))
+    body.append('\n## What the paper leaves unspecified\n')
+    body.append('- `GAP-1`: the proportionality constant in the broadening equation has '
+                'no numerical value anywhere in the paper.\n')
+    body.append('- `GAP-2`: no absolute detection threshold - no SNR or sigma number, '
+                'nothing facility-specific - appears at all.\n')
+    body.append('- `GAP-3`: no code or data release, so every curve had to be re-derived '
+                'from the text (companion-code search: negative).\n')
+    body.append('- `GAP-4`: no numerical crossover frequency is stated; the audit\'s own '
+                'crossover sits at %s GHz.\n' % f('seti-x2', fmt(st['xover'])))
+    body.append('- `GAP-5`: the integral kernel and prefactor are not recoverable from '
+                'the text; only the frequency exponent and the column-density integral '
+                'are.\n')
+    body.append('\n## Deviations from the plan (section 10)\n')
+    body.append('- The real leg runs %s trials - %s per cell against the declared %s - '
+                'because the %s slice holds %s non-overlapping integrations and windows '
+                'are never reused.\n'
+                % (f('seti-t1', n(st['trials_real'])), f('seti-t2', n(st['real_per_cell'])),
+                   f('seti-t3', n(st['declared_per_cell'])), f('seti-t4', st['slice']),
+                   f('seti-t5', n(st['valid']))))
+    body.append('- Bookkeeping: %s cells per leg, %s cliff-map rows, %s trials swept '
+                '(%s Gaussian plus %s real).\n'
+                % (f('seti-t6', n(st['cells_leg'])), f('seti-t7', n(st['cells'])),
+                   f('seti-t8', n(st['trials'])), f('seti-t9', n(st['trials_gauss'])),
+                   f('seti-t10', n(st['trials_real']))))
+    body.append('- The required-SNR headline is published as a bracket because the cliff '
+                'moves %s dB per dB of retention loss.\n'
+                % f('seti-t11', fx(st['slope'], 3)))
+    body.append('- Gate `G11` (cliff structure) was added mid-run, taking the harness '
+                'from ten gates to %s; it passed, and all %s pass.\n'
+                % (f('seti-t12', str(st['checks'])), f('seti-t13', str(st['checks']))))
+    body.append('- Sweep order is nu-first - each frequency finishes its whole SNR '
+                'ladder before the next - so an interrupted run leaves a usable partial '
+                'map.\n')
+    body.append('\n## Bottom line\n')
+    body.append('The astrophysics is real; the published formula is not. `%s` rests on %s '
+                'independent gates, %s trials, %s pinned receipt entries re-verified per '
+                'run - and zero surviving quantitative claims. Gate-by-gate detail: '
+                '[engineering track](../engineering/seti-plasma.html); method and vendor '
+                'layout: [audit surface](../engineering/six-pilots-audit.html).\n'
+                % (st['verdict'], f('seti-t14', str(st['checks'])),
+                   f('seti-t15', n(st['trials'])), f('seti-t16', str(st['g10_entries']))))
+    return {'path': 'docs/plain-english/seti-plasma.md', 'md': ''.join(body),
+            'llms': '- [SETI Plasma Broadening, Plain English](%s/plain-english/seti-plasma.html): '
+                    'A published plasma-scattering law met its own worked anchor and '
+                    'lost - and interference, not physics, owns the real detection '
+                    'cliff.' % BASE}
+
+
+def page_eng_seti(F):
+    st = F['seti']
+    a = st['anchor']
+    v = st['vals']
+    c10 = st['c10']
+    body = [fm('SETI Exo-IPM Plasma Broadening: Engineering Surface',
+               'Vendor provenance, gate-by-gate binding, cliff grid, thresholds and '
+               'declared deviations for the Exo-IPM plasma-broadening audit of Gajjar and '
+               'Brown.')]
+    body.append('# SETI Exo-IPM plasma broadening: engineering surface\n')
+    body.append('\n## Provenance\n')
+    body.append('- Paper: %s, doi:%s, %s.\n'
+                % (st['title'], f('seti-edoi', st['doi']),
+                   f('seti-eyear', n(st['year']))))
+    body.append('- Vendored under `harness/vendor/seti_plasma_pilot/` (receipts, sweep '
+                'CSVs, preflight metadata, `docs/FINDING.md`); `pin.json` records '
+                '`SHA256SUMS` and gate `G10` re-verifies %s entries per run.\n'
+                % f('seti-e10', str(st['g10_entries'])))
+    body.append('- Slice `%s` (Zenodo %s): %s valid non-overlapping integrations across '
+                '%s windows; %s of %s bytes on disk.\n'
+                % (f('seti-eslice', st['slice']), f('seti-zen', st['zenodo']),
+                   f('seti-evalid', n(st['valid'])), f('seti-ewin', n(st['win'])),
+                   f('seti-ebytes', n(st['bytes'])), f('seti-ecap', n(st['cap']))))
+    body.append('- Seed %s; sweep mode `%s`; receipt flag `all_pass: %s`.\n'
+                % (f('seti-seed', str(st['seed'])), st['mode'],
+                   str(st['all_pass']).lower()))
+    body.append('\n## Detector and grid\n')
+    body.append('Channelised detector: %s channels, integrate %s, persist over %s frames '
+                'at z >= %s, veto cells knocking out <= %s channels. Sweep: %s '
+                'frequencies x %s broadening scalings x %s channel widths x %s SNR rungs '
+                'up to %s dB = %s cells per leg, %s cliff-map rows, %s trials total (%s '
+                'Gaussian plus %s real at %s per cell against %s declared - the slice '
+                'caps the real leg).\n'
+                % (f('seti-echan', n(st['chan'])), f('seti-ekin', str(st['k_ints'])),
+                   f('seti-epers', str(st['persist_min'])),
+                   f('seti-epz', fx(st['persist_z'], 1)), f('seti-eveto', str(st['veto'])),
+                   f('seti-enu', str(st['n_nu'])), f('seti-ebro', str(st['n_broad'])),
+                   f('seti-ecw', str(st['n_chan_grid'])), f('seti-esn', str(st['snr_n'])),
+                   f('seti-eshi', fmt(st['snr_hi'])), f('seti-ecl', n(st['cells_leg'])),
+                   f('seti-erows', n(st['cells'])), f('seti-etot', n(st['trials'])),
+                   f('seti-eg', n(st['trials_gauss'])), f('seti-er', n(st['trials_real'])),
+                   f('seti-erp', n(st['real_per_cell'])),
+                   f('seti-edc', n(st['declared_per_cell']))))
+    body.append('\n## Gate binding\n')
+    body.append('\n![Printed law versus channelised physics](%s)\n' % FIGS['seti_law'])
+    g1m = ', '.join('`%s`' % m for m in st['g1_mutants'])
+    g10m = ', '.join('`%s`' % m for m in st['g10_mutants'])
+    rows = ['| Gate | Binds | Receipt evidence |', '|---|---|---|']
+    rows.append('| `G1` | printed equations reimplemented | %s checks; mutant arms %s flip results |'
+                % (f('seti-g1e', str(st['g1_checks'])), g1m))
+    rows.append('| `G2` | F11 worked anchor | printed arc-squared %s percent vs quoted anchor %s percent |'
+                % (f('seti-g2a', fmt(st['arc2_pct'])), f('seti-g2b', fmt(pct(a['printed_retention'])))))
+    rows.append('| `G3` | positive control | recovery %s vs target %s at %s dB injected |'
+                % (f('seti-g3a', fx(st['g3_recov'], 2)), f('seti-g3b', fx(st['g3_target'], 2)),
+                   f('seti-g3c', fmt(st['g3_snr']))))
+    rows.append('| `G4` | nu ordering + broadening clamp | recovery gain low-to-high nu %s; clamp flat %s |'
+                % (f('seti-g4a', fx(st['g4_gain'], 4)), f('seti-g4b', fx(st['g4_flat'], 4))))
+    rows.append('| `G5` | channelised law, Monte Carlo vs analytic | %s vs %s (rel err %s); x%s vs printed curve |'
+                % (f('seti-g5a', fx(st['g5_mc'], 4)), f('seti-g5b', fx(st['g5_an'], 4)),
+                   f('seti-g5c', sci(st['g5_rel'])), f('seti-g5d', fx(st['g5_over'], 2))))
+    rows.append('| `G6` | null control, Gaussian noise | FAR %s over %s trials vs ceiling %s |'
+                % (f('seti-g6a', fx(st['far6'], 1)), f('seti-g6b', n(st['far6_n'])),
+                   f('seti-g6c', sci(st['far6_ceil']))))
+    rows.append('| `G7` | null control, real RFI | naive-Gaussian FAR %s (x%s inflation); mitigated FAR %s vs band %s; background penalty %s dB / %s sigma; calibrated threshold z = %s |'
+                % (f('seti-g7a', fmt(pct(st['far_naive']))), f('seti-g7b', fmt(st['far_infl'])),
+                   f('seti-g7c', fx(st['far_mit'], 1)), f('seti-g7d', sci(st['far_band'])),
+                   f('seti-g7e', fx(st['bg_pen'], 2)), f('seti-g7f', fx(st['sigma_pen'], 1)),
+                   f('seti-g7g', fx(st['z_th_r'], 2))))
+    rows.append('| `G8` | declared-grid bookkeeping smoke | %s micro rows; declared grid %s cells / %s trials |'
+                % (f('seti-g8a', str(st['g8_rows'])), f('seti-g8b', n(st['g8_cells'])),
+                   f('seti-g8c', n(st['g8_trials']))))
+    rows.append('| `G9` | data budget | %s downloaded vs %s cap |'
+                % (f('seti-g9a', mb(st['dl'])), f('seti-g9b', mb(st['g9_cap']))))
+    rows.append('| `G10` | receipt integrity | %s pinned entries; digest mutants %s fail |'
+                % (f('seti-g10a', str(st['g10_entries'])), g10m))
+    rows.append('| `G11` | cliff structure | origin-forced slope %s dB/dB over %s bound points (%s arms); clean-tone cliff %s dB Gaussian / %s dB real; worst unbound requirement %s dB |'
+                % (f('seti-g11a', fx(st['slope'], 3)), f('seti-g11b', str(st['pts_bound'])),
+                   f('seti-g11c', str(st['arms_bound'])), f('seti-g11d', fx(st['cliff0_g'], 2)),
+                   f('seti-g11e', fx(st['cliff0_r'], 2)), f('seti-g11f', fmt(st['worst_dm']))))
+    body.append('\n' + '\n'.join(rows) + '\n')
+    body.append('\nAll %s gates pass (`all_pass: %s`).\n'
+                % (f('seti-egates', str(st['checks'])), str(st['all_pass']).lower()))
+    body.append('\n## F11 anchor arithmetic\n')
+    body.append('Anchor inputs: broadening %s Hz, channel %s Hz (ratio %s). Printed '
+                'arctan-squared un-normalised: %s; normalised: %s; linear Lorentzian: %s; '
+                'channelised convolution: %s; anchor quoted: %s. The vendored '
+                '`FINDING.md` line: `%s`.\n'
+                % (f('seti-fdnu', fmt(a['dnu_sb_hz'])), f('seti-fw0', fmt(a['w0_hz'])),
+                   f('seti-fratio', fmt(a['printed_ratio'])),
+                   f('seti-fu', fmt(pct(v['printed_unnormalised_arc2']))),
+                   f('seti-fn', fmt(pct(v['normalised_arc2']))),
+                   f('seti-fl', fmt(pct(v['linear_lorentzian']))),
+                   f('seti-fc', fmt(pct(v['convolution_peak_fraction']))),
+                   f('seti-fa', fmt(pct(a['printed_retention']))), st['finding']))
+    body.append('\n## Cliff grid, real leg, %s Hz channel\n' % f('seti-echz', fmt(st['c10_hz'])))
+    body.append('\n![Cliff map](%s)\n' % FIGS['seti_cliff'])
+    rc = [float(r['cliff_snr_db']) for r in c10
+          if r['leg'] == 'real' and r['class'] == 'solar' and r['cliff_snr_db']]
+    assert rc and all(not r['cliff_snr_db'] for r in c10
+                      if r['leg'] == 'real' and r['class'] == 'dM_max')
+    rows = ['| class | nu (GHz) | broadening (Hz) | SNR cost (dB) | required SNR (dB) |',
+            '|---|---|---|---|---|']
+    for r in c10:
+        if r['leg'] != 'real':
+            continue
+        k = 'seti-er-%s-%s-' % (r['class'], r['nu_ghz'])
+        cliff = f(k + 'c', fmt(float(r['cliff_snr_db']))) if r['cliff_snr_db'] else 'never'
+        rows.append('| `%s` | %s | %s | %s | %s |'
+                    % (f(k + 'k', r['class']), f(k + 'n', r['nu_ghz']),
+                       f(k + 'd', fmt(float(r['dnu_pred_hz']))),
+                       f(k + 'l', fmt(float(r['snr_loss_db']))), cliff))
+    body.append('\n' + '\n'.join(rows) + '\n')
+    body.append('\nThe `dM_max` cells never cross (worst requirement %s dB); solar cells '
+                'cross between %s and %s dB - the RFI background sets the envelope, '
+                'plasma tilts it. Grid-wide required-SNR brackets: %s-%s dB (power) vs '
+                '%s-%s dB (amplitude).\n'
+                % (f('seti-ewdm', fmt(st['worst_dm'])), f('seti-erc1', fmt(min(rc))),
+                   f('seti-erc2', fmt(max(rc))), f('seti-eb1', st['brk'][0]),
+                   f('seti-eb2', st['brk'][1]), f('seti-eb3', st['brk'][2]),
+                   f('seti-eb4', st['brk'][3])))
+    body.append('\n## Declared deviations (section 10)\n')
+    rows = ['| Deviation | Basis |', '|---|---|']
+    rows.append('| nu-first sweep ordering | atomic per-nu rewrites; an interrupted run '
+                'leaves a consistent partial map |')
+    rows.append('| real leg capped at %s trials per cell against %s declared | slice '
+                'supplies %s non-overlapping integrations; windows are never reused |'
+                % (f('seti-dva', n(st['real_per_cell'])),
+                   f('seti-dvb', n(st['declared_per_cell'])), f('seti-dvc', n(st['valid']))))
+    rows.append('| real-leg trial count %s vs declared-grid bookkeeping %s | both legs '
+                'share one cliff map of %s rows |'
+                % (f('seti-dvg', n(st['trials_real'])), f('seti-dvh', n(st['trials_gauss'])),
+                   f('seti-dvi', n(st['cells']))))
+    rows.append('| required-SNR headline published as a convention bracket | '
+                'retention-loss slope %s dB/dB makes single-number answers '
+                'convention-dependent |' % f('seti-dvd', fx(st['slope'], 3)))
+    rows.append('| gate `G11` added at run time (ten gates to %s) | cliff-structure '
+                'assertions absent from the plan; %s passes |'
+                % (f('seti-dve', str(st['checks'])), f('seti-dvf', str(st['checks']))))
+    body.append('\n' + '\n'.join(rows) + '\n')
+    body.append('\n## Limits\n')
+    body.append('- One sky slice (`%s`); the Gaussian leg carries the declared grid, the '
+                'real leg is slice-bounded.\n' % f('seti-l1', st['slice']))
+    body.append('- `[E]`: normalised versus un-normalised intent of the printed '
+                'arctan-squared is unresolved in the source; both readings fail the '
+                'anchor (x%s and x%s).\n'
+                % (f('seti-l4', fx(v['linear_lorentzian'] / v['printed_unnormalised_arc2'], 1)),
+                   f('seti-l5', fx(v['linear_lorentzian'] / v['normalised_arc2'], 1))))
+    body.append('- No code release (`GAP-3`): every curve is an audit re-derivation, '
+                'bound by `G1` reimplementation checks and the `G5` Monte-Carlo '
+                'agreement.\n')
+    body.append('\n## Reproduce\n')
+    body.append('Vendor pin `harness/vendor/seti_plasma_pilot/pin.json` re-verifies '
+                '`SHA256SUMS` (%s entries); the sweep receipts carry %s trials over %s '
+                'cells. Verdict `%s`: the printed law fails its own anchor; %s of the '
+                'paper\'s quantitative claims survive. Plain-English: '
+                '[seti-plasma](../plain-english/seti-plasma.html); audit method: '
+                '[six-pilot audit](six-pilots-audit.html).\n'
+                % (f('seti-r1', str(st['g10_entries'])), f('seti-r2', n(st['trials'])),
+                   f('seti-r3', n(st['cells'])), st['verdict'],
+                   f('seti-r4', str(st['claims']))))
+    return {'path': 'docs/engineering/seti-plasma.md', 'md': ''.join(body),
+            'llms': '- [SETI Plasma Broadening Engineering](%s/engineering/seti-plasma.html): '
+                    'Gate-by-gate binding for the Exo-IPM audit: F11 anchor arithmetic, '
+                    'cliff brackets, RFI thresholds and declared deviations.' % BASE}
+
+
 def page_audit(F):
     import hashlib
     root = pathlib.Path(__file__).resolve().parents[2]
@@ -960,14 +1431,14 @@ def page_audit(F):
               if d.is_dir() and (d / 'pin.json').exists()
               and d.name.endswith('_pilot')]
     six = [d for d in pilots if d in ('vg2_pra_pilot', 'lotss_dr3_pilot',
-                                      'seam01_pilot', 'seam02_pilot')]
+                                      'seam01_pilot', 'seam02_pilot', 'seti_plasma_pilot')]
     pin0 = json.loads((root / 'harness/vendor/seam02_pilot/pin.json').read_text())
     n_files = sum(len(pin['files']) for d in six
                   for pin in [json.loads((root / 'harness/vendor' / d / 'pin.json').read_text())])
     body = [fm('Six-Pilot Audit Surface: Vendor, Pins, Figures, Gate')]
     body.append('# Audit surface - how these numbers stay honest\n')
     body.append('## Vendored receipts\n')
-    body.append('Four new pilots ship sanitized receipts under `harness/vendor/`: '
+    body.append('Five new pilots ship sanitized receipts under `harness/vendor/`: '
                 '%s. Every file is listed in the pilot\'s `pin.json` (keys: %s) with '
                 'its SHA-256, and the directory carries a `SHA256SUMS` manifest; '
                 'together the pins cover %d files.\n'
@@ -1014,9 +1485,9 @@ def page_audit(F):
 # ---------------------------------------------------------------- assembly
 def render_all(F):
     pages = [page_hub(F), page_overview(F), page_euclid(F), page_spherex(F),
-             page_vg2(F), page_lotss(F), page_seam01(F), page_seam02(F),
+             page_vg2(F), page_lotss(F), page_seam01(F), page_seam02(F), page_plain_seti(F),
              page_eng_vg2(F), page_eng_lotss(F), page_eng_seam01(F),
-             page_eng_seam02(F), page_audit(F)]
+             page_eng_seam02(F), page_eng_seti(F), page_audit(F)]
     for pg in pages:
         if pg['path'].count('/') > 1:  # subdirectory page: assets live one level up
             pg['md'] = pg['md'].replace('(assets/pilots/', '(../assets/pilots/')
@@ -1049,7 +1520,7 @@ def llms_block(pages):
 
 
 def projects_block(F):
-    rows = ['### Six-Pilot Gallery (plain-English + engineering tracks)', '',
+    rows = ['### Seven-Pilot Gallery (plain-English + engineering tracks)', '',
             'Hub: [pilots.html](pilots.html). All numerals derived from vendored '
             'receipts (`harness/vendor/*_pilot/`), figures byte-pinned in '
             '`harness/vendor/six_pilots/fig_manifest.json`.', '']
@@ -1065,7 +1536,7 @@ INDEX_TAG = 'pilots-nav'
 
 
 def index_block():
-    return ('<a href="pilots.html">Six Pilot Gallery</a>')
+    return ('<a href="pilots.html">Seven Pilot Gallery</a>')
 
 
 def norm_tables(md):

@@ -296,7 +296,8 @@ SYNC_SET=(harness/vendor docs/cfs-gate4.md docs/chemgym-v2.md docs/guppi-gate5.m
           docs/guppi-gate6.md docs/radio-rrat.md docs/radio-mathew.md docs/projects.md
           docs/llms.txt docs/llms-full.txt docs/radio-scint.md docs/euclid-lenses.md
           docs/assets/scint_j0437_secondary.png docs/assets/scint_eta_detection_compare.png
-          docs/assets/scint_leg2_summary_and_budget.png)
+          docs/assets/scint_leg2_summary_and_budget.png
+          docs/plain-english/seti-plasma.md docs/engineering/seti-plasma.md)
 sync_drift(){ git -C "$1" status --porcelain -- "${SYNC_SET[@]}" 2>/dev/null; }
 gen(){ python3 "$GEN" --receipts "$VEND/receipts.json" --chemgym-receipts "$CGVEND/receipts.json" \
        --guppi5-receipts "$G5VEND/receipts.json" --docs "$1"; }
@@ -822,18 +823,18 @@ PY
     yes_ 'mdwarf campaign receipts and scripts untouched by this run' \
          "$([ "$(for f in $MDFILES; do sha "$MDLIVE/$f"; done | sha256sum)" = "$MDLIVE_BEFORE" ] && printf yes || printf no)"
   fi
-  # 3l the six-pilot gallery: four vendored pilot snapshots feed the hub, both
+  # 3l the six-pilot gallery: five vendored pilot snapshots feed the hub, both
   # tracks, the llms/projects/index regions and the six figures. The figures must
   # re-render byte-stable, the pages must equal their generator, and no personal
   # home path may reach the served tree.
-  yes_ 'six_pilot_vendor verifies the four vendored pilot snapshots end to end' \
+  yes_ 'six_pilot_vendor verifies the five vendored pilot snapshots end to end' \
        "$(yesrc python3 "$SIXV" --verify-vendor)"
   yes_ 'six-pilot figures re-render byte-stable and match manifest and committed PNGs' \
        "$(yesrc python3 "$SPFIG" --check)"
-  yes_ 'six-pilot docs current (13 pages + llms.txt + projects.md + index.html regions)' \
+  yes_ 'six-pilot docs current (15 pages + llms.txt + projects.md + index.html regions)' \
        "$(yesrc python3 "$SPDOC" --check)"
   yes_ 'no personal home path leaks into the served six-pilot docs and vendor trees' \
-       "$( grep -rIl '/home/snoop' docs harness/vendor/vg2_pra_pilot harness/vendor/lotss_dr3_pilot harness/vendor/seam01_pilot harness/vendor/seam02_pilot 2>/dev/null | grep -q . && printf no || printf yes )"
+       "$( grep -rIl '/home/snoop' docs harness/vendor/vg2_pra_pilot harness/vendor/lotss_dr3_pilot harness/vendor/seam01_pilot harness/vendor/seam02_pilot harness/vendor/seti_plasma_pilot 2>/dev/null | grep -q . && printf no || printf yes )"
 
 fi
 
@@ -2302,16 +2303,16 @@ if [ "$MODE" = sync ]; then
 fi
 
 # ------------------------ six-pilot gallery mutant controls (--mutant-*-six)
-# The hub, both tracks, the derived regions and the six figures come off four
+# The hub, both tracks, the derived regions and the six figures come off five
 # vendored pilot snapshots plus one figure manifest. Five arms: a flipped receipt
 # byte, a rewritten pin tree digest, a stale committed PNG, a hand-edited page
 # numeral, and a planted home path hidden behind a consistent sums/pin rewrite.
 # Each requires the matching refusal, and each keeps its untouched control green.
-sixcopy() {  # writable copy of the four vendored snapshots + figure manifest
+sixcopy() {  # writable copy of the five vendored snapshots + figure manifest
   rm -rf "$TMP/six"; mkdir -p "$TMP/six"
   cp -a harness/vendor/vg2_pra_pilot harness/vendor/lotss_dr3_pilot \
         harness/vendor/seam01_pilot harness/vendor/seam02_pilot \
-        harness/vendor/six_pilots "$TMP/six/"
+        harness/vendor/seti_plasma_pilot harness/vendor/six_pilots "$TMP/six/"
 }
 
 if [ "$MODE" = sixvendor ]; then

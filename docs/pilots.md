@@ -1,10 +1,10 @@
 ---
 layout: default
-title: "Six Pilot Gallery: What Auditing a Claim Looks Like"
+title: "Seven Pilot Gallery: What Auditing a Claim Looks Like"
 ---
 
-![Six-pilot scorecard](assets/pilots/fig_00_six_pilot_scorecard.png)
-Six pilots, one method. Every number below is copied out of the machinery's own receipts - the same JSON files the gate re-verifies - not retyped from memory. Each pilot answers one sharp question with a verdict that could have gone either way.
+![Seven-pilot scorecard](assets/pilots/fig_00_six_pilot_scorecard.png)
+Seven pilots, one method. Every number below is copied out of the machinery's own receipts - the same JSON files the gate re-verifies - not retyped from memory. Each pilot answers one sharp question with a verdict that could have gone either way.
 ## The scorecard
 
 | Pilot | Verdict | Claims | Bytes moved | Harness |
@@ -15,9 +15,10 @@ Six pilots, one method. Every number below is copied out of the machinery's own 
 | [LoTSS DR3 low-frequency survey](plain-english/lotss-dr3-low.html) | `HONEST NULL` | <!--fact:lotss-claims-->0<!--/fact--> | <!--fact:lotss-bytes-->324,500,000<!--/fact--> B | <!--fact:lotss-checks-->7<!--/fact--> |
 | [SEAM-01 stat-seam refutation](plain-english/seam-01.html) | `SEAM-FALSIFIED` | <!--fact:seam01-claims-->0<!--/fact--> | <!--fact:seam01-bytes-->0<!--/fact--> B | <!--fact:seam01-checks-->4<!--/fact--> |
 | [SEAM-02 RFI-clip sidechannel](plain-english/seam-02.html) | `SIDECHANNEL-FALSIFIED` | <!--fact:seam02-claims-->0<!--/fact--> | <!--fact:seam02-bytes-->0<!--/fact--> B | <!--fact:seam02-checks-->9<!--/fact--> |
+| [SETI Exo-IPM plasma broadening](plain-english/seti-plasma.html) | `LAW-FALSIFIED` | <!--fact:seti-claims-->0<!--/fact--> | <!--fact:seti-bytes-->218,446,012<!--/fact--> B | <!--fact:seti-checks-->11<!--/fact--> |
 
 ## What the verdicts mean
-- `HONEST NULL` - the detector demonstrably works on injected signals, and nothing real crossed the bar - so the honest answer is zero- `SEAM-FALSIFIED` - a claimed capability was tested head-to-head and failed inside the tested envelope, so the claim is refuted- `SIDECHANNEL-FALSIFIED` - the mechanism itself leaks the information it was supposed to destroy - the design fails for a reason its proponents did not model
+- `HONEST NULL` - the detector demonstrably works on injected signals, and nothing real crossed the bar - so the honest answer is zero- `LAW-FALSIFIED` - a published formula fails a worked numerical anchor from its own paper - the printed law contradicts itself inside the audited envelope- `SEAM-FALSIFIED` - a claimed capability was tested head-to-head and failed inside the tested envelope, so the claim is refuted- `SIDECHANNEL-FALSIFIED` - the mechanism itself leaks the information it was supposed to destroy - the design fails for a reason its proponents did not model
 ## Two ways in
 - **Plain-English track** (`plain-english/`): what was tested, what was found, why the number is trustworthy - no jargon.
 - **Engineering track** (`engineering/`): provenance, method, every gate, and the receipt paths to re-check by hand.

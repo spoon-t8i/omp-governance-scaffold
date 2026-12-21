@@ -31,8 +31,10 @@ ORDER = ['architecture.md', 'compaction-sieve.md', 'attractors.md', 'workstation
     'plain-english/spherex-dr1.md', 'plain-english/vg2-uranus-pra.md',
     'plain-english/lotss-dr3-low.md', 'plain-english/seam-01.md',
     'plain-english/seam-02.md',
+    'plain-english/seti-plasma.md',
     'engineering/vg2-pra.md', 'engineering/lotss-dr3.md', 'engineering/seam-01.md',
-    'engineering/seam-02.md', 'engineering/six-pilots-audit.md']
+    'engineering/seam-02.md', 'engineering/seti-plasma.md',
+    'engineering/six-pilots-audit.md']
 SEP = '=' * 80
 HEADER = '# OMP Governance Scaffold \u2014 Complete Documentation Bundle (llms-full.txt)\n\n\n'
 

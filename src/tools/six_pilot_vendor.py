@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Vendor sanitized six-pilot receipts (vg2, lotss, seam01, seam02) into harness/vendor.
+"""Vendor sanitized six-pilot receipts (vg2, lotss, seam01, seam02, seti_plasma) into harness/vendor.
 
 Modes:
   --sync          read live pilot run dirs, sanitize, write canonical JSON + SHA256SUMS + pin.json
@@ -8,6 +8,7 @@ Whitelisted tuples: (src, vend, optional, {'keys': [...], 'counts': {alias: list
 extracts only listed scalars + list lengths (used where the raw file embeds local paths).
 
 Canonical form: scrub(json.loads(raw)) re-dumped with sort_keys + allow_nan=False, one trailing newline.
+Non-JSON sources (.csv/.md) are vendored as scrubbed text with one trailing newline (no reformat).
 Scrub rules: string keys/values with '/home/snoop'-style home dirs -> '$HOME'; any remaining
 case-insensitive 'snoop' -> 'anon'; non-finite floats (NaN/Inf) -> null (counted, reported).
 pin.json 'scaffold_commit' is provenance recorded at seal time; verify NEVER compares it to HEAD.
@@ -74,6 +75,20 @@ PILOTS = {
             ('config.json', 'run/config.json', False),
         ],
     },
+    'seti_plasma_pilot': {
+        'live_env': 'SETI_PLASMA_LIVE',
+        'live_default': 'Projects/seti-plasma-broadening-audit',
+        'files': [
+            ('run/receipts/harness_receipt.json', 'run/receipts/harness_receipt.json', False),
+            ('run/receipts/sweep_receipt.json', 'run/receipts/sweep_receipt.json', False),
+            ('run/receipts/equation_verification.json', 'run/receipts/equation_verification.json', False),
+            ('run/receipts/slice_stats.json', 'run/receipts/slice_stats.json', False),
+            ('run/receipts/cliff_by_class.csv', 'run/receipts/cliff_by_class.csv', False),
+            ('run/receipts/cliff_micro.csv', 'run/receipts/cliff_micro.csv', False),
+            ('run/preflight/metadata.json', 'run/preflight/metadata.json', False),
+            ('docs/FINDING.md', 'docs/FINDING.md', False),
+        ],
+    },
 }
 
 STATS = {'path_redacted': 0, 'user_redacted': 0, 'nonfinite_nullified': 0}
@@ -108,6 +123,9 @@ def scrub(obj):
 
 
 def canonical(src_path, wl=None):
+    if src_path.suffix != '.json':
+        text = scrub(src_path.read_text(encoding='utf-8'))
+        return (text if text.endswith('\n') else text + '\n').encode('utf-8')
     obj = json.loads(src_path.read_text(encoding='utf-8'))
     obj = scrub(obj)
     if wl:
@@ -249,7 +267,7 @@ def do_verify(root, lives):
             else 3
         print(f'six_pilot_vendor: VERIFY-FAIL rc={rc} ({len(fails)})')
         return rc
-    print(f'six_pilot_vendor: VERIFY-OK pilots=4 files={nfiles}')
+    print(f'six_pilot_vendor: VERIFY-OK pilots={len(PILOTS)} files={nfiles}')
     return 0
 
 
@@ -262,13 +280,15 @@ def main():
     ap.add_argument('--live-lotss')
     ap.add_argument('--live-seam01')
     ap.add_argument('--live-seam02')
+    ap.add_argument('--live-seti')
     a = ap.parse_args()
     if a.sync == a.verify_vendor:
         print('six_pilot_vendor: need exactly one of --sync/--verify-vendor')
         return 1
     root = pathlib.Path(a.root)
     lives = {'vg2_pra_pilot': a.live_vg2, 'lotss_dr3_pilot': a.live_lotss,
-             'seam01_pilot': a.live_seam01, 'seam02_pilot': a.live_seam02}
+             'seam01_pilot': a.live_seam01, 'seam02_pilot': a.live_seam02,
+             'seti_plasma_pilot': a.live_seti}
     return do_sync(root, lives) if a.sync else do_verify(root, lives)
 
 

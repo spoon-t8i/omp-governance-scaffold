@@ -32,17 +32,19 @@
 - [SPHEREx DR1 Interstellar-Ice Pilot](https://spoon-t8i.github.io/omp-governance-scaffold/spherex-ice.html): SPHEREx DR1 six-band (R~<!--fact:s-resolution-->3.08<!--/fact-->) ice detector: band-integrated tau on <!--fact:n-leg2-->616<!--/fact--> translucent-cloud sightlines against a <!--fact:n-surrogates-->1048320<!--/fact-->-draw phase-randomised surrogate null (gate z <!--fact:gate-h2o-->1.7766<!--/fact-->) and a synthetic-ice ladder that never reaches the <!--fact:inj-required-pct-->80<!--/fact-->% detection requirement: <!--fact:n-ice-claims-->0<!--/fact--> claims, <!--fact:n-artifact-->24<!--/fact--> artifact-flagged peaks, benchmark separation p=<!--fact:mw-p-h2o-->0.000156795<!--/fact--> on H2O 3.0 micron, all numerals machine-emitted from sealed receipts with SHA-256 provenance.
 
 <!-- BEGIN GENERATED: six-pilots -->
-- [Six Pilot Gallery](https://spoon-t8i.github.io/omp-governance-scaffold/pilots.html): Plain-English and engineering tracks over six audited pilots (Euclid, SPHEREx, VG2 Uranus, LoTSS DR3, SEAM-01, SEAM-02) with receipts-derived numerals.
-- [Pilot Overview](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/six-pilots-overview.html): Plain-English tour of the six-pilot method and its honest verdicts.
+- [Seven Pilot Gallery](https://spoon-t8i.github.io/omp-governance-scaffold/pilots.html): Plain-English and engineering tracks over seven audited pilots (Euclid, SPHEREx, VG2 Uranus, LoTSS DR3, SEAM-01, SEAM-02, SETI Exo-IPM) with receipts-derived numerals.
+- [Pilot Overview](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/six-pilots-overview.html): Plain-English tour of the seven-pilot method and its honest verdicts.
 - [Euclid DR1 Lenses, Plain English](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/euclid-dr1.html): A benchmarked lens detector, a surrogate-null gate, and an honest zero.
 - [SPHEREx Ice, Plain English](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/spherex-dr1.html): Optical-depth ice screening on translucent clouds - benchmarked, and empty.
 - [VG2 Uranus Audit, Plain English](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/vg2-uranus-pra.html): A real latency fingerprint, an honest zero on recoverable science.
 - [LoTSS DR3 Novel Sources, Plain English](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/lotss-dr3-low.html): A calibrated low-frequency search for unknown radio sources - empty, honestly.
 - [SEAM-01 Statistical Seam, Plain English](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/seam-01.html): A claimed signal/noise "seam" measured on matched simulation - refuted.
 - [SEAM-02 Clipper Sidechannel, Plain English](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/seam-02.html): Recovering an erased pulsar from its clipper mask - works clean, fails under RFI.
+- [SETI Plasma Broadening, Plain English](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/seti-plasma.html): A published plasma-scattering law met its own worked anchor and lost - and interference, not physics, owns the real detection cliff.
 - [VG2 Uranus PRA Engineering](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/vg2-pra.html): Receipts, ladder, null-gate veto ledger for the Uranus partial-release audit.
 - [LoTSS DR3 Engineering](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/lotss-dr3.html): Injection gates, FAR accounting and candidate disposition for the low-frequency search.
 - [SEAM-01 Engineering](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/seam-01.html): Seam-width grid, VG2 anchor cross-validation, surrogate null gates.
 - [SEAM-02 Engineering](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/seam-02.html): Mask-only recovery grid, stress FAR tables, fail-closed controls.
+- [SETI Plasma Broadening Engineering](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/seti-plasma.html): Gate-by-gate binding for the Exo-IPM audit: F11 anchor arithmetic, cliff brackets, RFI thresholds and declared deviations.
 - [Six-Pilot Audit Surface](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/six-pilots-audit.html): Vendor layout, pin schema, figure manifest and gate contract behind every numeral.
 <!-- END GENERATED: six-pilots -->

@@ -687,7 +687,7 @@ The second lane is where the instructive failure lived. Local decode is CPU-hung
 <!-- END GENERATED: spherex-entry -->
 
 <!-- BEGIN GENERATED: six-pilots-entry -->
-### Six-Pilot Gallery (plain-English + engineering tracks)
+### Seven-Pilot Gallery (plain-English + engineering tracks)
 
 Hub: [pilots.html](pilots.html). All numerals derived from vendored receipts (`harness/vendor/*_pilot/`), figures byte-pinned in `harness/vendor/six_pilots/fig_manifest.json`.
 
@@ -697,6 +697,7 @@ Hub: [pilots.html](pilots.html). All numerals derived from vendored receipts (`h
 - LoTSS DR3 low-frequency survey - `HONEST NULL`, claims 0, bytes 324,500,000, harness 7
 - SEAM-01 stat-seam refutation - `SEAM-FALSIFIED`, claims 0, bytes 0, harness 4
 - SEAM-02 RFI-clip sidechannel - `SIDECHANNEL-FALSIFIED`, claims 0, bytes 0, harness 9
+- SETI Exo-IPM plasma broadening - `LAW-FALSIFIED`, claims 0, bytes 218,446,012, harness 11
 <!-- END GENERATED: six-pilots-entry -->
 
 
@@ -3909,11 +3910,11 @@ FILE: docs/pilots.md
 
 ---
 layout: default
-title: "Six Pilot Gallery: What Auditing a Claim Looks Like"
+title: "Seven Pilot Gallery: What Auditing a Claim Looks Like"
 ---
 
-![Six-pilot scorecard](assets/pilots/fig_00_six_pilot_scorecard.png)
-Six pilots, one method. Every number below is copied out of the machinery's own receipts - the same JSON files the gate re-verifies - not retyped from memory. Each pilot answers one sharp question with a verdict that could have gone either way.
+![Seven-pilot scorecard](assets/pilots/fig_00_six_pilot_scorecard.png)
+Seven pilots, one method. Every number below is copied out of the machinery's own receipts - the same JSON files the gate re-verifies - not retyped from memory. Each pilot answers one sharp question with a verdict that could have gone either way.
 ## The scorecard
 
 | Pilot | Verdict | Claims | Bytes moved | Harness |
@@ -3924,9 +3925,10 @@ Six pilots, one method. Every number below is copied out of the machinery's own 
 | [LoTSS DR3 low-frequency survey](plain-english/lotss-dr3-low.html) | `HONEST NULL` | <!--fact:lotss-claims-->0<!--/fact--> | <!--fact:lotss-bytes-->324,500,000<!--/fact--> B | <!--fact:lotss-checks-->7<!--/fact--> |
 | [SEAM-01 stat-seam refutation](plain-english/seam-01.html) | `SEAM-FALSIFIED` | <!--fact:seam01-claims-->0<!--/fact--> | <!--fact:seam01-bytes-->0<!--/fact--> B | <!--fact:seam01-checks-->4<!--/fact--> |
 | [SEAM-02 RFI-clip sidechannel](plain-english/seam-02.html) | `SIDECHANNEL-FALSIFIED` | <!--fact:seam02-claims-->0<!--/fact--> | <!--fact:seam02-bytes-->0<!--/fact--> B | <!--fact:seam02-checks-->9<!--/fact--> |
+| [SETI Exo-IPM plasma broadening](plain-english/seti-plasma.html) | `LAW-FALSIFIED` | <!--fact:seti-claims-->0<!--/fact--> | <!--fact:seti-bytes-->218,446,012<!--/fact--> B | <!--fact:seti-checks-->11<!--/fact--> |
 
 ## What the verdicts mean
-- `HONEST NULL` - the detector demonstrably works on injected signals, and nothing real crossed the bar - so the honest answer is zero- `SEAM-FALSIFIED` - a claimed capability was tested head-to-head and failed inside the tested envelope, so the claim is refuted- `SIDECHANNEL-FALSIFIED` - the mechanism itself leaks the information it was supposed to destroy - the design fails for a reason its proponents did not model
+- `HONEST NULL` - the detector demonstrably works on injected signals, and nothing real crossed the bar - so the honest answer is zero- `LAW-FALSIFIED` - a published formula fails a worked numerical anchor from its own paper - the printed law contradicts itself inside the audited envelope- `SEAM-FALSIFIED` - a claimed capability was tested head-to-head and failed inside the tested envelope, so the claim is refuted- `SIDECHANNEL-FALSIFIED` - the mechanism itself leaks the information it was supposed to destroy - the design fails for a reason its proponents did not model
 ## Two ways in
 - **Plain-English track** (`plain-english/`): what was tested, what was found, why the number is trustworthy - no jargon.
 - **Engineering track** (`engineering/`): provenance, method, every gate, and the receipt paths to re-check by hand.
@@ -3940,16 +3942,16 @@ FILE: docs/plain-english/six-pilots-overview.md
 
 
 ---
-title: "Pilot Overview: Six Times We Let The Data Say No"
-description: "Plain-English summary of six audited pilots: two survey detectors with honest nulls, one archival audit, two refutations."
+title: "Pilot Overview: Seven Times We Let The Data Say No"
+description: "Plain-English summary of seven audited pilots: two survey detectors with honest nulls, one archival audit, two refutations, one printed law that failed its own anchor."
 ---
 
-# Pilot overview: six times we let the data say no
+# Pilot overview: seven times we let the data say no
 
 | Question | Answer |
 |---|---|
-| What is this? | Six small experiments ("pilots") that each test one claim about astronomy data or about our own measuring tools. |
-| What did we find? | Zero new discoveries - and that is the point. Three detectors proved they work and still found nothing real; two claims about signal-recovery tricks were refuted outright. |
+| What is this? | Seven small experiments ("pilots") that each test one claim about astronomy data or about our own measuring tools. |
+| What did we find? | Zero new discoveries - and that is the point. Three detectors proved they work and still found nothing real; two claims about signal-recovery tricks were refuted outright, and a published formula failed its own worked number. |
 | Why should I care? | A number you cannot trace is a number you should not trust. Every figure here comes from machine-written receipts the audit gate re-checks on every commit. |
 
 ## The common recipe
@@ -3959,8 +3961,8 @@ description: "Plain-English summary of six audited pilots: two survey detectors 
 4. **Run on real data, apply every veto.** Anything that clears both the noise floor and the physical screens counts.
 5. **Report the truth table**, including the zeros.
 
-## The six questions
-- [Euclid DR1 strong lenses](euclid-dr1.html): `HONEST NULL` - claims 0.- [SPHEREx DR1 interstellar ice](spherex-dr1.html): `HONEST NULL` - claims 0.- [VG2 Uranus partial-release audit](vg2-uranus-pra.html): `HONEST NULL` - claims 0.- [LoTSS DR3 low-frequency survey](lotss-dr3-low.html): `HONEST NULL` - claims 0.- [SEAM-01 stat-seam refutation](seam-01.html): `SEAM-FALSIFIED` - claims 0.- [SEAM-02 RFI-clip sidechannel](seam-02.html): `SIDECHANNEL-FALSIFIED` - claims 0.
+## The seven questions
+- [Euclid DR1 strong lenses](euclid-dr1.html): `HONEST NULL` - claims 0.- [SPHEREx DR1 interstellar ice](spherex-dr1.html): `HONEST NULL` - claims 0.- [VG2 Uranus partial-release audit](vg2-uranus-pra.html): `HONEST NULL` - claims 0.- [LoTSS DR3 low-frequency survey](lotss-dr3-low.html): `HONEST NULL` - claims 0.- [SEAM-01 stat-seam refutation](seam-01.html): `SEAM-FALSIFIED` - claims 0.- [SEAM-02 RFI-clip sidechannel](seam-02.html): `SIDECHANNEL-FALSIFIED` - claims 0.- [SETI Exo-IPM plasma broadening](seti-plasma.html): `LAW-FALSIFIED` - claims 0.
 A plain-word tour of each is one click away; the [engineering track](../engineering/six-pilots-audit.html) has the receipt paths.
 
 
@@ -4155,6 +4157,87 @@ The setup: hide a pulsar in noise at SNR 14 dB with an amplitude clipper at k = 
 Clipped against a 2% floor, jitter alone degrades recovery to 0.552 - still usable. Add clustered storms and the FAR explodes: raw 0.873 filtered 0.728 (worst cell) against a 0.02 limit, and even the clean "clock" scenario filters down to 0.253. The mask is not a safe witness: it carries the interference, not just the signal. Fail-closed harness M1-M4 (strict JSON, zero-byte offline, mask-only recovery, post-clip erasure consistency) all hold: 9 checks.
 
 Detail: [engineering page](../engineering/seam-02.html).
+
+
+================================================================================
+FILE: docs/plain-english/seti-plasma.md
+================================================================================
+
+
+---
+title: "SETI Plasma Broadening: A Printed Law Against Its Own Anchor"
+description: "Plain-English account of auditing a published claim that exo-IPM plasma scattering gates narrowband technosignatures: the channelised detector physics survived, the printed peak-retention law contradicts the paper's own worked example."
+---
+
+# SETI plasma broadening: a formula that fails its own example
+
+![Printed law versus channelised physics](../assets/pilots/fig_07_seti_law_vs_physics.png)
+
+Gajjar and Brown (<!--fact:seti-eyear-->2,026<!--/fact-->) argue that scattering in the local interstellar medium ("exo-IPM") broadens artificial narrowband signals, with a width falling as nu^<!--fact:seti-c2exp-->(6/5)<!--/fact--> toward low frequencies, and that this broadening can push technosignatures under the detection thresholds of real SETI searches. The paper even works a numeric anchor: a tone smeared to <!--fact:seti-anchor-dnu-->10<!--/fact--> Hz wide observed through a <!--fact:seti-anchor-w0-->1<!--/fact--> Hz channel should retain <!--fact:seti-anchor-ret-->6<!--/fact--> percent of its peak.
+
+| Question | Answer |
+|---|---|
+| What held up | The physics and the detector arithmetic: the nu^<!--fact:seti-c2exp2-->(6/5)<!--/fact--> decay, the ordering of mild against violent scattering cells, and the full channelised convolution - matched by <!--fact:seti-trials-->42,017,280<!--/fact--> Monte Carlo trials. |
+| What collapsed | The printed peak-retention curve: at the paper's own anchor it returns <!--fact:seti-arc2pct-->0.9934<!--/fact--> percent where the paper quotes <!--fact:seti-anchor-ret2-->6<!--/fact-->, and elsewhere it is off by up to x<!--fact:seti-f11x-->241<!--/fact--> (<!--fact:seti-f11db-->23.8<!--/fact--> dB) - and it predicts a peak-retention fraction above one. |
+| What really sets the cliff | Human interference: on the real <!--fact:seti-slice-->askap_sb64345<!--/fact--> slice the radio-frequency background alone costs <!--fact:seti-bgpen-->12.72<!--/fact--> dB - more than every plasma penalty except the most violent cells. |
+| Verdict | `LAW-FALSIFIED` - the printed law fails its own anchor; <!--fact:seti-claims-->0<!--/fact--> of the paper's quantitative claims survive this audit, and <!--fact:seti-checks-->11<!--/fact--> independent gates bind every number here. |
+
+## The anchor test
+
+The audit re-implemented the paper's printed equations and checked them <!--fact:seti-g1-->14<!--/fact--> ways before touching data, then evaluated the printed arctan-squared peak-retention law at the paper's own anchor. Three things have to agree: the number the text quotes, the formula as printed, and the honest channelised convolution.
+
+| Question | Answer |
+|---|---|
+| Anchor the paper quotes | <!--fact:seti-a1-->6<!--/fact--> percent |
+| Linear Lorentzian channel model | <!--fact:seti-a2-->6.3451<!--/fact--> percent - reproduces the anchor |
+| Printed arctan-squared, un-normalised | <!--fact:seti-a3-->0.9934<!--/fact--> percent - x<!--fact:seti-a3r-->6.4<!--/fact--> too small |
+| Printed arctan-squared, normalised | <!--fact:seti-a4-->0.4026<!--/fact--> percent - x<!--fact:seti-a4r-->15.8<!--/fact--> too small |
+| Channelised convolution (the truth) | <!--fact:seti-a5-->9.7969<!--/fact--> percent |
+
+Either reading fails, and which one was intended is an open `[E]` ambiguity the paper never resolves: taken as printed, the curve misses the anchor by x<!--fact:seti-a6-->6.4<!--/fact-->; renormalise it and it misses by x<!--fact:seti-a7-->15.8<!--/fact-->. The failure is not local - above nu = <!--fact:seti-xover-->2.33<!--/fact--> GHz the printed expression exceeds one, a fraction of a peak larger than the peak itself, maxing at <!--fact:seti-arc2max-->2.34<!--/fact--> at <!--fact:seti-arc2maxnu-->22.5<!--/fact--> GHz. A law that outputs retention above unity cannot be the law the paper meant.
+
+## What did survive
+- The broadening law: predicted width falls from <!--fact:seti-d1-->28.09<!--/fact--> Hz at <!--fact:seti-d2-->0.1<!--/fact--> GHz to <!--fact:seti-d3-->0.042<!--/fact--> Hz at <!--fact:seti-d4-->22.5<!--/fact--> GHz, exactly the nu^<!--fact:seti-d5-->(6/5)<!--/fact--> decay.
+- The channelised convolution: Monte Carlo (<!--fact:seti-g5mc-->0.0578<!--/fact-->) against an independent analytic evaluation (<!--fact:seti-g5an-->0.0578<!--/fact-->), relative error <!--fact:seti-g5rel-->0.00072<!--/fact--> - and both sit x<!--fact:seti-g5ov-->5.82<!--/fact--> away from the printed curve.
+- The detector finds what is there: a tone injected at <!--fact:seti-g3s-->12<!--/fact--> dB was recovered <!--fact:seti-g3r-->1.00<!--/fact--> of the time against a <!--fact:seti-g3t-->0.99<!--/fact--> target.
+- Ordering holds: recovery rises <!--fact:seti-g4g-->0.3615<!--/fact--> from <!--fact:seti-nulo-->0.1<!--/fact--> GHz to <!--fact:seti-nuhi-->22.5<!--/fact--> GHz, and zeroing the broadening leaves recovery flat (<!--fact:seti-g4f-->0.0145<!--/fact-->).
+
+## Where the cliff actually is
+
+![Required-SNR cliff versus frequency](../assets/pilots/fig_06_seti_plasma_cliff.png)
+
+The honest question is not whether plasma broadens a tone - it does - but how much extra signal strength a real search must budget. On the Gaussian null leg at a <!--fact:seti-chz-->10<!--/fact--> Hz channel:
+
+| nu (GHz) | broadening (Hz) | SNR cost (dB) | required SNR |
+|---|---|---|---|
+| <!--fact:seti-pg-0.1-n-->0.1<!--/fact--> | <!--fact:seti-pg-0.1-d-->28.087<!--/fact--> | <!--fact:seti-pg-0.1-l-->-18.135<!--/fact--> | no crossing by <!--fact:seti-pg-0.1-x-->20<!--/fact--> dB |
+| <!--fact:seti-pg-0.3-n-->0.3<!--/fact--> | <!--fact:seti-pg-0.3-d-->7.5155<!--/fact--> | <!--fact:seti-pg-0.3-l-->-8.2553<!--/fact--> | <!--fact:seti-pg-0.3-c-->7.1592<!--/fact--> |
+| <!--fact:seti-pg-1.42-n-->1.42<!--/fact--> | <!--fact:seti-pg-1.42-d-->1.1635<!--/fact--> | <!--fact:seti-pg-1.42-l-->-1.4486<!--/fact--> | <!--fact:seti-pg-1.42-c-->2.4828<!--/fact--> |
+| <!--fact:seti-pg-5-n-->5<!--/fact--> | <!--fact:seti-pg-5-d-->0.2569<!--/fact--> | <!--fact:seti-pg-5-l-->-0.3148<!--/fact--> | <!--fact:seti-pg-5-c-->1.7245<!--/fact--> |
+| <!--fact:seti-pg-10-n-->10<!--/fact--> | <!--fact:seti-pg-10-d-->0.1118<!--/fact--> | <!--fact:seti-pg-10-l-->-0.1365<!--/fact--> | <!--fact:seti-pg-10-c-->1.6482<!--/fact--> |
+| <!--fact:seti-pg-22.5-n-->22.5<!--/fact--> | <!--fact:seti-pg-22.5-d-->0.0423<!--/fact--> | <!--fact:seti-pg-22.5-l-->-0.0515<!--/fact--> | <!--fact:seti-pg-22.5-c-->1.6113<!--/fact--> |
+
+Across the <!--fact:seti-pts-->7<!--/fact--> cliff points that bind, required SNR climbs <!--fact:seti-slope-->0.574<!--/fact--> dB for every dB of analytic retention loss (origin-forced fit) - so the headline requirement is a convention bracket, not a number: <!--fact:seti-b1-->32.55<!--/fact-->-<!--fact:seti-b2-->63.51<!--/fact--> dB on the power convention, <!--fact:seti-b3-->45.28<!--/fact-->-<!--fact:seti-b4-->76.24<!--/fact--> dB on amplitude.
+
+## Interference owns the real cliff
+On the real slice the interference penalty arrives before any plasma penalty: <!--fact:seti-bg-->12.72<!--/fact--> dB from the radio-frequency background alone (<!--fact:seti-sig-->21.8<!--/fact--> sigma of threshold inflation). The clean-tone plasma cliff is <!--fact:seti-c0g-->1.59<!--/fact--> dB on Gaussian noise and <!--fact:seti-c0r-->14.31<!--/fact--> dB on real data, while a broadened-M-dwarf cell never crosses the ladder at all even at the <!--fact:seti-hi-->20<!--/fact--> dB top rung - its worst requirement of <!--fact:seti-wdm-->61.92<!--/fact--> dB sits beyond every rung. Thresholds inherit the bias: a Gaussian-calibrated threshold misfires on real RFI <!--fact:seti-fn-->17.8<!--/fact--> of the time (x<!--fact:seti-fi-->178<!--/fact--> inflation), and after persistence plus polyspectral mitigation the out-of-sample false-alarm rate is <!--fact:seti-fm-->0.0<!--/fact--> against an expected band of <!--fact:seti-fb-->0.0021<!--/fact-->. On Gaussian noise the pipeline itself fires <!--fact:seti-f6-->0.0<!--/fact--> false alarms in <!--fact:seti-f6n-->2,000<!--/fact--> trials against a ceiling of <!--fact:seti-f6c-->0.0045<!--/fact-->.
+
+## What the paper leaves unspecified
+- `GAP-1`: the proportionality constant in the broadening equation has no numerical value anywhere in the paper.
+- `GAP-2`: no absolute detection threshold - no SNR or sigma number, nothing facility-specific - appears at all.
+- `GAP-3`: no code or data release, so every curve had to be re-derived from the text (companion-code search: negative).
+- `GAP-4`: no numerical crossover frequency is stated; the audit's own crossover sits at <!--fact:seti-x2-->2.33<!--/fact--> GHz.
+- `GAP-5`: the integral kernel and prefactor are not recoverable from the text; only the frequency exponent and the column-density integral are.
+
+## Deviations from the plan (section 10)
+- The real leg runs <!--fact:seti-t1-->3,617,280<!--/fact--> trials - <!--fact:seti-t2-->1,884<!--/fact--> per cell against the declared <!--fact:seti-t3-->20,000<!--/fact--> - because the <!--fact:seti-t4-->askap_sb64345<!--/fact--> slice holds <!--fact:seti-t5-->2,832<!--/fact--> non-overlapping integrations and windows are never reused.
+- Bookkeeping: <!--fact:seti-t6-->1,920<!--/fact--> cells per leg, <!--fact:seti-t7-->3,840<!--/fact--> cliff-map rows, <!--fact:seti-t8-->42,017,280<!--/fact--> trials swept (<!--fact:seti-t9-->38,400,000<!--/fact--> Gaussian plus <!--fact:seti-t10-->3,617,280<!--/fact--> real).
+- The required-SNR headline is published as a bracket because the cliff moves <!--fact:seti-t11-->0.574<!--/fact--> dB per dB of retention loss.
+- Gate `G11` (cliff structure) was added mid-run, taking the harness from ten gates to <!--fact:seti-t12-->11<!--/fact-->; it passed, and all <!--fact:seti-t13-->11<!--/fact--> pass.
+- Sweep order is nu-first - each frequency finishes its whole SNR ladder before the next - so an interrupted run leaves a usable partial map.
+
+## Bottom line
+The astrophysics is real; the published formula is not. `LAW-FALSIFIED` rests on <!--fact:seti-t14-->11<!--/fact--> independent gates, <!--fact:seti-t15-->42,017,280<!--/fact--> trials, <!--fact:seti-t16-->63<!--/fact--> pinned receipt entries re-verified per run - and zero surviving quantitative claims. Gate-by-gate detail: [engineering track](../engineering/seti-plasma.html); method and vendor layout: [audit surface](../engineering/six-pilots-audit.html).
 
 
 ================================================================================
@@ -4359,6 +4442,90 @@ Synthetic grid (k, RFI rate, jitter); "sidechannel-falsified" scopes to mask-onl
 
 
 ================================================================================
+FILE: docs/engineering/seti-plasma.md
+================================================================================
+
+
+---
+title: "SETI Exo-IPM Plasma Broadening: Engineering Surface"
+description: "Vendor provenance, gate-by-gate binding, cliff grid, thresholds and declared deviations for the Exo-IPM plasma-broadening audit of Gajjar and Brown."
+---
+
+# SETI Exo-IPM plasma broadening: engineering surface
+
+## Provenance
+- Paper: Exo–IPM Scattering as a Hidden Gatekeeper of Narrowband Technosignatures, doi:<!--fact:seti-edoi-->10.3847/1538-4357/ae3d33<!--/fact-->, <!--fact:seti-eyear-->2,026<!--/fact-->.
+- Vendored under `harness/vendor/seti_plasma_pilot/` (receipts, sweep CSVs, preflight metadata, `docs/FINDING.md`); `pin.json` records `SHA256SUMS` and gate `G10` re-verifies <!--fact:seti-e10-->63<!--/fact--> entries per run.
+- Slice `<!--fact:seti-eslice-->askap_sb64345<!--/fact-->` (Zenodo <!--fact:seti-zen-->17708754<!--/fact-->): <!--fact:seti-evalid-->2,832<!--/fact--> valid non-overlapping integrations across <!--fact:seti-ewin-->942<!--/fact--> windows; <!--fact:seti-ebytes-->218,446,012<!--/fact--> of <!--fact:seti-ecap-->524,288,000<!--/fact--> bytes on disk.
+- Seed <!--fact:seti-seed-->20261220<!--/fact-->; sweep mode `declared_full_grid`; receipt flag `all_pass: true`.
+
+## Detector and grid
+Channelised detector: <!--fact:seti-echan-->128<!--/fact--> channels, integrate <!--fact:seti-ekin-->3<!--/fact-->, persist over <!--fact:seti-epers-->2<!--/fact--> frames at z >= <!--fact:seti-epz-->3.0<!--/fact-->, veto cells knocking out <= <!--fact:seti-eveto-->8<!--/fact--> channels. Sweep: <!--fact:seti-enu-->6<!--/fact--> frequencies x <!--fact:seti-ebro-->8<!--/fact--> broadening scalings x <!--fact:seti-ecw-->5<!--/fact--> channel widths x <!--fact:seti-esn-->8<!--/fact--> SNR rungs up to <!--fact:seti-eshi-->20<!--/fact--> dB = <!--fact:seti-ecl-->1,920<!--/fact--> cells per leg, <!--fact:seti-erows-->3,840<!--/fact--> cliff-map rows, <!--fact:seti-etot-->42,017,280<!--/fact--> trials total (<!--fact:seti-eg-->38,400,000<!--/fact--> Gaussian plus <!--fact:seti-er-->3,617,280<!--/fact--> real at <!--fact:seti-erp-->1,884<!--/fact--> per cell against <!--fact:seti-edc-->20,000<!--/fact--> declared - the slice caps the real leg).
+
+## Gate binding
+
+![Printed law versus channelised physics](../assets/pilots/fig_07_seti_law_vs_physics.png)
+
+| Gate | Binds | Receipt evidence |
+|---|---|---|
+| `G1` | printed equations reimplemented | <!--fact:seti-g1e-->14<!--/fact--> checks; mutant arms `M1_freq_exponent_5_6`, `M1b_c2_exponent_6_5`, `M1c_r_over_5_argument`, `M5_piecewise_break_at_5Rstar` flip results |
+| `G2` | F11 worked anchor | printed arc-squared <!--fact:seti-g2a-->0.9934<!--/fact--> percent vs quoted anchor <!--fact:seti-g2b-->6<!--/fact--> percent |
+| `G3` | positive control | recovery <!--fact:seti-g3a-->1.00<!--/fact--> vs target <!--fact:seti-g3b-->0.99<!--/fact--> at <!--fact:seti-g3c-->12<!--/fact--> dB injected |
+| `G4` | nu ordering + broadening clamp | recovery gain low-to-high nu <!--fact:seti-g4a-->0.3615<!--/fact-->; clamp flat <!--fact:seti-g4b-->0.0145<!--/fact--> |
+| `G5` | channelised law, Monte Carlo vs analytic | <!--fact:seti-g5a-->0.0578<!--/fact--> vs <!--fact:seti-g5b-->0.0578<!--/fact--> (rel err <!--fact:seti-g5c-->0.00072<!--/fact-->); x<!--fact:seti-g5d-->5.82<!--/fact--> vs printed curve |
+| `G6` | null control, Gaussian noise | FAR <!--fact:seti-g6a-->0.0<!--/fact--> over <!--fact:seti-g6b-->2,000<!--/fact--> trials vs ceiling <!--fact:seti-g6c-->0.0045<!--/fact--> |
+| `G7` | null control, real RFI | naive-Gaussian FAR <!--fact:seti-g7a-->17.8<!--/fact--> (x<!--fact:seti-g7b-->178<!--/fact--> inflation); mitigated FAR <!--fact:seti-g7c-->0.0<!--/fact--> vs band <!--fact:seti-g7d-->0.0021<!--/fact-->; background penalty <!--fact:seti-g7e-->12.72<!--/fact--> dB / <!--fact:seti-g7f-->21.8<!--/fact--> sigma; calibrated threshold z = <!--fact:seti-g7g-->26.09<!--/fact--> |
+| `G8` | declared-grid bookkeeping smoke | <!--fact:seti-g8a-->2<!--/fact--> micro rows; declared grid <!--fact:seti-g8b-->1,920<!--/fact--> cells / <!--fact:seti-g8c-->38,400,000<!--/fact--> trials |
+| `G9` | data budget | <!--fact:seti-g9a-->186.7<!--/fact--> downloaded vs <!--fact:seti-g9b-->524.3<!--/fact--> cap |
+| `G10` | receipt integrity | <!--fact:seti-g10a-->63<!--/fact--> pinned entries; digest mutants `M3a_drifted_digest`, `M3b_dropped_entry`, `M3c_missing_root` fail |
+| `G11` | cliff structure | origin-forced slope <!--fact:seti-g11a-->0.574<!--/fact--> dB/dB over <!--fact:seti-g11b-->7<!--/fact--> bound points (<!--fact:seti-g11c-->8<!--/fact--> arms); clean-tone cliff <!--fact:seti-g11d-->1.59<!--/fact--> dB Gaussian / <!--fact:seti-g11e-->14.31<!--/fact--> dB real; worst unbound requirement <!--fact:seti-g11f-->61.92<!--/fact--> dB |
+
+All <!--fact:seti-egates-->11<!--/fact--> gates pass (`all_pass: true`).
+
+## F11 anchor arithmetic
+Anchor inputs: broadening <!--fact:seti-fdnu-->10<!--/fact--> Hz, channel <!--fact:seti-fw0-->1<!--/fact--> Hz (ratio <!--fact:seti-fratio-->0.1<!--/fact-->). Printed arctan-squared un-normalised: <!--fact:seti-fu-->0.9934<!--/fact-->; normalised: <!--fact:seti-fn-->0.4026<!--/fact-->; linear Lorentzian: <!--fact:seti-fl-->6.3451<!--/fact-->; channelised convolution: <!--fact:seti-fc-->9.7969<!--/fact-->; anchor quoted: <!--fact:seti-fa-->6<!--/fact-->. The vendored `FINDING.md` line: `F11: printed arctan^2 cannot produce the paper's own 6% anchor`.
+
+## Cliff grid, real leg, <!--fact:seti-echz-->10<!--/fact--> Hz channel
+
+![Cliff map](../assets/pilots/fig_06_seti_plasma_cliff.png)
+
+| class | nu (GHz) | broadening (Hz) | SNR cost (dB) | required SNR (dB) |
+|---|---|---|---|---|
+| `<!--fact:seti-er-solar-0.1-k-->solar<!--/fact-->` | <!--fact:seti-er-solar-0.1-n-->0.1<!--/fact--> | <!--fact:seti-er-solar-0.1-d-->28.087<!--/fact--> | <!--fact:seti-er-solar-0.1-l-->-18.135<!--/fact--> | never |
+| `<!--fact:seti-er-dM_max-0.1-k-->dM_max<!--/fact-->` | <!--fact:seti-er-dM_max-0.1-n-->0.1<!--/fact--> | <!--fact:seti-er-dM_max-0.1-d-->4542.03<!--/fact--> | <!--fact:seti-er-dM_max-0.1-l-->-61.9235<!--/fact--> | never |
+| `<!--fact:seti-er-solar-0.3-k-->solar<!--/fact-->` | <!--fact:seti-er-solar-0.3-n-->0.3<!--/fact--> | <!--fact:seti-er-solar-0.3-d-->7.5155<!--/fact--> | <!--fact:seti-er-solar-0.3-l-->-8.2553<!--/fact--> | never |
+| `<!--fact:seti-er-dM_max-0.3-k-->dM_max<!--/fact-->` | <!--fact:seti-er-dM_max-0.3-n-->0.3<!--/fact--> | <!--fact:seti-er-dM_max-0.3-d-->1215.36<!--/fact--> | <!--fact:seti-er-dM_max-0.3-l-->-50.4778<!--/fact--> | never |
+| `<!--fact:seti-er-solar-1.42-k-->solar<!--/fact-->` | <!--fact:seti-er-solar-1.42-n-->1.42<!--/fact--> | <!--fact:seti-er-solar-1.42-d-->1.1635<!--/fact--> | <!--fact:seti-er-solar-1.42-l-->-1.4486<!--/fact--> | <!--fact:seti-er-solar-1.42-c-->17.7036<!--/fact--> |
+| `<!--fact:seti-er-dM_max-1.42-k-->dM_max<!--/fact-->` | <!--fact:seti-er-dM_max-1.42-n-->1.42<!--/fact--> | <!--fact:seti-er-dM_max-1.42-d-->188.15<!--/fact--> | <!--fact:seti-er-dM_max-1.42-l-->-34.3147<!--/fact--> | never |
+| `<!--fact:seti-er-solar-5-k-->solar<!--/fact-->` | <!--fact:seti-er-solar-5-n-->5<!--/fact--> | <!--fact:seti-er-solar-5-d-->0.2569<!--/fact--> | <!--fact:seti-er-solar-5-l-->-0.3148<!--/fact--> | <!--fact:seti-er-solar-5-c-->15.2096<!--/fact--> |
+| `<!--fact:seti-er-dM_max-5-k-->dM_max<!--/fact-->` | <!--fact:seti-er-dM_max-5-n-->5<!--/fact--> | <!--fact:seti-er-dM_max-5-d-->41.5418<!--/fact--> | <!--fact:seti-er-dM_max-5-l-->-21.3926<!--/fact--> | never |
+| `<!--fact:seti-er-solar-10-k-->solar<!--/fact-->` | <!--fact:seti-er-solar-10-n-->10<!--/fact--> | <!--fact:seti-er-solar-10-d-->0.1118<!--/fact--> | <!--fact:seti-er-solar-10-l-->-0.1365<!--/fact--> | <!--fact:seti-er-solar-10-c-->14.6179<!--/fact--> |
+| `<!--fact:seti-er-dM_max-10-k-->dM_max<!--/fact-->` | <!--fact:seti-er-dM_max-10-n-->10<!--/fact--> | <!--fact:seti-er-dM_max-10-d-->18.0821<!--/fact--> | <!--fact:seti-er-dM_max-10-l-->-14.5822<!--/fact--> | never |
+| `<!--fact:seti-er-solar-22.5-k-->solar<!--/fact-->` | <!--fact:seti-er-solar-22.5-n-->22.5<!--/fact--> | <!--fact:seti-er-solar-22.5-d-->0.0423<!--/fact--> | <!--fact:seti-er-solar-22.5-l-->-0.0515<!--/fact--> | <!--fact:seti-er-solar-22.5-c-->14.3655<!--/fact--> |
+| `<!--fact:seti-er-dM_max-22.5-k-->dM_max<!--/fact-->` | <!--fact:seti-er-dM_max-22.5-n-->22.5<!--/fact--> | <!--fact:seti-er-dM_max-22.5-d-->6.8333<!--/fact--> | <!--fact:seti-er-dM_max-22.5-l-->-7.6673<!--/fact--> | never |
+
+The `dM_max` cells never cross (worst requirement <!--fact:seti-ewdm-->61.92<!--/fact--> dB); solar cells cross between <!--fact:seti-erc1-->14.3655<!--/fact--> and <!--fact:seti-erc2-->17.7036<!--/fact--> dB - the RFI background sets the envelope, plasma tilts it. Grid-wide required-SNR brackets: <!--fact:seti-eb1-->32.55<!--/fact-->-<!--fact:seti-eb2-->63.51<!--/fact--> dB (power) vs <!--fact:seti-eb3-->45.28<!--/fact-->-<!--fact:seti-eb4-->76.24<!--/fact--> dB (amplitude).
+
+## Declared deviations (section 10)
+
+| Deviation | Basis |
+|---|---|
+| nu-first sweep ordering | atomic per-nu rewrites; an interrupted run leaves a consistent partial map |
+| real leg capped at <!--fact:seti-dva-->1,884<!--/fact--> trials per cell against <!--fact:seti-dvb-->20,000<!--/fact--> declared | slice supplies <!--fact:seti-dvc-->2,832<!--/fact--> non-overlapping integrations; windows are never reused |
+| real-leg trial count <!--fact:seti-dvg-->3,617,280<!--/fact--> vs declared-grid bookkeeping <!--fact:seti-dvh-->38,400,000<!--/fact--> | both legs share one cliff map of <!--fact:seti-dvi-->3,840<!--/fact--> rows |
+| required-SNR headline published as a convention bracket | retention-loss slope <!--fact:seti-dvd-->0.574<!--/fact--> dB/dB makes single-number answers convention-dependent |
+| gate `G11` added at run time (ten gates to <!--fact:seti-dve-->11<!--/fact-->) | cliff-structure assertions absent from the plan; <!--fact:seti-dvf-->11<!--/fact--> passes |
+
+## Limits
+- One sky slice (`<!--fact:seti-l1-->askap_sb64345<!--/fact-->`); the Gaussian leg carries the declared grid, the real leg is slice-bounded.
+- `[E]`: normalised versus un-normalised intent of the printed arctan-squared is unresolved in the source; both readings fail the anchor (x<!--fact:seti-l4-->6.4<!--/fact--> and x<!--fact:seti-l5-->15.8<!--/fact-->).
+- No code release (`GAP-3`): every curve is an audit re-derivation, bound by `G1` reimplementation checks and the `G5` Monte-Carlo agreement.
+
+## Reproduce
+Vendor pin `harness/vendor/seti_plasma_pilot/pin.json` re-verifies `SHA256SUMS` (<!--fact:seti-r1-->63<!--/fact--> entries); the sweep receipts carry <!--fact:seti-r2-->42,017,280<!--/fact--> trials over <!--fact:seti-r3-->3,840<!--/fact--> cells. Verdict `LAW-FALSIFIED`: the printed law fails its own anchor; <!--fact:seti-r4-->0<!--/fact--> of the paper's quantitative claims survive. Plain-English: [seti-plasma](../plain-english/seti-plasma.html); audit method: [six-pilot audit](six-pilots-audit.html).
+
+
+================================================================================
 FILE: docs/engineering/six-pilots-audit.md
 ================================================================================
 
@@ -4370,13 +4537,13 @@ title: "Six-Pilot Audit Surface: Vendor, Pins, Figures, Gate"
 
 # Audit surface - how these numbers stay honest
 ## Vendored receipts
-Four new pilots ship sanitized receipts under `harness/vendor/`: `lotss_dr3_pilot`, `seam01_pilot`, `seam02_pilot`, `vg2_pra_pilot`. Every file is listed in the pilot's `pin.json` (keys: files, generated_utc, pilot, scaffold_commit, tree_digest) with its SHA-256, and the directory carries a `SHA256SUMS` manifest; together the pins cover 28 files.
+Five new pilots ship sanitized receipts under `harness/vendor/`: `lotss_dr3_pilot`, `seam01_pilot`, `seam02_pilot`, `seti_plasma_pilot`, `vg2_pra_pilot`. Every file is listed in the pilot's `pin.json` (keys: files, generated_utc, pilot, scaffold_commit, tree_digest) with its SHA-256, and the directory carries a `SHA256SUMS` manifest; together the pins cover 36 files.
 ## Sanitization contract
 - Whitelist extraction or recursive scrub: any string containing the workstation home path, username, or hostname is replaced by its basename before vendoring.
 - Oversized artifacts stay out: the LoTSS full candidate table (`leg2_candidates.json`, ~6 MB) is replaced by the summary receipt; its digest remains in `harness_receipt.json`.
 - The gate greps the entire tracked tree for the home path and fails on any hit.
 ## Figure pipeline
-`src/tools/build_pilot_figures.py` renders the 6 PNGs deterministically (fixed DPI, fonts, metadata); byte-sha256s are pinned in `harness/vendor/six_pilots/fig_manifest.json` (tool: `build_pilot_figures.py`). The gate re-renders into a temp dir and fails on any byte drift.
+`src/tools/build_pilot_figures.py` renders the 8 PNGs deterministically (fixed DPI, fonts, metadata); byte-sha256s are pinned in `harness/vendor/six_pilots/fig_manifest.json` (tool: `build_pilot_figures.py`). The gate re-renders into a temp dir and fails on any byte drift.
 ## Docs pipeline
 `src/tools/build_six_pilot_docs.py --check` re-renders every page on this track and diffs bytes; `--sync` regenerates. Numerals are interpolated from the vendored receipts (never hand-typed) and wrapped in `<!--fact:key-->` markers so the gate can mutate any one of them and prove the staleness check fires.
 ## Gate rows
@@ -4397,5 +4564,6 @@ Mutant arms: `--mutant-vendor-drift-six`, `--mutant-pin-stale-six`, `--mutant-st
 | [LoTSS DR3 low-frequency survey](../plain-english/lotss-dr3-low.html) | `HONEST NULL` | <!--fact:lotss-claims-->0<!--/fact--> | <!--fact:lotss-bytes-->324,500,000<!--/fact--> B | <!--fact:lotss-checks-->7<!--/fact--> |
 | [SEAM-01 stat-seam refutation](../plain-english/seam-01.html) | `SEAM-FALSIFIED` | <!--fact:seam01-claims-->0<!--/fact--> | <!--fact:seam01-bytes-->0<!--/fact--> B | <!--fact:seam01-checks-->4<!--/fact--> |
 | [SEAM-02 RFI-clip sidechannel](../plain-english/seam-02.html) | `SIDECHANNEL-FALSIFIED` | <!--fact:seam02-claims-->0<!--/fact--> | <!--fact:seam02-bytes-->0<!--/fact--> B | <!--fact:seam02-checks-->9<!--/fact--> |
+| [SETI Exo-IPM plasma broadening](../plain-english/seti-plasma.html) | `LAW-FALSIFIED` | <!--fact:seti-claims-->0<!--/fact--> | <!--fact:seti-bytes-->218,446,012<!--/fact--> B | <!--fact:seti-checks-->11<!--/fact--> |
 
 

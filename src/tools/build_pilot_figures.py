@@ -9,7 +9,7 @@ Modes:
   --sync   render PNGs + write fig_manifest.json
   --check  re-render to a temp dir; fail on byte drift vs manifest or committed files
 """
-import argparse, hashlib, json, pathlib, sys, tempfile
+import argparse, csv, hashlib, json, pathlib, sys, tempfile
 from statistics import NormalDist
 
 import matplotlib
@@ -30,6 +30,10 @@ plt.rcParams.update({
 
 def j(*rel):
     return json.loads((V.joinpath(*rel)).read_text(encoding='utf-8'))
+
+def _csv(*rel):
+    with (V.joinpath(*rel)).open(encoding='utf-8', newline='') as fh:
+        return list(csv.DictReader(fh))
 
 def fmt(v, nd=3):
     if v is None: return 'n/a'
@@ -227,9 +231,82 @@ def fig05(outdir):
     fig.tight_layout(rect=(0, 0, 1, 0.885))
     save(fig, outdir, 'fig_05_null_calibration.png')
 
+def fig06(outdir):
+    rows = _csv('seti_plasma_pilot', 'run', 'receipts', 'cliff_by_class.csv')
+    nus = sorted({float(r['nu_ghz']) for r in rows})
+    styles = {('gaussian', 'solar'): ('#4477aa', 'o', '-'),
+              ('gaussian', 'dM_max'): ('#4477aa', 'o', '--'),
+              ('real', 'solar'): ('#cc3311', 's', '-'),
+              ('real', 'dM_max'): ('#cc3311', 's', '--')}
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.4, 3.3))
+    for (leg, cls), (col, mk, ls) in styles.items():
+        pts = [(float(r['nu_ghz']), float(r['cliff_snr_db'])) for r in rows
+               if r['leg'] == leg and r['class'] == cls and r['cliff_snr_db']]
+        if not pts: continue
+        a1.scatter([p[0] for p in pts], [p[1] for p in pts], color=col, marker=mk, s=26, zorder=3)
+        tops = [(nu, max(v for n, v in pts if n == nu)) for nu in nus if any(n == nu for n, _ in pts)]
+        a1.plot([p[0] for p in tops], [p[1] for p in tops], ls=ls, color=col, lw=1.1, alpha=0.7,
+                label=f'{leg} leg · {cls}', zorder=2)
+    a1.set_xscale('log'); a1.set_xticks(nus)
+    a1.set_xticklabels([f'{n:g}' for n in nus], fontsize=8)
+    a1.set_xlabel('frequency (GHz, log)'); a1.set_ylabel('cliff SNR (dB)')
+    a1.set_ylim(0, None)
+    a1.legend(fontsize=6.8, frameon=False, loc='upper right')
+    a1.set_title('cliff in SNR grid (gaps = no crossing)', fontsize=9)
+    for cls, col in (('solar', '#228833'), ('dM_max', '#ccbb44')):
+        seen, pts = set(), []
+        for r in rows:
+            if r['class'] == cls and r['nu_ghz'] not in seen:
+                seen.add(r['nu_ghz']); pts.append((float(r['nu_ghz']), float(r['dnu_pred_hz'])))
+        pts.sort()
+        a2.plot([p[0] for p in pts], [p[1] for p in pts], 'o-', color=col, ms=4, lw=1.1,
+                label=f'{cls}: predicted broadening')
+    lo = min(float(r['ladder_lo_hz']) for r in rows); hi = max(float(r['ladder_hi_hz']) for r in rows)
+    a2.axhspan(lo, hi, color='#bbbbbb', alpha=0.3, zorder=0,
+               label=f'channel ladder probed ({lo:g}\u2013{hi:g} Hz)')
+    a2.set_xscale('log'); a2.set_yscale('log'); a2.set_xticks(nus)
+    a2.set_xticklabels([f'{n:g}' for n in nus], fontsize=8)
+    a2.set_xlabel('frequency (GHz, log)'); a2.set_ylabel('predicted broadening dnu (Hz, log)')
+    a2.legend(fontsize=6.8, frameon=False, loc='lower left')
+    a2.set_title('broadening sweeps across the ladder band', fontsize=9)
+    fig.suptitle('SETI plasma audit: cliff SNR and broadening vs frequency (solar vs dM_max, '
+                 'Gaussian vs real ASKAP leg)', fontsize=10, y=0.99)
+    fig.tight_layout(rect=(0, 0, 1, 0.955))
+    save(fig, outdir, 'fig_06_seti_plasma_cliff.png')
+
+def fig07(outdir):
+    gt = j('seti_plasma_pilot', 'run', 'receipts', 'harness_receipt.json')['gates']
+    g2 = gt['G2_peak_anchor_F11']; g5 = gt['G5_channelised_law_MC']
+    v = g2['values']
+    bars = [('printed\narctan\u00b2', v['printed_unnormalised_arc2'], '#ee6677'),
+            ('normalised\narctan\u00b2', v['normalised_arc2'], '#ccbb44'),
+            ('linear\nLorentzian', v['linear_lorentzian'], '#4477aa'),
+            ('MC convolution\n(G2)', v['convolution_peak_fraction'], '#228833'),
+            (f"channelised MC\n(G5, n={g5['n_draws']:,})", g5['mc_measured_peak_fraction'], '#004488')]
+    fig, ax = plt.subplots(figsize=(7.4, 3.4))
+    ax.bar(range(5), [b[1] * 100 for b in bars], color=[b[2] for b in bars])
+    for i, b in enumerate(bars):
+        ax.text(i, b[1] * 100 + 0.25, f'{b[1] * 100:.2f}%', ha='center', fontsize=8)
+    anchor = g2['anchor']['printed_retention'] * 100
+    ax.axhline(anchor, color='black', lw=1.3, ls=':')
+    ax.text(4.45, anchor + 0.22, f"paper's own {anchor:.0f}% anchor", ha='right', fontsize=8)
+    ax.set_xticks(range(5)); ax.set_xticklabels([b[0] for b in bars], fontsize=7.8)
+    ax.set_ylabel('F11 peak retention (%)')
+    ax.set_ylim(0, max(b[1] for b in bars) * 100 * 1.28)
+    a = g2['anchor']
+    ax.text(0.02, 0.95, f"arctan\u00b2/linear = {fmt(g2['arc2_over_linear'])} · "
+            f"convolution/linear = {fmt(g2['convolution_over_linear'])}\n"
+            f"G5 MC vs analytic rel. err = {g5['rel_err']:.1e} · anchor: "
+            f"w0={a['w0_hz']:g} Hz, dnu_SB={a['dnu_sb_hz']:g} Hz",
+            transform=ax.transAxes, fontsize=7.5, va='top')
+    fig.suptitle(g2['finding'], fontsize=10, y=0.99)
+    fig.tight_layout(rect=(0, 0, 1, 0.945))
+    save(fig, outdir, 'fig_07_seti_law_vs_physics.png')
+
 FIGS = {'fig_00_six_pilot_scorecard.png': fig00, 'fig_01_vg2_pra.png': fig01,
         'fig_02_lotss_dr3.png': fig02, 'fig_03_seam01.png': fig03,
-        'fig_04_seam02.png': fig04, 'fig_05_null_calibration.png': fig05}
+        'fig_04_seam02.png': fig04, 'fig_05_null_calibration.png': fig05,
+        'fig_06_seti_plasma_cliff.png': fig06, 'fig_07_seti_law_vs_physics.png': fig07}
 
 def sha256(p): return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
 

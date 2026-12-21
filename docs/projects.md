@@ -352,7 +352,7 @@ The second lane is where the instructive failure lived. Local decode is CPU-hung
 <!-- END GENERATED: spherex-entry -->
 
 <!-- BEGIN GENERATED: six-pilots-entry -->
-### Six-Pilot Gallery (plain-English + engineering tracks)
+### Seven-Pilot Gallery (plain-English + engineering tracks)
 
 Hub: [pilots.html](pilots.html). All numerals derived from vendored receipts (`harness/vendor/*_pilot/`), figures byte-pinned in `harness/vendor/six_pilots/fig_manifest.json`.
 
@@ -362,4 +362,5 @@ Hub: [pilots.html](pilots.html). All numerals derived from vendored receipts (`h
 - LoTSS DR3 low-frequency survey - `HONEST NULL`, claims 0, bytes 324,500,000, harness 7
 - SEAM-01 stat-seam refutation - `SEAM-FALSIFIED`, claims 0, bytes 0, harness 4
 - SEAM-02 RFI-clip sidechannel - `SIDECHANNEL-FALSIFIED`, claims 0, bytes 0, harness 9
+- SETI Exo-IPM plasma broadening - `LAW-FALSIFIED`, claims 0, bytes 218,446,012, harness 11
 <!-- END GENERATED: six-pilots-entry -->
