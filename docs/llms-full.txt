@@ -4518,7 +4518,7 @@ Three retention values are reported for the same anchor (W0 = <!--fact:seti-ecw-
 |---|---|---|
 | continuous peak density | <!--fact:seti-ecv1-->6.35<!--/fact--> | `(2/π)·arctan(W0/Δν_sb)`; no channel window |
 | analytic bin-centered convolution (`G2`) | <!--fact:seti-ecv2-->9.80<!--/fact--> | `<!--fact:seti-ecv2d-->conv(W0,Dnu_sb)/f(0)<!--/fact-->` with a <!--fact:seti-ecv2c-->1<!--/fact--> Hz top-hat channel, normalised `f(Δν_sb)/f(0)` against the unbroadened line's peak `f(0) = <!--fact:seti-ecv2f-->0.59033<!--/fact-->`; ratio <!--fact:seti-ecv2r-->1.6940<!--/fact--> = `1/f(0)` |
-| absolute peak-channel fraction (`G5`) | <!--fact:seti-ecv3-->0.06<!--/fact--> analytic, <!--fact:seti-ecv3m-->5.78<!--/fact--> Monte Carlo (<!--fact:seti-ecv3n-->2,000<!--/fact--> draws, rel err <!--fact:seti-ecv3e-->0.00072<!--/fact-->) | power in the brightest <!--fact:seti-ecv3c-->1<!--/fact--> Hz channel under uniform sub-bin scalloping of plus or minus <!--fact:seti-ecv3h-->0.5<!--/fact--> Hz |
+| absolute peak-channel fraction (`G5`) | <!--fact:seti-ecv3-->5.78<!--/fact--> analytic, <!--fact:seti-ecv3m-->5.78<!--/fact--> Monte Carlo (<!--fact:seti-ecv3n-->2,000<!--/fact--> draws, rel err <!--fact:seti-ecv3e-->0.00072<!--/fact-->) | power in the brightest <!--fact:seti-ecv3c-->1<!--/fact--> Hz channel under uniform sub-bin scalloping of plus or minus <!--fact:seti-ecv3h-->0.5<!--/fact--> Hz |
 
 The two channelised conventions differ by exactly <!--fact:seti-ecrd-->1.6940<!--/fact-->, the reciprocal of `f(0)`; neither is what the paper prints, and the paper's <!--fact:seti-ecrp-->6.35<!--/fact--> percent is consistent with its own text.
 

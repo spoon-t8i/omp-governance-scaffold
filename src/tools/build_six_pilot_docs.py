@@ -1474,7 +1474,7 @@ def page_eng_seti(F):
     rows.append('| absolute peak-channel fraction (`G5`) | %s analytic, %s Monte Carlo '
                 '(%s draws, rel err %s) | power in the brightest %s Hz channel under uniform '
                 'sub-bin scalloping of plus or minus %s Hz |'
-                % (f('seti-ecv3', fx(st['g5_an'], 2)), f('seti-ecv3m', fx(pct(st['g5_mc']), 2)),
+                % (f('seti-ecv3', fx(pct(st['g5_an']), 2)), f('seti-ecv3m', fx(pct(st['g5_mc']), 2)),
                    f('seti-ecv3n', n(st['g5_n'])), f('seti-ecv3e', sci(st['g5_rel'])),
                    f('seti-ecv3c', fmt(st['conv_hz'])), f('seti-ecv3h', fmt(st['conv_half']))))
     body.append('\n' + '\n'.join(rows) + '\n')
