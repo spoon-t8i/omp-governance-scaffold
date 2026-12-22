@@ -1325,7 +1325,10 @@ def page_plain_seti(F):
                 'independent gates, %s trials, %s pinned receipt entries re-verified per '
                 'run. Gate-by-gate detail: '
                 '[engineering track](../engineering/seti-plasma.html); method and vendor '
-                'layout: [audit surface](../engineering/six-pilots-audit.html).\n'
+                'layout: [audit surface](../engineering/six-pilots-audit.html). The same '
+                'paper\'s open-data follow-up audit, three claims re-tested on public '
+                'archives: [plain English](seti-exoipm-opendata.html) / '
+                '[engineering](../engineering/seti-exoipm-opendata.html).\n'
                 % (st['verdict'], f('seti-t14', str(st['checks'])),
                    f('seti-t15', n(st['trials'])), f('seti-t16', str(st['g10_entries']))))
     return {'path': 'docs/plain-english/seti-plasma.md', 'md': ''.join(body),
@@ -1567,7 +1570,10 @@ def page_eng_seti(F):
                 'retracted extraction findings are `%s`, and the peak-loss law is usable '
                 'as a detector prediction only with the normalisation caveat recorded '
                 'above. Plain-English: [seti-plasma](../plain-english/seti-plasma.html); '
-                'audit method: [six-pilot audit](six-pilots-audit.html).\n'
+                'audit method: [six-pilot audit](six-pilots-audit.html). The open-data '
+                'follow-up on this same paper: [engineering '
+                'report](seti-exoipm-opendata.html) / '
+                '[plain English](../plain-english/seti-exoipm-opendata.html).\n'
                 % (f('seti-r1', str(st['g10_entries'])), f('seti-r2', n(st['trials'])),
                    f('seti-r3', n(st['cells'])), st['verdict'],
                    f('seti-r4', st['confirmed_claims']),
