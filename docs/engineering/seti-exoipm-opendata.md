@@ -16,9 +16,10 @@ receipt, never hand-typed.
 
 * Audit repository: `seti-exoipm-opendata-audit` (Phase&nbsp;2, standalone, **no git remote** &mdash;
   the pins plus `src/fetch_data.py` are the recovery path). HEAD `d92b5c6`; source pins `@8d56d88`.
-* Analytic pilot (Pilot&nbsp;#7): `seti-plasma-broadening-audit`, published as
-  [`spoon-t8i/seti-plasma-pilot7-erratum`](https://github.com/spoon-t8i/seti-plasma-pilot7-erratum),
-  verdict `ERRATUM-ISSUED: PHYSICS HOLDS, EXTRACTION RETRACTED` at `c823436`, gallery at `b01e4e6`.
+* Analytic pilot (Pilot&nbsp;#7): `seti-plasma-broadening-audit` &mdash; local-only, **no git
+  remote**, so there is no published repository to link. Verdict `ERRATUM-ISSUED: PHYSICS HOLDS,
+  EXTRACTION RETRACTED` at `c823436`, gallery at `b01e4e6`. Its retraction story is served here:
+  [engineering report](seti-plasma.html) &middot; [plain-English](../plain-english/seti-plasma.html).
 
 ## Provenance and pinned datasets
 
