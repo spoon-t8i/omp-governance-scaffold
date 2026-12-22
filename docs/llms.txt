@@ -26,6 +26,11 @@
 - [Hardware & Engineering Influences](https://spoon-t8i.github.io/omp-governance-scaffold/influences.html): Runtime stack, tri-GPU display isolation, counterparty testing, and community lineage.
 - [Workstation: Blackwell (`sm_120`) & CachyOS Control Plane](https://spoon-t8i.github.io/omp-governance-scaffold/workstation.html): Native `NVFP4` execution on dual `GB206` tensor cores with GDDR7 bandwidth against `6B` active parameters per token, and the CachyOS tuning (`zram`, huge pages, btrfs snapshots) that keeps 94 GiB of MoE weights streaming.
 
+## Exo-IPM Open-Data Audit (Phase 2)
+
+- [Exo-IPM Open-Data Audit, Plain English](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/seti-exoipm-opendata.html): A published plasma-broadening paper's three headline claims re-run on open data - 666 real planets, 43,430 recorded solar storms, real TRAPPIST-1 radio recordings: the orbital floors hold, the printed CME prior is beaten by the real solar tail, and matched filtering keeps only 0.26-0.32 of its clean-noise gain on a real RFI sky.
+- [Exo-IPM Open-Data Audit Engineering](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/seti-exoipm-opendata.html): Gate-by-gate binding for the Phase 2 audit: 412 pinned blobs (47.0 MiB), the dated erratum retracting our own printed-form extraction, three verdicts with their mutant arms, and the width-aware crossover the paper never measured.
+
 ## Repository Source & License
 
 - [GitHub Repository](https://github.com/spoon-t8i/omp-governance-scaffold): Source scripts (`src/pre_compact_sieve.py`), Apache 2.0 `LICENSE`, and `NOTICE`.

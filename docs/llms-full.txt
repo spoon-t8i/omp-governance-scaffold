@@ -4254,6 +4254,132 @@ The physics and the detector model are real, and they pass; two of this audit's 
 
 
 ================================================================================
+FILE: docs/plain-english/seti-exoipm-opendata.md
+================================================================================
+
+
+---
+layout: default
+title: "The Exoplanet Gatekeeper Test: Auditing a SETI Claim on Public Data"
+description: "A plain-English account of checking three claims from a 2026 SETI paper against three public space archives - real exoplanet orbits, 30 years of solar storm measurements, and real radio telescope recordings of TRAPPIST-1 - and of the automated safety checks that caught our own mistakes."
+---
+
+# The Exoplanet Gatekeeper Test
+
+**Track:** [plain English](seti-exoipm-opendata.html) &middot; <span class="pill">engineering</span> [full audit report](../engineering/seti-exoipm-opendata.html) &middot; Pilot&nbsp;#7: [plain English](seti-plasma.html) / [engineering](../engineering/seti-plasma.html) &middot; [Seven Pilot Gallery](../pilots.html) &middot; [governance scaffold repository](https://github.com/spoon-t8i/omp-governance-scaffold)
+
+A 2026 paper in *The Astrophysical Journal* (Gajjar &amp; Brown, ApJ 999:210) argued that
+**plasma broadening** &mdash; the way a star's own outflowing gas smears and weakens a clean, narrow
+radio tone on its way to us &mdash; might act as a hidden gatekeeper for **technosignatures**
+(signals made by technology). If the smearing is strong enough, a deliberately narrow alien
+transmitter could be washed out below our ability to notice it. The paper turned that idea into
+numbers and named percentages for how many star systems would hide their signals.
+
+We did two audits. The first (Pilot&nbsp;#7) rebuilt the paper's math from scratch and caught us
+making a mistake in our own reading of the paper. The second (this one, Phase&nbsp;2) replaced the
+paper's made-up inputs with **real public data**, because three of its claims rested on
+assumptions rather than measurements.
+
+**Words you need, once:**
+
+* **Plasma broadening** &mdash; star gas smears a narrow radio tone across neighbouring frequencies,
+  like pressing a finger on a clean whistle.
+* **Monte Carlo simulation** &mdash; a dice-rolling computer experiment: draw thousands of random
+  cases and count how often something happens.
+* **RFI** (radio-frequency interference) &mdash; human-made or instrumental junk in a radio
+  telescope's data, the thing that fakes signals and drowns real ones.
+* **CME** (coronal mass ejection) &mdash; a cloud of solar or stellar gas hurled into space; the
+  thing that does the smearing.
+* **Matched filter** &mdash; the optimal search trick: instead of looking for "any bump", you look
+  for exactly the shape you expect, which pulls faint signals out of noise.
+* **Channel-resolution units** &mdash; a radio spectrogram arrives in frequency bins ("channels");
+  saying a signal is `30` channels wide means `30` bins, whatever the physical width of one bin is.
+* **False-alarm rate** &mdash; how often your search cries wolf on pure noise. Good science sets it
+  first (say 1&nbsp;%) and then only counts detections that beat that bar.
+* **SHA-256 hash** &mdash; a fingerprint computed from a file's contents; change one byte and the
+  fingerprint changes, so a list of hashes proves nothing was quietly edited.
+* **Mutant test** &mdash; deliberately break your own code in a known way and confirm the gate
+  notices. A gate that never fails proves nothing.
+* **Erratum** &mdash; a formal, dated correction you publish about your own earlier work.
+
+## What the paper claimed, and what we actually tested
+
+| the paper's claim | what it rests on | what we compared it to | what we found |
+|---|---|---|---|
+| Most planetary systems hide a 1&nbsp;Hz-wide tone: more than 70&nbsp;% above the 1&nbsp;Hz smearing floor at 1&nbsp;GHz, more than 30&nbsp;% above 10&nbsp;Hz, more than 60&nbsp;% above 100&nbsp;Hz at 100&nbsp;MHz | a **Monte Carlo simulation** of invented orbits | 666 real planets from the NASA Exoplanet Archive | the floors **hold** as floors: `77.76` / `59.55` / `64.63` % on a realistic mix of Sun-like and small stars, versus the printed `70` / `30` / `60` % |
+| Solar-storm statistics: CME speeds follow one bell-shaped rule, widths another, and a planet sits in the path of a storm less than 3&nbsp;% of the time | two textbook-distribution guesses | 364 monthly catalog files of SOHO/LASCO solar-storm measurements, 1996&ndash;2026: 43,430 recorded storms | the two assumed rules are **wrong for the real Sun** (the speed rule misses the median badly: real median `320` km/s against the assumed `977`), and the real high end is *wider* than assumed &mdash; up to `136.7` Hz of smearing where the assumed rules topped out at `76.4` |
+| A wide, smeared signal can be bought back by matched filtering, gaining roughly the square root of the smearing width | white, well-behaved simulated noise | real radio recordings of TRAPPIST-1 from the Breakthrough Listen survey (2 on-target plus 1 off-target file, 65,536 frequency channels, `2861.02` Hz per channel) | in clean simulated noise the square-root rule **works** (measured exponent `0.58`); on the **real** sky the square-root rule collapses: the exponent falls to `0.32`&ndash;`0.39` of the clean-noise value, and at the widest smearing tried the recovery is only `0.26`&ndash;`0.32` of what clean noise gave &mdash; you need up to `10.8` times more signal to find the same thing |
+
+Three honest extras came out of the real-data work:
+
+1. **The gatekeeper is not the same for every star.** Around small red M dwarfs it is real and
+   strong: `94.4` % of their planets sit above the 1&nbsp;Hz floor. Around Sun-like stars it is
+   nearly absent: only `27.7` % clear it, and the median planet there smears to `0.074` Hz. The
+   paper's blended headline number hides that, because its mix is 75&nbsp;% small stars.
+2. **The percentages depend on a definition choice.** Dividing the orbit by the star's radius in a
+   different legitimate way moves the headline by `9.5` and `20.6` percentage points &mdash; a bigger
+   swing than the difference between our numbers and the paper's. Any "more than 70&nbsp;%" claim is
+   part physics, part bookkeeping.
+3. **The search trick can hurt you at exactly the wrong moment.** On real data, the broadening-aware
+   filter *loses* to the plain narrow filter for the very narrowest candidates (gain `0.61`&ndash;`0.68`
+   instead of `1.0`), only pulling ahead somewhere between 3 and 10 channels wide. A search built only
+   for smeared signals is least sensitive to the cleanest &mdash; most suspicious &mdash; candidates.
+
+## How the safety checks caught us, twice
+
+**Round 1: our own reading of the paper was wrong.** In Pilot&nbsp;#7 we wrote the smearing formula as
+`arctan(W0)/width` and reported a huge detection cliff. That was an **erratum**: the PDF text
+extractor silently dropped the Greek letter `pi` and flattened a raised fraction, so the real printed
+formula was `arctan(W0/width)`. We retracted the two findings that rested on the bad reading, kept the
+ones that survived it, and published a dated erratum in the same commit as the corrected figures. The
+paper's physics held; our eyes did not. The fix was a rule, not a promise: any number quoted as
+"what the paper printed" now needs a 400-dpi cropped image of the printed page, that image's
+**SHA-256 hash**, a named human who checked the crop with their own eyes, and the printed value
+itself. Four claims we could not verify are carried as *unresolved* and are never used as evidence.
+
+**Round 2: the gates earn their keep.** Phase&nbsp;2 runs eight gates (G1&ndash;G8) plus four
+**mutant tests**, and every number in the report and on this page is copied out of a machine-written
+receipt rather than typed by hand:
+
+* a **SHA-256 hash** list of `412` entries covers every downloaded file, every script and every
+  receipt (`47.0` MiB of public data); mutate one raw file and gate G1 names it and fails (caught in
+  `0.15` s);
+* flatten the matched-filter gain on purpose and G6 reports `gain exponent 0.000 outside (0.25, 0.75)`
+  (caught in `24.30` s);
+* strip the storm-enhancement term and G3 reports `CME factor 1.13 &lt; 10x` (caught in `0.09` s);
+* write an unevidenced "the paper did not print this" claim and the printed-form check exits `7`
+  (caught in `0.14` s);
+* **false-alarm rate** is calibrated before anything is called a detection: on the real TRAPPIST-1
+  files the held-out false-alarm rate stayed at or below `1.04` %, so the lost sensitivity above is a
+  real loss, not a miscalibrated threshold;
+* the whole pass takes `95.9` seconds on one CPU, and a 33-check harness re-verifies it, including
+  the negative controls.
+
+Even this web page is gated: the publishing gate refuses to build if an internal link points at a page
+that does not exist, if a figure is not actually in the repository, or if any published file contains
+a file path from the author's own machine. A test plants each of those failures on purpose and
+requires the gate to trip, so the gate cannot pass by being blind.
+
+## Bottom line
+
+The paper's central instinct survives contact with real data: plasma smearing is a genuine gatekeeper,
+and for the small red stars that are the best SETI targets it is a strong one. Two of its specific
+ingredients do not survive: its solar-storm distributions are measurably wrong for the real Sun (and
+conservative in the direction that matters), and its promised square-root recovery gain mostly
+evaporates on a real, RFI-limited sky. And the meta-result is the part we would keep even with no
+physics in it: a claim you cannot bind to a printed page and a pinned file is a claim you should
+retract, and a gate you have never seen fail is not a gate.
+
+---
+
+**Read next:** [full engineering report](../engineering/seti-exoipm-opendata.html) &middot;
+[Pilot&nbsp;#7 plain-English story](seti-plasma.html) &middot;
+[how mutant gates work](../mutant-gates.html) &middot; [seven-pilot gallery](../pilots.html)
+&middot; [Projects](../projects.html) &middot;
+[repository](https://github.com/spoon-t8i/omp-governance-scaffold)
+
+
+================================================================================
 FILE: docs/engineering/vg2-pra.md
 ================================================================================
 
@@ -4563,6 +4689,131 @@ The `dM_max` cells never cross (worst requirement <!--fact:seti-ewdm-->61.92<!--
 
 ## Reproduce
 Vendor pin `harness/vendor/seti_plasma_pilot/pin.json` re-verifies `SHA256SUMS` (<!--fact:seti-r1-->63<!--/fact--> entries); the sweep receipts carry <!--fact:seti-r2-->42,017,280<!--/fact--> trials over <!--fact:seti-r3-->3,840<!--/fact--> cells. Verdict `ERRATUM-ISSUED: PHYSICS HOLDS, EXTRACTION RETRACTED`: the confirmed physical claims are `<!--fact:seti-r4-->narrowband tones are broadened by exo-IPM / stellar-wind plasma; effect is stronger around active M-dwarfs; effect weakens at higher observing frequency<!--/fact-->`, the retracted extraction findings are `<!--fact:seti-r5-->`F7`, `F11`<!--/fact-->`, and the peak-loss law is usable as a detector prediction only with the normalisation caveat recorded above. Plain-English: [seti-plasma](../plain-english/seti-plasma.html); audit method: [six-pilot audit](six-pilots-audit.html).
+
+
+================================================================================
+FILE: docs/engineering/seti-exoipm-opendata.md
+================================================================================
+
+
+---
+layout: default
+title: "Exo-IPM Open-Data Audit: Engineering Report (Phase 2)"
+description: "Gate-by-gate audit of Gajjar and Brown (2026, ApJ 999:210) against three public archives: 412 pinned entries, gates G1-G8, mutants M1-M4, 33 harness checks, three verdicts (orbital floor CONFIRMED, printed CME priors REJECTED, real-sky sqrt-broadening matched-filter gain REJECTED)."
+---
+
+# Exo-IPM Open-Data Audit (Phase 2): Engineering Report
+
+**Track:** <span class="pill">engineering</span> &middot; [plain-English version](../plain-english/seti-exoipm-opendata.html) &middot; Pilot&nbsp;#7 erratum: [engineering](../engineering/seti-plasma.html) / [plain-English](../plain-english/seti-plasma.html) &middot; [Seven Pilot Gallery](../pilots.html) &middot; [governance scaffold repository](https://github.com/spoon-t8i/omp-governance-scaffold)
+
+Auditee: Gajjar &amp; Brown 2026, ApJ 999:210 (doi:10.3847/1538-4357/ae3d33), "Exo-IPM
+Scattering as a Hidden Gatekeeper of Narrowband Technosignatures". Phase 2 re-tests the three
+claims Pilot&nbsp;#7 left untested on real catalogs, using open data only: no credentials, no
+cluster, no fitting to unpublished numbers. Every numeral on this page is read out of a gate
+receipt, never hand-typed.
+
+* Audit repository: `seti-exoipm-opendata-audit` (Phase&nbsp;2, standalone, **no git remote** &mdash;
+  the pins plus `src/fetch_data.py` are the recovery path). HEAD `d92b5c6`; source pins `@8d56d88`.
+* Analytic pilot (Pilot&nbsp;#7): `seti-plasma-broadening-audit`, published as
+  [`spoon-t8i/seti-plasma-pilot7-erratum`](https://github.com/spoon-t8i/seti-plasma-pilot7-erratum),
+  verdict `ERRATUM-ISSUED: PHYSICS HOLDS, EXTRACTION RETRACTED` at `c823436`, gallery at `b01e4e6`.
+
+## Provenance and pinned datasets
+
+| dataset | endpoint / selection | rows or files | bytes | pin | gates |
+|---|---|---|---|---|---|
+| NASA Exoplanet Archive TAP `pscomppars` | 4 sync queries, zero credential | 666 rows | 0.11 MiB | 4 files | G1, G4 |
+| SOHO/LASCO CDAW monthly CME table | 364 months, 1996-01..2026-08 + release note | 43,430 parsed / 38,119 width-valid / 1,034 halo | 5.59 MiB | `470dc1dc` | G1, G5 |
+| Breakthrough Listen GBT/GUPPI TRAPPIST-1 (DR1) | 2 ON + 1 OFF `.fil`, 65,536 channels, `dnu_chan = 2861.02294921875` Hz, `fch1 = 2251.4634132385254` MHz, `foff = -0.00286102294921875` MHz, `tsamp = 1.073741824` (unit unstated; every gate quantity is dimensionless) | 3 files | 41.3 MiB | per-file in manifest | G1, G7 |
+| **total pinned open data** | 412 entries in `run/preflight/SHA256SUMS` |  | **47.0 MiB** | `sums_sha256 = f57a3e82e57324328cae4298befb75e77e5bea3e48e9704e78bf8010fc6c36dd` (`bytes_pinned = 54,414,903`) | G1 |
+
+CDAW availability probe: 368 months expected over 1996-01..2026-08, 364 fetched; declared HTTP 404
+gaps `1998-07`, `1998-08`, `1998-09`, `1999-01`. 5,311 LASCO rows carry no converged opening width
+and are excluded from the angle KS only, never imputed. Every download is a plain `GET`.
+
+Runtime is CPU-only: `95.9` s wall for the whole timed pass (G1&ndash;G8 plus four mutant arms),
+recorded in `run/preflight/times.txt`. Python 3 with numpy 2.4.4, scipy 1.17.1, h5py; poppler
+`pdffonts` for printed-form crops; the dual `RTX 5060 Ti` stayed idle because no GPU path exists.
+
+## Findings and verdicts (G2&ndash;G7)
+
+Receipts: `run/receipts/G2_equations.json`, `G3_eq17.json`, `G4_survival.json`, `G5_cme.json`,
+`G6_gaussian_mf.json`, `G7_bl_mf.json`.
+
+| gate | quantity | measured | reference | verdict |
+|---|---|---|---|---|
+| G2 | Eq. (18)/(21)/(22) parity against the pilot `src/audit_core.py` | 48 cells, `max_rel_err = 0.0`; `anchor_hz["R/R*=1@1GHz"] = 948.55` Hz, `anchor_hz["R/R*=5@1GHz"] = 9.217833703489628` Hz | printed unit anchors | PASS (continuity) |
+| G3 | Eq. (17) anisotropic-amplification anchor | `bani_f3_r10 = 33.919791838102626` Hz; discriminating alternatives `coef = 0.03` &rarr; `0.03392`, `L_drag = 108 R_sun` &rarr; `11.943`, radial term `+0.4` &rarr; `214.019` | printed `34` Hz | PASS (alternatives span three orders, so a wrong formula cannot hit the anchor) |
+| G4 | orbital survival, real catalog vs printed floors | real 25/75 Sun-like/dM blend `77.76` / `59.55` / `64.63` % against printed `70` / `30` / `60` % (deltas `+7.76` / `+29.55` / `+4.63` pp); real M dwarfs alone `94.4` / `75.7` / `81.9` % (median `a/R* = 22.8`, `e = 0.016`, median `46.40` Hz at 1 GHz); real Sun-like hosts `27.7` / `11.0` / `12.8` % (median `a/R* = 94.7`, median `0.074` Hz); convention spread `9.5` pp at the 1 Hz floor and `20.6` pp at the 100 Hz floor | Sec. 6.3, Table 1, Figs. 10&ndash;11 | CONFIRMED as a floor; convention-bound; essentially absent as a gate for Sun-like hosts |
+| G4 | TRAPPIST-1 case study (Sec. 7.2) | 7 planets, median `a/R* = 52.9`, `e = 0.006`, median `9.99` Hz at 1 GHz, `93.5` / `50.0` / `60.2` % | illustrative, n = 7 | behaves like the dM average, not an extreme |
+| G5 | CME speed prior (Eq. 17 inputs) | `V_CME`, n = 43,430: KS `D = 0.638` (`p` underflow) against printed `Weibull(k=2, 80&ndash;2300 km/s)`; refit `k = 1.715`, `lambda = 427.9 km/s` gives `D = 0.090`. Median `320` vs printed `977` km/s; p99 `1245` vs `2192` | Sec. 3.1 / 6.2 | printed speed prior REJECTED across the whole distribution, not one tail |
+| G5 | CME opening-angle prior | `Omega_CME`, n = 38,119: KS `D = 0.145` naive, `D = 0.124` against refit `log-normal(mu=3.551, sd=0.842)`; printed band `10&ndash;180` deg | Sec. 3.1 / 6.2 | printed width prior REJECTED |
+| G5 | high-broadening tail | LASCO draws max `B_ani = 136.7` Hz vs parametric `76.4` Hz; fraction above `1e3` Hz `0.0035` % vs `0.0000` % | printed `B_ani` up to `1e3` Hz | parametric priors are conservative in exactly the direction the survival tail cares about |
+| G5 | encounter covering fraction | spherical-cap covering fraction `8.83824934570143` % empirical vs `5.931880966445076` % parametric (`1.489957299496877`x) | printed "below `3` %" ceiling | NOT A VERDICT &mdash; the printed number also folds in duty cycle and `L_drag = 0.5` au, which this gate does not model |
+| G6 | peak-loss law, white Gaussian control | printed retention at `r = 10` is exactly `(2/pi) arctan(0.1) = 0.06345103486110715`; measured/printed ratios `1.682`, `15.397`, `137.828`, `4.620`, `45.372` against support-corrected predictions with rel err `-0.142`, `-0.003`, `0.000`, `-0.034`, `-0.000` | Sec. 2.1 | CONFIRMED (analytic identity plus discrete filter) |
+| G6 | matched-filter recovery, white Gaussian control | gain exponent `0.5823370228493374` fitted over `r = 3..30`; gains `1.50` / `3.35` / `5.72` / `9.08` at `r = 3` / `10` / `30` / `100` against the receipt's `ideal_gain` `1.54` / `2.80` / `4.85` / `8.85` (plain `sqrt(r+1)` would be `2.00` / `3.32` / `5.57` / `10.05`); width-blind control gain `1.004` at `r = 30` | `sqrt(dnu_sb)` recovery claim | CONFIRMED in white noise; the recovery is width awareness, not extra degrees of freedom |
+| G7 | same statistic on real sky | gain exponent `0.225` and `0.188` ( = `0.39` and `0.32` of the Gaussian exponent `0.5823`); gain at `r = 30` of `1.84` and `1.50` ( = `0.32` and `0.26` of the Gaussian gain `5.72`); `S_min(r=30)` needs `9.6`x and `10.8`x more injected signal; threshold inflation `3.30`x and `4.02`x; held-out FAR `0.35` % and `1.04` %; null p99.5 `1.34` and `1.48` sigma; RFI-flagged windows `0.39` % and `0.78` % (64 windows, 0 dropped); on/off sigma `0.75` and `2.70` | Sec. 2.1 / 7.2 | REJECTED on a real RFI-limited sky &mdash; genuine sensitivity loss, not a mis-calibrated statistic |
+| G7 | width-aware crossover (new measurable, unstated in the paper) | stationary-template (`ndot = 0`) gain `0.67` / `0.61` at `r = 0` / `1`, then `1.10` / `1.59` / `1.84` at `r = 3` / `10` / `30` (file 2: `0.68` / `0.68`, `0.97` / `1.27` / `1.50`) | paper treats `sqrt(r)` as the gain law | the width-aware bank **loses** at `r &lt;= 1`, crossing over between `r ~ 3` and `r ~ 10`; a broadening-only bank costs sensitivity on the narrowest candidates |
+| G7 | drift versus broadening | at the largest drift rate tested the width-aware bank needs `4.62`x (Gaussian) and up to `3.42`x (real sky) more injected signal than the stationary filter | Sec. 7.2 | `S_min(nu_dot, dnu_sb)` is a surface; the two are not interchangeable |
+
+**Units caveat.** `r = dnu_sb / dnu_chan` is dimensionless in GUPPI channels (`dnu_chan = 2861.02`
+Hz, half-width cap `256` channels, drift cap `0.500` channels per sample). The real-sky arm measures
+detector physics in channel units; it is not a replay of the paper's 1&ndash;100 Hz absolute regime,
+which no public GUPPI file reaches.
+
+## Printed-form governance (G8, and the site gate)
+
+The retraction we wrote about in Pilot&nbsp;#7 was an extraction failure, not a physics failure, so
+both repositories now treat the printed form as a governed artifact:
+
+* G8 scorecard: `13` claims &mdash; `9` verified `agreement: true`, each backed by a 400-dpi crop of
+  the printed equation, that crop's SHA-256, a named human visual verifier and a printed anchor;
+  `4` carried as `agreement: null` and never bound to a numeric assertion (one of them is the
+  erratum record); `0` contradictions.
+* The retracted reading: our PDF extraction dropped the Symbol-font `pi` and linearised the raised
+  numerator, turning `arctan(W0/dnu_sb)` into `arctan(W0)/dnu_sb`. The printed form is confirmed as
+  `arctan(W0/dnu_sb)` &mdash; the identity `(2/pi) arctan(x) = 1 - (2/pi) arctan(1/x)` verified with
+  numpy and scipy (`np.vectorize(np.math.arctan)`), which is also exactly the `0.06345` anchor in G6.
+* `src/tools/printed_form_check.py` exits `0` on the live claim set; staging an `agreement: false`
+  claim with no printed-form block makes it exit `7`, and the M3 mutant arm reports that as caught.
+* Site side: `harness/docs_gate.sh` publishes nothing on a broken internal link, a missing figure, or
+  an image path outside the repository (`src/tools/check_docs_assets.py`), and
+  `src/tools/vendor_scrub.py` exits `7` when a machine-local path or username appears in any published
+  artifact &mdash; with a negative control that plants one and requires exit `7`.
+
+## Gate and mutant ledger
+
+Two-sided control: the positive arm must pass, and a planted bug must fail it.
+
+| arm | target | planted bug | caught by | wall s |
+|---|---|---|---|---|
+| M1 | G1 pins | edited a raw TAP CSV in place | `GATE-G1 DIGEST: data/raw/tap/d1a_m_all.csv`, rc `1` | `0.15` |
+| M2 | G6 matched filter | flattened the gain exponent | `GATE-G6 EXPONENT: gauss gain exponent 0.000 outside (0.25, 0.75)`, rc `1` | `24.30` |
+| M3 | G8 printed form | `agreement: false` claim with no printed-form block | `MUTANT-M3 caught (gate rc=1)`, rc `1` | `0.14` |
+| M4 | G3 Eq. (17) | removed the CME enhancement | `GATE-G3 NO-ENHANCEMENT: CME factor 1.13 &lt; 10x`, rc `1` | `0.09` |
+
+Positive arms (`run/preflight/times.txt`, all rc `0`): G1 `0.15` s, G2 `0.25` s, G3 `0.13` s,
+G4 `2.80` s, G5 `1.05` s, G6 `59.00` s, G7 `7.69` s, G8 `0.18` s; total pass `95.9` s.
+`harness/audit_harness.py`: `33` checks, rc `0`, negative controls included. Failure policy: no
+silent fallbacks &mdash; each gate prints `GATE &lt;id&gt; OK` or raises.
+
+## Scope limits and non-verdicts
+
+* CME encounter probability is **not** adjudicated: the open catalog gives covering fraction only.
+* Absolute-Hz survival on the real sky is out of scope (GUPPI channel width, above).
+* Catalog `e` and `a/R*` are single-epoch; RV-detected high-eccentricity giants are
+  over-represented in the Sun-like cohort.
+* TRAPPIST-1 has 7 catalog planets: illustrative case study, not statistics.
+* The audit repository has no remote, so `run/preflight/SHA256SUMS` plus `src/fetch_data.py` are the
+  recovery path if the blobs are lost.
+
+---
+
+**Read next:** [plain-English version of this audit](../plain-english/seti-exoipm-opendata.html)
+&middot; [Pilot&nbsp;#7 engineering report](../engineering/seti-plasma.html) &middot;
+[how mutant gates work](../mutant-gates.html) &middot; [gate contracts](../gate-contracts.html)
+&middot; [Projects](../projects.html) &middot;
+[repository](https://github.com/spoon-t8i/omp-governance-scaffold)
 
 
 ================================================================================
