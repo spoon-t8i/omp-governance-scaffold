@@ -65,6 +65,8 @@ Three honest extras came out of the real-data work:
    instead of `1.0`), only pulling ahead somewhere between 3 and 10 channels wide. A search built only
    for smeared signals is least sensitive to the cleanest &mdash; most suspicious &mdash; candidates.
 
+![How much of the promised gain survives on real data. Left: in simulated noise (blue) the trick recovers signal almost as the paper's square-root rule predicts (dashed); in two real radio files (brown) it recovers far less. Right: the real files divided by the simulation - below 1.0 for the very narrowest candidates, where the trick costs sensitivity exactly where a signal looks cleanest, and down to about one quarter by 100 channels wide](../assets/pilots/fig_exoipm_gain_vs_r.png)
+
 ## How the safety checks caught us, twice
 
 **Round 1: our own reading of the paper was wrong.** In Pilot&nbsp;#7 we wrote the smearing formula as

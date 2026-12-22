@@ -1,0 +1,8 @@
+{
+  "files": {
+    "run/receipts/G6_gaussian_mf.json": "88dcd664876c771cd8481606d0844d9652192bafb8cbb5252f23c7e7d0cb6f8e",
+    "run/receipts/G7_bl_mf.json": "9e6038d789cddf472ec50b97327a256f7afad3342d21581ffe65bab283b63c0c"
+  },
+  "tool": "make_exoipm_figure.py",
+  "tree_digest": "517c35cc2b54a7f325e02514f6f53cf1608313dd7efcc411a5d25cf99568738a"
+}

@@ -1,0 +1,8 @@
+{
+  "data_sha256": "50179644731270037e490d695e38a24785e75afcf6ab1e4a756f97eb9688e7a9",
+  "files": {
+    "assets/pilots/fig_exoipm_gain_vs_r.png": "0f35a96aab37a887028aebc7dc0ccdaea9de54018020dd85ae9fcb482a10d983"
+  },
+  "renderer": "matplotlib 3.11.2",
+  "tool": "make_exoipm_figure.py"
+}

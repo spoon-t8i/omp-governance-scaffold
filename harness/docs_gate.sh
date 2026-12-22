@@ -244,6 +244,11 @@ SPFIG=src/tools/build_pilot_figures.py
 SPDOC=src/tools/build_six_pilot_docs.py
 VSCRUB=src/tools/vendor_scrub.py
 PDFCHK=src/tools/printed_form_check.py
+# Phase 2 exo-IPM open-data audit: one vendored pair of GUPPI matched-filter receipts is the
+# only source for the served figure, and the served pages quote the number it draws.
+EXOFIG=src/tools/make_exoipm_figure.py
+EXOVEND=harness/vendor/exoipm_phase2
+EXOFIGREL=assets/pilots/fig_exoipm_gain_vs_r.png
 SPVEND=harness/vendor/spherex_ice_pilot
 SPLIVE="${SPHEREX_LIVE:-$HOME/tmp/spherex_ice_pilot}"
 SPRUN=run/spherex-pilot-2026-12-19
@@ -306,8 +311,23 @@ SYNC_SET=(harness/vendor docs/cfs-gate4.md docs/chemgym-v2.md docs/guppi-gate5.m
           docs/llms.txt docs/llms-full.txt docs/radio-scint.md docs/euclid-lenses.md
           docs/assets/scint_j0437_secondary.png docs/assets/scint_eta_detection_compare.png
           docs/assets/scint_leg2_summary_and_budget.png
-          docs/plain-english/seti-plasma.md docs/engineering/seti-plasma.md)
+          docs/plain-english/seti-plasma.md docs/engineering/seti-plasma.md
+          docs/assets/pilots/fig_exoipm_gain_vs_r.png)
 sync_drift(){ git -C "$1" status --porcelain -- "${SYNC_SET[@]}" 2>/dev/null; }
+# exo_fact_ok <docs-dir>: the fitted control gain exponent the vendored GUPPI receipt yields must
+# still be the numeral the engineering page prints. The figure and its pin can both be honest
+# while the prose around them has drifted, so the quote is graded against the data, not the PNG.
+exo_fact_ok(){ python3 - "$EXOVEND" "$1" <<'PYX'
+import json, pathlib, sys
+vend, docs = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+exp = float(json.loads((vend / "run/receipts/G6_gaussian_mf.json").read_text(encoding="utf-8"))["gain_exponent_r3_r30"])
+want = f"{exp:.3f}"
+page = docs / "engineering/seti-exoipm-opendata.md"
+if not page.is_file():
+    raise SystemExit(2)
+raise SystemExit(0 if want and want in page.read_text(encoding="utf-8") else 1)
+PYX
+}
 gen(){ python3 "$GEN" --receipts "$VEND/receipts.json" --chemgym-receipts "$CGVEND/receipts.json" \
        --guppi5-receipts "$G5VEND/receipts.json" --docs "$1"; }
 
@@ -381,10 +401,14 @@ case "${1:-}" in
   --mutant-stale-six-figure)     MODE=sixfig ;;
   --mutant-stale-six-page)       MODE=sixpage ;;
   --mutant-six-path-leak)        MODE=sixleak ;;
+  --mutant-figure-byte-exoipm)   MODE=exofigbytes ;;
+  --mutant-figure-data-exoipm)   MODE=exofigdata ;;
+  --mutant-pin-stale-exoipm)     MODE=exofigpin ;;
+  --mutant-fact-drift-exoipm)    MODE=exofact ;;
   --mutant-home-leak-vendor)     MODE=homeleak ;;
   --mutant-unverified-contradiction) MODE=sixclaim ;;
   --mutant-partial-sync)        MODE=partialsync ;;
-  *) echo "usage: $0 [--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat|--mutant-partial-sync|--mutant-vendor-drift-six|--mutant-pin-stale-six|--mutant-stale-six-figure|--mutant-stale-six-page|--mutant-six-path-leak|--mutant-unverified-contradiction|--mutant-home-leak-vendor|--mutant-stale-scint|--mutant-fact-drift-scint|--mutant-blind-scint-page|--mutant-stale-scint-region|--mutant-stale-scint-llms|--mutant-stripped-scint-marker|--mutant-vendor-drift-scint|--mutant-pin-stale-scint|--mutant-figure-digest-scint|--sync-scint|--mutant-stale-euclid|--mutant-fact-drift-euclid|--mutant-blind-euclid-page|--mutant-stale-euclid-region|--mutant-stale-euclid-llms|--mutant-stripped-euclid-marker|--mutant-vendor-drift-euclid|--mutant-pin-stale-euclid|--mutant-figure-digest-euclid|--mutant-array-byte-euclid|--sync-euclid|--sync-spherex|--mutant-stale-spherex|--mutant-fact-drift-spherex|--mutant-blind-spherex-page|--mutant-stale-spherex-region|--mutant-stale-spherex-llms|--mutant-stripped-spherex-marker|--mutant-vendor-drift-spherex|--mutant-pin-stale-spherex|--mutant-figure-digest-spherex|--mutant-array-byte-spherex|--mutant-unembedded-spherex-figure|--mutant-live-drift-spherex]"
+  *) echo "usage: $0 [--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat|--mutant-partial-sync|--mutant-vendor-drift-six|--mutant-pin-stale-six|--mutant-stale-six-figure|--mutant-stale-six-page|--mutant-six-path-leak|--mutant-unverified-contradiction|--mutant-home-leak-vendor|--mutant-stale-scint|--mutant-fact-drift-scint|--mutant-blind-scint-page|--mutant-stale-scint-region|--mutant-stale-scint-llms|--mutant-stripped-scint-marker|--mutant-vendor-drift-scint|--mutant-pin-stale-scint|--mutant-figure-digest-scint|--sync-scint|--mutant-stale-euclid|--mutant-fact-drift-euclid|--mutant-blind-euclid-page|--mutant-stale-euclid-region|--mutant-stale-euclid-llms|--mutant-stripped-euclid-marker|--mutant-vendor-drift-euclid|--mutant-pin-stale-euclid|--mutant-figure-digest-euclid|--mutant-array-byte-euclid|--sync-euclid|--sync-spherex|--mutant-stale-spherex|--mutant-fact-drift-spherex|--mutant-blind-spherex-page|--mutant-stale-spherex-region|--mutant-stale-spherex-llms|--mutant-stripped-spherex-marker|--mutant-vendor-drift-spherex|--mutant-pin-stale-spherex|--mutant-figure-digest-spherex|--mutant-array-byte-spherex|--mutant-unembedded-spherex-figure|--mutant-live-drift-spherex|--mutant-figure-byte-exoipm|--mutant-figure-data-exoipm|--mutant-pin-stale-exoipm|--mutant-fact-drift-exoipm]"
      echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2 ;;
 esac
 
@@ -795,6 +819,8 @@ PY
            --mutant-vendor-drift-six --mutant-pin-stale-six \
            --mutant-stale-six-figure --mutant-stale-six-page \
            --mutant-six-path-leak \
+           --mutant-figure-byte-exoipm --mutant-figure-data-exoipm \
+           --mutant-pin-stale-exoipm --mutant-fact-drift-exoipm \
            --mutant-home-leak-vendor \
            --mutant-unverified-contradiction \
            --mutant-partial-sync; do
@@ -846,6 +872,19 @@ PY
        "$(yesrc python3 "$SPFIG" --check)"
   yes_ 'six-pilot docs current (15 pages + llms.txt + projects.md + index.html regions)' \
        "$(yesrc python3 "$SPDOC" --check)"
+  # 3m the Phase 2 exo-IPM audit: the served figure renders from two vendored GUPPI
+  # matched-filter receipts, and the engineering page repeats the exponent they yield. Three
+  # independent pins must agree: the receipt bytes, the drawn numbers, the served pixels.
+  yes_ 'make_exoipm_figure verifies the vendored Phase 2 receipts against sums and pin' \
+       "$(yesrc python3 "$EXOFIG" --verify-vendor)"
+  yes_ 'exoipm served figure matches its pinned pixels and its pinned drawn numbers' \
+       "$(yesrc python3 "$EXOFIG" --check)"
+  yes_ 'the exoipm figure is embedded on both served pages' \
+       "$(grep -q "$EXOFIGREL" "$DOCS/engineering/seti-exoipm-opendata.md" \
+         && grep -q "$EXOFIGREL" "$DOCS/plain-english/seti-exoipm-opendata.md" \
+         && printf yes || printf no)"
+  yes_ 'the exoipm engineering page quotes the control gain exponent the receipt yields' \
+       "$(yesrc exo_fact_ok "$DOCS")"
 yes_ 'printed_form_check accepts the vendored printed-form claim' \
        "$(yesrc python3 "$PDFCHK" --check harness/vendor/seti_plasma_pilot)"
   yes_ 'no machine-local path or username leaks into the served docs and any vendor tree' \
@@ -2400,6 +2439,110 @@ PY
   yes_ 'control: the committed six-pilot figures match their manifest digests' "$yes"
 fi
 
+if [ "$MODE" = exofigbytes ]; then
+  rm -rf "$TMP/xf"; mkdir -p "$TMP/xf/docs/assets/pilots" "$TMP/xf/harness/vendor"
+  cp "docs/$EXOFIGREL" "$TMP/xf/docs/assets/pilots/"
+  cp -r "$EXOVEND" "$TMP/xf/harness/vendor/"
+  python3 - "$TMP/xf/docs/$EXOFIGREL" <<'PY' || { echo "exoipm mutant: no committed figure to flip"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import pathlib, sys
+f = pathlib.Path(sys.argv[1]); b = bytearray(f.read_bytes())
+if len(b) < 64:
+    raise SystemExit(1)
+b[len(b) // 2] ^= 0xFF
+f.write_bytes(bytes(b))
+PY
+  yes=no
+  out="$(python3 "$EXOFIG" --check --root "$TMP/xf" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"FIG-STALE-PIXELS"* ]] && yes=yes || yes=no
+  yes_ 'make_exoipm_figure refuses served pixels its figure manifest does not pin' "$yes"
+  yes=no
+  out="$(python3 "$EXOFIG" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed exoipm figure matches its pinned pixels' "$yes"
+fi
+
+if [ "$MODE" = exofigdata ]; then
+  rm -rf "$TMP/xd"; mkdir -p "$TMP/xd/docs/assets/pilots" "$TMP/xd/harness/vendor"
+  cp "docs/$EXOFIGREL" "$TMP/xd/docs/assets/pilots/"
+  cp -r "$EXOVEND" "$TMP/xd/harness/vendor/"
+  # Move a drawn gain 2%, then re-vendor honestly so SHA256SUMS and pin.json stay true: hash
+  # and pin checks both keep passing, so only the drawn-number pin can fire. That is the
+  # false green this arm kills - a receipt edited to taste, re-pinned by the sanctioned tool.
+  python3 - "$TMP/xd/$EXOVEND/run/receipts/G6_gaussian_mf.json" <<'PY' || { echo "exoipm mutant: no drawn gain to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import json, pathlib, sys
+f = pathlib.Path(sys.argv[1]); d = json.loads(f.read_text(encoding="utf-8"))
+n = 0
+for row in d["rows"]:
+    if row["fdot_ch_per_samp"] == 0.0:
+        row["gain"] = float(row["gain"]) * 1.02
+        n += 1
+if not n:
+    raise SystemExit(1)
+f.write_text(json.dumps(d, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+PY
+  yes=no
+  out="$(python3 "$EXOFIG" --sync-vendor --source "$TMP/xd/$EXOVEND" --root "$TMP/xd" 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"VENDOR-"* ]] && yes=yes || yes=no
+  yes_ 're-vendoring re-pins the perturbed receipt by the sanctioned path' "$yes"
+  yes=no
+  out="$(python3 "$EXOFIG" --verify-vendor --root "$TMP/xd" 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"VERIFY-OK"* ]] && yes=yes || yes=no
+  yes_ 'receipt hashes and the pin tree digest both stay true over the perturbed gain' "$yes"
+  yes=no
+  out="$(python3 "$EXOFIG" --check --root "$TMP/xd" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"FIG-STALE-DATA"* ]] && yes=yes || yes=no
+  yes_ 'make_exoipm_figure refuses a served picture whose receipts now draw other numbers' "$yes"
+  yes=no
+  out="$(python3 "$EXOFIG" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed exoipm figure still matches the numbers it was pinned to' "$yes"
+fi
+
+if [ "$MODE" = exofigpin ]; then
+  rm -rf "$TMP/xp"; mkdir -p "$TMP/xp/harness/vendor"; cp -r "$EXOVEND" "$TMP/xp/harness/vendor/"
+  python3 - "$TMP/xp/$EXOVEND/pin.json" <<'PY' || { echo "exoipm mutant: no pin to rewrite"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import json, pathlib, sys
+f = pathlib.Path(sys.argv[1]); d = json.loads(f.read_text(encoding="utf-8"))
+d["tree_digest"] = "0" * 64
+f.write_text(json.dumps(d, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+PY
+  yes=no
+  out="$(python3 "$EXOFIG" --verify-vendor --root "$TMP/xp" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"PIN-STALE"* ]] && yes=yes || yes=no
+  yes_ 'make_exoipm_figure refuses a pin whose tree digest contradicts the receipts' "$yes"
+  yes=no
+  out="$(python3 "$EXOFIG" --verify-vendor 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"VERIFY-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed exoipm pin vouches for the receipts it names' "$yes"
+fi
+
+if [ "$MODE" = exofact ]; then
+  rm -rf "$TMP/xe"; cp -a "$DOCS" "$TMP/xe"
+  # Derive the quoted exponent from the receipt, never from the page, then move every
+  # occurrence: a page that keeps a stale numeral while the data moved must fail here.
+  python3 - "$EXOVEND" "$TMP/xe" <<'PY' || { echo "exoipm mutant: no quoted exponent to move"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import json, pathlib, sys
+vend, docs = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+exp = float(json.loads((vend / "run/receipts/G6_gaussian_mf.json").read_text(encoding="utf-8"))["gain_exponent_r3_r30"])
+want = f"{exp:.3f}"
+f = docs / "engineering/seti-exoipm-opendata.md"
+t = f.read_text(encoding="utf-8")
+if want not in t:
+    raise SystemExit(1)
+last = want[-1]
+alt = str(int(last) + 1) if last not in "89" else str(int(last) - 1)
+f.write_text(t.replace(want, want[:-1] + alt), encoding="utf-8")
+PY
+  yes=no
+  out="$(exo_fact_ok "$TMP/xe" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && yes=yes || yes=no
+  yes_ 'the exoipm fact row refuses a page whose quoted exponent drifted from the receipt' "$yes"
+  yes=no
+  out="$(exo_fact_ok "$DOCS" 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && yes=yes || yes=no
+  yes_ 'control: the committed exoipm page quotes the exponent the receipt yields' "$yes"
+fi
+
 if [ "$MODE" = sixpage ]; then
   rm -rf "$TMP/dr"; mkdir -p "$TMP/dr"; cp -a docs "$TMP/dr/docs"
   python3 - "$TMP/dr/docs/plain-english/seam-01.md" <<'PY' || { echo "six mutant: no numeral to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
@@ -2583,6 +2726,8 @@ if [ "$MODE" = numeral ] || [ "$MODE" = bundle ] || [ "$MODE" = asset ] \
    || [ "$MODE" = spembed ] \
    || [ "$MODE" = sixvendor ] || [ "$MODE" = sixpin ] \
    || [ "$MODE" = sixfig ] || [ "$MODE" = sixpage ] || [ "$MODE" = sixleak ] \
+   || [ "$MODE" = exofigbytes ] || [ "$MODE" = exofigdata ] \
+   || [ "$MODE" = exofigpin ] || [ "$MODE" = exofact ] \
    || [ "$MODE" = homeleak ] \
    || [ "$MODE" = sixclaim ] \
    || [ "$MODE" = partialsync ]; then

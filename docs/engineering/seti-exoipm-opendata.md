@@ -63,6 +63,8 @@ Hz, half-width cap `256` channels, drift cap `0.500` channels per sample). The r
 detector physics in channel units; it is not a replay of the paper's 1&ndash;100 Hz absolute regime,
 which no public GUPPI file reaches.
 
+![Recovery gain against broadening width at `ndot = 0`. Left: the white Gaussian control tracks the printed `sqrt(r+1)` asymptote, fitted exponent `0.582` per decade of `r`, while both real GUPPI ON files rise far more slowly (`0.225` and `0.188`). Right: real-sky gain divided by the Gaussian gain at the same `r` - below `1.0` for `r <= 1`, where the width-aware bank loses to a stationary narrow template, and `0.26`-`0.32` by `r = 30`](../assets/pilots/fig_exoipm_gain_vs_r.png)
+
 ## Printed-form governance (G8, and the site gate)
 
 The retraction we wrote about in Pilot&nbsp;#7 was an extraction failure, not a physics failure, so
@@ -82,6 +84,16 @@ both repositories now treat the printed form as a governed artifact:
   an image path outside the repository (`src/tools/check_docs_assets.py`), and
   `src/tools/vendor_scrub.py` exits `7` when a machine-local path or username appears in any published
   artifact &mdash; with a negative control that plants one and requires exit `7`.
+* The figure on this page is not a hand-made file: `src/tools/make_exoipm_figure.py` renders it from
+  two vendored `GUPPI` matched-filter receipts (`harness/vendor/exoipm_phase2/`) and pins three things
+  at once &mdash; the receipt bytes, the canonical JSON of the numbers actually drawn, and the served
+  PNG bytes. `--check` rasterizes nothing, so grading it never depends on the machine's fonts. Three
+  site mutant arms prove each refusal bites: `--mutant-figure-byte-exoipm` flips one byte of the
+  served PNG (`FIG-STALE-PIXELS`), `--mutant-figure-data-exoipm` moves a drawn gain `2%` and then
+  re-vendors honestly, so hashes and the pin tree digest stay true while only the drawn-number pin
+  fires (`FIG-STALE-DATA`), and `--mutant-pin-stale-exoipm` rewrites the pin's tree digest
+  (`PIN-STALE`). `--mutant-fact-drift-exoipm` moves the fitted exponent quoted above away from the
+  value the receipt yields, which no pixel check can see.
 
 ## Gate and mutant ledger
 
