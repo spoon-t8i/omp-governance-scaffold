@@ -289,14 +289,14 @@ def facts():
     MD = json.loads((SV / 'run' / 'preflight' / 'metadata.json').read_text())
     FIN = (SV / 'docs' / 'FINDING.md').read_text()
     g = HR['gates']
-    G1, G2, G3, G4, G5 = (g['G1_equation_verification'], g['G2_peak_anchor_F11'],
+    G1, G2, G3, G4, G5 = (g['G1_equation_verification'], g['G2_peak_anchor'],
                           g['G3_positive_control'], g['G4_sensitivity_drop_vs_M2'],
                           g['G5_channelised_law_MC'])
     G6, G7, G9, G10, G11 = (g['G6_null_control_gaussian'], g['G7_null_control_real_rfi'],
                             g['G9_data_budget'], g['G10_receipt_gate'],
                             g['G11_cliff_structure'])
     rs, tr, det = SW['real_slice'], SW['trials'], SW['detector']
-    st['verdict'] = 'LAW-FALSIFIED'
+    st['verdict'] = 'ERRATUM-ISSUED: PHYSICS HOLDS, EXTRACTION RETRACTED'
     st['claims'] = 0
     st['checks'] = len(g)
     _g8 = g['G8_cliff_map_micro']
@@ -327,9 +327,26 @@ def facts():
     st['mode'] = SW['mode']
     st['anchor'] = G2['anchor']
     st['vals'] = G2['values']
-    st['arc2_pct'] = G2['printed_arc2_percent']
-    st['lin_pct'] = G2['linear_percent']
+    st['arc2_pct'] = G2['retracted_arc2_percent']
+    st['lin_pct'] = G2['printed_law_percent']
+    st['erratum'] = G2['erratum']
     st['finding'] = G2['finding']
+    _v = G2['values']
+    st['f0'] = _v['channel_normalisation_f0']
+    st['conv_over_an'] = _v['convolution_peak_fraction'] / _v['absolute_peak_channel_fraction']
+    st['conv_hz'] = G5['channel_hz']
+    st['conv_half'] = G5['channel_hz'] / 2
+    st['retracted_ids'] = ', '.join('`%s`' % r.split(' ')[0].strip('()')
+                                    for r in st['erratum']['retracted'])
+    _ver = FIN.split('## Verdict on the audited claim')[1].split('\n## ')[0].strip()
+    st['verdict_table'] = _ver
+    st['confirmed_rows'] = _ver.count('| **confirmed** |')
+    st['retracted_rows'] = len(re.findall(r'\| \*\*retracted', _ver))
+    st['bounded_rows'] = _ver.count('true but bounded')
+    st['caveat_rows'] = _ver.count('normalisation caveat')
+    st['confirmed_claims'] = '; '.join(
+        line.split('|')[1].strip() for line in _ver.splitlines()
+        if '| **confirmed** |' in line)
     st['z_th_g'] = G6['z_th']
     st['far6'] = G6['far_empirical']
     st['far6_ceil'] = G6['accept_ceiling']
@@ -355,7 +372,10 @@ def facts():
     st['g5_mc'] = G5['mc_measured_peak_fraction']
     st['g5_an'] = G5['analytic']
     st['g5_rel'] = G5['rel_err']
-    st['g5_over'] = G5['measured_over_printed_arc2']
+    st['g5_over'] = G5['measured_over_retracted_arc2']
+    st['g5_over_printed'] = (G5['mc_measured_peak_fraction']
+                             / G2['values']['printed_law_linear'])
+    st['g5_n'] = G5['n_draws']
     st['g1_checks'] = G1['n_checks']
     st['g1_mutants'] = sorted(G1['mutants'])
     st['g10_mutants'] = sorted(G10['mutants_caught'])
@@ -395,7 +415,9 @@ def facts():
     st['arc2_max_nu'] = float(_m(r'max [0-9.]+ at ([0-9.]+) GHz')[0])
     st['decay'] = _m(r'\u0394\u03bd_pred ([0-9.]+) Hz at ([0-9.]+) GHz \u2192 ([0-9.]+) '
                      r'Hz at ([0-9.]+) GHz')
-    st['f11_off'] = _m(r'off by up to ([0-9.]+)\u00d7 \u2014 ([0-9.]+) dB')
+    st['f11_off'] = _m(r'by up to ([0-9.]+)\u00d7 \u2014? ?\(([0-9.]+) dB power')
+    st['f11_amp_db'] = _m(r'dB power / ([0-9.]+) dB amplitude')[0]
+    st['gamma_hz'] = float(_m(r'\u0393 = W0 \+ \u0394\u03bd_sb = ([0-9.]+) Hz')[0])
     st['brk'] = _m(r'required SNR[^\n]*\| ([0-9.]+)\u2013([0-9.]+) dB \| '
                    r'([0-9.]+)\u2013([0-9.]+) dB')
     st['worst_dm'] = float(_m(r'\u0394M = ([0-9.]+) dB')[0])
@@ -446,7 +468,9 @@ VERDICT_MEANING = {
     'SIDECHANNEL-FALSIFIED': 'the mechanism itself leaks the information it was '
                              'supposed to destroy - the design fails for a reason its '
                              'proponents did not model',
-    'LAW-FALSIFIED': 'a published formula fails a worked numerical anchor from its own paper - the printed law contradicts itself inside the audited envelope',
+    'ERRATUM-ISSUED: PHYSICS HOLDS, EXTRACTION RETRACTED': 'the audit retracted its own '
+        'PDF text-extraction findings, while the audited paper\'s physical claims and '
+        'Monte-Carlo results survived - no paper-internal contradiction stands',
 }
 
 PILOTS = [
@@ -464,6 +488,15 @@ def fm(title, blurb=None):
     if blurb:
         return '---\ntitle: "%s"\ndescription: "%s"\n---\n\n' % (title, blurb)
     return '---\nlayout: default\ntitle: "%s"\n---\n\n' % title
+
+
+def numbind(key, text):
+    """Emit receipt-derived prose with every numeral bound to a fact anchor."""
+    n = [0]
+    def rep(m):
+        n[0] += 1
+        return f('%s-%d' % (key, n[0]), m.group(0))
+    return re.sub(r'\d+(?:\.\d+)?', rep, text)
 
 
 def qtable(rows):
@@ -1081,83 +1114,127 @@ def page_plain_seti(F):
     st = F['seti']
     a = st['anchor']
     v = st['vals']
+    e = st['erratum']
     c10 = st['c10']
-    lin_off = fx(v['linear_lorentzian'] / v['printed_unnormalised_arc2'], 1)
-    norm_off = fx(v['linear_lorentzian'] / v['normalised_arc2'], 1)
-    body = [fm('SETI Plasma Broadening: A Printed Law Against Its Own Anchor',
+    body = [fm('SETI Plasma Broadening: What Survived, and What This Audit Retracted',
                'Plain-English account of auditing a published claim that exo-IPM plasma '
-               'scattering gates narrowband technosignatures: the channelised detector '
-               'physics survived, the printed peak-retention law contradicts the paper\'s '
-               'own worked example.')]
-    body.append('# SETI plasma broadening: a formula that fails its own example\n')
-    body.append('\n![Printed law versus channelised physics](%s)\n' % FIGS['seti_law'])
-    body.append('\nGajjar and Brown (%s) argue that scattering in the local interstellar '
-                'medium ("exo-IPM") broadens artificial narrowband signals, with a width '
-                'falling as nu^%s toward low frequencies, and that this broadening can '
-                'push technosignatures under the detection thresholds of real SETI '
-                'searches. The paper even works a numeric anchor: a tone smeared to %s Hz '
-                'wide observed through a %s Hz channel should retain %s percent of its '
-                'peak.\n'
-                % (f('seti-eyear', n(st['year'])), f('seti-c2exp', '(6/5)'),
-                   f('seti-anchor-dnu', fmt(a['dnu_sb_hz'])),
-                   f('seti-anchor-w0', fmt(a['w0_hz'])),
-                   f('seti-anchor-ret', fmt(pct(a['printed_retention'])))))
+               'scattering gates narrowband technosignatures: the physics, the channelised '
+               'detector and the trial-count sweep survived; one peak-retention law was '
+               'mis-extracted by this audit and is retracted in a dated erratum.')]
+    body.append('# SETI plasma broadening: what survived, and what we retracted\n')
+    body.append('\n![Printed law, the three retention conventions, and the retracted '
+                'arctangent-squared artifact](%s)\n' % FIGS['seti_law'])
+    body.append('\n> **Erratum (%s).** Two findings of this audit are retracted: that the '
+                'paper prints a *squared* arctangent as its peak-retention law, and that '
+                'the law contradicts the paper\'s own worked anchor - together `%s`. The '
+                'paper prints `%s`, no square, which typeset as `%s`; that is what the '
+                'rendered page crop `%s` shows to the eye. The squared reading was built '
+                'by this audit\'s own PDF text extraction: %s. Read with the law the paper '
+                'actually printed, the paper agrees with itself - the formula returns %s '
+                'percent where the text quotes %s percent.\n'
+                % (f('seti-perr-date', e['date']), f('seti-perr-ids', st['retracted_ids']),
+                   f('seti-perr-law', 'A \u00d7 (2/\u03c0)\u00b7arctan(W0/\u0394\u03bd_sb)'),
+                   f('seti-perr-form', e['printed_form']), f('seti-perr-crop', e['crop']),
+                   f('seti-perr-cause', e['cause']),
+                   f('seti-perr-pct', fx(st['lin_pct'], 2)),
+                   f('seti-perr-anchor', fx(pct(a['printed_retention']), 1))))
+    body.append('\nThe paper under audit argues that scattering in the plasma around another '
+                'star smears a narrow radio tone across neighbouring frequency channels, and '
+                'that this - not the transmitter - decides whether a search can see the tone '
+                'at all. It backs that with a scattering law, a channelised detector model, '
+                'and a worked anchor: a %s Hz-wide broadening in a %s Hz channel should keep '
+                '%s percent of the peak signal-to-noise ratio.\n'
+                % (f('seti-pw0', fmt(a['w0_hz'])), f('seti-pdnu', fmt(a['dnu_sb_hz'])),
+                   f('seti-panchor', fx(pct(a['printed_retention']), 1))))
     body.append('\n' + qtable([
-        ('What held up', 'The physics and the detector arithmetic: the nu^%s decay, the '
+        ('What held up', 'The physics and the detector arithmetic: the nu^(6/5) decay, the '
          'ordering of mild against violent scattering cells, and the full channelised '
-         'convolution - matched by %s Monte Carlo trials.'
-         % (f('seti-c2exp2', '(6/5)'), f('seti-trials', n(st['trials'])))),
-        ('What collapsed', 'The printed peak-retention curve: at the paper\'s own anchor '
-         'it returns %s percent where the paper quotes %s, and elsewhere it is off by up '
-         'to x%s (%s dB) - and it predicts a peak-retention fraction above one.'
-         % (f('seti-arc2pct', fmt(st['arc2_pct'])),
-            f('seti-anchor-ret2', fmt(pct(a['printed_retention']))),
-            f('seti-f11x', st['f11_off'][0]), f('seti-f11db', st['f11_off'][1]))),
+         'convolution, matched by %s Monte Carlo trials.' % f('seti-pq1', n(st['trials']))),
+        ('What was retracted', 'This audit\'s reading of the printed law as a squared '
+         'arctangent, and the discrepancy built on top of it (up to x%s against the '
+         'channelised retention, %s dB, and retentions above unity). That formula came from '
+         'a broken text extraction, not from the manuscript.'
+         % (f('seti-pq2', n(int(st['f11_off'][0]))), f('seti-pq2b', st['f11_off'][1]))),
         ('What really sets the cliff', 'Human interference: on the real %s slice the '
          'radio-frequency background alone costs %s dB - more than every plasma penalty '
          'except the most violent cells.'
-         % (f('seti-slice', st['slice']), f('seti-bgpen', fx(st['bg_pen'], 2)))),
-        ('Verdict', '`%s` - the printed law fails its own anchor; %s of the paper\'s '
-         'quantitative claims survive this audit, and %s independent gates bind every '
-         'number here.'
-         % (st['verdict'], f('seti-claims', str(st['claims'])),
-            f('seti-checks', str(st['checks'])))),
+         % (f('seti-pq3', st['slice']), f('seti-pq3b', fx(st['bg_pen'], 2)))),
+        ('Verdict', '`%s`: the paper\'s physics survives its gates, this audit retracts its '
+         'own two findings, and %s independent gates bind every number here.'
+         % (st['verdict'], f('seti-pq4', str(st['checks'])))),
     ]))
-    body.append('\n## The anchor test\n')
-    body.append('\nThe audit re-implemented the paper\'s printed equations and checked '
-                'them %s ways before touching data, then evaluated the printed '
-                'arctan-squared peak-retention law at the paper\'s own anchor. Three '
-                'things have to agree: the number the text quotes, the formula as '
-                'printed, and the honest channelised convolution.\n'
-                % f('seti-g1', str(st['g1_checks'])))
-    body.append('\n' + qtable([
-        ('Anchor the paper quotes', '%s percent' % f('seti-a1', fmt(pct(a['printed_retention'])))),
-        ('Linear Lorentzian channel model', '%s percent - reproduces the anchor' % f('seti-a2', fmt(st['lin_pct']))),
-        ('Printed arctan-squared, un-normalised', '%s percent - x%s too small' % (f('seti-a3', fmt(st['arc2_pct'])), f('seti-a3r', lin_off))),
-        ('Printed arctan-squared, normalised', '%s percent - x%s too small' % (f('seti-a4', fmt(pct(v['normalised_arc2']))), f('seti-a4r', norm_off))),
-        ('Channelised convolution (the truth)', '%s percent' % f('seti-a5', fmt(pct(v['convolution_peak_fraction'])))),
-    ]))
-    body.append('\nEither reading fails, and which one was intended is an open `[E]` '
-                'ambiguity the paper never resolves: taken as printed, the curve misses '
-                'the anchor by x%s; renormalise it and it misses by x%s. The failure is '
-                'not local - above nu = %s GHz the printed expression exceeds one, a '
-                'fraction of a peak larger than the peak itself, maxing at %s at %s GHz. '
-                'A law that outputs retention above unity cannot be the law the paper '
-                'meant.\n'
-                % (f('seti-a6', lin_off), f('seti-a7', norm_off),
-                   f('seti-xover', fmt(st['xover'])), f('seti-arc2max', fmt(st['arc2_max'])),
-                   f('seti-arc2maxnu', fmt(st['arc2_max_nu']))))
+    body.append('\n## Three peak-retention conventions, one anchor\n')
+    body.append('The paper quotes one number and this audit computed three. They do not '
+                'contradict each other; they answer different questions, all at the paper\'s '
+                'own anchor (broadening %s Hz, channel %s Hz, Lorentzian half-width at '
+                'half-maximum equal to their sum, %s Hz).\n'
+                % (f('seti-pcw', fmt(a['w0_hz'])), f('seti-pcd', fmt(a['dnu_sb_hz'])),
+                   f('seti-pcg', fmt(st['gamma_hz']))))
+    rows = ['| Convention | Value | What it measures |', '|---|---|---|']
+    rows.append('| printed law, continuous | %s percent | the peak *density* ratio `%s`, '
+                'with no channel window in it at all |'
+                % (f('seti-pc1', fx(st['lin_pct'], 2)),
+                   f('seti-pc1f', '(2/\u03c0)\u00b7arctan(W0/\u0394\u03bd_sb)')))
+    rows.append('| analytic channel convolution (`G2`) | %s percent | the %s Hz top-hat '
+                'channel response of the broadened line, normalised as a ratio against the '
+                '*unbroadened* line\'s own peak, which is %s |'
+                % (f('seti-pc2', fx(pct(v['convolution_peak_fraction']), 2)),
+                   f('seti-pc2c', fmt(st['conv_hz'])), f('seti-pc2f', fx(st['f0'], 5))))
+    rows.append('| absolute peak-channel fraction (`G5`) | %s percent | the share of total '
+                'power landing in the brightest %s Hz channel when the line centre sits '
+                'uniformly within plus or minus %s Hz of the channel centre |'
+                % (f('seti-pc3', fx(pct(st['g5_an']), 2)), f('seti-pc3c', fmt(st['conv_hz'])),
+                   f('seti-pc3h', fmt(st['conv_half']))))
+    body.append('\n' + '\n'.join(rows) + '\n')
+    body.append('\nThe two channel numbers differ by exactly %s - the reciprocal of the %s '
+                'they normalise against - so the convolution convention always reads that '
+                'much high against the absolute fraction. The printed law is neither: it is '
+                'a density ratio, and %s percent is what the paper is entitled to quote. A '
+                'reviewer who compares them without saying which one is which will find a '
+                'discrepancy that was never there.\n'
+                % (f('seti-pcr', fx(st['conv_over_an'], 4)), f('seti-pcr2', fx(st['f0'], 5)),
+                   f('seti-pcp', fx(st['lin_pct'], 2))))
+    body.append('\n## The anchor test, run against the printed law\n')
+    body.append('Three independent numbers have to meet at the anchor: what the text quotes, '
+                'what the printed formula returns, and what a channelised calculation returns. '
+                'They do. The two retracted readings are listed so the erratum stays '
+                'auditable - they are arithmetic on a formula the paper never printed.\n')
+    rows = ['| Quantity | Peak retention |', '|---|---|']
+    rows.append('| Paper\'s worked anchor | %s percent |'
+                % f('seti-pa1', fx(pct(a['printed_retention']), 1)))
+    rows.append('| Printed law, continuous density | %s percent |'
+                % f('seti-pa2', fx(st['lin_pct'], 2)))
+    rows.append('| Channelised Monte Carlo (`G5`, %s draws) | %s percent |'
+                % (f('seti-pa3n', n(st['g5_n'])), f('seti-pa3', fx(pct(st['g5_mc']), 2))))
+    rows.append('| Analytic channel convolution (`G2`) | %s percent |'
+                % f('seti-pa4', fx(pct(v['convolution_peak_fraction']), 2)))
+    rows.append('| *Retracted:* squared arctangent, un-normalised | %s percent |'
+                % f('seti-pa5', fx(st['arc2_pct'], 2)))
+    rows.append('| *Retracted:* squared arctangent, normalised | %s percent |'
+                % f('seti-pa6', fx(pct(v['retracted_arc2_normalised']), 2)))
+    body.append('\n' + '\n'.join(rows) + '\n')
+    body.append('\nThe retracted readings miss the anchor by x%s and x%s, and above '
+                'nu = %s GHz the squared expression exceeds unity, peaking at %s at '
+                'nu = %s GHz - retention larger than the whole peak. None of that describes '
+                'the paper; it describes a missing glyph.\n'
+                % (f('seti-pa7', fx(v['printed_law_linear']
+                                    / v['retracted_arc2_unnormalised'], 0)),
+                   f('seti-pa8', fx(v['printed_law_linear']
+                                    / v['retracted_arc2_normalised'], 0)),
+                   f('seti-pxover', fmt(st['xover'])), f('seti-pa9', fmt(st['arc2_max'])),
+                   f('seti-pa10', fmt(st['arc2_max_nu']))))
     body.append('\n## What did survive\n')
     body.append('- The broadening law: predicted width falls from %s Hz at %s GHz to %s '
                 'Hz at %s GHz, exactly the nu^%s decay.\n'
                 % (f('seti-d1', st['decay'][0]), f('seti-d2', st['decay'][1]),
                    f('seti-d3', st['decay'][2]), f('seti-d4', st['decay'][3]),
                    f('seti-d5', '(6/5)')))
-    body.append('- The channelised convolution: Monte Carlo (%s) against an independent '
-                'analytic evaluation (%s), relative error %s - and both sit x%s away '
-                'from the printed curve.\n'
+    body.append('- The absolute peak-channel fraction: Monte Carlo (%s) against an '
+                'independent analytic evaluation (%s), relative error %s - and the pair '
+                'sits at %s percent of the value the printed law returns.\n'
                 % (f('seti-g5mc', fx(st['g5_mc'], 4)), f('seti-g5an', fx(st['g5_an'], 4)),
-                   f('seti-g5rel', sci(st['g5_rel'])), f('seti-g5ov', fx(st['g5_over'], 2))))
+                   f('seti-g5rel', sci(st['g5_rel'])),
+                   f('seti-g5ov', fx(pct(st['g5_over_printed']), 1))))
     body.append('- The detector finds what is there: a tone injected at %s dB was '
                 'recovered %s of the time against a %s target.\n'
                 % (f('seti-g3s', fmt(st['g3_snr'])), f('seti-g3r', fx(st['g3_recov'], 2)),
@@ -1243,34 +1320,64 @@ def page_plain_seti(F):
                 'ladder before the next - so an interrupted run leaves a usable partial '
                 'map.\n')
     body.append('\n## Bottom line\n')
-    body.append('The astrophysics is real; the published formula is not. `%s` rests on %s '
+    body.append('The physics and the detector model are real, and they pass; two of this '
+                'audit\'s own findings are retracted, and `%s` records that. It rests on %s '
                 'independent gates, %s trials, %s pinned receipt entries re-verified per '
-                'run - and zero surviving quantitative claims. Gate-by-gate detail: '
+                'run. Gate-by-gate detail: '
                 '[engineering track](../engineering/seti-plasma.html); method and vendor '
                 'layout: [audit surface](../engineering/six-pilots-audit.html).\n'
                 % (st['verdict'], f('seti-t14', str(st['checks'])),
                    f('seti-t15', n(st['trials'])), f('seti-t16', str(st['g10_entries']))))
     return {'path': 'docs/plain-english/seti-plasma.md', 'md': ''.join(body),
             'llms': '- [SETI Plasma Broadening, Plain English](%s/plain-english/seti-plasma.html): '
-                    'A published plasma-scattering law met its own worked anchor and '
-                    'lost - and interference, not physics, owns the real detection '
-                    'cliff.' % BASE}
+                    'What survived an audit of a published plasma-broadening claim, and '
+                    'the erratum that retracted its own arctangent-squared extraction '
+                    'error - interference, not physics, owns the real detection cliff.'
+                    % BASE}
 
 
 def page_eng_seti(F):
     st = F['seti']
     a = st['anchor']
     v = st['vals']
+    e = st['erratum']
     c10 = st['c10']
+    g2_over_u = st['lin_pct'] / st['arc2_pct']
+    g2_over_n = v['channel_normalisation_f0'] / v['retracted_arc2_normalised']
     body = [fm('SETI Exo-IPM Plasma Broadening: Engineering Surface',
-               'Vendor provenance, gate-by-gate binding, cliff grid, thresholds and '
-               'declared deviations for the Exo-IPM plasma-broadening audit of Gajjar and '
-               'Brown.')]
-    body.append('# SETI Exo-IPM plasma broadening: engineering surface\n')
+               'Vendor provenance, dated erratum and retraction record, gate-by-gate '
+               'binding, retention conventions, cliff grid, thresholds and declared '
+               'deviations for the Exo-IPM plasma-broadening audit of Gajjar and Brown.')]
+    body.append('# SETI exo-IPM plasma broadening: engineering surface\n')
+    body.append('\n> **Erratum (%s).** Retracted: `%s`. The published page prints `%s` '
+                '(pp. 3, 13, 14); direct visual verification of the crop `%s` shows no '
+                'square. Cause: %s. Consequence: no paper-internal peak-loss contradiction '
+                'survives, because the printed law returns %s percent against the paper\'s '
+                'quoted %s percent. Gate `G2` now pins the printed form and reports the '
+                'retracted value only as the mutant that must not match the anchor.\n'
+                % (f('seti-eerr-date', e['date']), f('seti-eerr-ids', st['retracted_ids']),
+                   f('seti-eerr-law', 'A \u00d7 (2/\u03c0)\u00b7arctan(W0/\u0394\u03bd_sb)'),
+                   f('seti-eerr-crop', e['crop']), f('seti-eerr-cause', e['cause']),
+                   f('seti-eerr-pct', fx(st['lin_pct'], 2)),
+                   f('seti-eerr-anchor', fx(pct(a['printed_retention']), 1))))
+    body.append('\n## Verdict as the audit records it\n')
+    body.append('\nReproduced from the vendored `docs/FINDING.md` verdict table, so the '
+                'gallery cannot drift from the audit it vendors: %s confirmed rows, %s '
+                'bounded row, %s row carrying a normalisation caveat, %s retracted row.\n'
+                % (f('seti-vt-c', str(st['confirmed_rows'])),
+                   f('seti-vt-b', str(st['bounded_rows'])),
+                   f('seti-vt-k', str(st['caveat_rows'])),
+                   f('seti-vt-r', str(st['retracted_rows']))))
+    body.append('\n' + numbind('seti-vt', st['verdict_table']) + '\n')
     body.append('\n## Provenance\n')
     body.append('- Paper: %s, doi:%s, %s.\n'
                 % (st['title'], f('seti-edoi', st['doi']),
                    f('seti-eyear', n(st['year']))))
+    body.append('- Erratum `%s` recorded in the vendored `docs/FINDING.md` and in gate '
+                '`G2` (`erratum.date`, `erratum.crop`, `erratum.printed_form`); the '
+                'retracted findings are `%s` and the confirmed physical claims are `%s`.\n'
+                % (f('seti-eerr-date2', e['date']), f('seti-eerr-ids2', st['retracted_ids']),
+                   f('seti-eerr-conf', st['confirmed_claims'])))
     body.append('- Vendored under `harness/vendor/seti_plasma_pilot/` (receipts, sweep '
                 'CSVs, preflight metadata, `docs/FINDING.md`); `pin.json` records '
                 '`SHA256SUMS` and gate `G10` re-verifies %s entries per run.\n'
@@ -1301,22 +1408,28 @@ def page_eng_seti(F):
                    f('seti-erp', n(st['real_per_cell'])),
                    f('seti-edc', n(st['declared_per_cell']))))
     body.append('\n## Gate binding\n')
-    body.append('\n![Printed law versus channelised physics](%s)\n' % FIGS['seti_law'])
+    body.append('\n![Printed law, retention conventions and the retracted artifact](%s)\n'
+                % FIGS['seti_law'])
     g1m = ', '.join('`%s`' % m for m in st['g1_mutants'])
     g10m = ', '.join('`%s`' % m for m in st['g10_mutants'])
     rows = ['| Gate | Binds | Receipt evidence |', '|---|---|---|']
     rows.append('| `G1` | printed equations reimplemented | %s checks; mutant arms %s flip results |'
                 % (f('seti-g1e', str(st['g1_checks'])), g1m))
-    rows.append('| `G2` | F11 worked anchor | printed arc-squared %s percent vs quoted anchor %s percent |'
-                % (f('seti-g2a', fmt(st['arc2_pct'])), f('seti-g2b', fmt(pct(a['printed_retention'])))))
+    rows.append('| `G2` | anchor plus erratum | printed law %s percent vs quoted anchor %s '
+                'percent; retracted squared form %s percent; crop `%s` |'
+                % (f('seti-g2a', fx(st['lin_pct'], 2)), f('seti-g2b', fmt(pct(a['printed_retention']))),
+                   f('seti-g2c', fx(st['arc2_pct'], 2)), f('seti-g2d', e['crop'])))
     rows.append('| `G3` | positive control | recovery %s vs target %s at %s dB injected |'
                 % (f('seti-g3a', fx(st['g3_recov'], 2)), f('seti-g3b', fx(st['g3_target'], 2)),
                    f('seti-g3c', fmt(st['g3_snr']))))
     rows.append('| `G4` | nu ordering + broadening clamp | recovery gain low-to-high nu %s; clamp flat %s |'
                 % (f('seti-g4a', fx(st['g4_gain'], 4)), f('seti-g4b', fx(st['g4_flat'], 4))))
-    rows.append('| `G5` | channelised law, Monte Carlo vs analytic | %s vs %s (rel err %s); x%s vs printed curve |'
+    rows.append('| `G5` | absolute peak-channel fraction, Monte Carlo vs analytic | %s vs %s '
+                '(rel err %s); x%s against the retracted squared form, x%s against the '
+                'printed law |'
                 % (f('seti-g5a', fx(st['g5_mc'], 4)), f('seti-g5b', fx(st['g5_an'], 4)),
-                   f('seti-g5c', sci(st['g5_rel'])), f('seti-g5d', fx(st['g5_over'], 2))))
+                   f('seti-g5c', sci(st['g5_rel'])), f('seti-g5d', fx(st['g5_over'], 2)),
+                   f('seti-g5e', fx(st['g5_over_printed'], 3))))
     rows.append('| `G6` | null control, Gaussian noise | FAR %s over %s trials vs ceiling %s |'
                 % (f('seti-g6a', fx(st['far6'], 1)), f('seti-g6b', n(st['far6_n'])),
                    f('seti-g6c', sci(st['far6_ceil']))))
@@ -1337,20 +1450,59 @@ def page_eng_seti(F):
                    f('seti-g11c', str(st['arms_bound'])), f('seti-g11d', fx(st['cliff0_g'], 2)),
                    f('seti-g11e', fx(st['cliff0_r'], 2)), f('seti-g11f', fmt(st['worst_dm']))))
     body.append('\n' + '\n'.join(rows) + '\n')
-    body.append('\nAll %s gates pass (`all_pass: %s`).\n'
+    body.append('\nAll %s gates pass (`all_pass: %s`); erratum bookkeeping lives in `G2`, '
+                'which fails if the printed form, the crop or the retracted list drifts.\n'
                 % (f('seti-egates', str(st['checks'])), str(st['all_pass']).lower()))
-    body.append('\n## F11 anchor arithmetic\n')
-    body.append('Anchor inputs: broadening %s Hz, channel %s Hz (ratio %s). Printed '
-                'arctan-squared un-normalised: %s; normalised: %s; linear Lorentzian: %s; '
-                'channelised convolution: %s; anchor quoted: %s. The vendored '
-                '`FINDING.md` line: `%s`.\n'
+    body.append('\n## Peak-retention conventions\n')
+    body.append('Three retention values are reported for the same anchor (W0 = %s Hz, '
+                'Delta-nu_SB = %s Hz, Lorentzian HWHM Gamma = W0 + c = %s Hz) because the '
+                'paper quotes a density ratio and the channelised model returns a windowed '
+                'fraction; `pin.json` and the harness receipt carry all three so no page can '
+                'quote one as another.\n'
+                % (f('seti-ecw', fmt(a['w0_hz'])), f('seti-ecd', fmt(a['dnu_sb_hz'])),
+                   f('seti-ecg', fmt(st['gamma_hz']))))
+    rows = ['| Convention | Value | Definition |', '|---|---|---|']
+    rows.append('| continuous peak density | %s | `(2/\u03c0)\u00b7arctan(W0/\u0394\u03bd_sb)`; '
+                'no channel window |'
+                % f('seti-ecv1', fx(st['lin_pct'], 2)))
+    rows.append('| analytic bin-centered convolution (`G2`) | %s | `%s` with a %s Hz top-hat '
+                'channel, normalised `f(\u0394\u03bd_sb)/f(0)` against the unbroadened line\'s '
+                'peak `f(0) = %s`; ratio %s = `1/f(0)` |'
+                % (f('seti-ecv2', fx(pct(v['convolution_peak_fraction']), 2)),
+                   f('seti-ecv2d', 'conv(W0,Dnu_sb)/f(0)'), f('seti-ecv2c', fmt(st['conv_hz'])),
+                   f('seti-ecv2f', fx(st['f0'], 5)), f('seti-ecv2r', fx(st['conv_over_an'], 4))))
+    rows.append('| absolute peak-channel fraction (`G5`) | %s analytic, %s Monte Carlo '
+                '(%s draws, rel err %s) | power in the brightest %s Hz channel under uniform '
+                'sub-bin scalloping of plus or minus %s Hz |'
+                % (f('seti-ecv3', fx(st['g5_an'], 2)), f('seti-ecv3m', fx(pct(st['g5_mc']), 2)),
+                   f('seti-ecv3n', n(st['g5_n'])), f('seti-ecv3e', sci(st['g5_rel'])),
+                   f('seti-ecv3c', fmt(st['conv_hz'])), f('seti-ecv3h', fmt(st['conv_half']))))
+    body.append('\n' + '\n'.join(rows) + '\n')
+    body.append('\nThe two channelised conventions differ by exactly %s, the reciprocal of '
+                '`f(0)`; neither is what the paper prints, and the paper\'s %s percent is '
+                'consistent with its own text.\n'
+                % (f('seti-ecrd', fx(st['conv_over_an'], 4)), f('seti-ecrp', fx(st['lin_pct'], 2))))
+    body.append('\n## Anchor arithmetic and the retracted artifact\n')
+    body.append('Anchor inputs: broadening %s Hz, channel %s Hz (ratio %s). Printed law '
+                '(continuous density): %s; analytic channel convolution: %s; absolute '
+                'peak-channel fraction: %s; anchor quoted: %s. Retracted squared form, '
+                'un-normalised: %s (x%s below the printed law) and normalised: %s (x%s '
+                'below the channel-normalisation reference f(0)); the un-normalised '
+                'artifact crosses unity above nu = %s GHz and '
+                'reaches %s at nu = %s GHz, which is why it could never have been the '
+                'published law. The vendored `docs/FINDING.md` line: `%s`.\n'
                 % (f('seti-fdnu', fmt(a['dnu_sb_hz'])), f('seti-fw0', fmt(a['w0_hz'])),
                    f('seti-fratio', fmt(a['printed_ratio'])),
-                   f('seti-fu', fmt(pct(v['printed_unnormalised_arc2']))),
-                   f('seti-fn', fmt(pct(v['normalised_arc2']))),
-                   f('seti-fl', fmt(pct(v['linear_lorentzian']))),
+                   f('seti-fl', fmt(pct(v['printed_law_linear']))),
                    f('seti-fc', fmt(pct(v['convolution_peak_fraction']))),
-                   f('seti-fa', fmt(pct(a['printed_retention']))), st['finding']))
+                   f('seti-fap', fmt(pct(v['absolute_peak_channel_fraction']))),
+                   f('seti-fa', fmt(pct(a['printed_retention']))),
+                   f('seti-fu', fmt(pct(v['retracted_arc2_unnormalised']))),
+                   f('seti-fu2', fx(g2_over_u, 0)),
+                   f('seti-fn', fmt(pct(v['retracted_arc2_normalised']))),
+                   f('seti-fn2', fx(g2_over_n, 0)),
+                   f('seti-fx1', fmt(st['xover'])), f('seti-fx2', fmt(st['arc2_max'])),
+                   f('seti-fx3', fmt(st['arc2_max_nu'])), st['finding']))
     body.append('\n## Cliff grid, real leg, %s Hz channel\n' % f('seti-echz', fmt(st['c10_hz'])))
     body.append('\n![Cliff map](%s)\n' % FIGS['seti_cliff'])
     rc = [float(r['cliff_snr_db']) for r in c10
@@ -1399,28 +1551,32 @@ def page_eng_seti(F):
     body.append('\n## Limits\n')
     body.append('- One sky slice (`%s`); the Gaussian leg carries the declared grid, the '
                 'real leg is slice-bounded.\n' % f('seti-l1', st['slice']))
-    body.append('- `[E]`: normalised versus un-normalised intent of the printed '
-                'arctan-squared is unresolved in the source; both readings fail the '
-                'anchor (x%s and x%s).\n'
-                % (f('seti-l4', fx(v['linear_lorentzian'] / v['printed_unnormalised_arc2'], 1)),
-                   f('seti-l5', fx(v['linear_lorentzian'] / v['normalised_arc2'], 1))))
+    body.append('- `[E]` erratum `%s`: the `arctan^2` reading was this audit\'s PDF '
+                'text-extraction artifact (dropped `\u03c0` glyph, linearised raised `2`); '
+                'it is retained in `G2` and in the cliff grid only as the mutant that must '
+                'not match the anchor, never as a property of the paper. Which convention '
+                'the paper\'s own detector used stays unresolved until a companion code '
+                'release exists (`GAP-3`).\n' % f('seti-l4', e['date']))
     body.append('- No code release (`GAP-3`): every curve is an audit re-derivation, '
                 'bound by `G1` reimplementation checks and the `G5` Monte-Carlo '
                 'agreement.\n')
     body.append('\n## Reproduce\n')
     body.append('Vendor pin `harness/vendor/seti_plasma_pilot/pin.json` re-verifies '
                 '`SHA256SUMS` (%s entries); the sweep receipts carry %s trials over %s '
-                'cells. Verdict `%s`: the printed law fails its own anchor; %s of the '
-                'paper\'s quantitative claims survive. Plain-English: '
-                '[seti-plasma](../plain-english/seti-plasma.html); audit method: '
-                '[six-pilot audit](six-pilots-audit.html).\n'
+                'cells. Verdict `%s`: the confirmed physical claims are `%s`, the '
+                'retracted extraction findings are `%s`, and the peak-loss law is usable '
+                'as a detector prediction only with the normalisation caveat recorded '
+                'above. Plain-English: [seti-plasma](../plain-english/seti-plasma.html); '
+                'audit method: [six-pilot audit](six-pilots-audit.html).\n'
                 % (f('seti-r1', str(st['g10_entries'])), f('seti-r2', n(st['trials'])),
                    f('seti-r3', n(st['cells'])), st['verdict'],
-                   f('seti-r4', str(st['claims']))))
+                   f('seti-r4', st['confirmed_claims']),
+                   f('seti-r5', st['retracted_ids'])))
     return {'path': 'docs/engineering/seti-plasma.md', 'md': ''.join(body),
             'llms': '- [SETI Plasma Broadening Engineering](%s/engineering/seti-plasma.html): '
-                    'Gate-by-gate binding for the Exo-IPM audit: F11 anchor arithmetic, '
-                    'cliff brackets, RFI thresholds and declared deviations.' % BASE}
+                    'Gate-by-gate binding for the Exo-IPM audit: the dated F7/F11 '
+                    'retraction, retention conventions, cliff brackets, RFI thresholds '
+                    'and declared deviations.' % BASE}
 
 
 def page_audit(F):

@@ -40,11 +40,11 @@
 - [LoTSS DR3 Novel Sources, Plain English](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/lotss-dr3-low.html): A calibrated low-frequency search for unknown radio sources - empty, honestly.
 - [SEAM-01 Statistical Seam, Plain English](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/seam-01.html): A claimed signal/noise "seam" measured on matched simulation - refuted.
 - [SEAM-02 Clipper Sidechannel, Plain English](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/seam-02.html): Recovering an erased pulsar from its clipper mask - works clean, fails under RFI.
-- [SETI Plasma Broadening, Plain English](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/seti-plasma.html): A published plasma-scattering law met its own worked anchor and lost - and interference, not physics, owns the real detection cliff.
+- [SETI Plasma Broadening, Plain English](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/seti-plasma.html): What survived an audit of a published plasma-broadening claim, and the erratum that retracted its own arctangent-squared extraction error - interference, not physics, owns the real detection cliff.
 - [VG2 Uranus PRA Engineering](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/vg2-pra.html): Receipts, ladder, null-gate veto ledger for the Uranus partial-release audit.
 - [LoTSS DR3 Engineering](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/lotss-dr3.html): Injection gates, FAR accounting and candidate disposition for the low-frequency search.
 - [SEAM-01 Engineering](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/seam-01.html): Seam-width grid, VG2 anchor cross-validation, surrogate null gates.
 - [SEAM-02 Engineering](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/seam-02.html): Mask-only recovery grid, stress FAR tables, fail-closed controls.
-- [SETI Plasma Broadening Engineering](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/seti-plasma.html): Gate-by-gate binding for the Exo-IPM audit: F11 anchor arithmetic, cliff brackets, RFI thresholds and declared deviations.
+- [SETI Plasma Broadening Engineering](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/seti-plasma.html): Gate-by-gate binding for the Exo-IPM audit: the dated F7/F11 retraction, retention conventions, cliff brackets, RFI thresholds and declared deviations.
 - [Six-Pilot Audit Surface](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/six-pilots-audit.html): Vendor layout, pin schema, figure manifest and gate contract behind every numeral.
 <!-- END GENERATED: six-pilots -->

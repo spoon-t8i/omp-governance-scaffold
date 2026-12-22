@@ -9,7 +9,7 @@ Modes:
   --sync   render PNGs + write fig_manifest.json
   --check  re-render to a temp dir; fail on byte drift vs manifest or committed files
 """
-import argparse, csv, hashlib, json, pathlib, sys, tempfile
+import argparse, csv, hashlib, json, pathlib, sys, tempfile, textwrap
 from statistics import NormalDist
 
 import matplotlib
@@ -276,14 +276,14 @@ def fig06(outdir):
 
 def fig07(outdir):
     gt = j('seti_plasma_pilot', 'run', 'receipts', 'harness_receipt.json')['gates']
-    g2 = gt['G2_peak_anchor_F11']; g5 = gt['G5_channelised_law_MC']
-    v = g2['values']
-    bars = [('printed\narctan\u00b2', v['printed_unnormalised_arc2'], '#ee6677'),
-            ('normalised\narctan\u00b2', v['normalised_arc2'], '#ccbb44'),
-            ('linear\nLorentzian', v['linear_lorentzian'], '#4477aa'),
-            ('MC convolution\n(G2)', v['convolution_peak_fraction'], '#228833'),
-            (f"channelised MC\n(G5, n={g5['n_draws']:,})", g5['mc_measured_peak_fraction'], '#004488')]
-    fig, ax = plt.subplots(figsize=(7.4, 3.4))
+    g2 = gt['G2_peak_anchor']; g5 = gt['G5_channelised_law_MC']
+    v = g2['values']; er = g2['erratum']
+    bars = [('printed law\n(2/\u03c0)\u00b7arctan', v['printed_law_linear'], '#4477aa'),
+            ('analytic convolution\n(G2)', v['convolution_peak_fraction'], '#228833'),
+            ('absolute peak-channel\n(analytic)', v['absolute_peak_channel_fraction'], '#ccbb44'),
+            (f"channelised MC\n(G5, n={g5['n_draws']:,})", g5['mc_measured_peak_fraction'], '#004488'),
+            ('RETRACTED arctan\u00b2\n(extraction artifact)', v['retracted_arc2_unnormalised'], '#ee6677')]
+    fig, ax = plt.subplots(figsize=(7.4, 3.6))
     ax.bar(range(5), [b[1] * 100 for b in bars], color=[b[2] for b in bars])
     for i, b in enumerate(bars):
         ax.text(i, b[1] * 100 + 0.25, f'{b[1] * 100:.2f}%', ha='center', fontsize=8)
@@ -291,16 +291,19 @@ def fig07(outdir):
     ax.axhline(anchor, color='black', lw=1.3, ls=':')
     ax.text(4.45, anchor + 0.22, f"paper's own {anchor:.0f}% anchor", ha='right', fontsize=8)
     ax.set_xticks(range(5)); ax.set_xticklabels([b[0] for b in bars], fontsize=7.8)
-    ax.set_ylabel('F11 peak retention (%)')
-    ax.set_ylim(0, max(b[1] for b in bars) * 100 * 1.28)
-    a = g2['anchor']
-    ax.text(0.02, 0.95, f"arctan\u00b2/linear = {fmt(g2['arc2_over_linear'])} · "
-            f"convolution/linear = {fmt(g2['convolution_over_linear'])}\n"
-            f"G5 MC vs analytic rel. err = {g5['rel_err']:.1e} · anchor: "
-            f"w0={a['w0_hz']:g} Hz, dnu_SB={a['dnu_sb_hz']:g} Hz",
-            transform=ax.transAxes, fontsize=7.5, va='top')
-    fig.suptitle(g2['finding'], fontsize=10, y=0.99)
-    fig.tight_layout(rect=(0, 0, 1, 0.945))
+    ax.set_ylabel('Peak retention at the anchor\n'
+                  f"(w0={g2['anchor']['w0_hz']:g} Hz, dnu_SB={g2['anchor']['dnu_sb_hz']:g} Hz)")
+    ax.set_ylim(0, max(b[1] for b in bars) * 100 * 1.30)
+    ax.text(0.02, 0.95,
+            f"convolution / absolute = {fmt(v['convolution_peak_fraction'] / v['absolute_peak_channel_fraction'])}"
+            f" = 1/f(0), f(0) = {fmt(v['channel_normalisation_f0'])} \u00b7 "
+            f"MC / printed law = {fmt(g5['mc_measured_peak_fraction'] / v['printed_law_linear'])} \u00b7 "
+            f"G5 MC vs analytic rel. err = {g5['rel_err']:.1e}\n"
+            f"erratum {er['date']}: retracted {', '.join(x.split(' ')[0] for x in er['retracted'])}"
+            f" \u00b7 printed form: {er['printed_form']}",
+            transform=ax.transAxes, fontsize=7.0, va='top')
+    fig.suptitle('\n'.join(textwrap.wrap(g2['finding'], 104)), fontsize=8.5, y=0.995)
+    fig.tight_layout(rect=(0, 0, 1, 0.93))
     save(fig, outdir, 'fig_07_seti_law_vs_physics.png')
 
 FIGS = {'fig_00_six_pilot_scorecard.png': fig00, 'fig_01_vg2_pra.png': fig01,

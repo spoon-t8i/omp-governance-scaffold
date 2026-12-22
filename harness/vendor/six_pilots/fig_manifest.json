@@ -7,7 +7,7 @@
     "assets/pilots/fig_04_seam02.png": "673ca4e543aeda9408e8ed3104cd127a06032a29d5a8defc64e20fb2f6c79e4a",
     "assets/pilots/fig_05_null_calibration.png": "504bbee4bddcc156eb688a2b1f31d1b05d42f64bac11444c46f616388d9acd6e",
     "assets/pilots/fig_06_seti_plasma_cliff.png": "52dcc328aac584f69c91b9d035d9fa12a5e39ee6d02906aa1825afb40a00b9df",
-    "assets/pilots/fig_07_seti_law_vs_physics.png": "4a03386914b4a02797c1980337678ecffbfb5e1ee16cba932a769c33a677809d"
+    "assets/pilots/fig_07_seti_law_vs_physics.png": "928958f499734ec22e5ac1eea09f465be64cfd89a1ebc1bf837aba7044993cc7"
   },
   "tool": "build_pilot_figures.py"
 }

@@ -697,7 +697,7 @@ Hub: [pilots.html](pilots.html). All numerals derived from vendored receipts (`h
 - LoTSS DR3 low-frequency survey - `HONEST NULL`, claims 0, bytes 324,500,000, harness 7
 - SEAM-01 stat-seam refutation - `SEAM-FALSIFIED`, claims 0, bytes 0, harness 4
 - SEAM-02 RFI-clip sidechannel - `SIDECHANNEL-FALSIFIED`, claims 0, bytes 0, harness 9
-- SETI Exo-IPM plasma broadening - `LAW-FALSIFIED`, claims 0, bytes 218,446,012, harness 11
+- SETI Exo-IPM plasma broadening - `ERRATUM-ISSUED: PHYSICS HOLDS, EXTRACTION RETRACTED`, claims 0, bytes 218,446,012, harness 11
 <!-- END GENERATED: six-pilots-entry -->
 
 
@@ -3925,10 +3925,10 @@ Seven pilots, one method. Every number below is copied out of the machinery's ow
 | [LoTSS DR3 low-frequency survey](plain-english/lotss-dr3-low.html) | `HONEST NULL` | <!--fact:lotss-claims-->0<!--/fact--> | <!--fact:lotss-bytes-->324,500,000<!--/fact--> B | <!--fact:lotss-checks-->7<!--/fact--> |
 | [SEAM-01 stat-seam refutation](plain-english/seam-01.html) | `SEAM-FALSIFIED` | <!--fact:seam01-claims-->0<!--/fact--> | <!--fact:seam01-bytes-->0<!--/fact--> B | <!--fact:seam01-checks-->4<!--/fact--> |
 | [SEAM-02 RFI-clip sidechannel](plain-english/seam-02.html) | `SIDECHANNEL-FALSIFIED` | <!--fact:seam02-claims-->0<!--/fact--> | <!--fact:seam02-bytes-->0<!--/fact--> B | <!--fact:seam02-checks-->9<!--/fact--> |
-| [SETI Exo-IPM plasma broadening](plain-english/seti-plasma.html) | `LAW-FALSIFIED` | <!--fact:seti-claims-->0<!--/fact--> | <!--fact:seti-bytes-->218,446,012<!--/fact--> B | <!--fact:seti-checks-->11<!--/fact--> |
+| [SETI Exo-IPM plasma broadening](plain-english/seti-plasma.html) | `ERRATUM-ISSUED: PHYSICS HOLDS, EXTRACTION RETRACTED` | <!--fact:seti-claims-->0<!--/fact--> | <!--fact:seti-bytes-->218,446,012<!--/fact--> B | <!--fact:seti-checks-->11<!--/fact--> |
 
 ## What the verdicts mean
-- `HONEST NULL` - the detector demonstrably works on injected signals, and nothing real crossed the bar - so the honest answer is zero- `LAW-FALSIFIED` - a published formula fails a worked numerical anchor from its own paper - the printed law contradicts itself inside the audited envelope- `SEAM-FALSIFIED` - a claimed capability was tested head-to-head and failed inside the tested envelope, so the claim is refuted- `SIDECHANNEL-FALSIFIED` - the mechanism itself leaks the information it was supposed to destroy - the design fails for a reason its proponents did not model
+- `ERRATUM-ISSUED: PHYSICS HOLDS, EXTRACTION RETRACTED` - the audit retracted its own PDF text-extraction findings, while the audited paper's physical claims and Monte-Carlo results survived - no paper-internal contradiction stands- `HONEST NULL` - the detector demonstrably works on injected signals, and nothing real crossed the bar - so the honest answer is zero- `SEAM-FALSIFIED` - a claimed capability was tested head-to-head and failed inside the tested envelope, so the claim is refuted- `SIDECHANNEL-FALSIFIED` - the mechanism itself leaks the information it was supposed to destroy - the design fails for a reason its proponents did not model
 ## Two ways in
 - **Plain-English track** (`plain-english/`): what was tested, what was found, why the number is trustworthy - no jargon.
 - **Engineering track** (`engineering/`): provenance, method, every gate, and the receipt paths to re-check by hand.
@@ -3962,7 +3962,7 @@ description: "Plain-English summary of seven audited pilots: two survey detector
 5. **Report the truth table**, including the zeros.
 
 ## The seven questions
-- [Euclid DR1 strong lenses](euclid-dr1.html): `HONEST NULL` - claims 0.- [SPHEREx DR1 interstellar ice](spherex-dr1.html): `HONEST NULL` - claims 0.- [VG2 Uranus partial-release audit](vg2-uranus-pra.html): `HONEST NULL` - claims 0.- [LoTSS DR3 low-frequency survey](lotss-dr3-low.html): `HONEST NULL` - claims 0.- [SEAM-01 stat-seam refutation](seam-01.html): `SEAM-FALSIFIED` - claims 0.- [SEAM-02 RFI-clip sidechannel](seam-02.html): `SIDECHANNEL-FALSIFIED` - claims 0.- [SETI Exo-IPM plasma broadening](seti-plasma.html): `LAW-FALSIFIED` - claims 0.
+- [Euclid DR1 strong lenses](euclid-dr1.html): `HONEST NULL` - claims 0.- [SPHEREx DR1 interstellar ice](spherex-dr1.html): `HONEST NULL` - claims 0.- [VG2 Uranus partial-release audit](vg2-uranus-pra.html): `HONEST NULL` - claims 0.- [LoTSS DR3 low-frequency survey](lotss-dr3-low.html): `HONEST NULL` - claims 0.- [SEAM-01 stat-seam refutation](seam-01.html): `SEAM-FALSIFIED` - claims 0.- [SEAM-02 RFI-clip sidechannel](seam-02.html): `SIDECHANNEL-FALSIFIED` - claims 0.- [SETI Exo-IPM plasma broadening](seti-plasma.html): `ERRATUM-ISSUED: PHYSICS HOLDS, EXTRACTION RETRACTED` - claims 0.
 A plain-word tour of each is one click away; the [engineering track](../engineering/six-pilots-audit.html) has the receipt paths.
 
 
@@ -4165,40 +4165,53 @@ FILE: docs/plain-english/seti-plasma.md
 
 
 ---
-title: "SETI Plasma Broadening: A Printed Law Against Its Own Anchor"
-description: "Plain-English account of auditing a published claim that exo-IPM plasma scattering gates narrowband technosignatures: the channelised detector physics survived, the printed peak-retention law contradicts the paper's own worked example."
+title: "SETI Plasma Broadening: What Survived, and What This Audit Retracted"
+description: "Plain-English account of auditing a published claim that exo-IPM plasma scattering gates narrowband technosignatures: the physics, the channelised detector and the trial-count sweep survived; one peak-retention law was mis-extracted by this audit and is retracted in a dated erratum."
 ---
 
-# SETI plasma broadening: a formula that fails its own example
+# SETI plasma broadening: what survived, and what we retracted
 
-![Printed law versus channelised physics](../assets/pilots/fig_07_seti_law_vs_physics.png)
+![Printed law, the three retention conventions, and the retracted arctangent-squared artifact](../assets/pilots/fig_07_seti_law_vs_physics.png)
 
-Gajjar and Brown (<!--fact:seti-eyear-->2,026<!--/fact-->) argue that scattering in the local interstellar medium ("exo-IPM") broadens artificial narrowband signals, with a width falling as nu^<!--fact:seti-c2exp-->(6/5)<!--/fact--> toward low frequencies, and that this broadening can push technosignatures under the detection thresholds of real SETI searches. The paper even works a numeric anchor: a tone smeared to <!--fact:seti-anchor-dnu-->10<!--/fact--> Hz wide observed through a <!--fact:seti-anchor-w0-->1<!--/fact--> Hz channel should retain <!--fact:seti-anchor-ret-->6<!--/fact--> percent of its peak.
+> **Erratum (<!--fact:seti-perr-date-->2026-12-21<!--/fact-->).** Two findings of this audit are retracted: that the paper prints a *squared* arctangent as its peak-retention law, and that the law contradicts the paper's own worked anchor - together `<!--fact:seti-perr-ids-->`F7`, `F11`<!--/fact-->`. The paper prints `<!--fact:seti-perr-law-->A × (2/π)·arctan(W0/Δν_sb)<!--/fact-->`, no square, which typeset as `<!--fact:seti-perr-form-->A x (2/pi) arctan(W0/Dnu_sb), pp. 3, 13, 14<!--/fact-->`; that is what the rendered page crop `<!--fact:seti-perr-crop-->run/receipts/crops/p13_arctan-13.png<!--/fact-->` shows to the eye. The squared reading was built by this audit's own PDF text extraction: <!--fact:seti-perr-cause-->pdftotext/OCR dropped the Symbol-font pi glyph and linearised the raised numerator 2, manufacturing an arctan^2 the page never printed<!--/fact-->. Read with the law the paper actually printed, the paper agrees with itself - the formula returns <!--fact:seti-perr-pct-->6.35<!--/fact--> percent where the text quotes <!--fact:seti-perr-anchor-->6.0<!--/fact--> percent.
 
-| Question | Answer |
-|---|---|
-| What held up | The physics and the detector arithmetic: the nu^<!--fact:seti-c2exp2-->(6/5)<!--/fact--> decay, the ordering of mild against violent scattering cells, and the full channelised convolution - matched by <!--fact:seti-trials-->42,017,280<!--/fact--> Monte Carlo trials. |
-| What collapsed | The printed peak-retention curve: at the paper's own anchor it returns <!--fact:seti-arc2pct-->0.9934<!--/fact--> percent where the paper quotes <!--fact:seti-anchor-ret2-->6<!--/fact-->, and elsewhere it is off by up to x<!--fact:seti-f11x-->241<!--/fact--> (<!--fact:seti-f11db-->23.8<!--/fact--> dB) - and it predicts a peak-retention fraction above one. |
-| What really sets the cliff | Human interference: on the real <!--fact:seti-slice-->askap_sb64345<!--/fact--> slice the radio-frequency background alone costs <!--fact:seti-bgpen-->12.72<!--/fact--> dB - more than every plasma penalty except the most violent cells. |
-| Verdict | `LAW-FALSIFIED` - the printed law fails its own anchor; <!--fact:seti-claims-->0<!--/fact--> of the paper's quantitative claims survive this audit, and <!--fact:seti-checks-->11<!--/fact--> independent gates bind every number here. |
-
-## The anchor test
-
-The audit re-implemented the paper's printed equations and checked them <!--fact:seti-g1-->14<!--/fact--> ways before touching data, then evaluated the printed arctan-squared peak-retention law at the paper's own anchor. Three things have to agree: the number the text quotes, the formula as printed, and the honest channelised convolution.
+The paper under audit argues that scattering in the plasma around another star smears a narrow radio tone across neighbouring frequency channels, and that this - not the transmitter - decides whether a search can see the tone at all. It backs that with a scattering law, a channelised detector model, and a worked anchor: a <!--fact:seti-pw0-->1<!--/fact--> Hz-wide broadening in a <!--fact:seti-pdnu-->10<!--/fact--> Hz channel should keep <!--fact:seti-panchor-->6.0<!--/fact--> percent of the peak signal-to-noise ratio.
 
 | Question | Answer |
 |---|---|
-| Anchor the paper quotes | <!--fact:seti-a1-->6<!--/fact--> percent |
-| Linear Lorentzian channel model | <!--fact:seti-a2-->6.3451<!--/fact--> percent - reproduces the anchor |
-| Printed arctan-squared, un-normalised | <!--fact:seti-a3-->0.9934<!--/fact--> percent - x<!--fact:seti-a3r-->6.4<!--/fact--> too small |
-| Printed arctan-squared, normalised | <!--fact:seti-a4-->0.4026<!--/fact--> percent - x<!--fact:seti-a4r-->15.8<!--/fact--> too small |
-| Channelised convolution (the truth) | <!--fact:seti-a5-->9.7969<!--/fact--> percent |
+| What held up | The physics and the detector arithmetic: the nu^(6/5) decay, the ordering of mild against violent scattering cells, and the full channelised convolution, matched by <!--fact:seti-pq1-->42,017,280<!--/fact--> Monte Carlo trials. |
+| What was retracted | This audit's reading of the printed law as a squared arctangent, and the discrepancy built on top of it (up to x<!--fact:seti-pq2-->241<!--/fact--> against the channelised retention, <!--fact:seti-pq2b-->23.8<!--/fact--> dB, and retentions above unity). That formula came from a broken text extraction, not from the manuscript. |
+| What really sets the cliff | Human interference: on the real <!--fact:seti-pq3-->askap_sb64345<!--/fact--> slice the radio-frequency background alone costs <!--fact:seti-pq3b-->12.72<!--/fact--> dB - more than every plasma penalty except the most violent cells. |
+| Verdict | `ERRATUM-ISSUED: PHYSICS HOLDS, EXTRACTION RETRACTED`: the paper's physics survives its gates, this audit retracts its own two findings, and <!--fact:seti-pq4-->11<!--/fact--> independent gates bind every number here. |
 
-Either reading fails, and which one was intended is an open `[E]` ambiguity the paper never resolves: taken as printed, the curve misses the anchor by x<!--fact:seti-a6-->6.4<!--/fact-->; renormalise it and it misses by x<!--fact:seti-a7-->15.8<!--/fact-->. The failure is not local - above nu = <!--fact:seti-xover-->2.33<!--/fact--> GHz the printed expression exceeds one, a fraction of a peak larger than the peak itself, maxing at <!--fact:seti-arc2max-->2.34<!--/fact--> at <!--fact:seti-arc2maxnu-->22.5<!--/fact--> GHz. A law that outputs retention above unity cannot be the law the paper meant.
+## Three peak-retention conventions, one anchor
+The paper quotes one number and this audit computed three. They do not contradict each other; they answer different questions, all at the paper's own anchor (broadening <!--fact:seti-pcw-->1<!--/fact--> Hz, channel <!--fact:seti-pcd-->10<!--/fact--> Hz, Lorentzian half-width at half-maximum equal to their sum, <!--fact:seti-pcg-->11<!--/fact--> Hz).
+
+| Convention | Value | What it measures |
+|---|---|---|
+| printed law, continuous | <!--fact:seti-pc1-->6.35<!--/fact--> percent | the peak *density* ratio `<!--fact:seti-pc1f-->(2/π)·arctan(W0/Δν_sb)<!--/fact-->`, with no channel window in it at all |
+| analytic channel convolution (`G2`) | <!--fact:seti-pc2-->9.80<!--/fact--> percent | the <!--fact:seti-pc2c-->1<!--/fact--> Hz top-hat channel response of the broadened line, normalised as a ratio against the *unbroadened* line's own peak, which is <!--fact:seti-pc2f-->0.59033<!--/fact--> |
+| absolute peak-channel fraction (`G5`) | <!--fact:seti-pc3-->5.78<!--/fact--> percent | the share of total power landing in the brightest <!--fact:seti-pc3c-->1<!--/fact--> Hz channel when the line centre sits uniformly within plus or minus <!--fact:seti-pc3h-->0.5<!--/fact--> Hz of the channel centre |
+
+The two channel numbers differ by exactly <!--fact:seti-pcr-->1.6940<!--/fact--> - the reciprocal of the <!--fact:seti-pcr2-->0.59033<!--/fact--> they normalise against - so the convolution convention always reads that much high against the absolute fraction. The printed law is neither: it is a density ratio, and <!--fact:seti-pcp-->6.35<!--/fact--> percent is what the paper is entitled to quote. A reviewer who compares them without saying which one is which will find a discrepancy that was never there.
+
+## The anchor test, run against the printed law
+Three independent numbers have to meet at the anchor: what the text quotes, what the printed formula returns, and what a channelised calculation returns. They do. The two retracted readings are listed so the erratum stays auditable - they are arithmetic on a formula the paper never printed.
+
+| Quantity | Peak retention |
+|---|---|
+| Paper's worked anchor | <!--fact:seti-pa1-->6.0<!--/fact--> percent |
+| Printed law, continuous density | <!--fact:seti-pa2-->6.35<!--/fact--> percent |
+| Channelised Monte Carlo (`G5`, <!--fact:seti-pa3n-->2,000<!--/fact--> draws) | <!--fact:seti-pa3-->5.78<!--/fact--> percent |
+| Analytic channel convolution (`G2`) | <!--fact:seti-pa4-->9.80<!--/fact--> percent |
+| *Retracted:* squared arctangent, un-normalised | <!--fact:seti-pa5-->0.99<!--/fact--> percent |
+| *Retracted:* squared arctangent, normalised | <!--fact:seti-pa6-->0.40<!--/fact--> percent |
+
+The retracted readings miss the anchor by x<!--fact:seti-pa7-->6<!--/fact--> and x<!--fact:seti-pa8-->16<!--/fact-->, and above nu = <!--fact:seti-pxover-->2.33<!--/fact--> GHz the squared expression exceeds unity, peaking at <!--fact:seti-pa9-->2.34<!--/fact--> at nu = <!--fact:seti-pa10-->22.5<!--/fact--> GHz - retention larger than the whole peak. None of that describes the paper; it describes a missing glyph.
 
 ## What did survive
 - The broadening law: predicted width falls from <!--fact:seti-d1-->28.09<!--/fact--> Hz at <!--fact:seti-d2-->0.1<!--/fact--> GHz to <!--fact:seti-d3-->0.042<!--/fact--> Hz at <!--fact:seti-d4-->22.5<!--/fact--> GHz, exactly the nu^<!--fact:seti-d5-->(6/5)<!--/fact--> decay.
-- The channelised convolution: Monte Carlo (<!--fact:seti-g5mc-->0.0578<!--/fact-->) against an independent analytic evaluation (<!--fact:seti-g5an-->0.0578<!--/fact-->), relative error <!--fact:seti-g5rel-->0.00072<!--/fact--> - and both sit x<!--fact:seti-g5ov-->5.82<!--/fact--> away from the printed curve.
+- The absolute peak-channel fraction: Monte Carlo (<!--fact:seti-g5mc-->0.0578<!--/fact-->) against an independent analytic evaluation (<!--fact:seti-g5an-->0.0578<!--/fact-->), relative error <!--fact:seti-g5rel-->0.00072<!--/fact--> - and the pair sits at <!--fact:seti-g5ov-->91.1<!--/fact--> percent of the value the printed law returns.
 - The detector finds what is there: a tone injected at <!--fact:seti-g3s-->12<!--/fact--> dB was recovered <!--fact:seti-g3r-->1.00<!--/fact--> of the time against a <!--fact:seti-g3t-->0.99<!--/fact--> target.
 - Ordering holds: recovery rises <!--fact:seti-g4g-->0.3615<!--/fact--> from <!--fact:seti-nulo-->0.1<!--/fact--> GHz to <!--fact:seti-nuhi-->22.5<!--/fact--> GHz, and zeroing the broadening leaves recovery flat (<!--fact:seti-g4f-->0.0145<!--/fact-->).
 
@@ -4237,7 +4250,7 @@ On the real slice the interference penalty arrives before any plasma penalty: <!
 - Sweep order is nu-first - each frequency finishes its whole SNR ladder before the next - so an interrupted run leaves a usable partial map.
 
 ## Bottom line
-The astrophysics is real; the published formula is not. `LAW-FALSIFIED` rests on <!--fact:seti-t14-->11<!--/fact--> independent gates, <!--fact:seti-t15-->42,017,280<!--/fact--> trials, <!--fact:seti-t16-->63<!--/fact--> pinned receipt entries re-verified per run - and zero surviving quantitative claims. Gate-by-gate detail: [engineering track](../engineering/seti-plasma.html); method and vendor layout: [audit surface](../engineering/six-pilots-audit.html).
+The physics and the detector model are real, and they pass; two of this audit's own findings are retracted, and `ERRATUM-ISSUED: PHYSICS HOLDS, EXTRACTION RETRACTED` records that. It rests on <!--fact:seti-t14-->11<!--/fact--> independent gates, <!--fact:seti-t15-->42,017,280<!--/fact--> trials, <!--fact:seti-t16-->63<!--/fact--> pinned receipt entries re-verified per run. Gate-by-gate detail: [engineering track](../engineering/seti-plasma.html); method and vendor layout: [audit surface](../engineering/six-pilots-audit.html).
 
 
 ================================================================================
@@ -4448,13 +4461,29 @@ FILE: docs/engineering/seti-plasma.md
 
 ---
 title: "SETI Exo-IPM Plasma Broadening: Engineering Surface"
-description: "Vendor provenance, gate-by-gate binding, cliff grid, thresholds and declared deviations for the Exo-IPM plasma-broadening audit of Gajjar and Brown."
+description: "Vendor provenance, dated erratum and retraction record, gate-by-gate binding, retention conventions, cliff grid, thresholds and declared deviations for the Exo-IPM plasma-broadening audit of Gajjar and Brown."
 ---
 
-# SETI Exo-IPM plasma broadening: engineering surface
+# SETI exo-IPM plasma broadening: engineering surface
+
+> **Erratum (<!--fact:seti-eerr-date-->2026-12-21<!--/fact-->).** Retracted: `<!--fact:seti-eerr-ids-->`F7`, `F11`<!--/fact-->`. The published page prints `<!--fact:seti-eerr-law-->A × (2/π)·arctan(W0/Δν_sb)<!--/fact-->` (pp. 3, 13, 14); direct visual verification of the crop `<!--fact:seti-eerr-crop-->run/receipts/crops/p13_arctan-13.png<!--/fact-->` shows no square. Cause: <!--fact:seti-eerr-cause-->pdftotext/OCR dropped the Symbol-font pi glyph and linearised the raised numerator 2, manufacturing an arctan^2 the page never printed<!--/fact-->. Consequence: no paper-internal peak-loss contradiction survives, because the printed law returns <!--fact:seti-eerr-pct-->6.35<!--/fact--> percent against the paper's quoted <!--fact:seti-eerr-anchor-->6.0<!--/fact--> percent. Gate `G2` now pins the printed form and reports the retracted value only as the mutant that must not match the anchor.
+
+## Verdict as the audit records it
+
+Reproduced from the vendored `docs/FINDING.md` verdict table, so the gallery cannot drift from the audit it vendors: <!--fact:seti-vt-c-->3<!--/fact--> confirmed rows, <!--fact:seti-vt-b-->1<!--/fact--> bounded row, <!--fact:seti-vt-k-->1<!--/fact--> row carrying a normalisation caveat, <!--fact:seti-vt-r-->1<!--/fact--> retracted row.
+
+| element of the claim | result | strongest evidence |
+|---|---|---|
+| narrowband tones are broadened by exo-IPM / stellar-wind plasma | **confirmed** | Eq. (<!--fact:seti-vt-1-->18<!--/fact-->)/(<!--fact:seti-vt-2-->21<!--/fact-->) reproduced to <!--fact:seti-vt-3-->14<!--/fact-->/<!--fact:seti-vt-4-->14<!--/fact--> equation checks; a <!--fact:seti-vt-5-->10<!--/fact--> Hz channel at <!--fact:seti-vt-6-->0.1<!--/fact--> GHz, r = <!--fact:seti-vt-7-->10<!--/fact--> R★ loses <!--fact:seti-vt-8-->18.1<!--/fact--> dB of analytic peak SNR |
+| effect is stronger around active M-dwarfs | **confirmed** | `dM_max` broadening ≥ solar and its cliff ≥ solar's at every ν (gate `G<!--fact:seti-vt-9-->11<!--/fact-->`) |
+| effect weakens at higher observing frequency | **confirmed** | Δν_pred <!--fact:seti-vt-10-->28.09<!--/fact--> Hz at <!--fact:seti-vt-11-->0.1<!--/fact--> GHz → <!--fact:seti-vt-12-->0.042<!--/fact--> Hz at <!--fact:seti-vt-13-->22.5<!--/fact--> GHz (ν^(−<!--fact:seti-vt-14-->6<!--/fact-->/<!--fact:seti-vt-15-->5<!--/fact-->), fact F<!--fact:seti-vt-16-->1<!--/fact-->) |
+| broadening pushes tones below narrowband SETI thresholds | **true but bounded** | measured cliff ≤ <!--fact:seti-vt-17-->9.49<!--/fact--> dB inside the declared <!--fact:seti-vt-18-->0<!--/fact-->–<!--fact:seti-vt-19-->20<!--/fact--> dB ladder; the printed (<!--fact:seti-vt-20-->2<!--/fact-->/π)·arctan law implies at most <!--fact:seti-vt-21-->7.4<!--/fact--> dB (power) more peak loss than the channelised retention anywhere on the grid, while the structured background alone costs +<!--fact:seti-vt-22-->12.72<!--/fact--> dB |
+| printed peak-loss law usable as a detector prediction | **yes, with a normalisation caveat** | the printed `(<!--fact:seti-vt-23-->2<!--/fact-->/π)·arctan(W<!--fact:seti-vt-24-->0<!--/fact-->/Δν_sb)` reproduces its own <!--fact:seti-vt-25-->6<!--/fact-->% anchor (<!--fact:seti-vt-26-->6.35<!--/fact-->%) and stays within <!--fact:seti-vt-27-->7.4<!--/fact--> dB (power) of the channelised retention over the whole grid, but it is a continuous peak-density ratio: read as channel power it is <!--fact:seti-vt-28-->1.6940<!--/fact-->× low against the bin-centred convention at the anchor (see the conventions table) |
+| our original `arctan²` reading of that law | **retracted <!--fact:seti-vt-29-->2026<!--/fact-->-<!--fact:seti-vt-30-->12<!--/fact-->-<!--fact:seti-vt-31-->21<!--/fact-->, our extraction artifact** | the artifact exceeds <!--fact:seti-vt-32-->1<!--/fact--> above ν = <!--fact:seti-vt-33-->2.33<!--/fact--> GHz (grid: <!--fact:seti-vt-34-->5<!--/fact--> GHz onward, max <!--fact:seti-vt-35-->2.34<!--/fact--> at <!--fact:seti-vt-36-->22.5<!--/fact--> GHz) and disagrees with the channelised retention by up to <!--fact:seti-vt-37-->241<!--/fact-->× — <!--fact:seti-vt-38-->23.8<!--/fact--> dB (<!--fact:seti-vt-39-->48<!--/fact--> dB amplitude) at <!--fact:seti-vt-40-->0.1<!--/fact--> GHz — an absurdity that belonged to our extraction, not to the paper |
 
 ## Provenance
 - Paper: Exo–IPM Scattering as a Hidden Gatekeeper of Narrowband Technosignatures, doi:<!--fact:seti-edoi-->10.3847/1538-4357/ae3d33<!--/fact-->, <!--fact:seti-eyear-->2,026<!--/fact-->.
+- Erratum `<!--fact:seti-eerr-date2-->2026-12-21<!--/fact-->` recorded in the vendored `docs/FINDING.md` and in gate `G2` (`erratum.date`, `erratum.crop`, `erratum.printed_form`); the retracted findings are `<!--fact:seti-eerr-ids2-->`F7`, `F11`<!--/fact-->` and the confirmed physical claims are `<!--fact:seti-eerr-conf-->narrowband tones are broadened by exo-IPM / stellar-wind plasma; effect is stronger around active M-dwarfs; effect weakens at higher observing frequency<!--/fact-->`.
 - Vendored under `harness/vendor/seti_plasma_pilot/` (receipts, sweep CSVs, preflight metadata, `docs/FINDING.md`); `pin.json` records `SHA256SUMS` and gate `G10` re-verifies <!--fact:seti-e10-->63<!--/fact--> entries per run.
 - Slice `<!--fact:seti-eslice-->askap_sb64345<!--/fact-->` (Zenodo <!--fact:seti-zen-->17708754<!--/fact-->): <!--fact:seti-evalid-->2,832<!--/fact--> valid non-overlapping integrations across <!--fact:seti-ewin-->942<!--/fact--> windows; <!--fact:seti-ebytes-->218,446,012<!--/fact--> of <!--fact:seti-ecap-->524,288,000<!--/fact--> bytes on disk.
 - Seed <!--fact:seti-seed-->20261220<!--/fact-->; sweep mode `declared_full_grid`; receipt flag `all_pass: true`.
@@ -4464,15 +4493,15 @@ Channelised detector: <!--fact:seti-echan-->128<!--/fact--> channels, integrate 
 
 ## Gate binding
 
-![Printed law versus channelised physics](../assets/pilots/fig_07_seti_law_vs_physics.png)
+![Printed law, retention conventions and the retracted artifact](../assets/pilots/fig_07_seti_law_vs_physics.png)
 
 | Gate | Binds | Receipt evidence |
 |---|---|---|
 | `G1` | printed equations reimplemented | <!--fact:seti-g1e-->14<!--/fact--> checks; mutant arms `M1_freq_exponent_5_6`, `M1b_c2_exponent_6_5`, `M1c_r_over_5_argument`, `M5_piecewise_break_at_5Rstar` flip results |
-| `G2` | F11 worked anchor | printed arc-squared <!--fact:seti-g2a-->0.9934<!--/fact--> percent vs quoted anchor <!--fact:seti-g2b-->6<!--/fact--> percent |
+| `G2` | anchor plus erratum | printed law <!--fact:seti-g2a-->6.35<!--/fact--> percent vs quoted anchor <!--fact:seti-g2b-->6<!--/fact--> percent; retracted squared form <!--fact:seti-g2c-->0.99<!--/fact--> percent; crop `<!--fact:seti-g2d-->run/receipts/crops/p13_arctan-13.png<!--/fact-->` |
 | `G3` | positive control | recovery <!--fact:seti-g3a-->1.00<!--/fact--> vs target <!--fact:seti-g3b-->0.99<!--/fact--> at <!--fact:seti-g3c-->12<!--/fact--> dB injected |
 | `G4` | nu ordering + broadening clamp | recovery gain low-to-high nu <!--fact:seti-g4a-->0.3615<!--/fact-->; clamp flat <!--fact:seti-g4b-->0.0145<!--/fact--> |
-| `G5` | channelised law, Monte Carlo vs analytic | <!--fact:seti-g5a-->0.0578<!--/fact--> vs <!--fact:seti-g5b-->0.0578<!--/fact--> (rel err <!--fact:seti-g5c-->0.00072<!--/fact-->); x<!--fact:seti-g5d-->5.82<!--/fact--> vs printed curve |
+| `G5` | absolute peak-channel fraction, Monte Carlo vs analytic | <!--fact:seti-g5a-->0.0578<!--/fact--> vs <!--fact:seti-g5b-->0.0578<!--/fact--> (rel err <!--fact:seti-g5c-->0.00072<!--/fact-->); x<!--fact:seti-g5d-->5.82<!--/fact--> against the retracted squared form, x<!--fact:seti-g5e-->0.911<!--/fact--> against the printed law |
 | `G6` | null control, Gaussian noise | FAR <!--fact:seti-g6a-->0.0<!--/fact--> over <!--fact:seti-g6b-->2,000<!--/fact--> trials vs ceiling <!--fact:seti-g6c-->0.0045<!--/fact--> |
 | `G7` | null control, real RFI | naive-Gaussian FAR <!--fact:seti-g7a-->17.8<!--/fact--> (x<!--fact:seti-g7b-->178<!--/fact--> inflation); mitigated FAR <!--fact:seti-g7c-->0.0<!--/fact--> vs band <!--fact:seti-g7d-->0.0021<!--/fact-->; background penalty <!--fact:seti-g7e-->12.72<!--/fact--> dB / <!--fact:seti-g7f-->21.8<!--/fact--> sigma; calibrated threshold z = <!--fact:seti-g7g-->26.09<!--/fact--> |
 | `G8` | declared-grid bookkeeping smoke | <!--fact:seti-g8a-->2<!--/fact--> micro rows; declared grid <!--fact:seti-g8b-->1,920<!--/fact--> cells / <!--fact:seti-g8c-->38,400,000<!--/fact--> trials |
@@ -4480,10 +4509,21 @@ Channelised detector: <!--fact:seti-echan-->128<!--/fact--> channels, integrate 
 | `G10` | receipt integrity | <!--fact:seti-g10a-->63<!--/fact--> pinned entries; digest mutants `M3a_drifted_digest`, `M3b_dropped_entry`, `M3c_missing_root` fail |
 | `G11` | cliff structure | origin-forced slope <!--fact:seti-g11a-->0.574<!--/fact--> dB/dB over <!--fact:seti-g11b-->7<!--/fact--> bound points (<!--fact:seti-g11c-->8<!--/fact--> arms); clean-tone cliff <!--fact:seti-g11d-->1.59<!--/fact--> dB Gaussian / <!--fact:seti-g11e-->14.31<!--/fact--> dB real; worst unbound requirement <!--fact:seti-g11f-->61.92<!--/fact--> dB |
 
-All <!--fact:seti-egates-->11<!--/fact--> gates pass (`all_pass: true`).
+All <!--fact:seti-egates-->11<!--/fact--> gates pass (`all_pass: true`); erratum bookkeeping lives in `G2`, which fails if the printed form, the crop or the retracted list drifts.
 
-## F11 anchor arithmetic
-Anchor inputs: broadening <!--fact:seti-fdnu-->10<!--/fact--> Hz, channel <!--fact:seti-fw0-->1<!--/fact--> Hz (ratio <!--fact:seti-fratio-->0.1<!--/fact-->). Printed arctan-squared un-normalised: <!--fact:seti-fu-->0.9934<!--/fact-->; normalised: <!--fact:seti-fn-->0.4026<!--/fact-->; linear Lorentzian: <!--fact:seti-fl-->6.3451<!--/fact-->; channelised convolution: <!--fact:seti-fc-->9.7969<!--/fact-->; anchor quoted: <!--fact:seti-fa-->6<!--/fact-->. The vendored `FINDING.md` line: `F11: printed arctan^2 cannot produce the paper's own 6% anchor`.
+## Peak-retention conventions
+Three retention values are reported for the same anchor (W0 = <!--fact:seti-ecw-->1<!--/fact--> Hz, Delta-nu_SB = <!--fact:seti-ecd-->10<!--/fact--> Hz, Lorentzian HWHM Gamma = W0 + c = <!--fact:seti-ecg-->11<!--/fact--> Hz) because the paper quotes a density ratio and the channelised model returns a windowed fraction; `pin.json` and the harness receipt carry all three so no page can quote one as another.
+
+| Convention | Value | Definition |
+|---|---|---|
+| continuous peak density | <!--fact:seti-ecv1-->6.35<!--/fact--> | `(2/π)·arctan(W0/Δν_sb)`; no channel window |
+| analytic bin-centered convolution (`G2`) | <!--fact:seti-ecv2-->9.80<!--/fact--> | `<!--fact:seti-ecv2d-->conv(W0,Dnu_sb)/f(0)<!--/fact-->` with a <!--fact:seti-ecv2c-->1<!--/fact--> Hz top-hat channel, normalised `f(Δν_sb)/f(0)` against the unbroadened line's peak `f(0) = <!--fact:seti-ecv2f-->0.59033<!--/fact-->`; ratio <!--fact:seti-ecv2r-->1.6940<!--/fact--> = `1/f(0)` |
+| absolute peak-channel fraction (`G5`) | <!--fact:seti-ecv3-->0.06<!--/fact--> analytic, <!--fact:seti-ecv3m-->5.78<!--/fact--> Monte Carlo (<!--fact:seti-ecv3n-->2,000<!--/fact--> draws, rel err <!--fact:seti-ecv3e-->0.00072<!--/fact-->) | power in the brightest <!--fact:seti-ecv3c-->1<!--/fact--> Hz channel under uniform sub-bin scalloping of plus or minus <!--fact:seti-ecv3h-->0.5<!--/fact--> Hz |
+
+The two channelised conventions differ by exactly <!--fact:seti-ecrd-->1.6940<!--/fact-->, the reciprocal of `f(0)`; neither is what the paper prints, and the paper's <!--fact:seti-ecrp-->6.35<!--/fact--> percent is consistent with its own text.
+
+## Anchor arithmetic and the retracted artifact
+Anchor inputs: broadening <!--fact:seti-fdnu-->10<!--/fact--> Hz, channel <!--fact:seti-fw0-->1<!--/fact--> Hz (ratio <!--fact:seti-fratio-->0.1<!--/fact-->). Printed law (continuous density): <!--fact:seti-fl-->6.3451<!--/fact-->; analytic channel convolution: <!--fact:seti-fc-->9.7969<!--/fact-->; absolute peak-channel fraction: <!--fact:seti-fap-->5.7835<!--/fact-->; anchor quoted: <!--fact:seti-fa-->6<!--/fact-->. Retracted squared form, un-normalised: <!--fact:seti-fu-->0.9934<!--/fact--> (x<!--fact:seti-fu2-->6<!--/fact--> below the printed law) and normalised: <!--fact:seti-fn-->0.4026<!--/fact--> (x<!--fact:seti-fn2-->147<!--/fact--> below the channel-normalisation reference f(0)); the un-normalised artifact crosses unity above nu = <!--fact:seti-fx1-->2.33<!--/fact--> GHz and reaches <!--fact:seti-fx2-->2.34<!--/fact--> at nu = <!--fact:seti-fx3-->22.5<!--/fact--> GHz, which is why it could never have been the published law. The vendored `docs/FINDING.md` line: `erratum 2026-12-21: the printed law (2/pi) arctan(W0/Dnu_sb) reproduces the paper's own 6% anchor (6.35%), so no paper-internal peak-loss contradiction survives; the arctan^2 form was our extraction artifact`.
 
 ## Cliff grid, real leg, <!--fact:seti-echz-->10<!--/fact--> Hz channel
 
@@ -4518,11 +4558,11 @@ The `dM_max` cells never cross (worst requirement <!--fact:seti-ewdm-->61.92<!--
 
 ## Limits
 - One sky slice (`<!--fact:seti-l1-->askap_sb64345<!--/fact-->`); the Gaussian leg carries the declared grid, the real leg is slice-bounded.
-- `[E]`: normalised versus un-normalised intent of the printed arctan-squared is unresolved in the source; both readings fail the anchor (x<!--fact:seti-l4-->6.4<!--/fact--> and x<!--fact:seti-l5-->15.8<!--/fact-->).
+- `[E]` erratum `<!--fact:seti-l4-->2026-12-21<!--/fact-->`: the `arctan^2` reading was this audit's PDF text-extraction artifact (dropped `π` glyph, linearised raised `2`); it is retained in `G2` and in the cliff grid only as the mutant that must not match the anchor, never as a property of the paper. Which convention the paper's own detector used stays unresolved until a companion code release exists (`GAP-3`).
 - No code release (`GAP-3`): every curve is an audit re-derivation, bound by `G1` reimplementation checks and the `G5` Monte-Carlo agreement.
 
 ## Reproduce
-Vendor pin `harness/vendor/seti_plasma_pilot/pin.json` re-verifies `SHA256SUMS` (<!--fact:seti-r1-->63<!--/fact--> entries); the sweep receipts carry <!--fact:seti-r2-->42,017,280<!--/fact--> trials over <!--fact:seti-r3-->3,840<!--/fact--> cells. Verdict `LAW-FALSIFIED`: the printed law fails its own anchor; <!--fact:seti-r4-->0<!--/fact--> of the paper's quantitative claims survive. Plain-English: [seti-plasma](../plain-english/seti-plasma.html); audit method: [six-pilot audit](six-pilots-audit.html).
+Vendor pin `harness/vendor/seti_plasma_pilot/pin.json` re-verifies `SHA256SUMS` (<!--fact:seti-r1-->63<!--/fact--> entries); the sweep receipts carry <!--fact:seti-r2-->42,017,280<!--/fact--> trials over <!--fact:seti-r3-->3,840<!--/fact--> cells. Verdict `ERRATUM-ISSUED: PHYSICS HOLDS, EXTRACTION RETRACTED`: the confirmed physical claims are `<!--fact:seti-r4-->narrowband tones are broadened by exo-IPM / stellar-wind plasma; effect is stronger around active M-dwarfs; effect weakens at higher observing frequency<!--/fact-->`, the retracted extraction findings are `<!--fact:seti-r5-->`F7`, `F11`<!--/fact-->`, and the peak-loss law is usable as a detector prediction only with the normalisation caveat recorded above. Plain-English: [seti-plasma](../plain-english/seti-plasma.html); audit method: [six-pilot audit](six-pilots-audit.html).
 
 
 ================================================================================
@@ -4564,6 +4604,6 @@ Mutant arms: `--mutant-vendor-drift-six`, `--mutant-pin-stale-six`, `--mutant-st
 | [LoTSS DR3 low-frequency survey](../plain-english/lotss-dr3-low.html) | `HONEST NULL` | <!--fact:lotss-claims-->0<!--/fact--> | <!--fact:lotss-bytes-->324,500,000<!--/fact--> B | <!--fact:lotss-checks-->7<!--/fact--> |
 | [SEAM-01 stat-seam refutation](../plain-english/seam-01.html) | `SEAM-FALSIFIED` | <!--fact:seam01-claims-->0<!--/fact--> | <!--fact:seam01-bytes-->0<!--/fact--> B | <!--fact:seam01-checks-->4<!--/fact--> |
 | [SEAM-02 RFI-clip sidechannel](../plain-english/seam-02.html) | `SIDECHANNEL-FALSIFIED` | <!--fact:seam02-claims-->0<!--/fact--> | <!--fact:seam02-bytes-->0<!--/fact--> B | <!--fact:seam02-checks-->9<!--/fact--> |
-| [SETI Exo-IPM plasma broadening](../plain-english/seti-plasma.html) | `LAW-FALSIFIED` | <!--fact:seti-claims-->0<!--/fact--> | <!--fact:seti-bytes-->218,446,012<!--/fact--> B | <!--fact:seti-checks-->11<!--/fact--> |
+| [SETI Exo-IPM plasma broadening](../plain-english/seti-plasma.html) | `ERRATUM-ISSUED: PHYSICS HOLDS, EXTRACTION RETRACTED` | <!--fact:seti-claims-->0<!--/fact--> | <!--fact:seti-bytes-->218,446,012<!--/fact--> B | <!--fact:seti-checks-->11<!--/fact--> |
 
 
