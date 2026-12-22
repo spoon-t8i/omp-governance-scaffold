@@ -1,0 +1,5 @@
+# GitHub Pages builds this site from /docs, so it is published under a project path, not the
+# host root. Pin that path so `relative_url` resolves identically in a local `jekyll serve` and
+# on the published site: _layouts/default.html links the root pages, and a page served at
+# /engineering/<x>.html or /plain-english/<x>.html has no way to reach them with a bare href.
+baseurl: /omp-governance-scaffold
