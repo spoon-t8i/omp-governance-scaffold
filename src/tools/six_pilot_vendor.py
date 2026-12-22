@@ -9,8 +9,9 @@ extracts only listed scalars + list lengths (used where the raw file embeds loca
 
 Canonical form: scrub(json.loads(raw)) re-dumped with sort_keys + allow_nan=False, one trailing newline.
 Non-JSON sources (.csv/.md) are vendored as scrubbed text with one trailing newline (no reformat).
-Scrub rules: string keys/values with '/home/snoop'-style home dirs -> '$HOME'; any remaining
-case-insensitive 'snoop' -> 'anon'; non-finite floats (NaN/Inf) -> null (counted, reported).
+Scrub rules: an operator agent home under any home spelling -> '<operator-gate-home>'; other
+'/home/<user>'-style home dirs -> '$HOME'; any remaining case-insensitive username -> 'anon';
+non-finite floats (NaN/Inf) -> null (counted, reported).
 pin.json 'scaffold_commit' is provenance recorded at seal time; verify NEVER compares it to HEAD.
 Exit: 0 ok | 2 live-dir absent | 3 vendor drift | 4 pin stale | 5 privacy leak | 6 source missing
 """
@@ -19,6 +20,15 @@ import argparse, hashlib, json, math, os, pathlib, re, subprocess, sys
 REPO = pathlib.Path(__file__).resolve().parents[2]
 HOME = os.environ.get('HOME', '')
 SNOOP_RE = re.compile(r'snoop', re.IGNORECASE)
+# An agent home under a home spelling (/home/<user>, ~, $HOME, ${HOME}, %VAR%) identifies one
+# operator's machine as exactly as the literal path did, and a published page or vendored receipt
+# says nothing truer for keeping it, so it collapses to the placeholder the prose already uses.
+# The dotfile segment is a class, not the literal directory name: this file ships with the site,
+# so a scrubber that carried the path it removes would re-leak it.
+GATE_HOME_RE = re.compile(
+    r'(?:/home/[A-Za-z0-9._-]+|~|\$\{?[A-Za-z_]+\}?|%[A-Za-z_]+%)'
+    r'(?:/[^\s"\',;)\]]*)?/\.[A-Za-z0-9._-]+/agent/')
+GATE_HOME = '<operator-gate-home>'
 
 PILOTS = {
     'vg2_pra_pilot': {
@@ -94,9 +104,15 @@ PILOTS = {
 STATS = {'path_redacted': 0, 'user_redacted': 0, 'nonfinite_nullified': 0}
 
 
-def _scrub_str(s):
+def scrub_str(s):
+    """One string, scrubbed: the repo's whole definition of machine-local identity.
+
+    vendor_scrub.py imports this rather than restating the rules, so the pilot that
+    refuses a personal path and the tool that removes one cannot drift apart.
+    """
     global STATS
     orig = s
+    s = GATE_HOME_RE.sub(GATE_HOME + '/', s)   # before the home rule, so no tail survives it
     if HOME and HOME in s:
         s = s.replace(HOME, '$HOME')
     if '/home/snoop' in s or '/home/' in s:
@@ -104,18 +120,18 @@ def _scrub_str(s):
     if SNOOP_RE.search(s):
         STATS['user_redacted'] += 1
         s = SNOOP_RE.sub('anon', s)
-    if orig != s and ('/home' in orig):
+    if orig != s and ('/home' in orig or GATE_HOME in s):
         STATS['path_redacted'] += 1
     return s
 
 
 def scrub(obj):
     if isinstance(obj, dict):
-        return {_scrub_str(str(k)) if isinstance(k, str) else k: scrub(v) for k, v in obj.items()}
+        return {scrub_str(str(k)) if isinstance(k, str) else k: scrub(v) for k, v in obj.items()}
     if isinstance(obj, list):
         return [scrub(v) for v in obj]
     if isinstance(obj, str):
-        return _scrub_str(obj)
+        return scrub_str(obj)
     if isinstance(obj, float) and not math.isfinite(obj):
         STATS['nonfinite_nullified'] += 1
         return None

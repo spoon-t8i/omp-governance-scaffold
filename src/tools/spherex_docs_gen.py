@@ -27,6 +27,8 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from vendor_scrub import file_leaks  # noqa: E402  one privacy rule, graded once
 
 SCAFFOLD = Path(os.environ.get('OMP_SCAFFOLD')
                 or '/home/snoop/Projects/omp-governance-scaffold')
@@ -1062,10 +1064,10 @@ def cmd_verify_vendor(a):
     else:
         print('INFO live pilot tree absent: pin-vs-live rows skipped')
     for p in sorted(vr.rglob('*')):
-        if p.is_file() and p.suffix in ('.json', '.log', '.py'):
-            t = p.read_text(errors='replace')
-            if any(h in t for h in PATH_HOSTS):
-                fail('HOME-LEAK %s' % _redact(str(p)))
+        # Every text byte of the snapshot, not only the suffixes the rule was written
+        # for: vendor_scrub.file_leaks is the rule the copy tool obeys.
+        if p.is_file() and file_leaks(p):
+            fail('HOME-LEAK %s' % _redact(str(p)))
     print('VENDOR-VERIFY', 'PASS' if rc == 0 else 'FAIL')
     return rc
 

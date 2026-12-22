@@ -25,6 +25,8 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from vendor_scrub import file_leaks  # noqa: E402  one privacy rule, graded once
 
 REPO = Path(__file__).resolve().parents[2]
 DOCS = REPO / 'docs'
@@ -803,10 +805,11 @@ def cmd_verify(a):
     rp = vroot / 'run' / JSON_NAMES[0]
     if psha and (not rp.is_file() or sha(rp) != psha):
         print('PIN-DRIFT vendored pilot receipt differs from the pin'); rc = 1
-    for p in vroot.rglob('*'):
-        if p.is_file() and p.suffix in ('.json', '.log', '.py', '.md', '.txt'):
-            if '/home/' in p.read_text():
-                print(f'HOME-LEAK {_redact(str(p))}'); rc = 1
+    for p in sorted(vroot.rglob('*')):
+        # Every text byte of the snapshot, not only the suffixes the rule was written
+        # for: vendor_scrub.file_leaks is the rule the copy tool obeys.
+        if p.is_file() and file_leaks(p):
+            print(f'HOME-LEAK {_redact(str(p))}'); rc = 1
     print('VENDOR-VERIFY PASS' if rc == 0 else 'VENDOR-VERIFY FAIL')
     return rc
 

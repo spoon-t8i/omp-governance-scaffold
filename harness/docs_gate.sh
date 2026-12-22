@@ -242,6 +242,7 @@ SPGEN=src/tools/spherex_docs_gen.py
 SIXV=src/tools/six_pilot_vendor.py
 SPFIG=src/tools/build_pilot_figures.py
 SPDOC=src/tools/build_six_pilot_docs.py
+VSCRUB=src/tools/vendor_scrub.py
 SPVEND=harness/vendor/spherex_ice_pilot
 SPLIVE="${SPHEREX_LIVE:-$HOME/tmp/spherex_ice_pilot}"
 SPRUN=run/spherex-pilot-2026-12-19
@@ -281,6 +282,13 @@ ${ref:0:8} (vendor and docs are refreshed but not served)"
 }
 rc(){ local r; "$@" >/dev/null 2>&1; r=$?; printf '%s' "$r"; }
 sha(){ sha256sum "$1" 2>/dev/null | cut -d' ' -f1; }
+# scrub_cp/sha_scrub: a vendored snapshot is privacy-scrubbed on its way in. A campaign
+# receipt records how the operator ran the campaign, so the live tree legitimately holds
+# /home/<user>/... inputs the published snapshot must not, and a plain cp copies that path
+# back in on the next --sync-vendor. Both sides of a live-vs-vendored parity row go through
+# the same scrub, so redaction is never mistaken for campaign drift.
+scrub_cp(){ python3 "$VSCRUB" --emit "$1" > "$2"; }
+sha_scrub(){ python3 "$VSCRUB" --emit "$1" 2>/dev/null | sha256sum | cut -d' ' -f1; }
 yesrc(){ local r; "$@" >/dev/null 2>&1; r=$?; [ "$r" = 0 ] && printf yes || printf no; }
 parses(){ yesrc python3 -c 'import json,sys; json.load(open(sys.argv[1]))' "$1"; }
 # tree_digest <dir>: content hash of every file, path-independent.
@@ -372,8 +380,9 @@ case "${1:-}" in
   --mutant-stale-six-figure)     MODE=sixfig ;;
   --mutant-stale-six-page)       MODE=sixpage ;;
   --mutant-six-path-leak)        MODE=sixleak ;;
+  --mutant-home-leak-vendor)     MODE=homeleak ;;
   --mutant-partial-sync)        MODE=partialsync ;;
-  *) echo "usage: $0 [--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat|--mutant-partial-sync|--mutant-vendor-drift-six|--mutant-pin-stale-six|--mutant-stale-six-figure|--mutant-stale-six-page|--mutant-six-path-leak|--mutant-stale-scint|--mutant-fact-drift-scint|--mutant-blind-scint-page|--mutant-stale-scint-region|--mutant-stale-scint-llms|--mutant-stripped-scint-marker|--mutant-vendor-drift-scint|--mutant-pin-stale-scint|--mutant-figure-digest-scint|--sync-scint|--mutant-stale-euclid|--mutant-fact-drift-euclid|--mutant-blind-euclid-page|--mutant-stale-euclid-region|--mutant-stale-euclid-llms|--mutant-stripped-euclid-marker|--mutant-vendor-drift-euclid|--mutant-pin-stale-euclid|--mutant-figure-digest-euclid|--mutant-array-byte-euclid|--sync-euclid|--sync-spherex|--mutant-stale-spherex|--mutant-fact-drift-spherex|--mutant-blind-spherex-page|--mutant-stale-spherex-region|--mutant-stale-spherex-llms|--mutant-stripped-spherex-marker|--mutant-vendor-drift-spherex|--mutant-pin-stale-spherex|--mutant-figure-digest-spherex|--mutant-array-byte-spherex|--mutant-unembedded-spherex-figure|--mutant-live-drift-spherex]"
+  *) echo "usage: $0 [--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat|--mutant-partial-sync|--mutant-vendor-drift-six|--mutant-pin-stale-six|--mutant-stale-six-figure|--mutant-stale-six-page|--mutant-six-path-leak|--mutant-home-leak-vendor|--mutant-stale-scint|--mutant-fact-drift-scint|--mutant-blind-scint-page|--mutant-stale-scint-region|--mutant-stale-scint-llms|--mutant-stripped-scint-marker|--mutant-vendor-drift-scint|--mutant-pin-stale-scint|--mutant-figure-digest-scint|--sync-scint|--mutant-stale-euclid|--mutant-fact-drift-euclid|--mutant-blind-euclid-page|--mutant-stale-euclid-region|--mutant-stale-euclid-llms|--mutant-stripped-euclid-marker|--mutant-vendor-drift-euclid|--mutant-pin-stale-euclid|--mutant-figure-digest-euclid|--mutant-array-byte-euclid|--sync-euclid|--sync-spherex|--mutant-stale-spherex|--mutant-fact-drift-spherex|--mutant-blind-spherex-page|--mutant-stale-spherex-region|--mutant-stale-spherex-llms|--mutant-stripped-spherex-marker|--mutant-vendor-drift-spherex|--mutant-pin-stale-spherex|--mutant-figure-digest-spherex|--mutant-array-byte-spherex|--mutant-unembedded-spherex-figure|--mutant-live-drift-spherex]"
      echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2 ;;
 esac
 
@@ -432,7 +441,7 @@ PY
   LIVE_BEFORE=''
   if [ -d "$LIVE" ]; then
     LIVE_BEFORE="$(sha "$LIVE/receipts.json") $(sha "$LIVE/stale_pre_patch/manifest.json")"
-    live_now="$(sha "$LIVE/receipts.json") $(sha "$LIVE/stale_pre_patch/manifest.json")"
+    live_now="$(sha_scrub "$LIVE/receipts.json") $(sha_scrub "$LIVE/stale_pre_patch/manifest.json")"
     vend="$(sha "$VEND/receipts.json") $(sha "$VEND/stale_pre_patch/manifest.json")"
     yes_ 'live receipts snapshot == vendored snapshot' "$([ "$live_now" = "$vend" ] && printf yes || printf no)"
   else
@@ -442,7 +451,7 @@ PY
   if [ -d "$CGLIVE" ]; then
     CGLIVE_BEFORE="$(sha "$CGLIVE/receipts.json")"
     yes_ 'live chemgym receipts snapshot == vendored snapshot' \
-         "$([ "$(sha "$CGLIVE/receipts.json")" = "$(sha "$CGVEND/receipts.json")" ] && printf yes || printf no)"
+         "$([ "$(sha_scrub "$CGLIVE/receipts.json")" = "$(sha "$CGVEND/receipts.json")" ] && printf yes || printf no)"
   else
     printf 'INFO live chemgym repo absent: vendored snapshot is authoritative\n'
   fi
@@ -450,7 +459,7 @@ PY
   if [ -d "$G5LIVE" ]; then
     G5LIVE_BEFORE="$(sha "$G5LIVE/receipts.json") $(sha "$G5LIVE/g05_gate_receipt.json")"
     yes_ 'live guppi5 seam snapshot == vendored snapshot' \
-         "$([ "$(sha "$G5LIVE/receipts.json") $(sha "$G5LIVE/g05_gate_receipt.json")" = \
+         "$([ "$(sha_scrub "$G5LIVE/receipts.json") $(sha_scrub "$G5LIVE/g05_gate_receipt.json")" = \
                "$(sha "$G5VEND/receipts.json") $(sha "$G5VEND/g05_gate_receipt.json")" ] && printf yes || printf no)"
   else
     printf 'INFO live guppi_gate5 repo absent: vendored snapshot is authoritative\n'
@@ -459,7 +468,7 @@ PY
   if [ -d "$G6LIVE" ]; then
     G6LIVE_BEFORE="$(for f in $G6FILES; do sha "$G6LIVE/$f"; done | sha256sum)"
     yes_ 'live guppi_gate6 snapshot == vendored snapshot' \
-         "$([ "$(for f in $G6FILES; do sha "$G6LIVE/$f"; done | sha256sum)" = \
+         "$([ "$(for f in $G6FILES; do sha_scrub "$G6LIVE/$f"; done | sha256sum)" = \
                "$(for f in $G6FILES; do sha "$G6VEND/$f"; done | sha256sum)" ] && printf yes || printf no)"
   else
     printf 'INFO live guppi_gate6 repo absent: vendored snapshot is authoritative\n'
@@ -469,7 +478,7 @@ PY
   G9LIVE_BEFORE=''
   if [ -d "$G9LIVE" ]; then
     yes_ 'live guppi_gate9 snapshot == vendored snapshot' \
-         "$([ "$(for f in $G9FILES; do sha "$(g9live_path "$f")"; done | sha256sum)" = \
+         "$([ "$(for f in $G9FILES; do sha_scrub "$(g9live_path "$f")"; done | sha256sum)" = \
                "$(for f in $G9FILES; do sha "$G9VEND/$f"; done | sha256sum)" ] && printf yes || printf no)"
     yes_ 'live guppi9 waterfall asset == vendored asset' \
          "$([ "$(sha "$G9LIVE/g09_waterfall.png")" = "$(sha "$G9ASSET")" ] && printf yes || printf no)"
@@ -489,7 +498,7 @@ PY
   if [ -d "$RGLIVE/receipts" ]; then
     RGLIVE_BEFORE="$(for f in "$RGLIVE"/receipts/gbt_multiband_*.json; do sha "$f"; done | sha256sum)"
     yes_ 'live radio snapshot == vendored snapshot' \
-         "$([ "$RGLIVE_BEFORE" = "$(for f in "$RGVEND"/receipts/gbt_multiband_*.json; do sha "$f"; done | sha256sum)" ] && printf yes || printf no)"
+         "$([ "$(for f in "$RGLIVE"/receipts/gbt_multiband_*.json; do sha_scrub "$f"; done | sha256sum)" = "$(for f in "$RGVEND"/receipts/gbt_multiband_*.json; do sha "$f"; done | sha256sum)" ] && printf yes || printf no)"
     yes_ 'live radio figures == published figures' \
          "$([ "$(for f in $RGFIGS; do sha "$RGLIVE/docs/radio_guppi/assets/$f"; done | sha256sum)" = \
                "$(for f in $RGFIGS; do sha "docs/assets/$f"; done | sha256sum)" ] && printf yes || printf no)"
@@ -784,6 +793,7 @@ PY
            --mutant-vendor-drift-six --mutant-pin-stale-six \
            --mutant-stale-six-figure --mutant-stale-six-page \
            --mutant-six-path-leak \
+           --mutant-home-leak-vendor \
            --mutant-partial-sync; do
     out="$TMP/${m#--}.out"; r=0; bash "harness/docs_gate.sh" "$m" >"$out" 2>&1 || r=$?
     chk "mutant arm $m rejects (rc=1)" "$r" 1
@@ -833,8 +843,8 @@ PY
        "$(yesrc python3 "$SPFIG" --check)"
   yes_ 'six-pilot docs current (15 pages + llms.txt + projects.md + index.html regions)' \
        "$(yesrc python3 "$SPDOC" --check)"
-  yes_ 'no personal home path leaks into the served six-pilot docs and vendor trees' \
-       "$( grep -rIl '/home/snoop' docs harness/vendor/vg2_pra_pilot harness/vendor/lotss_dr3_pilot harness/vendor/seam01_pilot harness/vendor/seam02_pilot harness/vendor/seti_plasma_pilot 2>/dev/null | grep -q . && printf no || printf yes )"
+  yes_ 'no machine-local path or username leaks into the served docs and any vendor tree' \
+       "$(yesrc python3 "$VSCRUB" --check docs harness/vendor)"
 
 fi
 
@@ -2077,6 +2087,10 @@ fi
 if [ "$MODE" = spembed ]; then
   TMPS="$(mktemp -d)"; trap 'rm -rf "$TMPS"' EXIT
   cp "$SPGEN" "$TMPS/gen.py"
+  # gen.py imports the scrub rule, which imports the vendor rule: a sandbox that copies one
+  # file of a three-file tool would fail on the import, not on the mutation it means to grade.
+  cp "$VSCRUB" "$TMPS/vendor_scrub.py"
+  cp "$SIXV" "$TMPS/six_pilot_vendor.py"
   python3 - "$TMPS/gen.py" <<'PY' || { echo "spherex mutant: no figure embed to delete"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
 import pathlib, sys
 f = pathlib.Path(sys.argv[1]); t = f.read_text()
@@ -2267,12 +2281,12 @@ fi
 if [ "$MODE" = sync ]; then
   [ -d "$LIVE" ] || { echo "sync-vendor: no live campaign repo at $LIVE"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 1; }
   mkdir -p "$VEND/stale_pre_patch"
-  cp "$LIVE/receipts.json" "$VEND/receipts.json"
-  cp "$LIVE/stale_pre_patch/manifest.json" "$VEND/stale_pre_patch/manifest.json"
+  scrub_cp "$LIVE/receipts.json" "$VEND/receipts.json"
+  scrub_cp "$LIVE/stale_pre_patch/manifest.json" "$VEND/stale_pre_patch/manifest.json"
   ( cd "$VEND" && sha256sum receipts.json stale_pre_patch/manifest.json ) > "$SUMS"
   [ -d "$CGLIVE" ] || { echo "sync-vendor: no live chemgym repo at $CGLIVE"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 1; }
   mkdir -p "$CGVEND"
-  cp "$CGLIVE/receipts.json" "$CGVEND/receipts.json"
+  scrub_cp "$CGLIVE/receipts.json" "$CGVEND/receipts.json"
   ( cd "$CGVEND" && sha256sum receipts.json ) > "$CGSUMS"
   yes_ 'synced receipts.json parses'    "$(parses "$VEND/receipts.json")"
   yes_ 'synced manifest.json parses'    "$(parses "$VEND/stale_pre_patch/manifest.json")"
@@ -2281,14 +2295,14 @@ if [ "$MODE" = sync ]; then
   yes_ 're-pinned chemgym SHA256SUMS verifies' "$( (cd "$CGVEND" && yesrc sha256sum -c --status "$REPO/$CGSUMS") )"
   [ -d "$G5LIVE" ] || { echo "sync-vendor: no live guppi_gate5 repo at $G5LIVE"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 1; }
   mkdir -p "$G5VEND"
-  cp "$G5LIVE/receipts.json" "$G5VEND/receipts.json"
-  cp "$G5LIVE/g05_gate_receipt.json" "$G5VEND/g05_gate_receipt.json"
+  scrub_cp "$G5LIVE/receipts.json" "$G5VEND/receipts.json"
+  scrub_cp "$G5LIVE/g05_gate_receipt.json" "$G5VEND/g05_gate_receipt.json"
   ( cd "$G5VEND" && sha256sum receipts.json g05_gate_receipt.json ) > "$G5SUMS"
   yes_ 'synced guppi5 receipts.json parses'   "$(parses "$G5VEND/receipts.json")"
   yes_ 're-pinned guppi5 SHA256SUMS verifies' "$( (cd "$G5VEND" && yesrc sha256sum -c --status "$REPO/$G5SUMS") )"
   [ -d "$G6LIVE" ] || { echo "sync-vendor: no live guppi_gate6 repo at $G6LIVE"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 1; }
   mkdir -p "$G6VEND"
-  for f in $G6FILES; do cp "$G6LIVE/$f" "$G6VEND/$f"; done
+  for f in $G6FILES; do scrub_cp "$G6LIVE/$f" "$G6VEND/$f"; done
   ( cd "$G6VEND" && sha256sum $G6FILES ) > "$G6SUMS"
   yes_ 'synced guppi6 gate receipt parses'    "$(parses "$G6VEND/g06_voyager2020_gate_receipt.json")"
   yes_ 're-pinned guppi6 SHA256SUMS verifies' "$( (cd "$G6VEND" && yesrc sha256sum -c --status "$REPO/$G6SUMS") )"
@@ -2296,7 +2310,7 @@ if [ "$MODE" = sync ]; then
   # resolved one level up through g9live_path rather than assumed to sit beside them.
   [ -d "$G9LIVE" ] || { echo "sync-vendor: no live guppi_gate9 receipts at $G9LIVE"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 1; }
   mkdir -p "$G9VEND"
-  for f in $G9FILES; do cp "$(g9live_path "$f")" "$G9VEND/$f"; done
+  for f in $G9FILES; do scrub_cp "$(g9live_path "$f")" "$G9VEND/$f"; done
   ( cd "$G9VEND" && sha256sum $G9FILES ) > "$G9SUMS"
   yes_ 'synced guppi9 closure receipt parses'  "$(parses "$G9VEND/g09_closure.json")"
   yes_ 're-pinned guppi9 SHA256SUMS verifies'  "$( (cd "$G9VEND" && yesrc sha256sum -c --status "$REPO/$G9SUMS") )"
@@ -2437,6 +2451,41 @@ PY
   yes_ 'control: no personal path appears in any committed vendored byte' "$yes"
 fi
 
+if [ "$MODE" = homeleak ]; then
+  # The false green this arm kills is a snapshot that passes every digest, pin and sums row
+  # while serving the operator's own disk: the leak rides inside a receipt the campaign wrote,
+  # so integrity rows cannot see it. Plant both spellings in a scratch copy, scan the copy, and
+  # show the committed trees are clean, so a refusal blames the leak and not the rule.
+  mkdir -p "$TMP/hl"
+  cp -r harness/vendor "$TMP/hv" || { echo "homeleak mutant: cannot copy the vendor trees"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 1; }
+  victim="$(find "$TMP/hv" -type f -name '*.json' | sort | awk 'NR==1{print}')"
+  [ -n "$victim" ] || { echo "homeleak mutant: no vendored receipt to plant in"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 1; }
+  python3 - "$victim" <<'PLANT'
+import pathlib, sys
+p = pathlib.Path(sys.argv[1]); t = p.read_text()
+i = t.index('{') + 1
+p.write_text(t[:i] + chr(10) + '  "leak": "/home/snoop/ghost/instr.cfg",' + chr(10) + t[i:])
+PLANT
+  yes=no
+  out="$(python3 "$VSCRUB" --check "$TMP/hv" 2>&1)"; rc=$?
+  [ $rc -eq 5 ] && [[ "$out" == *"HOME-LEAK"* ]] && yes=yes || yes=no
+  yes_ 'vendor_scrub refuses a vendored receipt that carries a home path' "$yes"
+  # Second spelling: a credential URL hosted on the operator name, no /home/ anywhere in it.
+  logf="$TMP/hl/creds.log"
+  printf 'fetch https://snoop:hunter2@archive.example/dataset\n' > "$logf"
+  yes=no
+  out="$(python3 "$VSCRUB" --check "$logf" 2>&1)"; rc=$?
+  [ $rc -eq 5 ] && [[ "$out" == *"HOME-LEAK"* ]] && yes=yes || yes=no
+  yes_ 'vendor_scrub refuses a credential URL hosted on the operator name' "$yes"
+  # Controls: the rule fires on the planted bytes only, and scrubbing costs nothing when clean.
+  yes_ 'control: committed docs and every vendor tree carry no machine-local identity' \
+       "$(yesrc python3 "$VSCRUB" --check docs harness/vendor)"
+  clean="$(find harness/vendor -type f -name '*.json' | sort | awk 'NR==1{print}')"
+  python3 "$VSCRUB" --emit "$clean" > "$TMP/hl/neutral.json"
+  yes_ 'control: the sync scrub is byte-identical on clean bytes' \
+       "$([ -s "$TMP/hl/neutral.json" ] && cmp -s "$clean" "$TMP/hl/neutral.json" && printf yes || printf no)"
+fi
+
 echo "passed: $PASS failed: $FAIL"
 echo "checks: $N"
 if [ "$MODE" = numeral ] || [ "$MODE" = bundle ] || [ "$MODE" = asset ] \
@@ -2461,6 +2510,7 @@ if [ "$MODE" = numeral ] || [ "$MODE" = bundle ] || [ "$MODE" = asset ] \
    || [ "$MODE" = spembed ] \
    || [ "$MODE" = sixvendor ] || [ "$MODE" = sixpin ] \
    || [ "$MODE" = sixfig ] || [ "$MODE" = sixpage ] || [ "$MODE" = sixleak ] \
+   || [ "$MODE" = homeleak ] \
    || [ "$MODE" = partialsync ]; then
   # A mutant arm exits 1 only when its control fired. A control that did not fire
   # exits 0: a blind control certifies a proof out of nothing, and the positive arm

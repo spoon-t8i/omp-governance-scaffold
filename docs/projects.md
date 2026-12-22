@@ -157,7 +157,7 @@ interference, and every figure here is re-derived from the sealed receipts by
 * **Strict JSON and open defects.** Historical non-finite rows `0,1,2,3,7`, post-fix
   census `0`, every writer `allow_nan=False`. `D1,D2` stay
   open in the sealed closeout (`1` closed): a reference-unit label and a
-  best-width label, neither load-bearing; `2d943b8ea6b5` pins that record.
+  best-width label, neither load-bearing; `c3489d84ea78` pins that record.
 * **Assurance.** Rule-based root adoption (R-ADOPT-1): registry walkers share one scan-root
   set at `42/42/42`, taxonomy DAG `43/43` closed with
   `0` violations at `0a63a00`. The local MoE model

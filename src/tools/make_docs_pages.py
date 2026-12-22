@@ -21,8 +21,11 @@ Modes
                      [--chemgym-receipts PATH] [--guppi5-receipts PATH]
 """
 import argparse
-import json, os, re, pathlib
+import json, os, re, sys, pathlib
 from datetime import datetime
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from six_pilot_vendor import GATE_HOME, GATE_HOME_RE  # noqa: E402  one privacy rule, graded once
 
 _ap = argparse.ArgumentParser(description='build the scaffold docs pages from receipts')
 _ap.add_argument('--receipts', default=None,
@@ -99,13 +102,12 @@ def table(headers, rows):
 # A receipt records each auditor command exactly as the operator ran it, machine-local home
 # directory included. A published page must not carry that: it says nothing about the contract
 # and names one person's disk, so the gate home collapses to the placeholder the prose uses.
-GATE_HOME = '<operator-gate-home>'
-# The dotfile segment is spelled as a class, not as the literal directory name: this file
-# ships with the site, so a scrubber that carried the path it removes would re-leak it.
-GATE_HOME_RE = re.compile(r'(?:/home/[A-Za-z0-9._-]+|~)/\.[A-Za-z0-9._-]+/agent/')
-
 def pub(text):
-    """-> a receipt-recorded command with the operator's machine-local gate home removed."""
+    """-> a receipt-recorded command with the operator's machine-local gate home removed.
+
+    The pattern is the vendor's, imported: a page generator that kept its own narrower spelling
+    list would print the gate home the vendor was written to refuse.
+    """
     return GATE_HOME_RE.sub(GATE_HOME + '/', str(text))
 
 def kvtable(prefix, nd=4, skip=()):

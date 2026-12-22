@@ -244,9 +244,9 @@ value (RFC 8259, ev: scripts/json_strictness_harness.py:35): Python's `json.load
 default, so these artifacts looked clean in this session, while a strict parser (`json.load`
 with `parse_constant`, `jq`, browser `JSON.parse`, Go `encoding/json`) rejects the file
 outright. The measured consequence: the spine claim gate `python3
-~/.omp/agent/tools/entail_check.py perm-record.md --root . --evidence
+<operator-gate-home>/tools/entail_check.py perm-record.md --root . --evidence
 run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json` died with `ValueError: cannot convert float
-NaN to integer` inside `agree()` (`~/.omp/agent/tools/entail_check.py:578`) instead of returning
+NaN to integer` inside `agree()` (`<operator-gate-home>/tools/entail_check.py:578`) instead of returning
 a verdict, so no claim-level entailment pass existed against the master receipt while this
 stood.
 
@@ -319,10 +319,10 @@ cd $HOME/tmp/rrat_pilot
 .venv/bin/python scripts/build_master_receipt.py    # regenerate rrat_pilot_receipt.json
 .venv/bin/python scripts/d3_nan_census.py             # re-pin the D3 census against the rebuilt receipts
 .venv/bin/python scripts/json_strictness_harness.py  # strictness gate, D3 closed (instant)
-python3 ~/.omp/agent/tools/entail_check.py perm-record.md --root .   --evidence run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json > run/rrat-pilot-2026-12-16/gate_entail.log
-python3 ~/.omp/agent/tools/num_provenance.py --report perm-record.md   --evidence run/rrat-pilot-2026-12-16/*.json run/rrat-pilot-2026-12-16/*.log   run/rrat-pilot-2026-12-16/d3_task_sheet.txt data/LOCAL_SHA256SUMS.txt   scripts/json_strictness_harness.py > run/rrat-pilot-2026-12-16/gate_num_provenance.log   || echo 'num_provenance: accepted MISBOUND debt; verdict read from the log'
+python3 <operator-gate-home>/tools/entail_check.py perm-record.md --root .   --evidence run/rrat-pilot-2026-12-16/rrat_pilot_receipt.json > run/rrat-pilot-2026-12-16/gate_entail.log
+python3 <operator-gate-home>/tools/num_provenance.py --report perm-record.md   --evidence run/rrat-pilot-2026-12-16/*.json run/rrat-pilot-2026-12-16/*.log   run/rrat-pilot-2026-12-16/d3_task_sheet.txt data/LOCAL_SHA256SUMS.txt   scripts/json_strictness_harness.py > run/rrat-pilot-2026-12-16/gate_num_provenance.log   || echo 'num_provenance: accepted MISBOUND debt; verdict read from the log'
 git log -1 --format='%h %s' rrat-closeout-prefix > run/rrat-pilot-2026-12-16/gate_prefix_rev.log
-git show rrat-closeout-prefix:perm-record.md > /tmp/rec_prefix.md && python3 ~/.omp/agent/tools/num_provenance.py   --report /tmp/rec_prefix.md --evidence run/rrat-pilot-2026-12-16/*.json run/rrat-pilot-2026-12-16/*.log   run/rrat-pilot-2026-12-16/d3_task_sheet.txt data/LOCAL_SHA256SUMS.txt   scripts/json_strictness_harness.py > run/rrat-pilot-2026-12-16/gate_num_provenance_prefix.log   || echo 'num_provenance (prefix record): accepted MISBOUND debt; verdict read from the log'
+git show rrat-closeout-prefix:perm-record.md > /tmp/rec_prefix.md && python3 <operator-gate-home>/tools/num_provenance.py   --report /tmp/rec_prefix.md --evidence run/rrat-pilot-2026-12-16/*.json run/rrat-pilot-2026-12-16/*.log   run/rrat-pilot-2026-12-16/d3_task_sheet.txt data/LOCAL_SHA256SUMS.txt   scripts/json_strictness_harness.py > run/rrat-pilot-2026-12-16/gate_num_provenance_prefix.log   || echo 'num_provenance (prefix record): accepted MISBOUND debt; verdict read from the log'
 .venv/bin/python scripts/make_perm_record.py        # regenerate this file
 ```
 

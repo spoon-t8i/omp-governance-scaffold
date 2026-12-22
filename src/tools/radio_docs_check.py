@@ -66,6 +66,8 @@ import shutil
 import subprocess
 import sys
 import urllib.request
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from vendor_scrub import scrub_bytes  # noqa: E402  one privacy rule, graded once
 
 BEGIN = '<!-- BEGIN GENERATED: radio-multiband -->'
 END = '<!-- END GENERATED: radio-multiband -->'
@@ -422,6 +424,15 @@ def verify_vendor(vendor: pathlib.Path) -> int:
     return 0
 
 
+def copy_scrubbed(src: pathlib.Path, dst: pathlib.Path) -> None:
+    # Copy a campaign artifact in, machine-local identity scrubbed. A receipt records how
+    # the operator ran the campaign, so the live tree legitimately holds /home/<user>/...
+    # inputs the published snapshot must not; a raw copy re-introduces the leak on the
+    # next --sync-radio, and those bytes would then fail the row that scans every vendored
+    # byte. Figures stay raw: the scanner skips binaries, and rewriting PNG bytes is worse.
+    dst.write_bytes(scrub_bytes(src.read_bytes())[0])
+
+
 def sync(vendor: pathlib.Path, docs: pathlib.Path, live: pathlib.Path) -> int:
     src_r, src_a = live / 'receipts', live / 'docs' / 'radio_guppi'
     for src_rel, _ in DOCS_FILES:
@@ -430,12 +441,13 @@ def sync(vendor: pathlib.Path, docs: pathlib.Path, live: pathlib.Path) -> int:
     for rel in RECEIPTS:
         if not (src_r / rel).exists():
             sys.exit(f'sync: live campaign is missing {src_r / rel}')
-    (vendor / 'receipts').mkdir(parents=True, exist_ok=True)
+    receipts_dir = vendor / 'receipts'
+    receipts_dir.mkdir(parents=True, exist_ok=True)
     (vendor / 'assets').mkdir(parents=True, exist_ok=True)
     for rel in RECEIPTS:
-        shutil.copyfile(src_r / rel, vendor / 'receipts' / rel)
+        copy_scrubbed(src_r / rel, vendor / receipts_dir / rel)
     for src_rel, dst_rel in DOCS_FILES:
-        shutil.copyfile(src_a / src_rel, vendor / dst_rel)
+        copy_scrubbed(src_a / src_rel, vendor / dst_rel)
     (docs / 'assets').mkdir(parents=True, exist_ok=True)
     for fig in FIGURES:
         shutil.copyfile(src_a / 'assets' / fig, vendor / 'assets' / fig)

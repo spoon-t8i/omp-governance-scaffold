@@ -54,9 +54,9 @@
   "n_cycles": 29.1
  },
  "inputs_sha256": {
-  "/home/snoop/tmp/guppi_gate3/data/atlas_beam26_onoff_ratio.npz": "093dfb78a71b3302792e72a109e77068bc8815e34c0846a9b055164c051e315f",
-  "/home/snoop/tmp/guppi_gate3/data/atlas_beam26_totalpower.npz": "28f7b177a3a183fcf0fcb9cf568af9a4e8d673568c1ce57941a805f567c3f9cd",
-  "/home/snoop/tmp/guppi_gate3/data/atlas_beam26_on_lc.fits": "e0c13e799ec6354a0964a956c0b1ba8fa55c0c7a864607188fe4f88b38672e25",
+  "$HOME/tmp/guppi_gate3/data/atlas_beam26_onoff_ratio.npz": "093dfb78a71b3302792e72a109e77068bc8815e34c0846a9b055164c051e315f",
+  "$HOME/tmp/guppi_gate3/data/atlas_beam26_totalpower.npz": "28f7b177a3a183fcf0fcb9cf568af9a4e8d673568c1ce57941a805f567c3f9cd",
+  "$HOME/tmp/guppi_gate3/data/atlas_beam26_on_lc.fits": "e0c13e799ec6354a0964a956c0b1ba8fa55c0c7a864607188fe4f88b38672e25",
   "receipts/prefine_wasp18.json": "fa576a757b9c0596aae4bedd568f2134b3478ee699edc6c29bc5c48199277401",
   "data/target_wasp18_s02.fits": "9e83d10406a7ee0274409cd19f39857abbadfbe907e0a1f033d18c00136b0c7b"
  }

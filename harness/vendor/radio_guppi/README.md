@@ -127,7 +127,7 @@ hidden. Zero false positives promoted to PLANET_GRADE in either cohort [A].
 ## 9. Reproduce
 
 ```
-/home/snoop/venvs/astro-search/bin/python tools_publish_radio.py   # figures + provenance json
+$HOME/venvs/astro-search/bin/python tools_publish_radio.py   # figures + provenance json
 sha256sum -c docs/radio_guppi/artifact_hashes.sha256               # repo-relative part
 ```
 The .0002 files need the bitshuffle HDF5 plugin (filter 32028); the working build
@@ -167,10 +167,10 @@ contrasts between three different named targets, not detections [C]. The anchor'
 `band_MHz_measured` pair [7220.2, 7407.7] is `fch1` +/- B/2, not the delivered span - erratum sealed
 in perm-record S14a, the hash-locked prereg itself stays unedited. Anchor bandwidth stays the pinned
 nominal 187.5 MHz (derived span width 187.498 MHz, a 0.001% effect on sigma_th). Figure hashes:
-`assets/gbt_multiband_figure_hashes.sha256`; full record `~/.omp/agent/notes/2026-12-14_gbt_multiband_rfi.md`.
+`assets/gbt_multiband_figure_hashes.sha256`; full record `<operator-gate-home>/notes/2026-12-14_gbt_multiband_rfi.md`.
 
 ```
-/home/snoop/venvs/astro-search/bin/python harness/gbt_multiband_harness.py      # 60/60
-/home/snoop/venvs/astro-search/bin/python tools_gbt_multiband_rfi.py --stage3   # atlas + figures, no payload
+$HOME/venvs/astro-search/bin/python harness/gbt_multiband_harness.py      # 60/60
+$HOME/venvs/astro-search/bin/python tools_gbt_multiband_rfi.py --stage3   # atlas + figures, no payload
 (cd docs/radio_guppi/assets && sha256sum -c gbt_multiband_figure_hashes.sha256)  # figures
 ```

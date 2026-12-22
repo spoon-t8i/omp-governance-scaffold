@@ -78,7 +78,7 @@ Of the single-pulse harness's 35 passing lines, 26 are mutation negatives: probe
 * **D3** (CLOSED) — two receipt files were not valid JSON: bare `NaN` literals in their header blocks, and a spine claim gate died on them [A].
   *blast radius not audited*: writer fixed, both artifacts re-cut, harness re-cut to expect-pass,
 
-These blocks are lifted verbatim from the vendored `perm-record.md` (`sha256 2d943b8ea6b5…`) by the generator, so the wording and the digits inside them are that record's, not the page's, and `--verify-vendor` fails if the vendored record stops carrying D1/D2/D3. 2 of the ledger is still OPEN (`D1,D2`) and 1 closed: open defects are logged, not silently dropped, and each one names the settling check that would close it.
+These blocks are lifted verbatim from the vendored `perm-record.md` (`sha256 c3489d84ea78…`) by the generator, so the wording and the digits inside them are that record's, not the page's, and `--verify-vendor` fails if the vendored record stops carrying D1/D2/D3. 2 of the ledger is still OPEN (`D1,D2`) and 1 closed: open defects are logged, not silently dropped, and each one names the settling check that would close it.
 
 | gate log | reported tally | PASS lines | FAIL lines |
 |---|---|---|---|
@@ -236,7 +236,7 @@ Each cell is one receipt leaf. `src/tools/rrat_docs_gen.py --live-file <served p
 <tr><td><code>defect_open</code></td><td data-fact="defect_open">2</td><td><code>perm-record.md</code></td></tr>
 <tr><td><code>defect_closed</code></td><td data-fact="defect_closed">1</td><td><code>perm-record.md</code></td></tr>
 <tr><td><code>defect_ids_open</code></td><td data-fact="defect_ids_open">D1,D2</td><td><code>perm-record.md</code></td></tr>
-<tr><td><code>defect_perm_sha12</code></td><td data-fact="defect_perm_sha12">2d943b8ea6b5</td><td><code>perm-record.md</code></td></tr>
+<tr><td><code>defect_perm_sha12</code></td><td data-fact="defect_perm_sha12">c3489d84ea78</td><td><code>perm-record.md</code></td></tr>
 </table>
 <!-- END GENERATED: rrat-facts -->
 

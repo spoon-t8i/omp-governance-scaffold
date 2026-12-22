@@ -215,7 +215,7 @@
  },
  "gain_stability_note": "OFF_before and OFF_after differ by 31.1% in mean level: the bracketing calibrators are NOT at equal gain, so the ON/OFF and OFF-after/OFF-before ratios mix receiver gain drift with source/beam effects; the cadence Allan variance, not these ratios, is the gain-stability measurement [sources HIP79971, HIP80099, TIC230088370: the three files are consecutive scans of DIFFERENT named targets, so the OFF pointings are not the same sky as the ON pointing and on_minus_off_over_on is a pointing/target contrast, NOT a source detection]",
  "hdf5_plugin": {
-  "path": "/home/snoop/venvs/astro-search/lib/python3.14/site-packages/bitshuffle/plugin",
+  "path": "$HOME/venvs/astro-search/lib/python3.14/site-packages/bitshuffle/plugin",
   "sha256": "c530d2d57ef37fed2667a95fdb322965c95f62c70f15b9d21b8e8227cc28082c"
  },
  "header_lock": {

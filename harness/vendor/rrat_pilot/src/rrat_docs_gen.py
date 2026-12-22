@@ -40,6 +40,8 @@ import re
 import os
 import subprocess
 import sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from vendor_scrub import scrub_bytes  # noqa: E402  one privacy rule, graded once
 
 PAGE = 'radio-rrat.md'
 SITE = 'https://spoon-t8i.github.io/omp-governance-scaffold'
@@ -127,9 +129,11 @@ def vendable(data):
     `$HOME` is the spelling
     the gate's own knobs use. The same function runs on the live side of `--verify-vendor`,
     so redaction can never be mistaken for campaign drift.
+
+    The rule set is vendor_scrub.s own, so the username and credential-marker spellings a
+    home-path-only replace misses are redacted on both sides of that comparison too.
     """
-    home = str(pathlib.Path.home()).encode()
-    return data.replace(home, b'$HOME') if home else data
+    return scrub_bytes(data)[0]
 
 
 def cp(src, dst):
