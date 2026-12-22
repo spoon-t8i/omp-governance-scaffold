@@ -235,6 +235,13 @@ EGEN=src/tools/euclid_docs_gen.py
 EVEND=harness/vendor/euclid_lenses_pilot
 ELIVE="${EUCLID_LIVE:-$HOME/tmp/euclid_lenses_pilot}"
 ELOGS="${EUCLID_LOG_DIR:-/tmp/euclid_logs}"
+# scihost / euchost: does the live campaign peer that the scint / euclid vendor-parity
+# controls compare the snapshot against still exist? The campaign log dirs live in /tmp and
+# are not version-controlled, so on a box that has since lost one that claim is not
+# gradable. Rows then report themselves ungraded, the way the live rows below already do,
+# rather than certifying a proof out of a host that is gone.
+scihost(){ [ -d "$SLIVE/run/scint-pilot-2026-12-18" ] && [ -d "$SLOGS" ]; }
+euchost(){ [ -d "$ELIVE/run/euclid-pilot-2026-12-18" ] && [ -d "$ELOGS" ]; }
 # SPHEREx interstellar-ice pilot: one vendored snapshot (sealed receipt + budget ledger +
 # detector/null/injection verdicts + logs + scripts + figures + sealed arrays) is the only source
 # this gate reads; the live campaign tree is read-only and consulted for byte parity only.
@@ -825,6 +832,9 @@ PY
            --mutant-unverified-contradiction \
            --mutant-partial-sync; do
     out="$TMP/${m#--}.out"; r=0; bash "harness/docs_gate.sh" "$m" >"$out" 2>&1 || r=$?
+    # An arm that could not grade a control says so on its own stdout; that note otherwise
+    # stays in the per-arm file, and an arm that graded less still exits 1 like a clean one.
+    sed -n "s|^INFO |INFO [${m#--mutant-}] |p" "$out"
     chk "mutant arm $m rejects (rc=1)" "$r" 1
     chk "mutant arm $m emits a checks: line" \
         "$(awk 'END{print}' "$out" | grep -cE '^checks: [0-9]+$')" 1
@@ -1683,12 +1693,19 @@ f.write_text(t[:m.start(2)] + str(float(m.group(2)) + 1.0) + t[m.end(2):])
 PY
   yes=no
   out="$(python3 "$SGEN" --vendor-root "$TMPS/v" --verify-vendor --live-scint "$SLIVE" --logs "$SLOGS" 2>&1)"; rc=$?
-  [ $rc -ne 0 ] && [[ "$out" == *"VENDOR-DRIFT"* ]] && yes=yes || yes=no
-  yes_ 'scint_docs_gen --verify-vendor refuses a snapshot whose receipt drifted from live' "$yes"
-  yes=no
-  out="$(python3 "$SGEN" --verify-vendor --live-scint "$SLIVE" --logs "$SLOGS" 2>&1)"; rc=$?
-  [ $rc -eq 0 ] && [[ "$out" == *"VERIFY PASS"* ]] && yes=yes || yes=no
-  yes_ 'control: the committed snapshot byte-matches the live pilot' "$yes"
+  # The perturbed receipt is contradicted by the live pilot when one is on this box, and by
+  # the snapshot's own pin and hashes when it is not, so the arm's claim is graded either
+  # way; a pristine copy carries none of the three markers, which is what keeps it honest.
+  [ $rc -ne 0 ] && [[ "$out" == *"VENDOR-DRIFT"* || "$out" == *"PIN-DRIFT"* || "$out" == *"SUMS-DRIFT"* ]] && yes=yes || yes=no
+  yes_ 'scint_docs_gen --verify-vendor refuses a snapshot whose receipt contradicts the live pilot, its pin or its sums' "$yes"
+  if scihost; then
+    yes=no
+    out="$(python3 "$SGEN" --verify-vendor --live-scint "$SLIVE" --logs "$SLOGS" 2>&1)"; rc=$?
+    [ $rc -eq 0 ] && [[ "$out" == *"VERIFY PASS"* ]] && yes=yes || yes=no
+    yes_ 'control: the committed snapshot byte-matches the live pilot' "$yes"
+  else
+    printf 'INFO live scint pilot or log dir absent: snapshot-vs-live parity control not graded\n'
+  fi
 fi
 if [ "$MODE" = scintpin ]; then
   scicopy
@@ -1707,7 +1724,9 @@ PY
   yes_ 'scint_docs_gen refuses a snapshot whose pin contradicts the tree it vouches for' "$yes"
   yes=no
   out="$(python3 "$SGEN" --verify-vendor --live-scint "$SLIVE" --logs "$SLOGS" 2>&1)"; rc=$?
-  [ $rc -eq 0 ] && [[ "$out" == *"VERIFY PASS"* ]] && yes=yes || yes=no
+  # Snapshot-internal claim: graded with or without the live peer, and only for the absence
+  # of its own marker. rc 3 means the host is gone, which cannot excuse PIN-DRIFT.
+  { [ $rc -eq 0 ] || [ $rc -eq 3 ]; } && [[ "$out" != *"PIN-DRIFT"* ]] && yes=yes || yes=no
   yes_ 'control: the committed pin matches its vendored tree' "$yes"
 fi
 if [ "$MODE" = scintfig ]; then
@@ -1729,7 +1748,9 @@ PY
   yes_ 'scint_docs_gen refuses a pin whose figure digest contradicts the served PNG' "$yes"
   yes=no
   out="$(python3 "$SGEN" --verify-vendor --live-scint "$SLIVE" --logs "$SLOGS" 2>&1)"; rc=$?
-  [ $rc -eq 0 ] && [[ "$out" == *"VERIFY PASS"* ]] && yes=yes || yes=no
+  # Snapshot-internal claim: graded with or without the live peer, and only for the absence
+  # of its own marker. rc 3 means the host is gone, which cannot excuse FIGURE-DRIFT.
+  { [ $rc -eq 0 ] || [ $rc -eq 3 ]; } && [[ "$out" != *"FIGURE-DRIFT"* ]] && yes=yes || yes=no
   yes_ 'control: every served figure matches its pinned digest' "$yes"
 fi
 
@@ -1890,12 +1911,19 @@ f.write_text(t[:m.start(2)] + str(float(m.group(2)) + 1.0) + t[m.end(2):])
 PY
   yes=no
   out="$(python3 "$EGEN" --vendor-root "$TMPS/v" --verify-vendor --live-euclid "$ELIVE" --logs "$ELOGS" 2>&1)"; rc=$?
-  [ $rc -ne 0 ] && [[ "$out" == *"VENDOR-DRIFT"* ]] && yes=yes || yes=no
-  yes_ 'euclid_docs_gen --verify-vendor refuses a snapshot whose receipt drifted from live' "$yes"
-  yes=no
-  out="$(python3 "$EGEN" --verify-vendor --live-euclid "$ELIVE" --logs "$ELOGS" 2>&1)"; rc=$?
-  [ $rc -eq 0 ] && [[ "$out" == *"VERIFY PASS"* ]] && yes=yes || yes=no
-  yes_ 'control: the committed snapshot byte-matches the live pilot' "$yes"
+  # The perturbed receipt is contradicted by the live pilot when one is on this box, and by
+  # the snapshot's own pin and hashes when it is not, so the arm's claim is graded either
+  # way; a pristine copy carries none of the three markers, which is what keeps it honest.
+  [ $rc -ne 0 ] && [[ "$out" == *"VENDOR-DRIFT"* || "$out" == *"PIN-DRIFT"* || "$out" == *"SUMS-DRIFT"* ]] && yes=yes || yes=no
+  yes_ 'euclid_docs_gen --verify-vendor refuses a snapshot whose receipt contradicts the live pilot, its pin or its sums' "$yes"
+  if euchost; then
+    yes=no
+    out="$(python3 "$EGEN" --verify-vendor --live-euclid "$ELIVE" --logs "$ELOGS" 2>&1)"; rc=$?
+    [ $rc -eq 0 ] && [[ "$out" == *"VERIFY PASS"* ]] && yes=yes || yes=no
+    yes_ 'control: the committed snapshot byte-matches the live pilot' "$yes"
+  else
+    printf 'INFO live euclid pilot or log dir absent: snapshot-vs-live parity control not graded\n'
+  fi
 fi
 if [ "$MODE" = eucpin ]; then
   eucopy
@@ -1914,7 +1942,9 @@ PY
   yes_ 'euclid_docs_gen refuses a snapshot whose pin contradicts the tree it vouches for' "$yes"
   yes=no
   out="$(python3 "$EGEN" --verify-vendor --live-euclid "$ELIVE" --logs "$ELOGS" 2>&1)"; rc=$?
-  [ $rc -eq 0 ] && [[ "$out" == *"VERIFY PASS"* ]] && yes=yes || yes=no
+  # Snapshot-internal claim: graded with or without the live peer, and only for the absence
+  # of its own marker. rc 3 means the host is gone, which cannot excuse PIN-DRIFT.
+  { [ $rc -eq 0 ] || [ $rc -eq 3 ]; } && [[ "$out" != *"PIN-DRIFT"* ]] && yes=yes || yes=no
   yes_ 'control: the committed pin matches its vendored tree' "$yes"
 fi
 
@@ -1943,7 +1973,9 @@ PY
   yes_ 'euclid_docs_gen refuses a figure pin that contradicts the vendored file' "$yes"
   yes=no
   out="$(python3 "$EGEN" --verify-vendor --live-euclid "$ELIVE" --logs "$ELOGS" 2>&1)"; rc=$?
-  [ $rc -eq 0 ] && [[ "$out" == *"VENDOR-VERIFY PASS"* ]] && yes=yes || yes=no
+  # Snapshot-internal claim: graded with or without the live peer, and only for the absence
+  # of its own marker. rc 3 means the host is gone, which cannot excuse FIGURE-DRIFT.
+  { [ $rc -eq 0 ] || [ $rc -eq 3 ]; } && [[ "$out" != *"FIGURE-DRIFT"* ]] && yes=yes || yes=no
   yes_ 'control: the committed figure pins match their vendored files' "$yes"
 fi
 
@@ -1969,7 +2001,9 @@ PY
   yes_ 'euclid_docs_gen refuses a sealed pixel array that contradicts SHA256SUMS' "$yes"
   yes=no
   out="$(python3 "$EGEN" --verify-vendor --live-euclid "$ELIVE" --logs "$ELOGS" 2>&1)"; rc=$?
-  [ $rc -eq 0 ] && [[ "$out" == *"VENDOR-VERIFY PASS"* ]] && yes=yes || yes=no
+  # Snapshot-internal claim: graded with or without the live peer, and only for the absence
+  # of its own marker. rc 3 means the host is gone, which cannot excuse SUMS-DRIFT.
+  { [ $rc -eq 0 ] || [ $rc -eq 3 ]; } && [[ "$out" != *"SUMS-DRIFT"* ]] && yes=yes || yes=no
   yes_ 'control: the sealed arrays match their recorded digests' "$yes"
 fi
 

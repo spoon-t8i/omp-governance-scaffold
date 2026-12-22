@@ -1045,17 +1045,34 @@ def cmd_verify(a):
             fp = vroot / rel
             if not fp.is_file() or sha256f(fp) != want:
                 print(f'SUMS-DRIFT {rel}'); rc = 1
-    for name in _receipt_names():
-        v = vendable(live / RUN_SUB / name)
-        if v is None or v != (vroot / 'run' / name).read_text():
-            print(f'VENDOR-DRIFT run/{name}'); rc = 1
-    for rel, src in LOGMAP.items():
-        if _redact((logs / src).read_text()) != (vroot / rel).read_text():
-            print(f'VENDOR-DRIFT {rel}'); rc = 1
-    for name in VEND_SCRIPTS:
-        v = vendable(live / 'scripts' / name)
-        if v is None or v != (vroot / 'scripts' / name).read_text():
-            print(f'VENDOR-DRIFT scripts/{name}'); rc = 1
+    # HOST-ABSENT: the live pilot run dir and the campaign log dir are the peer this
+    # control compares against, and neither is version-controlled. With either gone the
+    # parity claim is not gradable on this box, so it gets its own verdict (rc 3) instead
+    # of a drift the snapshot never committed or a traceback over a missing log. Everything
+    # the snapshot owes on its own is still graded, and a real drift outranks the partial.
+    host = live / RUN_SUB
+    missing = [p for p in (host, logs) if not p.is_dir()]
+    for p in missing:
+        print(f'HOST-ABSENT {p}')
+    if not missing:
+        for name in _receipt_names():
+            v = vendable(live / RUN_SUB / name)
+            if v is None or v != (vroot / 'run' / name).read_text():
+                print(f'VENDOR-DRIFT run/{name}'); rc = 1
+        for rel, src in LOGMAP.items():
+            srcp = logs / src
+            lv = None
+            if srcp.is_file():
+                try:
+                    lv = _redact(srcp.read_text())
+                except UnicodeDecodeError:
+                    lv = None
+            if lv is None or lv != (vroot / rel).read_text():
+                print(f'VENDOR-DRIFT {rel}'); rc = 1
+        for name in VEND_SCRIPTS:
+            v = vendable(live / 'scripts' / name)
+            if v is None or v != (vroot / 'scripts' / name).read_text():
+                print(f'VENDOR-DRIFT scripts/{name}'); rc = 1
     if sha_tree(vroot, scope=TREE_SCOPE) != pin.get('tree_digest'):
         print('PIN-DRIFT vendored tree does not match the pin digest'); rc = 1
     psha = pin.get('pilot_receipt_sha256')
@@ -1069,7 +1086,14 @@ def cmd_verify(a):
         # for: vendor_scrub.file_leaks is the rule the copy tool obeys.
         if p.is_file() and file_leaks(p):
             print(f'HOME-LEAK {p}'); rc = 1
-    print('VENDOR-VERIFY PASS' if rc == 0 else 'VENDOR-VERIFY FAIL')
+    if rc:
+        print('VENDOR-VERIFY FAIL')
+    elif missing:
+        # rc 3: nothing the snapshot owns contradicts itself, and the live peer needed to
+        # grade parity is not on this box. Not a pass, not a drift: see docs_gate.sh INFO.
+        print('VENDOR-VERIFY PARTIAL host-absent'); rc = 3
+    else:
+        print('VENDOR-VERIFY PASS')
     return rc
 
 

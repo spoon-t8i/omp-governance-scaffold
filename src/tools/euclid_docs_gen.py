@@ -764,9 +764,16 @@ def cmd_verify(a):
             fp = vroot / rel
             if not fp.is_file() or sha(fp) != want:
                 print(f'SUMS-DRIFT {rel}'); rc = 1
-    if not live.is_dir():
-        print(f'LIVE-ABSENT {_redact(str(live))}'); rc = 1
-    else:
+    # HOST-ABSENT: the live pilot tree and the campaign log dir are the peer this control
+    # compares against, and neither is version-controlled. With either gone the parity
+    # claim is not gradable on this box, so it gets its own verdict (rc 3) instead of a
+    # drift the snapshot never committed. Digests, pin, arrays and the leak rule are still
+    # graded, and a real drift outranks the partial verdict.
+    host = live / RUN_SUB
+    missing = [p for p in (host, logs) if not p.is_dir()]
+    for p in missing:
+        print(f'HOST-ABSENT {_redact(str(p))}')
+    if not missing:
         for name in JSON_NAMES:
             lp = live / RUN_SUB / name
             v = vendable(lp.read_bytes()) if lp.is_file() else None
@@ -778,8 +785,13 @@ def cmd_verify(a):
             if not srcp.is_file():
                 srcp = logs / Path(rel).name
             vp = vroot / rel
-            if not srcp.is_file() or not vp.is_file() \
-                    or _redact(srcp.read_text()) != vp.read_text():
+            lv = None
+            if srcp.is_file():
+                try:
+                    lv = _redact(srcp.read_text())
+                except UnicodeDecodeError:
+                    lv = None
+            if lv is None or not vp.is_file() or lv != vp.read_text():
                 print(f'VENDOR-DRIFT {rel}'); rc = 1
         for name in SCRIPT_NAMES:
             sp = live / 'scripts' / name
@@ -810,7 +822,14 @@ def cmd_verify(a):
         # for: vendor_scrub.file_leaks is the rule the copy tool obeys.
         if p.is_file() and file_leaks(p):
             print(f'HOME-LEAK {_redact(str(p))}'); rc = 1
-    print('VENDOR-VERIFY PASS' if rc == 0 else 'VENDOR-VERIFY FAIL')
+    if rc:
+        print('VENDOR-VERIFY FAIL')
+    elif missing:
+        # rc 3: nothing the snapshot owns contradicts itself, and the live peer needed to
+        # grade parity is not on this box. Not a pass, not a drift: see docs_gate.sh INFO.
+        print('VENDOR-VERIFY PARTIAL host-absent'); rc = 3
+    else:
+        print('VENDOR-VERIFY PASS')
     return rc
 
 
