@@ -4577,7 +4577,7 @@ title: "Six-Pilot Audit Surface: Vendor, Pins, Figures, Gate"
 
 # Audit surface - how these numbers stay honest
 ## Vendored receipts
-Five new pilots ship sanitized receipts under `harness/vendor/`: `lotss_dr3_pilot`, `seam01_pilot`, `seam02_pilot`, `seti_plasma_pilot`, `vg2_pra_pilot`. Every file is listed in the pilot's `pin.json` (keys: files, generated_utc, pilot, scaffold_commit, tree_digest) with its SHA-256, and the directory carries a `SHA256SUMS` manifest; together the pins cover 36 files.
+Five new pilots ship sanitized receipts under `harness/vendor/`: `lotss_dr3_pilot`, `seam01_pilot`, `seam02_pilot`, `seti_plasma_pilot`, `vg2_pra_pilot`. Every file is listed in the pilot's `pin.json` (keys: files, generated_utc, pilot, scaffold_commit, tree_digest) with its SHA-256, and the directory carries a `SHA256SUMS` manifest; together the pins cover 37 files.
 ## Sanitization contract
 - Whitelist extraction or recursive scrub: any string containing the workstation home path, username, or hostname is replaced by its basename before vendoring.
 - Oversized artifacts stay out: the LoTSS full candidate table (`leg2_candidates.json`, ~6 MB) is replaced by the summary receipt; its digest remains in `harness_receipt.json`.

@@ -13,7 +13,7 @@ Scrub rules: an operator agent home under any home spelling -> '<operator-gate-h
 '/home/<user>'-style home dirs -> '$HOME'; any remaining case-insensitive username -> 'anon';
 non-finite floats (NaN/Inf) -> null (counted, reported).
 pin.json 'scaffold_commit' is provenance recorded at seal time; verify NEVER compares it to HEAD.
-Exit: 0 ok | 2 live-dir absent | 3 vendor drift | 4 pin stale | 5 privacy leak | 6 source missing
+Exit: 0 ok | 2 live-dir absent | 3 vendor drift | 4 pin stale | 5 privacy leak | 6 source missing | 7 printed-form claim unverified
 """
 import argparse, hashlib, json, math, os, pathlib, re, subprocess, sys
 
@@ -95,6 +95,8 @@ PILOTS = {
             ('run/receipts/slice_stats.json', 'run/receipts/slice_stats.json', False),
             ('run/receipts/cliff_by_class.csv', 'run/receipts/cliff_by_class.csv', False),
             ('run/receipts/cliff_micro.csv', 'run/receipts/cliff_micro.csv', False),
+            ('run/receipts/crops/p13_arctan-13.png', 'run/receipts/crops/p13_arctan-13.png',
+             False, {'bin': True}),
             ('run/preflight/metadata.json', 'run/preflight/metadata.json', False),
             ('docs/FINDING.md', 'docs/FINDING.md', False),
         ],
@@ -139,6 +141,10 @@ def scrub(obj):
 
 
 def canonical(src_path, wl=None):
+    if wl and wl.get('bin'):
+        # An evidence crop rides as its exact bytes: no text scrub applies to a PNG, and the
+        # receipt's crop_sha256 is only checkable if the vendor leaves the bytes untouched.
+        return src_path.read_bytes()
     if src_path.suffix != '.json':
         text = scrub(src_path.read_text(encoding='utf-8'))
         return (text if text.endswith('\n') else text + '\n').encode('utf-8')
@@ -177,6 +183,17 @@ def tree_digest(entries):
     return h.hexdigest()
 
 
+def _printed_form(pilot_root):
+    """Printed-form violations over one vendored pilot root; the rules live in
+    printed_form_check.py, which is imported rather than restated here."""
+    d = str(pathlib.Path(__file__).resolve().parent)
+    if d not in sys.path:
+        sys.path.insert(0, d)
+    from printed_form_check import check_pilot
+    viol, _ = check_pilot(pilot_root)
+    return viol
+
+
 def do_sync(root, lives):
     rc = 0
     total = 0
@@ -211,6 +228,9 @@ def do_sync(root, lives):
                'scaffold_commit': head_commit(), 'pilot': key, 'files': entries}
         (vroot / 'pin.json').write_bytes(
             json.dumps(pin, sort_keys=True, indent=2, allow_nan=False).encode('utf-8') + b'\n')
+        for code, where, detail in _printed_form(vroot):
+            print(f'PRINTED-FORM {code} {key}/{where} {detail}')
+            rc = 7
         total += len(entries)
         print(f'VENDOR-OK {key} files={len(entries)} tree={pin["tree_digest"][:12]}')
     print(f'six_pilot_vendor: SYNC {"FAIL" if rc else "OK"} files={total} '
@@ -275,10 +295,15 @@ def do_verify(root, lives):
                 continue
             if canonical(sp, wl) != (vroot / vend_rel).read_bytes():
                 fails.append(f'VENDOR-DRIFT {key} {vend_rel} != live canonical')
+    for key in PILOTS:
+        if (root / key).is_dir():
+            for code, where, detail in _printed_form(root / key):
+                fails.append(f'PRINTED-FORM {code} {key}/{where} {detail}')
     if fails:
         for f in fails:
             print('six_pilot_vendor: ' + f)
-        rc = 2 if any('LIVE-ABSENT' in f for f in fails) else 5 if any('HOME-LEAK' in f for f in fails) \
+        rc = 7 if any('PRINTED-FORM' in f for f in fails) \
+            else 2 if any('LIVE-ABSENT' in f for f in fails) else 5 if any('HOME-LEAK' in f for f in fails) \
             else 4 if any('PIN-STALE' in f or 'PIN-UNREADABLE' in f for f in fails) \
             else 3
         print(f'six_pilot_vendor: VERIFY-FAIL rc={rc} ({len(fails)})')

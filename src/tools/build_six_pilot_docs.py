@@ -1714,6 +1714,24 @@ def norm_tables(md):
     return '\n'.join(out)
 
 
+CONTRA_TOKENS = ('LAW-FALSIFIED', 'contradicts its own')
+EVIDENCE_MARKERS = ('erratum', 'printed_form', 'crop_sha256', 'visual_verified_by')
+
+
+def content_rule(pg):
+    """A page that says a manuscript contradicts itself owes the reader the evidence.
+
+    Byte parity alone certifies such a page regenerates; the prose dodge -- an accusation
+    with no erratum, crop or pinned digest -- needs a content rule to refuse to serve it.
+    F11 was exactly that sentence, built on this audit's own extraction bug.
+    """
+    low = pg['md'].lower()
+    hit = next((t for t in CONTRA_TOKENS if t.lower() in low), None)
+    if hit and not any(m in low for m in EVIDENCE_MARKERS):
+        return ['%s: contradiction token %r without an evidence/erratum marker' % (pg['path'], hit)]
+    return []
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--check', action='store_true')
@@ -1724,6 +1742,7 @@ def main():
     a = ap.parse_args()
     root = pathlib.Path(a.root).resolve() if a.root else pathlib.Path(__file__).resolve().parents[2]
     pages = render_all(facts())
+    contra = [msg for pg in pages for msg in content_rule(pg)]
     bad = []
     for pg in pages:
         fp = root / pg['path']
@@ -1747,12 +1766,16 @@ def main():
             bad.append(rel + ' (region)')
             if a.sync:
                 fp.write_text(want)
+    for msg in contra:
+        print('six-pilot docs: CONTENT-RULE ' + msg)
     if bad:
         print('six-pilot docs: %d file(s) drift: %s' % (len(bad), ', '.join(bad)))
         if a.sync:
             print('six-pilot docs: SYNC done')
-            return 0
+    if contra:
         return 1
+    if bad:
+        return 0 if a.sync else 1
     print('six-pilot docs: CHECK-OK pages=%d' % len(pages))
     return 0
 

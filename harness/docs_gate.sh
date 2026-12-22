@@ -243,6 +243,7 @@ SIXV=src/tools/six_pilot_vendor.py
 SPFIG=src/tools/build_pilot_figures.py
 SPDOC=src/tools/build_six_pilot_docs.py
 VSCRUB=src/tools/vendor_scrub.py
+PDFCHK=src/tools/printed_form_check.py
 SPVEND=harness/vendor/spherex_ice_pilot
 SPLIVE="${SPHEREX_LIVE:-$HOME/tmp/spherex_ice_pilot}"
 SPRUN=run/spherex-pilot-2026-12-19
@@ -381,8 +382,9 @@ case "${1:-}" in
   --mutant-stale-six-page)       MODE=sixpage ;;
   --mutant-six-path-leak)        MODE=sixleak ;;
   --mutant-home-leak-vendor)     MODE=homeleak ;;
+  --mutant-unverified-contradiction) MODE=sixclaim ;;
   --mutant-partial-sync)        MODE=partialsync ;;
-  *) echo "usage: $0 [--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat|--mutant-partial-sync|--mutant-vendor-drift-six|--mutant-pin-stale-six|--mutant-stale-six-figure|--mutant-stale-six-page|--mutant-six-path-leak|--mutant-home-leak-vendor|--mutant-stale-scint|--mutant-fact-drift-scint|--mutant-blind-scint-page|--mutant-stale-scint-region|--mutant-stale-scint-llms|--mutant-stripped-scint-marker|--mutant-vendor-drift-scint|--mutant-pin-stale-scint|--mutant-figure-digest-scint|--sync-scint|--mutant-stale-euclid|--mutant-fact-drift-euclid|--mutant-blind-euclid-page|--mutant-stale-euclid-region|--mutant-stale-euclid-llms|--mutant-stripped-euclid-marker|--mutant-vendor-drift-euclid|--mutant-pin-stale-euclid|--mutant-figure-digest-euclid|--mutant-array-byte-euclid|--sync-euclid|--sync-spherex|--mutant-stale-spherex|--mutant-fact-drift-spherex|--mutant-blind-spherex-page|--mutant-stale-spherex-region|--mutant-stale-spherex-llms|--mutant-stripped-spherex-marker|--mutant-vendor-drift-spherex|--mutant-pin-stale-spherex|--mutant-figure-digest-spherex|--mutant-array-byte-spherex|--mutant-unembedded-spherex-figure|--mutant-live-drift-spherex]"
+  *) echo "usage: $0 [--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat|--mutant-partial-sync|--mutant-vendor-drift-six|--mutant-pin-stale-six|--mutant-stale-six-figure|--mutant-stale-six-page|--mutant-six-path-leak|--mutant-unverified-contradiction|--mutant-home-leak-vendor|--mutant-stale-scint|--mutant-fact-drift-scint|--mutant-blind-scint-page|--mutant-stale-scint-region|--mutant-stale-scint-llms|--mutant-stripped-scint-marker|--mutant-vendor-drift-scint|--mutant-pin-stale-scint|--mutant-figure-digest-scint|--sync-scint|--mutant-stale-euclid|--mutant-fact-drift-euclid|--mutant-blind-euclid-page|--mutant-stale-euclid-region|--mutant-stale-euclid-llms|--mutant-stripped-euclid-marker|--mutant-vendor-drift-euclid|--mutant-pin-stale-euclid|--mutant-figure-digest-euclid|--mutant-array-byte-euclid|--sync-euclid|--sync-spherex|--mutant-stale-spherex|--mutant-fact-drift-spherex|--mutant-blind-spherex-page|--mutant-stale-spherex-region|--mutant-stale-spherex-llms|--mutant-stripped-spherex-marker|--mutant-vendor-drift-spherex|--mutant-pin-stale-spherex|--mutant-figure-digest-spherex|--mutant-array-byte-spherex|--mutant-unembedded-spherex-figure|--mutant-live-drift-spherex]"
      echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2 ;;
 esac
 
@@ -794,6 +796,7 @@ PY
            --mutant-stale-six-figure --mutant-stale-six-page \
            --mutant-six-path-leak \
            --mutant-home-leak-vendor \
+           --mutant-unverified-contradiction \
            --mutant-partial-sync; do
     out="$TMP/${m#--}.out"; r=0; bash "harness/docs_gate.sh" "$m" >"$out" 2>&1 || r=$?
     chk "mutant arm $m rejects (rc=1)" "$r" 1
@@ -843,6 +846,8 @@ PY
        "$(yesrc python3 "$SPFIG" --check)"
   yes_ 'six-pilot docs current (15 pages + llms.txt + projects.md + index.html regions)' \
        "$(yesrc python3 "$SPDOC" --check)"
+yes_ 'printed_form_check accepts the vendored printed-form claim' \
+       "$(yesrc python3 "$PDFCHK" --check harness/vendor/seti_plasma_pilot)"
   yes_ 'no machine-local path or username leaks into the served docs and any vendor tree' \
        "$(yesrc python3 "$VSCRUB" --check docs harness/vendor)"
 
@@ -2486,6 +2491,74 @@ PLANT
        "$([ -s "$TMP/hl/neutral.json" ] && cmp -s "$clean" "$TMP/hl/neutral.json" && printf yes || printf no)"
 fi
 
+if [ "$MODE" = sixclaim ]; then
+  # The false green this arm kills: a vendored pilot whose receipt claims the manuscript
+  # contradicts itself while the pinned anchor arithmetic proves it agrees -- or claims a
+  # contradiction with the visual sign-off deleted, or vouches for a crop whose bytes no
+  # longer match the digest the receipt pins. printed_form_check grades vendored bytes
+  # alone, so a clean clone refuses the same way. Each mutation first restores the receipt
+  # from the pre-mutation backup, so M1 cannot leak into M2's verdict or M2 into M3's.
+  sixcopy
+  REC="$TMP/six/seti_plasma_pilot/run/receipts/harness_receipt.json"
+  CLEAN="$TMP/sixclaim-clean.json"
+  [ -f "$REC" ] || { echo "sixclaim mutant: no printed-form receipt to mutate"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  cp "$REC" "$CLEAN"
+  pf() { cp "$CLEAN" "$REC"; }
+  pf
+  python3 - "$REC" <<'PY' || { echo "sixclaim mutant: cannot plant M1"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import json, pathlib, sys
+f = pathlib.Path(sys.argv[1]); d = json.loads(f.read_text())
+pfm = d['printed_form']
+if pfm.get('status') != 'retracted':
+    raise SystemExit(1)
+pfm['status'] = 'active'
+pfm['agreement'] = False
+pfm.pop('visual_verified_by', None)
+f.write_text(json.dumps(d, sort_keys=True, indent=2, allow_nan=False) + '\n')
+PY
+  yes=no
+  out="$(python3 "$PDFCHK" --check "$TMP/six/seti_plasma_pilot" 2>&1)"; rc=$?
+  [ $rc -eq 7 ] && [[ "$out" == *"PRINTED-CLAIM-UNVERIFIED"* ]] && yes=yes
+  yes_ 'printed_form_check refuses an active contradiction whose visual sign-off was dropped' "$yes"
+  pf
+  python3 - "$REC" <<'PY' || { echo "sixclaim mutant: cannot plant M2"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import json, pathlib, sys
+f = pathlib.Path(sys.argv[1]); d = json.loads(f.read_text())
+t = d['printed_form'].get('crop_sha256') or ''
+if len(t) != 64:
+    raise SystemExit(1)
+d['printed_form']['crop_sha256'] = ('0' if t[0] != '0' else '1') + t[1:]
+f.write_text(json.dumps(d, sort_keys=True, indent=2, allow_nan=False) + '\n')
+PY
+  yes=no
+  out="$(python3 "$PDFCHK" --check "$TMP/six/seti_plasma_pilot" 2>&1)"; rc=$?
+  [ $rc -eq 7 ] && [[ "$out" == *"PRINTED-CLAIM-STALE"* ]] && yes=yes
+  yes_ 'printed_form_check refuses a crop whose pinned digest contradicts the vendored bytes' "$yes"
+  pf
+  python3 - "$REC" <<'PY' || { echo "sixclaim mutant: cannot plant M3"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import json, pathlib, sys
+f = pathlib.Path(sys.argv[1]); d = json.loads(f.read_text())
+pfm = d['printed_form']
+pfm['status'] = 'active'
+pfm['agreement'] = False
+f.write_text(json.dumps(d, sort_keys=True, indent=2, allow_nan=False) + '\n')
+PY
+  yes=no
+  out="$(python3 "$PDFCHK" --check "$TMP/six/seti_plasma_pilot" 2>&1)"; rc=$?
+  [ $rc -eq 7 ] && [[ "$out" == *"PRINTED-CLAIM-NO-CONTRADICTION"* ]] && yes=yes
+  yes_ 'printed_form_check refuses an agreement-false the anchor arithmetic disproves' "$yes"
+  # Controls: the committed snapshot carries its claim verified; a JSON-only pilot without
+  # a printed_form block carries none and passes vacuously.
+  yes=no
+  python3 "$PDFCHK" --check harness/vendor/seti_plasma_pilot >/dev/null 2>&1; rc=$?
+  [ $rc -eq 0 ] && yes=yes
+  yes_ 'control: the committed seti snapshot carries its printed-form claim verified' "$yes"
+  yes=no
+  python3 "$PDFCHK" --check "$TMP/six/vg2_pra_pilot" >/dev/null 2>&1; rc=$?
+  [ $rc -eq 0 ] && yes=yes
+  yes_ 'control: a JSON-only pilot without a printed_form block passes vacuously' "$yes"
+fi
+
 echo "passed: $PASS failed: $FAIL"
 echo "checks: $N"
 if [ "$MODE" = numeral ] || [ "$MODE" = bundle ] || [ "$MODE" = asset ] \
@@ -2511,6 +2584,7 @@ if [ "$MODE" = numeral ] || [ "$MODE" = bundle ] || [ "$MODE" = asset ] \
    || [ "$MODE" = sixvendor ] || [ "$MODE" = sixpin ] \
    || [ "$MODE" = sixfig ] || [ "$MODE" = sixpage ] || [ "$MODE" = sixleak ] \
    || [ "$MODE" = homeleak ] \
+   || [ "$MODE" = sixclaim ] \
    || [ "$MODE" = partialsync ]; then
   # A mutant arm exits 1 only when its control fired. A control that did not fire
   # exits 0: a blind control certifies a proof out of nothing, and the positive arm
