@@ -31,6 +31,11 @@
 - [Exo-IPM Open-Data Audit, Plain English](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/seti-exoipm-opendata.html): A published plasma-broadening paper's three headline claims re-run on open data - 666 real planets, 43,430 recorded solar storms, real TRAPPIST-1 radio recordings: the orbital floors hold, the printed CME prior is beaten by the real solar tail, and matched filtering keeps only 0.26-0.32 of its clean-noise gain on a real RFI sky.
 - [Exo-IPM Open-Data Audit Engineering](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/seti-exoipm-opendata.html): Gate-by-gate binding for the Phase 2 audit: 412 pinned blobs (47.0 MiB), the dated erratum retracting our own printed-form extraction, three verdicts with their mutant arms, and the width-aware crossover the paper never measured.
 
+## Milky Way 21 cm Rotation Curve
+
+- [Milky Way 21 cm Rotation Curve, Plain English](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/milkyway-21cm.html): The 1420 MHz radio glow of cold hydrogen read as a speedometer for our Galaxy: what a Doppler shift, a longitude-velocity heatmap and the tangent-point trick are, why the measured 232.9 km/s plateau 156.4 km/s above the Keplerian expectation means unseen mass, and how four mutant tests catch our own errors.
+- [Milky Way 21 cm Rotation Curve Engineering](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/milkyway-21cm.html): Full provenance for the audit in a local-only repo (no git remote): NASA LAMBDA zero-credential endpoints, 297.2 MiB under 18 SHA-256 pins, TB >= 5.00 K tangent-point extraction in Q1 (15-80 deg) and Q4 (280-345 deg) with n=66 each, pooled median V(3-8 kpc) = 232.9 km/s against a Keplerian 83.8 km/s at 7.5 kpc, gates G1-G4 rc=0 and mutants M1-M4 rc=1 including M3's real velocity-axis bug.
+
 ## Repository Source & License
 
 - [GitHub Repository](https://github.com/spoon-t8i/omp-governance-scaffold): Source scripts (`src/pre_compact_sieve.py`), Apache 2.0 `LICENSE`, and `NOTICE`.

@@ -150,6 +150,15 @@
 #   --sync-spherex            : refresh harness/vendor/spherex_ice_pilot/ from the live pilot
 #       and its log dir, re-pin SHA256SUMS and re-splice the three derived artifacts. Writes only
 #       with a live campaign present.
+#   --sync-milkyway             : refresh harness/vendor/milkyway_21cm/ and the three served 21 cm
+#                                 figures from the live audit repo ($MILKYWAY_SRC); that repo is
+#                                 local-only (no git remote), so the vendored snapshot is the copy
+#                                 this site can grade at all
+#   --mutant-figure-byte-milkyway (rc=1) : a served 21 cm PNG off its pinned bytes
+#   --mutant-figure-data-milkyway (rc=1) : the figure manifest pinned to different rotation bytes
+#   --mutant-pin-stale-milkyway   (rc=1) : a vendored 21 cm receipt off its pinned digest
+#   --mutant-fact-drift-milkyway  (rc=1) : a quoted 21 cm rotation numeral the receipt no longer yields
+#   --mutant-g4-cross-milkyway    (rc=1) : a manifest G4 binding G4 itself denies
 #   --mutant-partial-sync (rc=1) : in a throwaway clone, commit only the vendored half of a
 #       simulated sync and leave the re-spliced docs half dirty, and require the clean-worktree row
 #       to refuse the half-commit while accepting the same sync committed whole.
@@ -256,6 +265,17 @@ PDFCHK=src/tools/printed_form_check.py
 EXOFIG=src/tools/make_exoipm_figure.py
 EXOVEND=harness/vendor/exoipm_phase2
 EXOFIGREL=assets/pilots/fig_exoipm_gain_vs_r.png
+# Milky Way 21 cm rotation-curve audit: three figures served out of a LOCAL-ONLY audit repo (no git
+# remote, so no public repository URL exists for it). The vendored receipts are the only source this
+# gate reads for the rotation numerals, so a page cannot keep a number its own receipt stopped
+# yielding.
+MWVEND=harness/vendor/milkyway_21cm
+MWTOL=src/tools/milkyway_21cm_vendor.py
+MWFIG1=assets/pilots/fig1_milkyway_allsky_21cm.png
+MWFIG2=assets/pilots/fig2_galplane_lv_heatmap.png
+MWFIG3=assets/pilots/fig3_galactic_rotation_curve.png
+MWPAGES="engineering/milkyway-21cm.md plain-english/milkyway-21cm.md"
+MWSRC="${MILKYWAY_SRC:-$HOME/Projects/milkyway-21cm-rotation-audit}"
 SPVEND=harness/vendor/spherex_ice_pilot
 SPLIVE="${SPHEREX_LIVE:-$HOME/tmp/spherex_ice_pilot}"
 SPRUN=run/spherex-pilot-2026-12-19
@@ -304,6 +324,44 @@ scrub_cp(){ python3 "$VSCRUB" --emit "$1" > "$2"; }
 sha_scrub(){ python3 "$VSCRUB" --emit "$1" 2>/dev/null | sha256sum | cut -d' ' -f1; }
 yesrc(){ local r; "$@" >/dev/null 2>&1; r=$?; [ "$r" = 0 ] && printf yes || printf no; }
 parses(){ yesrc python3 -c 'import json,sys; json.load(open(sys.argv[1]))' "$1"; }
+mw_fact_ok(){ python3 - "$MWVEND" "$1" <<'PYM'
+import json, pathlib, sys
+# Both served pages quote the pooled plateau, the flat-vs-Keplerian excess and the ingest totals;
+# the engineering page additionally quotes the per-quadrant medians, the tangent-point medians and
+# the plateau/Kepler pair at 7.5 kpc. Every numeral is re-derived from the vendored receipt bytes,
+# never from the page.
+vend, docs = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+g3 = json.loads((vend / "run/receipts/G3_rotation_curve.json").read_text(encoding="utf-8"))
+dl = json.loads((vend / "run/preflight/download_receipts.json").read_text(encoding="utf-8"))
+s = g3["summary"]
+mib = f"{sum(int(r['bytes']) for r in dl['files'].values()) / 2**20:.1f}"
+pins = f"{len((vend / 'run/preflight/SHA256SUMS').read_text(encoding='utf-8').strip().splitlines())}"
+nboth = int(s["n_q1"]) + int(s["n_q4"])
+need = {
+    "engineering/milkyway-21cm.md":
+        [f"{s[k]:.1f}" for k in ("median_V_R3_8_pooled_kms", "kepler_excess_R7_8_kms",
+                                 "median_V_R3_8_q1_kms", "median_V_R3_8_q4_kms",
+                                 "median_V_R7_8_kms", "V_kepler_at_R7_5_kms",
+                                 "median_vterm_q1_kms", "median_vterm_q4_kms")]
+        + [f"n={int(s['n_q1'])}", f"{mib} MiB", f"{pins} SHA"],
+    "plain-english/milkyway-21cm.md":
+        [f"{s['median_V_R3_8_pooled_kms']:.1f}", f"{s['kepler_excess_R7_8_kms']:.1f}",
+         f"{mib} MiB", f"{pins} SHA", f"{nboth} tangent"],
+}
+bad = []
+for rel, facts in need.items():
+    f = docs / rel
+    if not f.is_file():
+        bad.append(rel + ": missing")
+        continue
+    t = f.read_text(encoding="utf-8")
+    bad += [f"{rel}: {x}" for x in facts if x not in t]
+if bad:
+    print("FACT-DRIFT " + "; ".join(bad[:4]))
+    sys.exit(1)
+print(f"FACT-OK facts={sum(len(v) for v in need.values())}")
+PYM
+}
 # tree_digest <dir>: content hash of every file, path-independent.
 tree_digest(){ (cd "$1" && find . -type f | sort | xargs -d '\n' sha256sum | sha256sum) | cut -d' ' -f1; }
 # sync_drift <root>: every file under the sync arms' write-set the worktree holds differently from
@@ -319,7 +377,11 @@ SYNC_SET=(harness/vendor docs/cfs-gate4.md docs/chemgym-v2.md docs/guppi-gate5.m
           docs/assets/scint_j0437_secondary.png docs/assets/scint_eta_detection_compare.png
           docs/assets/scint_leg2_summary_and_budget.png
           docs/plain-english/seti-plasma.md docs/engineering/seti-plasma.md
-          docs/assets/pilots/fig_exoipm_gain_vs_r.png)
+          docs/assets/pilots/fig_exoipm_gain_vs_r.png
+ docs/engineering/milkyway-21cm.md docs/plain-english/milkyway-21cm.md
+ docs/assets/pilots/fig1_milkyway_allsky_21cm.png
+ docs/assets/pilots/fig2_galplane_lv_heatmap.png
+ docs/assets/pilots/fig3_galactic_rotation_curve.png)
 sync_drift(){ git -C "$1" status --porcelain -- "${SYNC_SET[@]}" 2>/dev/null; }
 # exo_fact_ok <docs-dir>: the fitted control gain exponent the vendored GUPPI receipt yields must
 # still be the numeral the engineering page prints. The figure and its pin can both be honest
@@ -415,7 +477,13 @@ case "${1:-}" in
   --mutant-home-leak-vendor)     MODE=homeleak ;;
   --mutant-unverified-contradiction) MODE=sixclaim ;;
   --mutant-partial-sync)        MODE=partialsync ;;
-  *) echo "usage: $0 [--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat|--mutant-partial-sync|--mutant-vendor-drift-six|--mutant-pin-stale-six|--mutant-stale-six-figure|--mutant-stale-six-page|--mutant-six-path-leak|--mutant-unverified-contradiction|--mutant-home-leak-vendor|--mutant-stale-scint|--mutant-fact-drift-scint|--mutant-blind-scint-page|--mutant-stale-scint-region|--mutant-stale-scint-llms|--mutant-stripped-scint-marker|--mutant-vendor-drift-scint|--mutant-pin-stale-scint|--mutant-figure-digest-scint|--sync-scint|--mutant-stale-euclid|--mutant-fact-drift-euclid|--mutant-blind-euclid-page|--mutant-stale-euclid-region|--mutant-stale-euclid-llms|--mutant-stripped-euclid-marker|--mutant-vendor-drift-euclid|--mutant-pin-stale-euclid|--mutant-figure-digest-euclid|--mutant-array-byte-euclid|--sync-euclid|--sync-spherex|--mutant-stale-spherex|--mutant-fact-drift-spherex|--mutant-blind-spherex-page|--mutant-stale-spherex-region|--mutant-stale-spherex-llms|--mutant-stripped-spherex-marker|--mutant-vendor-drift-spherex|--mutant-pin-stale-spherex|--mutant-figure-digest-spherex|--mutant-array-byte-spherex|--mutant-unembedded-spherex-figure|--mutant-live-drift-spherex|--mutant-figure-byte-exoipm|--mutant-figure-data-exoipm|--mutant-pin-stale-exoipm|--mutant-fact-drift-exoipm]"
+  --sync-milkyway)               MODE=mwsync ;;
+  --mutant-figure-byte-milkyway) MODE=mwfigbytes ;;
+  --mutant-figure-data-milkyway) MODE=mwfigdata ;;
+  --mutant-pin-stale-milkyway)   MODE=mwfigpin ;;
+  --mutant-fact-drift-milkyway)  MODE=mwfact ;;
+  --mutant-g4-cross-milkyway)    MODE=mwg4cross ;;
+  *) echo "usage: $0 [--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat|--mutant-partial-sync|--mutant-vendor-drift-six|--mutant-pin-stale-six|--mutant-stale-six-figure|--mutant-stale-six-page|--mutant-six-path-leak|--mutant-unverified-contradiction|--mutant-home-leak-vendor|--mutant-stale-scint|--mutant-fact-drift-scint|--mutant-blind-scint-page|--mutant-stale-scint-region|--mutant-stale-scint-llms|--mutant-stripped-scint-marker|--mutant-vendor-drift-scint|--mutant-pin-stale-scint|--mutant-figure-digest-scint|--sync-scint|--mutant-stale-euclid|--mutant-fact-drift-euclid|--mutant-blind-euclid-page|--mutant-stale-euclid-region|--mutant-stale-euclid-llms|--mutant-stripped-euclid-marker|--mutant-vendor-drift-euclid|--mutant-pin-stale-euclid|--mutant-figure-digest-euclid|--mutant-array-byte-euclid|--sync-euclid|--sync-spherex|--mutant-stale-spherex|--mutant-fact-drift-spherex|--mutant-blind-spherex-page|--mutant-stale-spherex-region|--mutant-stale-spherex-llms|--mutant-stripped-spherex-marker|--mutant-vendor-drift-spherex|--mutant-pin-stale-spherex|--mutant-figure-digest-spherex|--mutant-array-byte-spherex|--mutant-unembedded-spherex-figure|--mutant-live-drift-spherex|--mutant-figure-byte-exoipm|--mutant-figure-data-exoipm|--mutant-pin-stale-exoipm|--mutant-fact-drift-exoipm|--sync-milkyway|--mutant-figure-byte-milkyway|--mutant-figure-data-milkyway|--mutant-pin-stale-milkyway|--mutant-fact-drift-milkyway|--mutant-g4-cross-milkyway]"
      echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2 ;;
 esac
 
@@ -830,7 +898,10 @@ PY
            --mutant-pin-stale-exoipm --mutant-fact-drift-exoipm \
            --mutant-home-leak-vendor \
            --mutant-unverified-contradiction \
-           --mutant-partial-sync; do
+           --mutant-partial-sync \
+           --mutant-figure-byte-milkyway --mutant-figure-data-milkyway \
+           --mutant-pin-stale-milkyway --mutant-fact-drift-milkyway \
+           --mutant-g4-cross-milkyway; do
     out="$TMP/${m#--}.out"; r=0; bash "harness/docs_gate.sh" "$m" >"$out" 2>&1 || r=$?
     # An arm that could not grade a control says so on its own stdout; that note otherwise
     # stays in the per-arm file, and an arm that graded less still exits 1 like a clean one.
@@ -895,6 +966,14 @@ PY
          && printf yes || printf no)"
   yes_ 'the exoipm engineering page quotes the control gain exponent the receipt yields' \
        "$(yesrc exo_fact_ok "$DOCS")"
+yes_ 'milkyway_21cm_vendor verifies the vendored 21 cm receipts against sums, pin and cross-pins' \
+     "$(yesrc python3 "$MWTOL" --verify-vendor)"
+yes_ 'milkyway 21 cm served figures match their pinned pixels and their pinned drawn numbers' \
+     "$(yesrc python3 "$MWTOL" --check)"
+yes_ 'all three 21 cm figures are embedded on both served pages' \
+     "$(n=0; for g in "$MWFIG1" "$MWFIG2" "$MWFIG3"; do for p in $MWPAGES; do grep -q "$g" "$DOCS/$p" && n=$((n + 1)); done; done; [ "$n" = 6 ] && printf yes || printf no)"
+yes_ 'the 21 cm pages quote the rotation numerals the vendored receipt yields' \
+     "$(yesrc mw_fact_ok "$DOCS")"
 yes_ 'printed_form_check accepts the vendored printed-form claim' \
        "$(yesrc python3 "$PDFCHK" --check harness/vendor/seti_plasma_pilot)"
   yes_ 'no machine-local path or username leaks into the served docs and any vendor tree' \
@@ -2577,6 +2656,135 @@ PY
   yes_ 'control: the committed exoipm page quotes the exponent the receipt yields' "$yes"
 fi
 
+# ------------- Milky Way 21 cm rotation-curve vendor maintenance and mutant controls
+# The audit repo is local-only (commit 41eac90, no git remote), so the vendored snapshot is the only
+# copy this site can grade. Five arms: a re-sampled served figure, a manifest pinned to different
+# receipt bytes, a vendored receipt off its pin, a page numeral the receipt no longer yields, and a
+# manifest whose G4 binding contradicts G4 itself. Each fires on its perturbation and keeps its
+# untouched control green.
+
+if [ "$MODE" = mwsync ]; then
+  [ -d "$MWSRC/run/receipts" ] \
+    || { echo "sync-milkyway: no live audit repo at $MWSRC"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  python3 "$MWTOL" --sync-vendor --source "$MWSRC" --root "$REPO" >/dev/null \
+    || { echo "sync-milkyway: sync refused"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  python3 src/tools/bundle_docs.py >/dev/null \
+    || { echo "sync-milkyway: bundle rebuild failed"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  yes_ 'freshly vendored 21 cm snapshot verifies against sums, pin and cross-pins' \
+       "$(yesrc python3 "$MWTOL" --verify-vendor)"
+  yes_ 'served 21 cm figures match the re-pinned bytes and their drawn numbers' \
+       "$(yesrc python3 "$MWTOL" --check)"
+  yes_ 'the re-vendored 21 cm snapshot carries no machine-local path' \
+       "$(grep -rq '/home/\|\.omp' "$MWVEND" && printf no || printf yes)"
+  site_currency
+  echo " commit harness/vendor/milkyway_21cm and the re-spliced docs/ artifacts"
+fi
+
+# mwdir sets MWR to a writable copy of the tree the 21 cm checks read: vendored snapshot, both
+# pages, all three served figures. Called as a plain statement, never in a command substitution, so
+# the cleanup trap lands on the main shell and the fixture outlives the call.
+mwdir(){
+  MWT="$(mktemp -d)"; trap 'rm -rf "$MWT"' EXIT
+  mkdir -p "$MWT/r/$MWVEND" "$MWT/r/docs/assets/pilots" \
+           "$MWT/r/docs/engineering" "$MWT/r/docs/plain-english"
+  cp -a "$MWVEND"/. "$MWT/r/$MWVEND/"
+  cp "$DOCS/engineering/milkyway-21cm.md" "$MWT/r/docs/engineering/"
+  cp "$DOCS/plain-english/milkyway-21cm.md" "$MWT/r/docs/plain-english/"
+  for g in "$MWFIG1" "$MWFIG2" "$MWFIG3"; do cp "$DOCS/$g" "$MWT/r/docs/$g"; done
+  MWR="$MWT/r"
+}
+
+if [ "$MODE" = mwfigbytes ]; then
+  mwdir; root="$MWR"
+  python3 - "$root/docs/$MWFIG2" <<'PY'
+import pathlib, sys
+f = pathlib.Path(sys.argv[1]); b = bytearray(f.read_bytes()); b[len(b) // 2] ^= 0x01
+f.write_bytes(bytes(b))
+PY
+  yes=no
+  out="$(python3 "$MWTOL" --check --root "$root" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"FIG-STALE-PIXELS"* ]] && yes=yes || yes=no
+  yes_ 'the 21 cm figure row refuses a served PNG whose bytes left the pinned sample' "$yes"
+  yes=no
+  out="$(python3 "$MWTOL" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed 21 cm figures are the audit sample' "$yes"
+fi
+
+if [ "$MODE" = mwfigdata ]; then
+  mwdir; root="$MWR"
+  python3 - "$root/$MWVEND/fig_manifest.json" <<'PY'
+import pathlib, sys
+f = pathlib.Path(sys.argv[1]); t = f.read_text(encoding="utf-8")
+i = t.index('"data_sha256"'); h = t.index(':', i) + 1
+d = t.index('"', h) + 1; e = t.index('"', d)
+alt = "0" if t[d:e][-1] != "0" else "1"
+f.write_text(t[:e - 1] + alt + t[e:], encoding="utf-8")
+PY
+  yes=no
+  out="$(python3 "$MWTOL" --verify-vendor --root "$root" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"FIG-STALE-DATA"* ]] && yes=yes || yes=no
+  yes_ 'the 21 cm manifest row refuses a pin tied to a different rotation receipt' "$yes"
+  yes=no
+  out="$(python3 "$MWTOL" --verify-vendor 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"VERIFY-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed 21 cm manifest vouches for the receipt it names' "$yes"
+fi
+
+if [ "$MODE" = mwfigpin ]; then
+  mwdir; root="$MWR"
+  python3 - "$root/$MWVEND/run/receipts/G3_rotation_curve.json" <<'PY'
+import pathlib, sys
+f = pathlib.Path(sys.argv[1]); b = bytearray(f.read_bytes()); b[-3] ^= 0x02
+f.write_bytes(bytes(b))
+PY
+  yes=no
+  out="$(python3 "$MWTOL" --verify-vendor --root "$root" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"PIN-MISMATCH"* || "$out" == *"PIN-STALE"* ]] && yes=yes || yes=no
+  yes_ 'the 21 cm pin row refuses a vendored receipt that left its digest' "$yes"
+  yes=no
+  out="$(python3 "$MWTOL" --verify-vendor 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"VERIFY-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed 21 cm pin vouches for the receipts it names' "$yes"
+fi
+
+if [ "$MODE" = mwfact ]; then
+  mwdir; root="$MWR"
+  python3 - "$root/docs/engineering/milkyway-21cm.md" <<'PY'
+import pathlib, sys
+f = pathlib.Path(sys.argv[1])
+f.write_text(f.read_text(encoding="utf-8").replace("232.9", "233.0"), encoding="utf-8")
+PY
+  yes=no
+  out="$(mw_fact_ok "$root/docs" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"FACT-DRIFT"* ]] && yes=yes || yes=no
+  yes_ 'the 21 cm fact row refuses a page whose quoted plateau drifted from the receipt' "$yes"
+  yes=no
+  out="$(mw_fact_ok "$DOCS" 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && yes=yes || yes=no
+  yes_ 'control: the committed 21 cm pages quote the numerals the receipt yields' "$yes"
+fi
+
+if [ "$MODE" = mwg4cross ]; then
+  mwdir; root="$MWR"
+  python3 - "$root/$MWVEND/fig_manifest.json" <<'PY'
+import json, pathlib, sys
+p = pathlib.Path(sys.argv[1]); man = json.loads(p.read_text(encoding="utf-8"))
+rel = sorted(man["g4_binding"])[0]
+v = man["g4_binding"][rel]
+man["g4_binding"][rel] = ("0" if v[-1] != "0" else "1") + v[1:]
+p.write_text(json.dumps(man, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+PY
+  yes=no
+  out="$(python3 "$MWTOL" --verify-vendor --root "$root" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"FIG-RECEIPT-CROSS"* ]] && yes=yes || yes=no
+  yes_ 'the 21 cm manifest row refuses a G4 binding G4 itself denies' "$yes"
+  yes=no
+  out="$(python3 "$MWTOL" --verify-vendor 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"VERIFY-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed 21 cm G4 binding matches the figure receipt' "$yes"
+fi
+
 if [ "$MODE" = sixpage ]; then
   rm -rf "$TMP/dr"; mkdir -p "$TMP/dr"; cp -a docs "$TMP/dr/docs"
   python3 - "$TMP/dr/docs/plain-english/seam-01.md" <<'PY' || { echo "six mutant: no numeral to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
@@ -2762,6 +2970,8 @@ if [ "$MODE" = numeral ] || [ "$MODE" = bundle ] || [ "$MODE" = asset ] \
    || [ "$MODE" = sixfig ] || [ "$MODE" = sixpage ] || [ "$MODE" = sixleak ] \
    || [ "$MODE" = exofigbytes ] || [ "$MODE" = exofigdata ] \
    || [ "$MODE" = exofigpin ] || [ "$MODE" = exofact ] \
+   || [ "$MODE" = mwfigbytes ] || [ "$MODE" = mwfigdata ] \
+   || [ "$MODE" = mwfigpin ] || [ "$MODE" = mwfact ] || [ "$MODE" = mwg4cross ] \
    || [ "$MODE" = homeleak ] \
    || [ "$MODE" = sixclaim ] \
    || [ "$MODE" = partialsync ]; then

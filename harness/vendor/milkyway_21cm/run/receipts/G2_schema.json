@@ -1,0 +1,174 @@
+{
+ "files": {
+  "data/hi4pi/NHI_HPX_rowwin.fits": {
+   "columns": [
+    "HPXINDEX",
+    "RA2000",
+    "DEC2000",
+    "GLON",
+    "GLAT",
+    "NHI"
+   ],
+   "hdus": [
+    {
+     "axes": [
+      1
+     ],
+     "bitpix": 64,
+     "class": "PrimaryHDU",
+     "extname": "",
+     "index": 0,
+     "naxis": 1
+    },
+    {
+     "axes": [
+      48,
+      1999860
+     ],
+     "bitpix": 8,
+     "class": "BinTableHDU",
+     "extname": "HI4PI-HPX",
+     "index": 1,
+     "naxis": 2
+    }
+   ],
+   "keywords": {
+    "BUNIT": "cm^(-2)",
+    "COORDSYS": "GALACTIC",
+    "INDXSCHM": "EXPLICIT",
+    "NSIDE": 1024,
+    "OBJECT": "HI4PI",
+    "ORDERING": "RING",
+    "PIXTYPE": "HEALPIX",
+    "RESTFREQ": 1420405751.77,
+    "TFIELDS": 6
+   },
+   "kind": "hi4pi_subset",
+   "rows": 1999860,
+   "stats": {
+    "NHI_cm^-2": {
+     "finite_frac": 1.0,
+     "max": 2.398397611055692e+22,
+     "median": 3.709247547482982e+21,
+     "min": -1.599949085094619e+21,
+     "n": 1999860,
+     "positive_frac": 0.9999779984598922
+    }
+   },
+   "velocity_axis": null
+  },
+  "data/lab/LAB_fullvel.fits": {
+   "columns": [
+    "TEMPERATURE",
+    "simulation"
+   ],
+   "hdus": [
+    {
+     "axes": [],
+     "bitpix": 32,
+     "class": "PrimaryHDU",
+     "extname": "",
+     "index": 0,
+     "naxis": 0
+    },
+    {
+     "axes": [
+      8192,
+      3072
+     ],
+     "bitpix": 8,
+     "class": "BinTableHDU",
+     "extname": "",
+     "index": 1,
+     "naxis": 2
+    }
+   ],
+   "keywords": {
+    "INDXSCHM": "IMPLICIT",
+    "NSIDE": 512,
+    "ORDERING": "RING",
+    "PIXTYPE": "HEALPIX",
+    "TFIELDS": 2
+   },
+   "kind": "lab_fullvel",
+   "stats": {
+    "T_K_mean_over_velocity": {
+     "finite_frac": 1.0,
+     "max": 14.033632278442383,
+     "median": 0.3358599543571472,
+     "min": 0.026457589119672775,
+     "n": 3145728,
+     "positive_frac": 1.0
+    }
+   },
+   "velocity_axis": null
+  },
+  "data/lab/lab_galplane_lv.fits": {
+   "hdus": [
+    {
+     "axes": [
+      272384,
+      42
+     ],
+     "bitpix": -32,
+     "class": "PrimaryHDU",
+     "extname": "",
+     "index": 0,
+     "naxis": 2
+    },
+    {
+     "axes": [
+      12,
+      272384
+     ],
+     "bitpix": 8,
+     "class": "BinTableHDU",
+     "extname": "PIXELS",
+     "index": 1,
+     "naxis": 2
+    }
+   ],
+   "keywords": {
+    "BUNIT": "K",
+    "CDELT2": 10.0,
+    "COORDSYS": "GALACTIC",
+    "CRPIX2": 1.0,
+    "CRVAL2": -205.0,
+    "CTYPE1": "PIXEL-INDEX",
+    "CTYPE2": "VOPT",
+    "CUNIT2": "km/s",
+    "GBLMAX": 5.0,
+    "NSIDE": 512,
+    "OBJECT": "LAB-GALPLANE-LV",
+    "ORDERING": "RING",
+    "RESTFREQ": 1420405751.77,
+    "VELREF": "LSR",
+    "VHILIM": 210.0,
+    "VLOLIM": -210.0
+   },
+   "kind": "lab_galplane",
+   "stats": {
+    "T_K": {
+     "finite_frac": 1.0,
+     "max": 134.98348999023438,
+     "median": 0.059236109256744385,
+     "median_edge_chan": 0.008680555038154125,
+     "median_v0_chan": 42.515933990478516,
+     "min": -0.12805554270744324,
+     "n": 11440128,
+     "positive_frac": 0.8887858597386323
+    }
+   },
+   "velocity_axis": {
+    "axis": 2,
+    "ctype": "VOPT",
+    "n_chan": 42,
+    "step_km_s": 10.0,
+    "units": "km/s",
+    "v_max_km_s": 210.0,
+    "v_min_km_s": -210.0
+   }
+  }
+ },
+ "schema": "md21cm/G2-schema/1"
+}

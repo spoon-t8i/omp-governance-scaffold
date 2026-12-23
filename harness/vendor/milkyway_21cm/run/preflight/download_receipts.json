@@ -1,0 +1,45 @@
+{
+ "files": {
+  "data/hi4pi/NHI_HPX_rowwin.fits": {
+   "bytes": 96004800,
+   "final_url": "https://lambda.gsfc.nasa.gov/data/foregrounds/HI4PI/NHI_HPX.fits",
+   "http_status": 200,
+   "kind": "hi4pi_subset",
+   "note": "provenance re-recorded via HEAD (original GET receipt lost to debug cleanup); bytes pinned in SHA256SUMS; server content-length 603993600",
+   "sha256": "569dd1af8918518e5399976efb57163f493f49228d03a33fdd924cd5d7227353",
+   "url": "https://lambda.gsfc.nasa.gov/data/foregrounds/HI4PI/NHI_HPX.fits",
+   "utc_timestamp": "2026-12-23T06:12:44Z"
+  },
+  "data/lab/LAB_fullvel.fits": {
+   "bytes": 25174080,
+   "final_url": "https://lambda.gsfc.nasa.gov/data/foregrounds/HI/LAB_fullvel.fits",
+   "http_status": 200,
+   "kind": "lab_fullvel",
+   "note": "provenance re-recorded via HEAD (original GET receipt lost to debug cleanup); bytes pinned in SHA256SUMS; server content-length 25174080",
+   "sha256": "5d888cbaa1cdce23564b89e997bff32156f393f6cda2f4118b192c25e4f62aec",
+   "url": "https://lambda.gsfc.nasa.gov/data/foregrounds/HI/LAB_fullvel.fits",
+   "utc_timestamp": "2026-12-23T06:12:41Z"
+  },
+  "data/lab/lab_galplane_lv.fits": {
+   "bytes": 49040640,
+   "final_url": "https://lambda.gsfc.nasa.gov/data/foregrounds/HI/lab_healpix.tar.bz2",
+   "http_status": 200,
+   "kind": "lab_galplane_derived",
+   "note": "derived |b|<=5 deg galactic-plane l-v cube from pinned LAB tar",
+   "sha256": "583e9949bacef8567707037203a7d2f6ccfe12dcd1ee7199e2f68a2413889b81",
+   "url": "https://lambda.gsfc.nasa.gov/data/foregrounds/HI/lab_healpix.tar.bz2",
+   "utc_timestamp": "2026-12-23T06:09:38Z"
+  },
+  "data/lab/lab_healpix.tar.bz2": {
+   "bytes": 141396650,
+   "final_url": "https://lambda.gsfc.nasa.gov/data/foregrounds/HI/lab_healpix.tar.bz2",
+   "http_status": 200,
+   "kind": "lab_tar",
+   "note": "provenance re-recorded via HEAD (original GET receipt lost to debug cleanup); bytes pinned in SHA256SUMS; server content-length 141396650",
+   "sha256": "468954e9721b28e0877fd478b74bf16ada7f53a3c5ef420a22b33162d35678cc",
+   "url": "https://lambda.gsfc.nasa.gov/data/foregrounds/HI/lab_healpix.tar.bz2",
+   "utc_timestamp": "2026-12-23T06:12:39Z"
+  }
+ },
+ "schema": "md21cm/download-receipts/1"
+}
