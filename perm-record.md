@@ -3,6 +3,9 @@
 with a docs gate that fails closed; every published page is remote-only and every internal link
 resolves.
 
+Commits: @42ca6e2 +@c5144ba +@67fbef1 +@c540463 +@de9584b +@251909d (this record); `main` ==
+`origin/main`, every one pushed through the `pre-push` hook that runs the gate below.
+
 Paths are repo-relative; the site is published under a project path, not the host root.
 
 ## Scope
@@ -43,7 +46,8 @@ not to a sentence someone liked.
 
 ## Verification at closeout
 - `bash harness/docs_gate.sh` -> 211 checks, 0 fail (was 199 -> 209 figure/nav rows -> 211 path-scrub
-  rows); run green through the `pre-push` hook on @67fbef1, @c540463, @de9584b.
+  rows); run green through the `pre-push` hook on @67fbef1, @c540463, @de9584b, @251909d and on the
+  commit that adds these two lines.
 - `python3 src/tools/check_docs_assets.py` arms: synthetic good site passes; index-missing,
   page-missing, broken image, local-path, machine-path variants each fail.
 - Live: both Phase 2 pages, the figure PNG, the index and root pages 200; 23/23 in-page anchors on
