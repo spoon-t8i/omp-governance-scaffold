@@ -1,10 +1,13 @@
 # perm-record - omp-governance-scaffold (GitHub Pages site)
-**Status:** CLOSED 2026-12-23 · the site publishes the governance record, the two SETI write-ups and
-the Milky Way 21 cm rotation-curve audit and the Galaxy Morphology Grad-CAM vision audit
-(plain-English + engineering, three pinned figures each) with a docs gate that fails closed; every published page is remote-only and every internal link resolves.
+**Status:** CLOSED 2026-12-24 · the site publishes the governance record, the two SETI write-ups,
+the Milky Way 21 cm rotation-curve audit, the Galaxy Morphology Grad-CAM vision audit and the SETI
+broadband / pulse-train FAR-locked bake-off audit (plain-English + engineering, three pinned figures
+each) with a docs gate that fails closed; every published page is remote-only and every internal link resolves.
 
-Commits: @42ca6e2 +@c5144ba +@67fbef1 +@c540463 +@de9584b +@251909d +@d7b690e +@34f92e9 +@270c720 (this record updated);
-`main` == `origin/main`, every one pushed through the `pre-push` hook that runs the gate below.
+Commits: @42ca6e2 +@c5144ba +@67fbef1 +@c540463 +@de9584b +@251909d +@d7b690e +@34f92e9 +@270c720 +@f09fbe6 (bake-off pages; this record updated);
+all but @f09fbe6 pushed through the `pre-push` hook that runs the gate below - `main` is one commit
+ahead of `origin/main`, held locally until the operator says push, so the live-pages arm reports INFO
+"Pages build is behind HEAD" rather than grading the un-published pair.
 
 Paths are repo-relative; the site is published under a project path, not the host root.
 
@@ -83,6 +86,28 @@ not to a sentence someone liked.
    also trace to the receipts, not to the prose it links.
 
 ## Verification at closeout
+- Bake-off pilot @f09fbe6 (LOCAL-ONLY, no push): `python3 src/tools/seti_far_vendor.py
+  --verify-vendor` -> `CHECK-OK seti_far_vendor.py: 13 vendored files, 3 figure pins` (rc 0),
+  `--check` -> 3 served figures on their pinned bytes (rc 0); served PNGs `cmp`-identical to the
+  audit `figs/` at 123850 / 85447 / 121075 B. `pin.json` pins 13 receipt files under tree digest
+  `c743e729b18607277124db0077943b4634d08cd0646177e0e4f354d0dc3094fa`; `fig_manifest.json` binds the
+  served IHDR geometry (1470x1092, 1652x658, 1652x658), so the printed pixel sizes are a checked
+  value, not a caption. `--mutant-{figure-byte,figure-data,pin-stale,fact-drift,g4-cross}-seti-far`
+  each exit rc=1 with their control row green (2 pass / 0 fail). `sbf_fact_ok` binds 89 quoted
+  values, including the exact cliff thresholds (`0.36064451932907104`, `41.75`,
+  `14.708375930786133`) and the three pixel geometries, so a page numeral cannot be re-typed.
+- The bake-off source repo carries no git remote, so its receipts are vendored rather than linked:
+  both pages print `source_head 67f23961e516b1924ecf1d9419e47c42ca2c15d8`, name
+  `./harness/docs_gate.sh --sync-seti-far` as the re-pin path, and the engineering page says the
+  snapshot is read-only and re-derives from the audit tree - no GitHub URL is quoted anywhere.
+  `python3 src/tools/vendor_scrub.py --check docs harness/vendor` -> rc 0 over 290 text files, the
+  24 vendored receipt lines carrying `/home/` kept as evidence under their own marker.
+- `bash harness/docs_gate.sh` -> 253 checks, 0 fail (240 -> 253 = +14 bake-off rows: 4 positive
+  (vendor verify, pinned pixels + IHDR geometry + drawn data, embed-on-both-pages, quoted FAR
+  numerals), 1 hygiene row extended to the new vendor tree, 5 sabotage + 5 control arms,
+  usage-line, sync-branch and bundle-current rows; `--sync-seti-far` with no live audit repo prints
+  the skip and exits 0). `bundle_docs.py` 497,107 B, `--check` current; `check_docs_assets.py`
+  23 pages / 0 unresolved.
 - README/index surfacing @270c720 (pushed 20c66c7..270c720; Pages served the new bytes within 45 s):
   root README gained the three-audit two-tier table (Grad-CAM tracks headline the Milky Way 21 cm
   and Exo-IPM rows); plain-English page glossed `t-SNE`; `bundle_docs.py` regenerated
