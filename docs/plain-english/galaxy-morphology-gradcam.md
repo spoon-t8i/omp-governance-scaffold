@@ -97,7 +97,7 @@ Three independent attacks, all from the audit's own receipts:
 
 ## Where the families live (fig. 3)
 
-t-SNE of the internal features of all 2,650 test galaxies shows the ten families as
+t-SNE - a standard way of flattening the model's internal "things that look alike sit close together" map into a flat picture - of the internal features of all 2,650 test galaxies shows the ten families as
 clusters with real borders: the smooth, edge-on and spiral groups separate cleanly,
 while *Disturbed* melts into its neighbours - the same confusion the table shows, in picture form.
 
