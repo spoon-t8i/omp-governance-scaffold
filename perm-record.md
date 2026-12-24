@@ -3,7 +3,7 @@
 the Milky Way 21 cm rotation-curve audit and the Galaxy Morphology Grad-CAM vision audit
 (plain-English + engineering, three pinned figures each) with a docs gate that fails closed; every published page is remote-only and every internal link resolves.
 
-Commits: @42ca6e2 +@c5144ba +@67fbef1 +@c540463 +@de9584b +@251909d +@d7b690e +@34f92e9 (this record updated);
+Commits: @42ca6e2 +@c5144ba +@67fbef1 +@c540463 +@de9584b +@251909d +@d7b690e +@34f92e9 +@270c720 (this record updated);
 `main` == `origin/main`, every one pushed through the `pre-push` hook that runs the gate below.
 
 Paths are repo-relative; the site is published under a project path, not the host root.
@@ -31,6 +31,7 @@ not to a sentence someone liked.
 | The Grad-CAM source audit (local-only, **no git remote**) | `~/Projects/galaxy-morphology-gradcam-audit` @04b23e9, re-pin path `bash harness/docs_gate.sh --sync-galaxy` or `GALAXY_SRC=…` |
 | Global nav resolution | `docs/_layouts/default.html` + `docs/_config.yml` @de9584b |
 | kramdown table-boundary law | whole-row `w()` calls + fence-aware `norm_tables()` in the page generators (`src/make_*_page.py`) |
+| Root README pilot surfacing | `README.md` "Published Science Audits" table @270c720 (root README carried no pilot links before it) |
 
 ## Durable findings
 1. **A Pages project page cannot link the site root with a bare href.** `_layouts/default.html`
@@ -69,8 +70,28 @@ not to a sentence someone liked.
    `scrub_str` in the tool, which also scans the latin-1-decoded pixel bytes, so a PNG that
    carries a host path is refused at sync (`SYNC-REFUSED`, rc=2) rather than rewritten - the
    figure pins demand byte identity.
+8. **The brief's numerals are not truth; the receipts are.** The sync brief demanded "60 duplicate
+   groups" on the Grad-CAM pages; the vendored `G2_dataset_splits.json` binds `duplicate_exclusion`
+   = 59 across three corroborating fields (+ 3 uniform frames = 62 excluded -> 17,674 usable), and
+   the fact-drift mutant arm re-derives the numeral from the receipt bytes. The wrong 60 was
+   refused and the published 59 kept: a receipt-bound page cannot be re-typed by a request that
+   misremembers it.
+9. **An index sync that only reaches `docs/` misses the repo's front door.** `README.md` advertised
+   the CFS-G4/G5/G6 saga for weeks while carrying zero links to the published two-tier pilots;
+   `check_docs_assets.py` grades the Pages tree by design, so a reader arriving through the GitHub
+   repo page could not find Grad-CAM, 21 cm, or Exo-IPM. Fixed by a README table whose numerals
+   also trace to the receipts, not to the prose it links.
 
 ## Verification at closeout
+- README/index surfacing @270c720 (pushed 20c66c7..270c720; Pages served the new bytes within 45 s):
+  root README gained the three-audit two-tier table (Grad-CAM tracks headline the Milky Way 21 cm
+  and Exo-IPM rows); plain-English page glossed `t-SNE`; `bundle_docs.py` regenerated
+  (460,637 B, `--check` current); `galaxy_gradcam_vendor.py --verify-vendor` -> VERIFY-OK
+  receipts=6, `--check` -> CHECK-OK figures=3; `check_docs_assets.py` 23 pages / 0 unresolved;
+  the three served PNGs byte-identical (`git diff` over `docs/assets` empty). The gate read
+  239/0 while the commit was unpushed - the live-pages arm prints INFO "Pages build is behind
+  HEAD" by design - and 240/0 post-push with that arm grading green: the one-row difference is
+  the honest signal, not a missing check.
 - `bash harness/docs_gate.sh` -> 240 checks, 0 fail (225 at the 21 cm closeout -> 240 = +14 Grad-CAM
   rows: 4 positive (vendor verify, pinned pixels + drawn data, embed-on-both-pages, quoted
   numerals) + 10 mutant-registration; the conditional radio `--verify-live` row grades once the
