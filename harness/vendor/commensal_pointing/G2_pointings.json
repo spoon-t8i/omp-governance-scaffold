@@ -1,0 +1,237 @@
+{
+  "artifact": "run/preflight/pointings_splits.json",
+  "checks": [
+    {
+      "name": "at_least_two_distinct_pointings",
+      "ok": true,
+      "value": {
+        "declared": [
+          "P0",
+          "P1",
+          "P2"
+        ],
+        "recomputed": 3
+      }
+    },
+    {
+      "name": "pointing_separations_exceed_0p5_deg",
+      "ok": true,
+      "value": {
+        "min_deg": 1.119999,
+        "pairwise_deg": {
+          "P0|P1": 23.049066,
+          "P0|P2": 24.142446,
+          "P1|P2": 1.119999
+        },
+        "threshold_deg": 0.5
+      }
+    },
+    {
+      "name": "declared_pointings_match_recomputation",
+      "ok": true,
+      "value": {
+        "declared_ids": [
+          "P0",
+          "P1",
+          "P2"
+        ],
+        "recomputed_ids": [
+          "P0",
+          "P1",
+          "P2"
+        ]
+      }
+    },
+    {
+      "name": "waterfall_variance_nonzero",
+      "ok": true,
+      "value": [
+        {
+          "scan_id": "S0",
+          "variance": 36950995357.54463
+        },
+        {
+          "scan_id": "S1",
+          "variance": 36369981321.75578
+        },
+        {
+          "scan_id": "S2",
+          "variance": 36355863869.26406
+        },
+        {
+          "scan_id": "S3",
+          "variance": 34706478145.40698
+        },
+        {
+          "scan_id": "S4",
+          "variance": 34178115850.63118
+        }
+      ]
+    },
+    {
+      "name": "zero_channel_overlap_across_splits",
+      "ok": true,
+      "value": {
+        "train/test": 0,
+        "train/val": 0,
+        "val/test": 0
+      }
+    },
+    {
+      "name": "guard_gap_channels_excluded_from_splits",
+      "ok": true,
+      "value": {
+        "gap_channel_counts": [
+          1,
+          1
+        ],
+        "leaked_into": {
+          "test": 0,
+          "train": 0,
+          "val": 0
+        }
+      }
+    },
+    {
+      "name": "guard_gaps_lie_between_their_splits",
+      "ok": true,
+      "value": [
+        {
+          "adjacent": true,
+          "between": [
+            "train",
+            "val"
+          ],
+          "guard_f_lo_MHz": 2176.20849609375,
+          "neighbour_edge_MHz": 2175.84228515625
+        },
+        {
+          "adjacent": true,
+          "between": [
+            "val",
+            "test"
+          ],
+          "guard_f_lo_MHz": 2213.92822265625,
+          "neighbour_edge_MHz": 2213.56201171875
+        }
+      ]
+    },
+    {
+      "name": "splits_plus_guards_tile_band",
+      "ok": true,
+      "value": {
+        "assigned": 510,
+        "declared_counts": {
+          "test": 102,
+          "train": 306,
+          "val": 102
+        },
+        "guarded": 2,
+        "nchans": 512
+      }
+    },
+    {
+      "name": "shared_band_geometry_across_scans",
+      "ok": true,
+      "value": {
+        "fch1_MHz": 2251.28173828125,
+        "foff_MHz": -0.3662109375,
+        "nchans": 512
+      }
+    },
+    {
+      "name": "pointings_splits_byte_identical_on_rebuild",
+      "ok": true,
+      "value": "OK   run/preflight/pointings_splits.json byte-identical (8859 B, sha256=d223a9a59660b559)"
+    }
+  ],
+  "clock_free_rebuild_byte_identical": true,
+  "gate": "G2",
+  "min_pointing_separation_deg": 1.119999,
+  "n_distinct_pointings": 3,
+  "n_scans": 5,
+  "pointings": {
+    "P0": {
+      "dec_deg": 0.7382000000000001,
+      "ra_deg": 324.2744,
+      "scans": [
+        "S0"
+      ],
+      "src_dej": 4417.52,
+      "src_raj": 213705.856
+    },
+    "P1": {
+      "dec_deg": -5.052099999999999,
+      "ra_deg": 346.6099,
+      "scans": [
+        "S1",
+        "S3"
+      ],
+      "src_dej": -50307.56,
+      "src_raj": 230626.376
+    },
+    "P2": {
+      "dec_deg": -5.5551,
+      "ra_deg": 347.61490000000003,
+      "scans": [
+        "S2",
+        "S4"
+      ],
+      "src_dej": -53318.36,
+      "src_raj": 231027.576
+    }
+  },
+  "split_channel_counts": {
+    "test": 102,
+    "train": 306,
+    "val": 102
+  },
+  "split_overlap": {
+    "train/test": 0,
+    "train/val": 0,
+    "val/test": 0
+  },
+  "status": "PASS",
+  "waterfall": [
+    {
+      "byte_order": "little",
+      "filename": "blc00_guppi_57807_75598_PKS2134+004_0014.gpuspec.0001.fil",
+      "finite_fraction": 1.0,
+      "rows_read": 4096,
+      "scan_id": "S0",
+      "variance": 36950995357.54463
+    },
+    {
+      "byte_order": "little",
+      "filename": "blc00_guppi_57807_75725_DIAG_TRAPPIST1_0015.gpuspec.0001.fil",
+      "finite_fraction": 1.0,
+      "rows_read": 4096,
+      "scan_id": "S1",
+      "variance": 36369981321.75578
+    },
+    {
+      "byte_order": "little",
+      "filename": "blc00_guppi_57807_75805_DIAG_TRAPPIST1_OFF_0016.gpuspec.0001.fil",
+      "finite_fraction": 1.0,
+      "rows_read": 4096,
+      "scan_id": "S2",
+      "variance": 36355863869.26406
+    },
+    {
+      "byte_order": "little",
+      "filename": "blc00_guppi_57807_75885_DIAG_TRAPPIST1_0017.gpuspec.0001.fil",
+      "finite_fraction": 1.0,
+      "rows_read": 4096,
+      "scan_id": "S3",
+      "variance": 34706478145.40698
+    },
+    {
+      "byte_order": "little",
+      "filename": "blc00_guppi_57807_75965_DIAG_TRAPPIST1_OFF_0018.gpuspec.0001.fil",
+      "finite_fraction": 1.0,
+      "rows_read": 4096,
+      "scan_id": "S4",
+      "variance": 34178115850.63118
+    }
+  ]
+}

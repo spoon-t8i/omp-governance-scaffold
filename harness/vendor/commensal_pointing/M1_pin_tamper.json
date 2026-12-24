@@ -1,0 +1,55 @@
+{
+  "G1_rc_after_restore": 0,
+  "G1_rc_under_tamper": 1,
+  "checks": [
+    {
+      "name": "byte_flipped_in_pinned_blob",
+      "ok": true,
+      "value": {
+        "file": "data/blc00_guppi_57807_75598_PKS2134+004_0014.gpuspec.0001.fil",
+        "offset": 4484
+      }
+    },
+    {
+      "name": "G1_exits_nonzero_under_tamper",
+      "ok": true,
+      "value": {
+        "rc": 1,
+        "status": "FAIL",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "G1_blames_the_tampered_file",
+      "ok": true,
+      "value": [
+        {
+          "actual": "9e83276562ad3ed1",
+          "expected": "c3ccbe3c8c40a8b2",
+          "path": "data/blc00_guppi_57807_75598_PKS2134+004_0014.gpuspec.0001.fil",
+          "reason": "sha256 mismatch"
+        }
+      ]
+    },
+    {
+      "name": "clean_state_restored",
+      "ok": true,
+      "value": "data/blc00_guppi_57807_75598_PKS2134+004_0014.gpuspec.0001.fil"
+    },
+    {
+      "name": "G1_passes_again_after_restore",
+      "ok": true,
+      "value": {
+        "rc": 0
+      }
+    }
+  ],
+  "gate": "M1",
+  "mode": "in_place_single_byte_flip_with_finally_restore",
+  "status": "PASS",
+  "target": {
+    "byte_offset": 4484,
+    "file": "data/blc00_guppi_57807_75598_PKS2134+004_0014.gpuspec.0001.fil",
+    "sha256": "c3ccbe3c8c40a8b25647a326a4404c6306521ec0a2b0d2c84b1ba557d150ce33"
+  }
+}

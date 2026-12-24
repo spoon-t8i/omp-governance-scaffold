@@ -1,0 +1,72 @@
+{
+  "G2_rc_clean": 0,
+  "G2_rc_under_mutation": 1,
+  "checks": [
+    {
+      "name": "mutant_collapses_pointings_and_leaks_a_channel",
+      "ok": true,
+      "value": {
+        "collapsed_to": [
+          324.2744,
+          0.7382000000000001
+        ],
+        "injected_train_channel": 206
+      }
+    },
+    {
+      "name": "G2_exits_nonzero_under_mutation",
+      "ok": true,
+      "value": {
+        "rc": 1
+      }
+    },
+    {
+      "name": "G2_flags_pointing_collapse",
+      "ok": true,
+      "value": [
+        "at_least_two_distinct_pointings",
+        "declared_pointings_match_recomputation",
+        "guard_gaps_lie_between_their_splits",
+        "pointing_separations_exceed_0p5_deg",
+        "zero_channel_overlap_across_splits"
+      ]
+    },
+    {
+      "name": "G2_flags_declared_vs_recomputed_mismatch",
+      "ok": true,
+      "value": [
+        "at_least_two_distinct_pointings",
+        "declared_pointings_match_recomputation",
+        "guard_gaps_lie_between_their_splits",
+        "pointing_separations_exceed_0p5_deg",
+        "zero_channel_overlap_across_splits"
+      ]
+    },
+    {
+      "name": "G2_flags_train_test_channel_overlap",
+      "ok": true,
+      "value": {
+        "train/test": 1,
+        "train/val": 0,
+        "val/test": 0
+      }
+    },
+    {
+      "name": "clean_G2_passes_afterwards",
+      "ok": true,
+      "value": {
+        "rc": 0
+      }
+    }
+  ],
+  "failed_checks_under_mutation": [
+    "at_least_two_distinct_pointings",
+    "declared_pointings_match_recomputation",
+    "guard_gaps_lie_between_their_splits",
+    "pointing_separations_exceed_0p5_deg",
+    "zero_channel_overlap_across_splits"
+  ],
+  "gate": "M2",
+  "mutant_artifact": "scratch/m2/pointings_splits.json",
+  "status": "PASS"
+}

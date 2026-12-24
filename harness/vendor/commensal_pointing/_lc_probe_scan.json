@@ -1,0 +1,29 @@
+{
+  "files_scanned": 33,
+  "hit_count": 3,
+  "hits": [
+    {
+      "line": 2,
+      "masked_line": "<LEAK>/leak_probe_local.txt",
+      "path": "leak_probe_local.txt",
+      "pattern_id": "home_parent"
+    },
+    {
+      "line": 3,
+      "masked_line": "<LEAK>probe",
+      "path": "leak_probe_local.txt",
+      "pattern_id": "tmp_root"
+    },
+    {
+      "line": 4,
+      "masked_line": "/<LEAK>/state",
+      "path": "leak_probe_local.txt",
+      "pattern_id": "agent_state"
+    }
+  ],
+  "pattern_ids_seen": [
+    "agent_state",
+    "home_parent",
+    "tmp_root"
+  ]
+}

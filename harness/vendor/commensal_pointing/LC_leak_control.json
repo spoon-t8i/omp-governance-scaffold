@@ -1,0 +1,48 @@
+{
+  "checks": [
+    {
+      "name": "probe_planted",
+      "ok": true,
+      "value": "leak_probe_local.txt"
+    },
+    {
+      "name": "scanner_rejects_probe",
+      "ok": true,
+      "value": {
+        "hit_count": 3,
+        "rc": 1
+      }
+    },
+    {
+      "name": "probe_path_flagged",
+      "ok": true,
+      "value": [
+        "agent_state",
+        "home_parent",
+        "tmp_root"
+      ]
+    },
+    {
+      "name": "probe_deleted_in_finally",
+      "ok": true,
+      "value": "leak_probe_local.txt"
+    },
+    {
+      "name": "tree_clean_after_cleanup",
+      "ok": true,
+      "value": {
+        "hit_count": 0,
+        "rc": 0
+      }
+    }
+  ],
+  "clean_scan_files": 32,
+  "gate": "LC",
+  "probe_file": "leak_probe_local.txt",
+  "probe_pattern_ids": [
+    "agent_state",
+    "home_parent",
+    "tmp_root"
+  ],
+  "status": "PASS"
+}

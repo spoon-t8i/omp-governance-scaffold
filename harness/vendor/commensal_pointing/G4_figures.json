@@ -1,0 +1,399 @@
+{
+  "checks": [
+    {
+      "name": "three_publication_figures_recorded",
+      "ok": true,
+      "value": [
+        "fig1_pointing_slew_hits.png",
+        "fig2_ranker_bakeoff.png",
+        "fig3_radec_scramble_ablation.png"
+      ]
+    },
+    {
+      "name": "figures_exist_and_exceed_20KiB",
+      "ok": true,
+      "value": {
+        "bytes": {
+          "figs/fig1_pointing_slew_hits.png": 393574,
+          "figs/fig2_ranker_bakeoff.png": 80389,
+          "figs/fig3_radec_scramble_ablation.png": 110733
+        },
+        "min_bytes": 20480,
+        "unreadable": []
+      }
+    },
+    {
+      "name": "figures_have_non_uniform_pixel_variance",
+      "ok": true,
+      "value": {
+        "floors": {
+          "pixel_std": 1.0,
+          "rows_with_nonzero_variance": 0.5,
+          "unique_pixel_values": 64
+        },
+        "per_figure": {
+          "figs/fig1_pointing_slew_hits.png": {
+            "pixel_std": 80.8762,
+            "rows_with_nonzero_variance": 0.827273,
+            "unique_pixel_values": 256
+          },
+          "figs/fig2_ranker_bakeoff.png": {
+            "pixel_std": 63.7587,
+            "rows_with_nonzero_variance": 0.909864,
+            "unique_pixel_values": 256
+          },
+          "figs/fig3_radec_scramble_ablation.png": {
+            "pixel_std": 52.9031,
+            "rows_with_nonzero_variance": 0.87237,
+            "unique_pixel_values": 256
+          }
+        }
+      }
+    },
+    {
+      "name": "figure_sizes_match_summary_record",
+      "ok": true,
+      "value": {
+        "fig1_pointing_slew_hits.png": {
+          "on_disk": 393574,
+          "summary": 393574
+        },
+        "fig2_ranker_bakeoff.png": {
+          "on_disk": 80389,
+          "summary": 80389
+        },
+        "fig3_radec_scramble_ablation.png": {
+          "on_disk": 110733,
+          "summary": 110733
+        }
+      }
+    },
+    {
+      "name": "figures_pinned_in_SHA256SUMS",
+      "ok": true,
+      "value": {
+        "digest_and_path_verified": {
+          "figs/fig1_pointing_slew_hits.png": true,
+          "figs/fig2_ranker_bakeoff.png": true,
+          "figs/fig3_radec_scramble_ablation.png": true
+        },
+        "pins_file": "run/preflight/SHA256SUMS",
+        "pins_required": true,
+        "product_mismatches": []
+      }
+    },
+    {
+      "name": "fig2_prints_only_certified_metrics",
+      "ok": true,
+      "value": []
+    },
+    {
+      "name": "fig3_ablation_matches_receipt",
+      "ok": true,
+      "value": {
+        "clean_auc": 1.0,
+        "collapse_tol": 0.05,
+        "deployment_auc": 1.0,
+        "far_budget": 0.02,
+        "inert_relabel_auc": 1.0,
+        "informative_sweep_draws": 14,
+        "min_auc_gap": 0.15,
+        "snr_only_auc": 0.3125,
+        "structure_erased_auc": 0.3125,
+        "sweep_draws": [
+          {
+            "auc_loc_pers": 0.8125,
+            "auc_test": 0.9322033898305084,
+            "draw_seed": 7,
+            "min_pairwise_sep_deg": 1.12,
+            "n_coordinates_used": 5,
+            "n_pointings_used": 3,
+            "scramble_perm": [
+              2,
+              0,
+              4,
+              1,
+              3
+            ],
+            "test_far": 0.0,
+            "val_far": 0.0
+          },
+          {
+            "auc_loc_pers": 0.8125,
+            "auc_test": 0.9322033898305084,
+            "draw_seed": 8,
+            "min_pairwise_sep_deg": 1.0798,
+            "n_coordinates_used": 5,
+            "n_pointings_used": 3,
+            "scramble_perm": [
+              3,
+              0,
+              1,
+              2,
+              4
+            ],
+            "test_far": 0.0,
+            "val_far": 0.0
+          },
+          {
+            "auc_loc_pers": 0.875,
+            "auc_test": 0.885593220338983,
+            "draw_seed": 9,
+            "min_pairwise_sep_deg": 1.0783,
+            "n_coordinates_used": 5,
+            "n_pointings_used": 3,
+            "scramble_perm": [
+              4,
+              3,
+              0,
+              2,
+              1
+            ],
+            "test_far": 0.01694915254237288,
+            "val_far": 0.0
+          },
+          {
+            "auc_loc_pers": 0.6875,
+            "auc_test": 0.9110169491525424,
+            "draw_seed": 10,
+            "min_pairwise_sep_deg": 1.0798,
+            "n_coordinates_used": 5,
+            "n_pointings_used": 3,
+            "scramble_perm": [
+              3,
+              2,
+              4,
+              1,
+              0
+            ],
+            "test_far": 0.01694915254237288,
+            "val_far": 0.0
+          },
+          {
+            "auc_loc_pers": 0.6875,
+            "auc_test": 0.9110169491525424,
+            "draw_seed": 11,
+            "min_pairwise_sep_deg": 1.1185,
+            "n_coordinates_used": 5,
+            "n_pointings_used": 3,
+            "scramble_perm": [
+              1,
+              4,
+              2,
+              3,
+              0
+            ],
+            "test_far": 0.01694915254237288,
+            "val_far": 0.0
+          },
+          {
+            "auc_loc_pers": 0.8125,
+            "auc_test": 0.9533898305084746,
+            "draw_seed": 12,
+            "min_pairwise_sep_deg": 1.12,
+            "n_coordinates_used": 5,
+            "n_pointings_used": 3,
+            "scramble_perm": [
+              1,
+              2,
+              3,
+              4,
+              0
+            ],
+            "test_far": 0.01694915254237288,
+            "val_far": 0.0
+          },
+          {
+            "auc_loc_pers": 0.75,
+            "auc_test": 0.7796610169491526,
+            "draw_seed": 13,
+            "min_pairwise_sep_deg": 1.0798,
+            "n_coordinates_used": 5,
+            "n_pointings_used": 3,
+            "scramble_perm": [
+              0,
+              2,
+              3,
+              1,
+              4
+            ],
+            "test_far": 0.0,
+            "val_far": 0.0
+          },
+          {
+            "auc_loc_pers": 0.8125,
+            "auc_test": 0.9194915254237288,
+            "draw_seed": 14,
+            "min_pairwise_sep_deg": 1.0783,
+            "n_coordinates_used": 5,
+            "n_pointings_used": 3,
+            "scramble_perm": [
+              4,
+              0,
+              3,
+              1,
+              2
+            ],
+            "test_far": 0.03389830508474576,
+            "val_far": 0.0
+          },
+          {
+            "auc_loc_pers": 1.0,
+            "auc_test": 0.8898305084745762,
+            "draw_seed": 15,
+            "min_pairwise_sep_deg": 1.0798,
+            "n_coordinates_used": 5,
+            "n_pointings_used": 3,
+            "scramble_perm": [
+              2,
+              0,
+              3,
+              4,
+              1
+            ],
+            "test_far": 0.01694915254237288,
+            "val_far": 0.0
+          },
+          {
+            "auc_loc_pers": 0.75,
+            "auc_test": 0.885593220338983,
+            "draw_seed": 16,
+            "min_pairwise_sep_deg": 1.1185,
+            "n_coordinates_used": 5,
+            "n_pointings_used": 3,
+            "scramble_perm": [
+              0,
+              1,
+              3,
+              4,
+              2
+            ],
+            "test_far": 0.0,
+            "val_far": 0.0
+          },
+          {
+            "auc_loc_pers": 0.8125,
+            "auc_test": 0.9322033898305084,
+            "draw_seed": 17,
+            "min_pairwise_sep_deg": 1.1185,
+            "n_coordinates_used": 5,
+            "n_pointings_used": 3,
+            "scramble_perm": [
+              4,
+              0,
+              2,
+              1,
+              3
+            ],
+            "test_far": 0.0,
+            "val_far": 0.0
+          },
+          {
+            "auc_loc_pers": 1.0,
+            "auc_test": 0.9703389830508474,
+            "draw_seed": 18,
+            "min_pairwise_sep_deg": 1.12,
+            "n_coordinates_used": 5,
+            "n_pointings_used": 3,
+            "scramble_perm": [
+              0,
+              2,
+              1,
+              4,
+              3
+            ],
+            "test_far": 0.01694915254237288,
+            "val_far": 0.0
+          },
+          {
+            "auc_loc_pers": 0.875,
+            "auc_test": 0.885593220338983,
+            "draw_seed": 19,
+            "min_pairwise_sep_deg": 1.12,
+            "n_coordinates_used": 5,
+            "n_pointings_used": 3,
+            "scramble_perm": [
+              2,
+              1,
+              0,
+              4,
+              3
+            ],
+            "test_far": 0.01694915254237288,
+            "val_far": 0.0
+          },
+          {
+            "auc_loc_pers": 1.0,
+            "auc_test": 0.9703389830508474,
+            "draw_seed": 20,
+            "min_pairwise_sep_deg": 1.1185,
+            "n_coordinates_used": 5,
+            "n_pointings_used": 3,
+            "scramble_perm": [
+              0,
+              1,
+              4,
+              3,
+              2
+            ],
+            "test_far": 0.01694915254237288,
+            "val_far": 0.0
+          }
+        ],
+        "sweep_far_lock_breaches": 1,
+        "sweep_far_values_over_budget": [
+          0.03389830508474576
+        ],
+        "sweep_mean_auc_loc_pers": 0.8348,
+        "sweep_median_auc_loc_pers": 0.8125,
+        "sweep_separable_fraction": 0.8571
+      }
+    }
+  ],
+  "deployment": "run/ranker/ranker_bakeoff.json",
+  "figures": [
+    {
+      "bytes": 393574,
+      "path": "figs/fig1_pointing_slew_hits.png",
+      "pixel_std": 80.8762,
+      "rows_with_nonzero_variance": 0.827273,
+      "shape": [
+        660,
+        1642,
+        3
+      ],
+      "unique_pixel_values": 256
+    },
+    {
+      "bytes": 80389,
+      "path": "figs/fig2_ranker_bakeoff.png",
+      "pixel_std": 63.7587,
+      "rows_with_nonzero_variance": 0.909864,
+      "shape": [
+        588,
+        1277,
+        3
+      ],
+      "unique_pixel_values": 256
+    },
+    {
+      "bytes": 110733,
+      "path": "figs/fig3_radec_scramble_ablation.png",
+      "pixel_std": 52.9031,
+      "rows_with_nonzero_variance": 0.87237,
+      "shape": [
+        713,
+        1480,
+        3
+      ],
+      "unique_pixel_values": 256
+    }
+  ],
+  "figures_summary": "run/ranker/figures_summary.json",
+  "gate": "G4",
+  "min_bytes": 20480,
+  "pins_required": true,
+  "seed": 42,
+  "status": "PASS",
+  "unreadable": []
+}

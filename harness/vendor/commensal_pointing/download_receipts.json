@@ -1,0 +1,51 @@
+{
+  "archive": "Breakthrough Listen Open Data Archive (blpd0.ssl.berkeley.edu)",
+  "base_url": "http://blpd0.ssl.berkeley.edu/trappist/",
+  "budget_ok": true,
+  "credentials_used": false,
+  "download_budget_bytes": 2684354560,
+  "files": {
+    "blc00_guppi_57807_75598_PKS2134+004_0014.gpuspec.0001.fil": {
+      "bytes": 350224772,
+      "final_url": "http://blpd0.ssl.berkeley.edu/trappist/blc00_guppi_57807_75598_PKS2134+004_0014.gpuspec.0001.fil",
+      "http_status": 200,
+      "sha256": "c3ccbe3c8c40a8b25647a326a4404c6306521ec0a2b0d2c84b1ba557d150ce33",
+      "transport": "urllib",
+      "url": "http://blpd0.ssl.berkeley.edu/trappist/blc00_guppi_57807_75598_PKS2134+004_0014.gpuspec.0001.fil"
+    },
+    "blc00_guppi_57807_75725_DIAG_TRAPPIST1_0015.gpuspec.0001.fil": {
+      "bytes": 350224778,
+      "final_url": "http://blpd0.ssl.berkeley.edu/trappist/blc00_guppi_57807_75725_DIAG_TRAPPIST1_0015.gpuspec.0001.fil",
+      "http_status": 200,
+      "sha256": "73704e2f34802f535f8a931a0794676f51644aa65767db0d65327b1ba477ee52",
+      "transport": "urllib",
+      "url": "http://blpd0.ssl.berkeley.edu/trappist/blc00_guppi_57807_75725_DIAG_TRAPPIST1_0015.gpuspec.0001.fil"
+    },
+    "blc00_guppi_57807_75805_DIAG_TRAPPIST1_OFF_0016.gpuspec.0001.fil": {
+      "bytes": 350224786,
+      "final_url": "http://blpd0.ssl.berkeley.edu/trappist/blc00_guppi_57807_75805_DIAG_TRAPPIST1_OFF_0016.gpuspec.0001.fil",
+      "http_status": 200,
+      "sha256": "a13e592707e439b97e6101135bd53c95e7520f8715167de61d838fd42e98a6e2",
+      "transport": "urllib",
+      "url": "http://blpd0.ssl.berkeley.edu/trappist/blc00_guppi_57807_75805_DIAG_TRAPPIST1_OFF_0016.gpuspec.0001.fil"
+    },
+    "blc00_guppi_57807_75885_DIAG_TRAPPIST1_0017.gpuspec.0001.fil": {
+      "bytes": 350224778,
+      "final_url": "http://blpd0.ssl.berkeley.edu/trappist/blc00_guppi_57807_75885_DIAG_TRAPPIST1_0017.gpuspec.0001.fil",
+      "http_status": 200,
+      "sha256": "89d3b3c9ac7f5532d1de79dd8da3b1a093412b949db8a10312c0feb9aa3d2fda",
+      "transport": "urllib",
+      "url": "http://blpd0.ssl.berkeley.edu/trappist/blc00_guppi_57807_75885_DIAG_TRAPPIST1_0017.gpuspec.0001.fil"
+    },
+    "blc00_guppi_57807_75965_DIAG_TRAPPIST1_OFF_0018.gpuspec.0001.fil": {
+      "bytes": 350224786,
+      "final_url": "http://blpd0.ssl.berkeley.edu/trappist/blc00_guppi_57807_75965_DIAG_TRAPPIST1_OFF_0018.gpuspec.0001.fil",
+      "http_status": 200,
+      "sha256": "6bcf797c6c9df54f607d577d49a11f54b63be592fd12ce687bd96886a87da301",
+      "transport": "urllib",
+      "url": "http://blpd0.ssl.berkeley.edu/trappist/blc00_guppi_57807_75965_DIAG_TRAPPIST1_OFF_0018.gpuspec.0001.fil"
+    }
+  },
+  "total_bytes": 2101348672,
+  "transport": "anonymous HTTP GET (no cookies, tokens, or API keys)"
+}

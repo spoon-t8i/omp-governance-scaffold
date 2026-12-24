@@ -1,0 +1,544 @@
+{
+  "auc_gap": {
+    "localized_vs_real_RFI": 0.459091,
+    "localized_vs_slew_persistent": 0.6875,
+    "test": 0.474576
+  },
+  "candidate_counts": {
+    "test": {
+      "background": 55,
+      "candidates": 63,
+      "localized": 4,
+      "persistent": 4
+    },
+    "train": {
+      "background": 177,
+      "candidates": 207,
+      "localized": 15,
+      "persistent": 15
+    },
+    "val": {
+      "background": 41,
+      "candidates": 57,
+      "localized": 8,
+      "persistent": 8
+    }
+  },
+  "checks": [
+    {
+      "name": "deployment_reproduces_from_recorded_inputs",
+      "ok": true,
+      "value": {
+        "mismatched_sections": [],
+        "reproduce_error": ""
+      }
+    },
+    {
+      "name": "thresholds_frozen_on_val_calibration",
+      "ok": true,
+      "value": {
+        "baseline": {
+          "threshold": 9.84618,
+          "threshold_source": "val_calibration",
+          "val_far": 0.0,
+          "val_far_resolution": 0.020408,
+          "val_far_target": 0.01,
+          "val_negatives": 49
+        },
+        "pointing": {
+          "threshold": -1.064843,
+          "threshold_source": "val_calibration",
+          "val_far": 0.0,
+          "val_far_resolution": 0.020408,
+          "val_far_target": 0.01,
+          "val_negatives": 49
+        }
+      }
+    },
+    {
+      "name": "test_far_within_locked_maximum",
+      "ok": true,
+      "value": {
+        "max_test_far": 0.02,
+        "test_far": {
+          "baseline": 0.01694915254237288,
+          "pointing": 0.01694915254237288
+        }
+      }
+    },
+    {
+      "name": "rankers_compared_at_equal_test_FAR",
+      "ok": true,
+      "value": {
+        "abs_diff": 0.0,
+        "baseline": 0.01694915254237288,
+        "far_step_one_candidate": 0.016949,
+        "pointing": 0.01694915254237288,
+        "test_negatives": 59
+      }
+    },
+    {
+      "name": "metrics_recompute_from_recorded_candidates",
+      "ok": true,
+      "value": {
+        "baseline": {
+          "max_abs_dev": 0.0,
+          "recomputed": {
+            "retention": 0.0,
+            "slew_persistent_rejection": 1.0,
+            "test_far": 0.016949,
+            "test_far_real_rfi": 0.018182,
+            "test_far_slew_persistent": 0.0
+          },
+          "recorded": {
+            "retention": 0.0,
+            "slew_persistent_rejection": 1.0,
+            "test_far": 0.016949,
+            "test_far_real_rfi": 0.018182,
+            "test_far_slew_persistent": 0.0
+          }
+        },
+        "pointing": {
+          "max_abs_dev": 0.0,
+          "recomputed": {
+            "retention": 0.25,
+            "slew_persistent_rejection": 1.0,
+            "test_far": 0.016949,
+            "test_far_real_rfi": 0.018182,
+            "test_far_slew_persistent": 0.0
+          },
+          "recorded": {
+            "retention": 0.25,
+            "slew_persistent_rejection": 1.0,
+            "test_far": 0.016949,
+            "test_far_real_rfi": 0.018182,
+            "test_far_slew_persistent": 0.0
+          }
+        }
+      }
+    },
+    {
+      "name": "pointing_aware_retention_beats_SNR_only_at_locked_FAR",
+      "ok": true,
+      "value": {
+        "retention": {
+          "baseline": {
+            "pooled": 0.0,
+            "test": 0.0
+          },
+          "pointing": {
+            "pooled": 0.75,
+            "test": 0.25
+          }
+        },
+        "retention_gain": {
+          "pooled": 0.75,
+          "test": 0.25
+        },
+        "thresholds": {
+          "pooled": 0.25,
+          "test": 0.2
+        }
+      }
+    },
+    {
+      "name": "pointing_aware_AUC_beats_SNR_only_decisively",
+      "ok": true,
+      "value": {
+        "auc_gap": {
+          "localized_vs_real_RFI": 0.459091,
+          "localized_vs_slew_persistent": 0.6875,
+          "test": 0.474576
+        },
+        "auc_test": {
+          "baseline": 0.4957627118644068,
+          "pointing": 0.9703389830508474
+        },
+        "auc_test_localized_vs_slew_persistent": {
+          "baseline": 0.3125,
+          "pointing": 1.0
+        },
+        "min_gap": 0.15
+      }
+    },
+    {
+      "name": "pointing_aware_beats_SNR_only_against_real_RFI",
+      "ok": true,
+      "value": {
+        "auc_test_vs_real_rfi_only": {
+          "baseline": 0.509090909090909,
+          "pointing": 0.9681818181818181
+        },
+        "min_gap": 0.15
+      }
+    },
+    {
+      "name": "slew_persistent_RFI_rejected_at_locked_FAR",
+      "ok": true,
+      "value": {
+        "floor": 0.95,
+        "pooled_slew_persistent_rejection": {
+          "baseline": 1.0,
+          "pointing": 1.0
+        }
+      }
+    },
+    {
+      "name": "SNR_only_is_near_chance_without_pointing",
+      "ok": true,
+      "value": {
+        "baseline_auc_test": 0.4957627118644068,
+        "baseline_auc_test_vs_real_rfi_only": 0.509090909090909,
+        "near_chance_band": 0.25
+      }
+    },
+    {
+      "name": "sky_localized_injections_are_single_pointing",
+      "ok": true,
+      "value": {
+        "single_pointing": 4,
+        "test_localized_candidates": 4
+      }
+    },
+    {
+      "name": "slew_persistent_injections_span_pointings",
+      "ok": true,
+      "value": {
+        "injected_slew_persistent": 27,
+        "multi_pointing": 4,
+        "test_slew_persistent_candidates": 4
+      }
+    },
+    {
+      "name": "slew_persistent_class_spans_all_pointings",
+      "ok": true,
+      "value": {
+        "claim": "the hard-negative class covers pointing pairs and at least one injection that spans every pointing",
+        "injected_slew_persistent_by_pointings_hit": {
+          "2": 16,
+          "3": 11
+        },
+        "n_pointings": 3
+      }
+    },
+    {
+      "name": "pointing_separations_resolvable",
+      "ok": true,
+      "value": {
+        "min_pairwise_sep_deg_artifact": 1.119999,
+        "min_pairwise_sep_deg_used": 1.119999,
+        "pointings_true": [
+          "P0",
+          "P1",
+          "P2"
+        ],
+        "pointings_used": [
+          "P0",
+          "P1",
+          "P2"
+        ]
+      }
+    },
+    {
+      "name": "raw_src_dej_header_caveat_recorded",
+      "ok": true,
+      "value": {
+        "caveat": {
+          "coordinate_provenance": "the ranker's pointing coordinates are decoded from each scan's raw src_raj/src_dej header values; no source-name lookup, no ON/OFF cadence and no telescope model enters an input",
+          "off_suffix_scans": "two of the five scan files carry an OFF suffix in their names (see scan_pointing_coords[].filename); they enter as sky pointings located by coordinates alone (P2, 1.120 deg from P1) and the suffix is never a model or ranker input",
+          "ranker_input_features": [
+            "log_peak",
+            "n_pointings",
+            "spread_deg",
+            "off_frac"
+          ],
+          "src_dej_encoding": "src_dej is degrees-minutes-seconds packed into a float (e.g. -53318.36 = -5d 33m 18.36s = -5.5551 deg); read as a plain float it is wrong by ~50x, so every coordinate here goes through the DMS decode"
+        },
+        "caveat_terms_present": true,
+        "scans": [
+          {
+            "coordinate_source_scan": "S0",
+            "dms_decode_matches_coordinate": true,
+            "ranker_used_coordinate_matches_source": true,
+            "raw_header_matches_artifact": true,
+            "raw_header_recorded_in_receipt": true,
+            "scan_id": "S0",
+            "src_dej_raw_header": 4417.52
+          },
+          {
+            "coordinate_source_scan": "S1",
+            "dms_decode_matches_coordinate": true,
+            "ranker_used_coordinate_matches_source": true,
+            "raw_header_matches_artifact": true,
+            "raw_header_recorded_in_receipt": true,
+            "scan_id": "S1",
+            "src_dej_raw_header": -50307.56
+          },
+          {
+            "coordinate_source_scan": "S2",
+            "dms_decode_matches_coordinate": true,
+            "ranker_used_coordinate_matches_source": true,
+            "raw_header_matches_artifact": true,
+            "raw_header_recorded_in_receipt": true,
+            "scan_id": "S2",
+            "src_dej_raw_header": -53318.36
+          },
+          {
+            "coordinate_source_scan": "S3",
+            "dms_decode_matches_coordinate": true,
+            "ranker_used_coordinate_matches_source": true,
+            "raw_header_matches_artifact": true,
+            "raw_header_recorded_in_receipt": true,
+            "scan_id": "S3",
+            "src_dej_raw_header": -50204.2
+          },
+          {
+            "coordinate_source_scan": "S4",
+            "dms_decode_matches_coordinate": true,
+            "ranker_used_coordinate_matches_source": true,
+            "raw_header_matches_artifact": true,
+            "raw_header_recorded_in_receipt": true,
+            "scan_id": "S4",
+            "src_dej_raw_header": -53316.2
+          }
+        ]
+      }
+    },
+    {
+      "name": "off_suffix_scans_used_as_coordinates_only",
+      "ok": true,
+      "value": {
+        "off_suffix_scans": [
+          "blc00_guppi_57807_75805_DIAG_TRAPPIST1_OFF_0016.gpuspec.0001.fil",
+          "blc00_guppi_57807_75965_DIAG_TRAPPIST1_OFF_0018.gpuspec.0001.fil"
+        ],
+        "pointings_from_coordinates_only": [
+          "P2"
+        ],
+        "ranker_features": [
+          "log_peak",
+          "n_pointings",
+          "spread_deg",
+          "off_frac"
+        ]
+      }
+    },
+    {
+      "name": "pointing_persistence_terms_are_penalised",
+      "ok": true,
+      "value": {
+        "features": [
+          "log_peak",
+          "n_pointings",
+          "spread_deg",
+          "off_frac"
+        ],
+        "weights": [
+          0.945441,
+          -1.828239,
+          -0.709839,
+          -0.867706,
+          -4.652656
+        ]
+      }
+    },
+    {
+      "name": "source_leak_scan_silent_in_ranker_inputs",
+      "ok": true,
+      "value": {
+        "files_scanned": 9,
+        "hit_count": 0,
+        "hits": []
+      }
+    }
+  ],
+  "deployment": "run/ranker/ranker_bakeoff.json",
+  "far_lock_rule": "k = floor(target_val_far * N_val_negatives) (sub-unit budget => k = 0); cut = nextafter(brightest calibration negative, +inf), stepped past ties, so achieved val FAR = 0 <= target and only held-out test FAR is measured",
+  "gate": "G3",
+  "hit_snr": 100.0,
+  "injection_counts_per_split": {
+    "test": 4,
+    "train": 15,
+    "val": 8
+  },
+  "injection_snr_effective": {
+    "localized": [
+      120.0,
+      320.0
+    ],
+    "persistent": [
+      120.0,
+      320.0
+    ]
+  },
+  "injection_snr_request": {
+    "localized": [
+      120.0,
+      320.0
+    ],
+    "persist_all_pointings": false,
+    "persist_boost": 1.0,
+    "slew_persistent": [
+      120.0,
+      320.0
+    ]
+  },
+  "locked_thresholds": {
+    "baseline": {
+      "threshold": 9.84618,
+      "threshold_source": "val_calibration",
+      "val_far": 0.0,
+      "val_far_resolution": 0.020408,
+      "val_far_target": 0.01,
+      "val_negatives": 49
+    },
+    "pointing": {
+      "threshold": -1.064843,
+      "threshold_source": "val_calibration",
+      "val_far": 0.0,
+      "val_far_resolution": 0.020408,
+      "val_far_target": 0.01,
+      "val_negatives": 49
+    }
+  },
+  "max_test_far": 0.02,
+  "min_pairwise_pointing_separation_deg": 1.119999,
+  "mutant_flags": {
+    "coords_scrambled": false,
+    "penalty_mode": "full",
+    "persist_all_pointings": false,
+    "persist_boost": 1.0,
+    "pointing_penalty_off": false,
+    "scramble_perm": null
+  },
+  "pointing_groups_used": {
+    "P0": [
+      "S0"
+    ],
+    "P1": [
+      "S1",
+      "S3"
+    ],
+    "P2": [
+      "S2",
+      "S4"
+    ]
+  },
+  "quiet_channels_per_split": {
+    "test": 8,
+    "train": 30,
+    "val": 17
+  },
+  "recomputed_metrics": {
+    "baseline": {
+      "max_abs_dev": 0.0,
+      "recomputed": {
+        "retention": 0.0,
+        "slew_persistent_rejection": 1.0,
+        "test_far": 0.016949,
+        "test_far_real_rfi": 0.018182,
+        "test_far_slew_persistent": 0.0
+      },
+      "recorded": {
+        "retention": 0.0,
+        "slew_persistent_rejection": 1.0,
+        "test_far": 0.016949,
+        "test_far_real_rfi": 0.018182,
+        "test_far_slew_persistent": 0.0
+      }
+    },
+    "pointing": {
+      "max_abs_dev": 0.0,
+      "recomputed": {
+        "retention": 0.25,
+        "slew_persistent_rejection": 1.0,
+        "test_far": 0.016949,
+        "test_far_real_rfi": 0.018182,
+        "test_far_slew_persistent": 0.0
+      },
+      "recorded": {
+        "retention": 0.25,
+        "slew_persistent_rejection": 1.0,
+        "test_far": 0.016949,
+        "test_far_real_rfi": 0.018182,
+        "test_far_slew_persistent": 0.0
+      }
+    }
+  },
+  "retention_gain": {
+    "pooled": 0.75,
+    "test": 0.25
+  },
+  "seed": 42,
+  "slew_persistent_injections_by_pointings_hit": {
+    "2": 16,
+    "3": 11
+  },
+  "status": "PASS",
+  "target_val_far": 0.01,
+  "test_metrics": {
+    "baseline": {
+      "auc_test": 0.4957627118644068,
+      "auc_test_localized_vs_slew_persistent": 0.3125,
+      "auc_test_vs_real_rfi_only": 0.509090909090909,
+      "auc_val": 0.7908163265306123,
+      "pooled_retention": 0.0,
+      "pooled_slew_persistent_rejection": 1.0,
+      "retention": 0.0,
+      "retention_val": 0.0,
+      "slew_persistent_rejection": 1.0,
+      "test_far": 0.01694915254237288,
+      "test_far_real_rfi": 0.01818181818181818,
+      "test_far_slew_persistent": 0.0,
+      "test_flagged": 1,
+      "test_negatives": 59,
+      "threshold": 9.84618,
+      "val_far": 0.0
+    },
+    "pointing": {
+      "auc_test": 0.9703389830508474,
+      "auc_test_localized_vs_slew_persistent": 1.0,
+      "auc_test_vs_real_rfi_only": 0.9681818181818181,
+      "auc_val": 1.0,
+      "pooled_retention": 0.75,
+      "pooled_slew_persistent_rejection": 1.0,
+      "retention": 0.25,
+      "retention_val": 1.0,
+      "slew_persistent_rejection": 1.0,
+      "test_far": 0.01694915254237288,
+      "test_far_real_rfi": 0.01818181818181818,
+      "test_far_slew_persistent": 0.0,
+      "test_flagged": 1,
+      "test_negatives": 59,
+      "threshold": -1.064843,
+      "val_far": 0.0
+    }
+  },
+  "weights": {
+    "features": [
+      "log_peak",
+      "n_pointings",
+      "spread_deg",
+      "off_frac"
+    ],
+    "mean": [
+      5.430607,
+      1.884058,
+      7.934195,
+      0.242275
+    ],
+    "std": [
+      0.73851,
+      0.706141,
+      10.841905,
+      0.203735
+    ],
+    "w": [
+      0.945441,
+      -1.828239,
+      -0.709839,
+      -0.867706,
+      -4.652656
+    ]
+  }
+}

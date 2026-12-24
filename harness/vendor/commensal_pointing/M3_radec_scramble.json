@@ -1,0 +1,581 @@
+{
+  "G3_rc": {
+    "clean": 0,
+    "erase": 1,
+    "identity": 0,
+    "inert": 0,
+    "random": 1
+  },
+  "checks": [
+    {
+      "name": "clean_control_G3_passes",
+      "ok": true,
+      "value": {
+        "failed": [],
+        "rc": 0
+      }
+    },
+    {
+      "name": "identity_permutation_is_bit_inert",
+      "ok": true,
+      "value": {
+        "coords_scrambled": true,
+        "rc": 0,
+        "scramble_perm": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "name": "within_pointing_relabel_is_not_an_ablation",
+      "ok": true,
+      "value": {
+        "groups_used": {
+          "P0": [
+            "S0"
+          ],
+          "P1": [
+            "S1",
+            "S3"
+          ],
+          "P2": [
+            "S2",
+            "S4"
+          ]
+        },
+        "min_sep_deg": {
+          "clean": 1.119999,
+          "relabelled": 1.079824
+        },
+        "permutation": [
+          0,
+          3,
+          2,
+          1,
+          4
+        ],
+        "pointing_auc": 1.0,
+        "rc": 0,
+        "swapped_separations_deg": {
+          "S1|S3": 0.05745,
+          "S2|S4": 0.001517
+        },
+        "threshold_drift": -7.6e-05
+      }
+    },
+    {
+      "name": "scan_pointing_coordinates_permuted",
+      "ok": true,
+      "value": {
+        "distinct_used_coordinates": 1,
+        "permutation": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "used": [
+          [
+            "S0",
+            "P0",
+            "P0"
+          ],
+          [
+            "S1",
+            "P0",
+            "P1"
+          ],
+          [
+            "S2",
+            "P0",
+            "P2"
+          ],
+          [
+            "S3",
+            "P0",
+            "P1"
+          ],
+          [
+            "S4",
+            "P0",
+            "P2"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "pointing_geometry_destroyed_in_used_coordinates",
+      "ok": true,
+      "value": {
+        "groups_used": {
+          "P0": [
+            "S0",
+            "S1",
+            "S2",
+            "S3",
+            "S4"
+          ]
+        },
+        "min_sep_true": 1.119999,
+        "min_sep_used_clean": 1.119999,
+        "min_sep_used_erase": 0.0
+      }
+    },
+    {
+      "name": "pointing_aware_collapses_onto_SNR_only_baseline",
+      "ok": true,
+      "value": {
+        "erase_baseline": {
+          "auc_test": 0.4957627118644068,
+          "auc_test_localized_vs_slew_persistent": 0.3125,
+          "auc_test_vs_real_rfi_only": 0.509090909090909,
+          "pooled_retention": 0.0,
+          "pooled_slew_persistent_rejection": 1.0,
+          "retention": 0.0,
+          "test_far": 0.01694915254237288,
+          "threshold": 9.84618,
+          "val_far": 0.0
+        },
+        "erase_pointing": {
+          "auc_test": 0.4957627118644068,
+          "auc_test_localized_vs_slew_persistent": 0.3125,
+          "auc_test_vs_real_rfi_only": 0.509090909090909,
+          "pooled_retention": 0.0,
+          "pooled_slew_persistent_rejection": 1.0,
+          "retention": 0.0,
+          "test_far": 0.01694915254237288,
+          "threshold": -2.124132,
+          "val_far": 0.0
+        },
+        "metrics_equal_excluding_threshold": [
+          "auc_test",
+          "auc_test_localized_vs_slew_persistent",
+          "auc_test_vs_real_rfi_only",
+          "pooled_retention",
+          "pooled_slew_persistent_rejection",
+          "retention",
+          "test_far",
+          "val_far"
+        ],
+        "note": "thresholds must differ (9.846 vs -2.124): the sabotaged pointing score still lives on another axis, it just carries no extra information"
+      }
+    },
+    {
+      "name": "measured_separation_collapse",
+      "ok": true,
+      "value": {
+        "auc_test": {
+          "clean": 0.9703389830508474,
+          "scrambled": 0.4957627118644068
+        },
+        "localized_vs_slew_persistent_auc": {
+          "clean": 1.0,
+          "scrambled": 0.3125,
+          "snr_only": 0.3125
+        },
+        "pooled_retention": {
+          "clean": 0.75,
+          "scrambled": 0.0
+        },
+        "retention_at_locked_FAR": {
+          "clean": 0.25,
+          "scrambled": 0.0
+        }
+      }
+    },
+    {
+      "name": "baseline_is_blind_to_the_scramble",
+      "ok": true,
+      "value": {
+        "note": "the baseline consumes no coordinates, so any movement it showed would be a data or seeding artifact, not a pointing effect",
+        "snr_only_auc_test": 0.4957627118644068,
+        "snr_only_metrics_invariant": true
+      }
+    },
+    {
+      "name": "scramble_touches_labels_not_data",
+      "ok": true,
+      "value": {
+        "counts": {
+          "test": {
+            "background": 55,
+            "candidates": 63,
+            "localized": 4,
+            "persistent": 4
+          },
+          "train": {
+            "background": 177,
+            "candidates": 207,
+            "localized": 15,
+            "persistent": 15
+          },
+          "val": {
+            "background": 41,
+            "candidates": 57,
+            "localized": 8,
+            "persistent": 8
+          }
+        },
+        "injection_counts_per_split": {
+          "test": 4,
+          "train": 15,
+          "val": 8
+        },
+        "quiet_channels_per_split": {
+          "test": 8,
+          "train": 30,
+          "val": 17
+        }
+      }
+    },
+    {
+      "name": "G3_exits_nonzero_on_scrambled_coordinates",
+      "ok": true,
+      "value": {
+        "failed": [
+          "pointing_aware_AUC_beats_SNR_only_decisively",
+          "pointing_aware_beats_SNR_only_against_real_RFI",
+          "pointing_aware_retention_beats_SNR_only_at_locked_FAR",
+          "pointing_persistence_terms_are_penalised",
+          "pointing_separations_resolvable",
+          "slew_persistent_injections_span_pointings"
+        ],
+        "rc": 1
+      }
+    },
+    {
+      "name": "label_preserving_geometry_relabel_loses_retention_only",
+      "ok": true,
+      "value": {
+        "baseline_auc": 0.4957627118644068,
+        "failed": [
+          "off_suffix_scans_used_as_coordinates_only",
+          "pointing_aware_retention_beats_SNR_only_at_locked_FAR",
+          "pointing_persistence_terms_are_penalised",
+          "sky_localized_injections_are_single_pointing"
+        ],
+        "groups_used": {
+          "P0": [
+            "S0",
+            "S2"
+          ],
+          "P1": [
+            "S1"
+          ],
+          "P2": [
+            "S3",
+            "S4"
+          ]
+        },
+        "min_sep_used": 1.119999,
+        "permutation": [
+          2,
+          0,
+          4,
+          1,
+          3
+        ],
+        "pointing_auc": 0.9322033898305084,
+        "rc": 1,
+        "retention": {
+          "clean": 0.25,
+          "scrambled": 0.0
+        },
+        "test_far": {
+          "clean": 0.01694915254237288,
+          "scrambled": 0.0
+        }
+      }
+    },
+    {
+      "name": "mutants_are_scratch_only",
+      "ok": true,
+      "value": {
+        "deployment_receipts": [
+          "scratch/mutants/m3_clean/G3_ranker_physics.json",
+          "scratch/mutants/m3_identity/G3_ranker_physics.json",
+          "scratch/mutants/m3_inert/G3_ranker_physics.json",
+          "scratch/mutants/m3_erase/G3_ranker_physics.json",
+          "scratch/mutants/m3_random/G3_ranker_physics.json"
+        ],
+        "pinned_payload_mismatches": [],
+        "tracked_G3_receipt": "run/receipts/G3_ranker_physics.json",
+        "tracked_G3_receipt_sha256_stable": true
+      }
+    }
+  ],
+  "gate": "M3",
+  "mode": "scratch_only_coordinate_scramble_no_payload_write",
+  "permutations": {
+    "erase": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "identity": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "inert": [
+      0,
+      3,
+      2,
+      1,
+      4
+    ],
+    "random": [
+      2,
+      0,
+      4,
+      1,
+      3
+    ]
+  },
+  "runs": {
+    "clean": {
+      "deployment": "scratch/mutants/m3_clean/ranker_bakeoff.json",
+      "failed": [],
+      "metrics": {
+        "baseline": {
+          "auc_test": 0.4957627118644068,
+          "auc_test_localized_vs_slew_persistent": 0.3125,
+          "auc_test_vs_real_rfi_only": 0.509090909090909,
+          "pooled_retention": 0.0,
+          "pooled_slew_persistent_rejection": 1.0,
+          "retention": 0.0,
+          "test_far": 0.01694915254237288,
+          "threshold": 9.84618,
+          "val_far": 0.0
+        },
+        "pointing": {
+          "auc_test": 0.9703389830508474,
+          "auc_test_localized_vs_slew_persistent": 1.0,
+          "auc_test_vs_real_rfi_only": 0.9681818181818181,
+          "pooled_retention": 0.75,
+          "pooled_slew_persistent_rejection": 1.0,
+          "retention": 0.25,
+          "test_far": 0.01694915254237288,
+          "threshold": -1.064843,
+          "val_far": 0.0
+        }
+      },
+      "min_sep_deg": 1.119999,
+      "pointing_groups_used": {
+        "P0": [
+          "S0"
+        ],
+        "P1": [
+          "S1",
+          "S3"
+        ],
+        "P2": [
+          "S2",
+          "S4"
+        ]
+      },
+      "rc": 0,
+      "receipt": "scratch/mutants/m3_clean/G3_ranker_physics.json",
+      "status": "PASS"
+    },
+    "erase": {
+      "deployment": "scratch/mutants/m3_erase/ranker_bakeoff.json",
+      "failed": [
+        "pointing_aware_AUC_beats_SNR_only_decisively",
+        "pointing_aware_beats_SNR_only_against_real_RFI",
+        "pointing_aware_retention_beats_SNR_only_at_locked_FAR",
+        "pointing_persistence_terms_are_penalised",
+        "pointing_separations_resolvable",
+        "slew_persistent_injections_span_pointings"
+      ],
+      "metrics": {
+        "baseline": {
+          "auc_test": 0.4957627118644068,
+          "auc_test_localized_vs_slew_persistent": 0.3125,
+          "auc_test_vs_real_rfi_only": 0.509090909090909,
+          "pooled_retention": 0.0,
+          "pooled_slew_persistent_rejection": 1.0,
+          "retention": 0.0,
+          "test_far": 0.01694915254237288,
+          "threshold": 9.84618,
+          "val_far": 0.0
+        },
+        "pointing": {
+          "auc_test": 0.4957627118644068,
+          "auc_test_localized_vs_slew_persistent": 0.3125,
+          "auc_test_vs_real_rfi_only": 0.509090909090909,
+          "pooled_retention": 0.0,
+          "pooled_slew_persistent_rejection": 1.0,
+          "retention": 0.0,
+          "test_far": 0.01694915254237288,
+          "threshold": -2.124132,
+          "val_far": 0.0
+        }
+      },
+      "min_sep_deg": 0.0,
+      "pointing_groups_used": {
+        "P0": [
+          "S0",
+          "S1",
+          "S2",
+          "S3",
+          "S4"
+        ]
+      },
+      "rc": 1,
+      "receipt": "scratch/mutants/m3_erase/G3_ranker_physics.json",
+      "status": "FAIL"
+    },
+    "identity": {
+      "deployment": "scratch/mutants/m3_identity/ranker_bakeoff.json",
+      "failed": [],
+      "metrics": {
+        "baseline": {
+          "auc_test": 0.4957627118644068,
+          "auc_test_localized_vs_slew_persistent": 0.3125,
+          "auc_test_vs_real_rfi_only": 0.509090909090909,
+          "pooled_retention": 0.0,
+          "pooled_slew_persistent_rejection": 1.0,
+          "retention": 0.0,
+          "test_far": 0.01694915254237288,
+          "threshold": 9.84618,
+          "val_far": 0.0
+        },
+        "pointing": {
+          "auc_test": 0.9703389830508474,
+          "auc_test_localized_vs_slew_persistent": 1.0,
+          "auc_test_vs_real_rfi_only": 0.9681818181818181,
+          "pooled_retention": 0.75,
+          "pooled_slew_persistent_rejection": 1.0,
+          "retention": 0.25,
+          "test_far": 0.01694915254237288,
+          "threshold": -1.064843,
+          "val_far": 0.0
+        }
+      },
+      "min_sep_deg": 1.119999,
+      "pointing_groups_used": {
+        "P0": [
+          "S0"
+        ],
+        "P1": [
+          "S1",
+          "S3"
+        ],
+        "P2": [
+          "S2",
+          "S4"
+        ]
+      },
+      "rc": 0,
+      "receipt": "scratch/mutants/m3_identity/G3_ranker_physics.json",
+      "status": "PASS"
+    },
+    "inert": {
+      "deployment": "scratch/mutants/m3_inert/ranker_bakeoff.json",
+      "failed": [],
+      "metrics": {
+        "baseline": {
+          "auc_test": 0.4957627118644068,
+          "auc_test_localized_vs_slew_persistent": 0.3125,
+          "auc_test_vs_real_rfi_only": 0.509090909090909,
+          "pooled_retention": 0.0,
+          "pooled_slew_persistent_rejection": 1.0,
+          "retention": 0.0,
+          "test_far": 0.01694915254237288,
+          "threshold": 9.84618,
+          "val_far": 0.0
+        },
+        "pointing": {
+          "auc_test": 0.9703389830508474,
+          "auc_test_localized_vs_slew_persistent": 1.0,
+          "auc_test_vs_real_rfi_only": 0.9681818181818181,
+          "pooled_retention": 0.75,
+          "pooled_slew_persistent_rejection": 1.0,
+          "retention": 0.25,
+          "test_far": 0.01694915254237288,
+          "threshold": -1.064919,
+          "val_far": 0.0
+        }
+      },
+      "min_sep_deg": 1.079824,
+      "pointing_groups_used": {
+        "P0": [
+          "S0"
+        ],
+        "P1": [
+          "S1",
+          "S3"
+        ],
+        "P2": [
+          "S2",
+          "S4"
+        ]
+      },
+      "rc": 0,
+      "receipt": "scratch/mutants/m3_inert/G3_ranker_physics.json",
+      "status": "PASS"
+    },
+    "random": {
+      "deployment": "scratch/mutants/m3_random/ranker_bakeoff.json",
+      "failed": [
+        "off_suffix_scans_used_as_coordinates_only",
+        "pointing_aware_retention_beats_SNR_only_at_locked_FAR",
+        "pointing_persistence_terms_are_penalised",
+        "sky_localized_injections_are_single_pointing"
+      ],
+      "metrics": {
+        "baseline": {
+          "auc_test": 0.4957627118644068,
+          "auc_test_localized_vs_slew_persistent": 0.3125,
+          "auc_test_vs_real_rfi_only": 0.509090909090909,
+          "pooled_retention": 0.0,
+          "pooled_slew_persistent_rejection": 1.0,
+          "retention": 0.0,
+          "test_far": 0.01694915254237288,
+          "threshold": 9.84618,
+          "val_far": 0.0
+        },
+        "pointing": {
+          "auc_test": 0.9322033898305084,
+          "auc_test_localized_vs_slew_persistent": 0.8125,
+          "auc_test_vs_real_rfi_only": 0.9409090909090909,
+          "pooled_retention": 0.25,
+          "pooled_slew_persistent_rejection": 1.0,
+          "retention": 0.0,
+          "test_far": 0.0,
+          "threshold": -0.269987,
+          "val_far": 0.0
+        }
+      },
+      "min_sep_deg": 1.119999,
+      "pointing_groups_used": {
+        "P0": [
+          "S0",
+          "S2"
+        ],
+        "P1": [
+          "S1"
+        ],
+        "P2": [
+          "S3",
+          "S4"
+        ]
+      },
+      "rc": 1,
+      "receipt": "scratch/mutants/m3_random/G3_ranker_physics.json",
+      "status": "FAIL"
+    }
+  },
+  "seed": 42,
+  "status": "PASS"
+}

@@ -1,0 +1,87 @@
+{
+  "data_sha256": "cb5a20743029accf75a96c6a31129bd14b8d937518d2dfd601deb34985822df5",
+  "figures": [
+    {
+      "g4_bytes": 393574,
+      "g4_digest_verified": true,
+      "g4_pixel_std": 80.8762,
+      "g4_rows_nonzero_variance": 0.827273,
+      "g4_shape": [
+        660,
+        1642,
+        3
+      ],
+      "g4_summary_bytes": 393574,
+      "g4_unique_pixel_values": 256,
+      "ihdr": {
+        "height": 660,
+        "width": 1642
+      },
+      "key": "fig1_pointing_slew_hits.png",
+      "pixels": "1642x660",
+      "served": "assets/pilots/fig1_pointing_slew_hits.png",
+      "sha256": "c8d487d75c486d9acf40b51937a6ce297135e74ccb7e29a45212db96e9d2e9f9",
+      "size_bytes": 393574,
+      "source": "figs/fig1_pointing_slew_hits.png",
+      "sums_sha256": "c8d487d75c486d9acf40b51937a6ce297135e74ccb7e29a45212db96e9d2e9f9"
+    },
+    {
+      "g4_bytes": 80389,
+      "g4_digest_verified": true,
+      "g4_pixel_std": 63.7587,
+      "g4_rows_nonzero_variance": 0.909864,
+      "g4_shape": [
+        588,
+        1277,
+        3
+      ],
+      "g4_summary_bytes": 80389,
+      "g4_unique_pixel_values": 256,
+      "ihdr": {
+        "height": 588,
+        "width": 1277
+      },
+      "key": "fig2_ranker_bakeoff.png",
+      "pixels": "1277x588",
+      "served": "assets/pilots/fig2_ranker_bakeoff.png",
+      "sha256": "7e8f2e697c546e378638ebb0f40db74eeb71349f49a7e9a89928607ff7fc58ad",
+      "size_bytes": 80389,
+      "source": "figs/fig2_ranker_bakeoff.png",
+      "sums_sha256": "7e8f2e697c546e378638ebb0f40db74eeb71349f49a7e9a89928607ff7fc58ad"
+    },
+    {
+      "g4_bytes": 110733,
+      "g4_digest_verified": true,
+      "g4_pixel_std": 52.9031,
+      "g4_rows_nonzero_variance": 0.87237,
+      "g4_shape": [
+        713,
+        1480,
+        3
+      ],
+      "g4_summary_bytes": 110733,
+      "g4_unique_pixel_values": 256,
+      "ihdr": {
+        "height": 713,
+        "width": 1480
+      },
+      "key": "fig3_radec_scramble_ablation.png",
+      "pixels": "1480x713",
+      "served": "assets/pilots/fig3_radec_scramble_ablation.png",
+      "sha256": "57a04701084cd7629bbfc58d3230fb70cd9428354de1d120447fd8f3660d9405",
+      "size_bytes": 110733,
+      "source": "figs/fig3_radec_scramble_ablation.png",
+      "sums_sha256": "57a04701084cd7629bbfc58d3230fb70cd9428354de1d120447fd8f3660d9405"
+    }
+  ],
+  "min_bytes": 20480,
+  "receipt_status": "PASS",
+  "seed": 42,
+  "source_head": "abfa555405bf33f8aa8fee9fca1ff9311f975b15",
+  "source_local_only": true,
+  "variance_floors": {
+    "pixel_std": 1.0,
+    "rows_with_nonzero_variance": 0.5,
+    "unique_pixel_values": 64
+  }
+}

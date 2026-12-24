@@ -1,0 +1,104 @@
+{
+  "G4_rc_blank": 1,
+  "G4_rc_clean": 0,
+  "G4_rc_stale_pin": 1,
+  "G4_rc_stale_pin_control": 0,
+  "blank_figure": "scratch/mutants/m5_figs/fig1_pointing_slew_hits.png",
+  "checks": [
+    {
+      "name": "clean_control_G4_passes",
+      "ok": true,
+      "value": {
+        "failed": [],
+        "rc": 0
+      }
+    },
+    {
+      "name": "uniform_blank_png_written_above_20KiB",
+      "ok": true,
+      "value": {
+        "bytes": 288396,
+        "min_bytes": 20480,
+        "path": "scratch/mutants/m5_figs/fig1_pointing_slew_hits.png"
+      }
+    },
+    {
+      "name": "G4_exits_nonzero_on_blank_figure",
+      "ok": true,
+      "value": {
+        "rc": 1,
+        "status": "FAIL"
+      }
+    },
+    {
+      "name": "G4_flags_non_uniform_pixel_variance_only",
+      "ok": true,
+      "value": {
+        "blank_stats": {
+          "bytes": 288396,
+          "path": "scratch/mutants/m5_figs/fig1_pointing_slew_hits.png",
+          "pixel_std": 0.0,
+          "rows_with_nonzero_variance": 0.0,
+          "shape": [
+            240,
+            400,
+            3
+          ],
+          "unique_pixel_values": 1
+        },
+        "failed": [
+          "figures_have_non_uniform_pixel_variance"
+        ]
+      }
+    },
+    {
+      "name": "stale_pin_control_passes",
+      "ok": true,
+      "value": {
+        "failed": [],
+        "pins_file": "scratch/mutants/m5_pins/SHA256SUMS",
+        "rc": 0
+      }
+    },
+    {
+      "name": "figure_payload_byte_flipped_in_scratch_copy",
+      "ok": true,
+      "value": {
+        "byte_after": 71,
+        "byte_before": 103,
+        "chunk": "tEXt",
+        "offset": 97,
+        "path": "scratch/mutants/m5_pins/fig2_ranker_bakeoff.png"
+      }
+    },
+    {
+      "name": "G4_exits_nonzero_on_stale_figure_pin",
+      "ok": true,
+      "value": {
+        "failed": [
+          "figures_pinned_in_SHA256SUMS"
+        ],
+        "rc": 1
+      }
+    },
+    {
+      "name": "tracked_payload_untouched_by_mutant",
+      "ok": true,
+      "value": {
+        "tracked_product_pin_mismatches": []
+      }
+    }
+  ],
+  "clean_control_receipt": "scratch/mutants/m5_clean/G4_figures.json",
+  "failed_checks_blank": [
+    "figures_have_non_uniform_pixel_variance"
+  ],
+  "failed_checks_stale_pin": [
+    "figures_pinned_in_SHA256SUMS"
+  ],
+  "gate": "M5",
+  "mode": "scratch_only_uniform_png_plus_scratch_pin_flip",
+  "mutant_summary": "scratch/mutants/m5/figures_summary.json",
+  "stale_pin_control_receipt": "scratch/mutants/m5_pin_control/G4_figures.json",
+  "status": "PASS"
+}

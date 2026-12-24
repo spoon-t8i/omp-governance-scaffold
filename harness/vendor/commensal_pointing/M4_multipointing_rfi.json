@@ -1,0 +1,381 @@
+{
+  "G3_rc": {
+    "clean": 0,
+    "penalty_off": 1,
+    "strong": 1
+  },
+  "checks": [
+    {
+      "name": "clean_control_G3_passes",
+      "ok": true,
+      "value": {
+        "failed": [],
+        "rc": 0
+      }
+    },
+    {
+      "name": "slew_persistent_RFI_spans_all_three_pointings",
+      "ok": true,
+      "value": {
+        "injected_persistent": 27,
+        "persistent_injections_by_distinct_pointings": {
+          "3": 27
+        },
+        "test_persistent_clusters_n_pointings": [
+          3
+        ]
+      }
+    },
+    {
+      "name": "injected_interferer_SNR_range_recorded",
+      "ok": true,
+      "value": {
+        "brightness_ratio_min": 5.0,
+        "localized": [
+          120.0,
+          320.0
+        ],
+        "persistent": [
+          1600.0,
+          3600.0
+        ]
+      }
+    },
+    {
+      "name": "pointing_aware_retains_sky_signals_at_equal_FAR",
+      "ok": true,
+      "value": {
+        "locked_test_FAR": 0.01694915254237288,
+        "pooled_retention": {
+          "pointing_aware": 1.0,
+          "snr_only": 0.0
+        },
+        "retention": {
+          "pointing_aware": 1.0,
+          "snr_only": 0.0
+        },
+        "slew_persistent_rejection_pooled": 1.0
+      }
+    },
+    {
+      "name": "pointing_aware_separation_dominates_SNR_only",
+      "ok": true,
+      "value": {
+        "auc_test_all_negatives": {
+          "pointing_aware": 1.0,
+          "snr_only": 0.9364406779661016
+        },
+        "auc_test_vs_real_RFI_only": {
+          "pointing_aware": 1.0,
+          "snr_only": 0.9818181818181818
+        },
+        "localized_vs_slew_persistent_auc": {
+          "pointing_aware": 1.0,
+          "snr_only": 0.3125
+        },
+        "note": "the gap is demanded on the discriminating AUC (sky-localized vs slew-persistent); the mixed-negative AUCs are already near ceiling because 3/4 of the test negatives are real background RFI, so only monotonicity is required there",
+        "pointing_at_least_baseline_on_every_metric": true
+      }
+    },
+    {
+      "name": "snr_only_ranks_bright_RFI_above_sky_signals",
+      "ok": true,
+      "value": {
+        "note": "the same 0.3125 SNR-only AUC as the clean run: brightness carries no class information here, it only ranks the interferer first",
+        "snr_only_auc": 0.3125
+      }
+    },
+    {
+      "name": "G3_exits_nonzero_on_extreme_multi_pointing_injection",
+      "ok": true,
+      "value": {
+        "attribution": "each failed check is a baseline-relative ceiling condition (the SNR-only AUC is inflated by the 1600-3600 sigma injections and no longer sits at chance); the pointing-aware ranker is at or above the baseline on every metric",
+        "failed": [
+          "SNR_only_is_near_chance_without_pointing",
+          "pointing_aware_AUC_beats_SNR_only_decisively",
+          "pointing_aware_beats_SNR_only_against_real_RFI",
+          "slew_persistent_class_spans_all_pointings"
+        ],
+        "rc": 1
+      }
+    },
+    {
+      "name": "pointing_penalty_sabotage_collapses_ranker",
+      "ok": true,
+      "value": {
+        "collapsed_pointing_metrics": {
+          "auc_test": 0.4957627118644068,
+          "auc_test_localized_vs_slew_persistent": 0.3125,
+          "auc_test_vs_real_rfi_only": 0.509090909090909,
+          "pooled_retention": 0.0,
+          "pooled_slew_persistent_rejection": 1.0,
+          "retention": 0.0,
+          "test_far": 0.01694915254237288,
+          "threshold": -2.124132,
+          "val_far": 0.0
+        },
+        "features": [
+          "log_peak",
+          "n_pointings",
+          "spread_deg",
+          "off_frac"
+        ],
+        "penalty_weights": [
+          0.071524,
+          0.0,
+          0.0,
+          0.0,
+          -2.551775
+        ],
+        "snr_only_metrics": {
+          "auc_test": 0.4957627118644068,
+          "auc_test_localized_vs_slew_persistent": 0.3125,
+          "auc_test_vs_real_rfi_only": 0.509090909090909,
+          "pooled_retention": 0.0,
+          "pooled_slew_persistent_rejection": 1.0,
+          "retention": 0.0,
+          "test_far": 0.01694915254237288,
+          "threshold": 9.84618,
+          "val_far": 0.0
+        }
+      }
+    },
+    {
+      "name": "G3_exits_nonzero_on_penalty_sabotage",
+      "ok": true,
+      "value": {
+        "failed": [
+          "pointing_aware_AUC_beats_SNR_only_decisively",
+          "pointing_aware_beats_SNR_only_against_real_RFI",
+          "pointing_aware_retention_beats_SNR_only_at_locked_FAR",
+          "pointing_persistence_terms_are_penalised"
+        ],
+        "rc": 1
+      }
+    },
+    {
+      "name": "sabotage_is_score_only_not_injection",
+      "ok": true,
+      "value": {
+        "injection_counts_per_split": {
+          "test": 4,
+          "train": 15,
+          "val": 8
+        },
+        "min_sep_deg": 1.119999
+      }
+    },
+    {
+      "name": "extreme_injection_changes_only_persistence_not_placement",
+      "ok": true,
+      "value": {
+        "counts": {
+          "test": {
+            "background": 55,
+            "candidates": 63,
+            "localized": 4,
+            "persistent": 4
+          },
+          "train": {
+            "background": 177,
+            "candidates": 207,
+            "localized": 15,
+            "persistent": 15
+          },
+          "val": {
+            "background": 41,
+            "candidates": 57,
+            "localized": 8,
+            "persistent": 8
+          }
+        },
+        "injection_counts_per_split": {
+          "test": 4,
+          "train": 15,
+          "val": 8
+        },
+        "note": "background and sky-localized cluster geometry is bit-identical, only the slew-persistent clusters move, and the SNR-only locked operating point is untouched; the SNR-only AUCs do shift because z>=1600 injected hits merge into real background clusters, which is SNR-visible, not pointing information",
+        "snr_only_locked_operating_point": {
+          "pooled_retention": 0.0,
+          "pooled_slew_persistent_rejection": 1.0,
+          "retention": 0.0,
+          "test_far": 0.01694915254237288,
+          "threshold": 9.84618,
+          "val_far": 0.0
+        },
+        "test_persistent_n_pointings": [
+          3
+        ]
+      }
+    },
+    {
+      "name": "mutants_are_scratch_only",
+      "ok": true,
+      "value": {
+        "deployment_receipts": [
+          "scratch/mutants/m4_clean/G3_ranker_physics.json",
+          "scratch/mutants/m4_strong/G3_ranker_physics.json",
+          "scratch/mutants/m4_penoff/G3_ranker_physics.json"
+        ],
+        "pinned_payload_mismatches": [],
+        "tracked_G3_receipt": "run/receipts/G3_ranker_physics.json",
+        "tracked_G3_receipt_sha256_stable": true
+      }
+    }
+  ],
+  "gate": "M4",
+  "mode": "scratch_only_injection_and_weight_sabotage_no_payload_write",
+  "persist_z_requested": [
+    1600.0,
+    3600.0
+  ],
+  "runs": {
+    "clean": {
+      "deployment": "scratch/mutants/m4_clean/ranker_bakeoff.json",
+      "failed": [],
+      "metrics": {
+        "baseline": {
+          "auc_test": 0.4957627118644068,
+          "auc_test_localized_vs_slew_persistent": 0.3125,
+          "auc_test_vs_real_rfi_only": 0.509090909090909,
+          "pooled_retention": 0.0,
+          "pooled_slew_persistent_rejection": 1.0,
+          "retention": 0.0,
+          "test_far": 0.01694915254237288,
+          "threshold": 9.84618,
+          "val_far": 0.0
+        },
+        "pointing": {
+          "auc_test": 0.9703389830508474,
+          "auc_test_localized_vs_slew_persistent": 1.0,
+          "auc_test_vs_real_rfi_only": 0.9681818181818181,
+          "pooled_retention": 0.75,
+          "pooled_slew_persistent_rejection": 1.0,
+          "retention": 0.25,
+          "test_far": 0.01694915254237288,
+          "threshold": -1.064843,
+          "val_far": 0.0
+        }
+      },
+      "min_sep_deg": 1.119999,
+      "pointing_groups_used": {
+        "P0": [
+          "S0"
+        ],
+        "P1": [
+          "S1",
+          "S3"
+        ],
+        "P2": [
+          "S2",
+          "S4"
+        ]
+      },
+      "rc": 0,
+      "receipt": "scratch/mutants/m4_clean/G3_ranker_physics.json",
+      "status": "PASS"
+    },
+    "penalty_off": {
+      "deployment": "scratch/mutants/m4_penoff/ranker_bakeoff.json",
+      "failed": [
+        "pointing_aware_AUC_beats_SNR_only_decisively",
+        "pointing_aware_beats_SNR_only_against_real_RFI",
+        "pointing_aware_retention_beats_SNR_only_at_locked_FAR",
+        "pointing_persistence_terms_are_penalised"
+      ],
+      "metrics": {
+        "baseline": {
+          "auc_test": 0.4957627118644068,
+          "auc_test_localized_vs_slew_persistent": 0.3125,
+          "auc_test_vs_real_rfi_only": 0.509090909090909,
+          "pooled_retention": 0.0,
+          "pooled_slew_persistent_rejection": 1.0,
+          "retention": 0.0,
+          "test_far": 0.01694915254237288,
+          "threshold": 9.84618,
+          "val_far": 0.0
+        },
+        "pointing": {
+          "auc_test": 0.4957627118644068,
+          "auc_test_localized_vs_slew_persistent": 0.3125,
+          "auc_test_vs_real_rfi_only": 0.509090909090909,
+          "pooled_retention": 0.0,
+          "pooled_slew_persistent_rejection": 1.0,
+          "retention": 0.0,
+          "test_far": 0.01694915254237288,
+          "threshold": -2.124132,
+          "val_far": 0.0
+        }
+      },
+      "min_sep_deg": 1.119999,
+      "pointing_groups_used": {
+        "P0": [
+          "S0"
+        ],
+        "P1": [
+          "S1",
+          "S3"
+        ],
+        "P2": [
+          "S2",
+          "S4"
+        ]
+      },
+      "rc": 1,
+      "receipt": "scratch/mutants/m4_penoff/G3_ranker_physics.json",
+      "status": "FAIL"
+    },
+    "strong": {
+      "deployment": "scratch/mutants/m4_strong/ranker_bakeoff.json",
+      "failed": [
+        "SNR_only_is_near_chance_without_pointing",
+        "pointing_aware_AUC_beats_SNR_only_decisively",
+        "pointing_aware_beats_SNR_only_against_real_RFI",
+        "slew_persistent_class_spans_all_pointings"
+      ],
+      "metrics": {
+        "baseline": {
+          "auc_test": 0.9364406779661016,
+          "auc_test_localized_vs_slew_persistent": 0.3125,
+          "auc_test_vs_real_rfi_only": 0.9818181818181818,
+          "pooled_retention": 0.0,
+          "pooled_slew_persistent_rejection": 1.0,
+          "retention": 0.0,
+          "test_far": 0.01694915254237288,
+          "threshold": 9.84618,
+          "val_far": 0.0
+        },
+        "pointing": {
+          "auc_test": 1.0,
+          "auc_test_localized_vs_slew_persistent": 1.0,
+          "auc_test_vs_real_rfi_only": 1.0,
+          "pooled_retention": 1.0,
+          "pooled_slew_persistent_rejection": 1.0,
+          "retention": 1.0,
+          "test_far": 0.01694915254237288,
+          "threshold": -1.986188,
+          "val_far": 0.0
+        }
+      },
+      "min_sep_deg": 1.119999,
+      "pointing_groups_used": {
+        "P0": [
+          "S0"
+        ],
+        "P1": [
+          "S1",
+          "S3"
+        ],
+        "P2": [
+          "S2",
+          "S4"
+        ]
+      },
+      "rc": 1,
+      "receipt": "scratch/mutants/m4_strong/G3_ranker_physics.json",
+      "status": "FAIL"
+    }
+  },
+  "seed": 42,
+  "status": "PASS"
+}

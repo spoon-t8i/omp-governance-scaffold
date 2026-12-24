@@ -1,0 +1,343 @@
+{
+  "artifact": "pointings_splits",
+  "band": {
+    "band_hi_MHz": 2251.28173828125,
+    "band_lo_MHz": 2064.14794921875,
+    "fch1_MHz": 2251.28173828125,
+    "foff_MHz": -0.3662109375,
+    "nchans": 512
+  },
+  "guard_channels_per_gap": 1,
+  "guard_gaps": [
+    {
+      "between": [
+        "train",
+        "val"
+      ],
+      "contiguous_in_header_index": true,
+      "f_hi_MHz": 2176.20849609375,
+      "f_lo_MHz": 2176.20849609375,
+      "header_chan_index_range": [
+        205,
+        205
+      ],
+      "n_channels": 1,
+      "ranges": [
+        [
+          205,
+          206
+        ]
+      ]
+    },
+    {
+      "between": [
+        "val",
+        "test"
+      ],
+      "contiguous_in_header_index": true,
+      "f_hi_MHz": 2213.92822265625,
+      "f_lo_MHz": 2213.92822265625,
+      "header_chan_index_range": [
+        102,
+        102
+      ],
+      "n_channels": 1,
+      "ranges": [
+        [
+          102,
+          103
+        ]
+      ]
+    }
+  ],
+  "n_channels_assigned": 510,
+  "n_channels_guarded": 2,
+  "n_channels_total": 512,
+  "pairwise_pointing_separations_deg": {
+    "P0|P1": 23.049066,
+    "P0|P2": 24.142446,
+    "P1|P2": 1.119999
+  },
+  "pairwise_scan_separations_deg": {
+    "S0|S1": 23.049066,
+    "S0|S2": 24.142446,
+    "S0|S3": 23.097926,
+    "S0|S4": 24.140948,
+    "S1|S2": 1.119999,
+    "S1|S3": 0.05745,
+    "S1|S4": 1.118484,
+    "S2|S3": 1.079824,
+    "S2|S4": 0.001517,
+    "S3|S4": 1.078314
+  },
+  "pointing_of_scan": {
+    "S0": "P0",
+    "S1": "P1",
+    "S2": "P2",
+    "S3": "P1",
+    "S4": "P2"
+  },
+  "pointings": {
+    "P0": {
+      "dec_deg": 0.7382000000000001,
+      "n_scans": 1,
+      "ra_deg": 324.2744,
+      "scans": [
+        "S0"
+      ],
+      "src_dej": 4417.52,
+      "src_raj": 213705.856
+    },
+    "P1": {
+      "dec_deg": -5.052099999999999,
+      "n_scans": 2,
+      "ra_deg": 346.6099,
+      "scans": [
+        "S1",
+        "S3"
+      ],
+      "src_dej": -50307.56,
+      "src_raj": 230626.376
+    },
+    "P2": {
+      "dec_deg": -5.5551,
+      "n_scans": 2,
+      "ra_deg": 347.61490000000003,
+      "scans": [
+        "S2",
+        "S4"
+      ],
+      "src_dej": -53318.36,
+      "src_raj": 231027.576
+    }
+  },
+  "purpose": "pointing governance + frequency-only splits for commensal single-beam RFI ranking (no ON/OFF inputs)",
+  "rules": {
+    "angular_metric": "haversine great-circle separation, degrees",
+    "clustering": "greedy leading-member, scans ordered by tstart",
+    "guard_channels_per_gap": 1,
+    "merge_tolerance_deg": 0.5,
+    "min_separation_deg": 0.5,
+    "on_off_labels_used_as_inputs": false,
+    "raj_decj_convention": "hhmmss.ss / ddmmss.ss packed decimals",
+    "split_fractions": {
+      "test": 0.2,
+      "train": 0.6,
+      "val": 0.2
+    }
+  },
+  "scans": [
+    {
+      "backend": "",
+      "band_hi_MHz": 2251.28173828125,
+      "band_lo_MHz": 2064.14794921875,
+      "bytes": 350224772,
+      "dec_deg": 0.7382000000000001,
+      "fch1_MHz": 2251.28173828125,
+      "filename": "blc00_guppi_57807_75598_PKS2134+004_0014.gpuspec.0001.fil",
+      "foff_MHz": -0.3662109375,
+      "header_len_bytes": 388,
+      "http_status": 200,
+      "integration_s": 59.77162820266666,
+      "nbits": 32,
+      "nchans": 512,
+      "nsamples": 171008,
+      "nsamples_provenance": "derived_from_payload_size",
+      "project": "",
+      "ra_deg": 324.2744,
+      "scan_id": "S0",
+      "sha256": "c3ccbe3c8c40a8b25647a326a4404c6306521ec0a2b0d2c84b1ba557d150ce33",
+      "source_name": "PKS2134+004",
+      "src_dej": 4417.52,
+      "src_raj": 213705.856,
+      "tsamp_s": 0.0003495253333333333,
+      "tstart_MJD": 57807.874976851854
+    },
+    {
+      "backend": "",
+      "band_hi_MHz": 2251.28173828125,
+      "band_lo_MHz": 2064.14794921875,
+      "bytes": 350224778,
+      "dec_deg": -5.052099999999999,
+      "fch1_MHz": 2251.28173828125,
+      "filename": "blc00_guppi_57807_75725_DIAG_TRAPPIST1_0015.gpuspec.0001.fil",
+      "foff_MHz": -0.3662109375,
+      "header_len_bytes": 394,
+      "http_status": 200,
+      "integration_s": 59.77162820266666,
+      "nbits": 32,
+      "nchans": 512,
+      "nsamples": 171008,
+      "nsamples_provenance": "derived_from_payload_size",
+      "project": "",
+      "ra_deg": 346.6099,
+      "scan_id": "S1",
+      "sha256": "73704e2f34802f535f8a931a0794676f51644aa65767db0d65327b1ba477ee52",
+      "source_name": "DIAG_TRAPPIST1",
+      "src_dej": -50307.56,
+      "src_raj": 230626.376,
+      "tsamp_s": 0.0003495253333333333,
+      "tstart_MJD": 57807.87644675926
+    },
+    {
+      "backend": "",
+      "band_hi_MHz": 2251.28173828125,
+      "band_lo_MHz": 2064.14794921875,
+      "bytes": 350224786,
+      "dec_deg": -5.5551,
+      "fch1_MHz": 2251.28173828125,
+      "filename": "blc00_guppi_57807_75805_DIAG_TRAPPIST1_OFF_0016.gpuspec.0001.fil",
+      "foff_MHz": -0.3662109375,
+      "header_len_bytes": 402,
+      "http_status": 200,
+      "integration_s": 59.77162820266666,
+      "nbits": 32,
+      "nchans": 512,
+      "nsamples": 171008,
+      "nsamples_provenance": "derived_from_payload_size",
+      "project": "",
+      "ra_deg": 347.61490000000003,
+      "scan_id": "S2",
+      "sha256": "a13e592707e439b97e6101135bd53c95e7520f8715167de61d838fd42e98a6e2",
+      "source_name": "DIAG_TRAPPIST1_OFF",
+      "src_dej": -53318.36,
+      "src_raj": 231027.576,
+      "tsamp_s": 0.0003495253333333333,
+      "tstart_MJD": 57807.87737268519
+    },
+    {
+      "backend": "",
+      "band_hi_MHz": 2251.28173828125,
+      "band_lo_MHz": 2064.14794921875,
+      "bytes": 350224778,
+      "dec_deg": -5.034499999999999,
+      "fch1_MHz": 2251.28173828125,
+      "filename": "blc00_guppi_57807_75885_DIAG_TRAPPIST1_0017.gpuspec.0001.fil",
+      "foff_MHz": -0.3662109375,
+      "header_len_bytes": 394,
+      "http_status": 200,
+      "integration_s": 59.77162820266666,
+      "nbits": 32,
+      "nchans": 512,
+      "nsamples": 171008,
+      "nsamples_provenance": "derived_from_payload_size",
+      "project": "",
+      "ra_deg": 346.66479999999996,
+      "scan_id": "S3",
+      "sha256": "89d3b3c9ac7f5532d1de79dd8da3b1a093412b949db8a10312c0feb9aa3d2fda",
+      "source_name": "DIAG_TRAPPIST1",
+      "src_dej": -50204.2,
+      "src_raj": 230639.552,
+      "tsamp_s": 0.0003495253333333333,
+      "tstart_MJD": 57807.87829861111
+    },
+    {
+      "backend": "",
+      "band_hi_MHz": 2251.28173828125,
+      "band_lo_MHz": 2064.14794921875,
+      "bytes": 350224786,
+      "dec_deg": -5.554499999999999,
+      "fch1_MHz": 2251.28173828125,
+      "filename": "blc00_guppi_57807_75965_DIAG_TRAPPIST1_OFF_0018.gpuspec.0001.fil",
+      "foff_MHz": -0.3662109375,
+      "header_len_bytes": 402,
+      "http_status": 200,
+      "integration_s": 59.77162820266666,
+      "nbits": 32,
+      "nchans": 512,
+      "nsamples": 171008,
+      "nsamples_provenance": "derived_from_payload_size",
+      "project": "",
+      "ra_deg": 347.6135,
+      "scan_id": "S4",
+      "sha256": "6bcf797c6c9df54f607d577d49a11f54b63be592fd12ce687bd96886a87da301",
+      "source_name": "DIAG_TRAPPIST1_OFF",
+      "src_dej": -53316.2,
+      "src_raj": 231027.24,
+      "tsamp_s": 0.0003495253333333333,
+      "tstart_MJD": 57807.879224537035
+    }
+  ],
+  "seed": 42,
+  "sequence": {
+    "max_pairwise_scan_separation_deg": 24.142446,
+    "min_pairwise_pointing_separation_deg": 1.119999,
+    "n_distinct_pointings": 3,
+    "n_scans": 5,
+    "total_bytes": 1751123900,
+    "total_integration_s": 298.858141,
+    "tstart_MJD_first": 57807.874976851854,
+    "tstart_MJD_last": 57807.879224537035
+  },
+  "splits": {
+    "test": {
+      "contiguous_in_header_index": true,
+      "f_hi_MHz": 2251.28173828125,
+      "f_lo_MHz": 2214.29443359375,
+      "fraction_of_band": 0.2,
+      "header_chan_index_range": [
+        0,
+        101
+      ],
+      "n_channels": 102,
+      "pointing_ids": [
+        "P0",
+        "P1",
+        "P2"
+      ],
+      "ranges": [
+        [
+          0,
+          102
+        ]
+      ],
+      "sees_all_pointings": true
+    },
+    "train": {
+      "contiguous_in_header_index": true,
+      "f_hi_MHz": 2175.84228515625,
+      "f_lo_MHz": 2064.14794921875,
+      "fraction_of_band": 0.6,
+      "header_chan_index_range": [
+        206,
+        511
+      ],
+      "n_channels": 306,
+      "pointing_ids": [
+        "P0",
+        "P1",
+        "P2"
+      ],
+      "ranges": [
+        [
+          206,
+          512
+        ]
+      ],
+      "sees_all_pointings": true
+    },
+    "val": {
+      "contiguous_in_header_index": true,
+      "f_hi_MHz": 2213.56201171875,
+      "f_lo_MHz": 2176.57470703125,
+      "fraction_of_band": 0.2,
+      "header_chan_index_range": [
+        103,
+        204
+      ],
+      "n_channels": 102,
+      "pointing_ids": [
+        "P0",
+        "P1",
+        "P2"
+      ],
+      "ranges": [
+        [
+          103,
+          205
+        ]
+      ],
+      "sees_all_pointings": true
+    }
+  }
+}

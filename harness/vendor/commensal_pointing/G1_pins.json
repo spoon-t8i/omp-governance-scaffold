@@ -1,0 +1,54 @@
+{
+  "checks": [
+    {
+      "name": "pin_set_nonempty",
+      "ok": true,
+      "value": 30
+    },
+    {
+      "name": "internal_rehash_matches",
+      "ok": true,
+      "value": []
+    },
+    {
+      "name": "sha256sum_c_all_ok",
+      "ok": true,
+      "value": {
+        "expected": 30,
+        "ok": 30,
+        "rc": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "name": "leak_scan_zero_hits",
+      "ok": true,
+      "value": {
+        "files_scanned": 32,
+        "hit_count": 0,
+        "hits": [],
+        "rc": 0
+      }
+    }
+  ],
+  "gate": "G1",
+  "leak_scan": {
+    "files_scanned": 32,
+    "hit_count": 0
+  },
+  "pin_count": 30,
+  "pin_groups": {
+    "data_blobs": 5,
+    "docs": 2,
+    "preflight": 2,
+    "products": 12,
+    "source": 9
+  },
+  "sha256sum_c": {
+    "mismatches": [],
+    "ok_lines": 30,
+    "rc": 0
+  },
+  "sha256sums_created": false,
+  "status": "PASS"
+}

@@ -314,6 +314,17 @@ SBFFIG2=assets/pilots/fig2_far_locked_bakeoff.png
 SBFFIG3=assets/pilots/fig3_averaging_cliff.png
 SBFPAGES="engineering/seti-broadband-far-bakeoff.md plain-english/seti-broadband-far-bakeoff.md"
 SBFSRC="${SETI_FAR_SRC:-$HOME/Projects/seti-broadband-far-audit}"
+# Pointing-Aware Commensal RFI Ranking: three served figures and the vendored receipts of a
+# LOCAL-ONLY audit repo (no git remote, so there is no public repository URL to link). The
+# vendored snapshot is the only source this site can read for the pointing numerals, so a page
+# cannot keep a numeral its own receipt stopped yielding.
+CPVEND=harness/vendor/commensal_pointing
+CPTOL=src/tools/commensal_pointing_vendor.py
+CPFIG1=assets/pilots/fig1_pointing_slew_hits.png
+CPFIG2=assets/pilots/fig2_ranker_bakeoff.png
+CPFIG3=assets/pilots/fig3_radec_scramble_ablation.png
+CPPAGES="engineering/commensal-pointing-rfi-ranker.md plain-english/commensal-pointing-rfi-ranker.md"
+CPSRC="${COMMENSAL_POINTING_SRC:-$HOME/Projects/commensal-pointing-rfi-audit}"
 SPVEND=harness/vendor/spherex_ice_pilot
 SPLIVE="${SPHEREX_LIVE:-$HOME/tmp/spherex_ice_pilot}"
 SPRUN=run/spherex-pilot-2026-12-19
@@ -531,6 +542,103 @@ if bad:
 print(f"FACT-OK facts={sum(len(v) for v in need.values())}")
 PYS
 }
+# cp_fact_ok <docs-dir>: every pointing-ranking numeral the two served pages quote, re-derived
+# from the vendored receipts and the figure manifest. The figures and their pins can both stay
+# honest while the prose around them drifts, so every quote is graded against the receipt bytes it
+# claims to report.
+cp_fact_ok(){ python3 - "$CPVEND" "$1" <<'PYS'
+import json, pathlib, sys
+
+vend = pathlib.Path(sys.argv[1]); docs = pathlib.Path(sys.argv[2])
+def J(n): return json.loads((vend / n).read_text(encoding="utf-8"))
+ps = J("pointings_splits.json"); g1 = J("G1_pins.json")
+g3 = J("G3_ranker_physics.json"); g4 = J("G4_figures.json"); lc = J("LC_leak_control.json")
+m1 = J("M1_pin_tamper.json"); m3 = J("M3_radec_scramble.json")
+m4 = J("M4_multipointing_rfi.json"); m5 = J("M5_blank_figure.json")
+dl = J("download_receipts.json"); man = J("fig_manifest.json"); pin = J("pin.json")
+
+band = ps["band"]; seq = ps["sequence"]; spl = ps["splits"]; pt = ps["pointings"]
+sep = ps["pairwise_pointing_separations_deg"]
+tm = g3["test_metrics"]; pnt = tm["pointing"]; bas = tm["baseline"]; gap = g3["auc_gap"]
+w = g3["weights"]; lt = g3["locked_thresholds"]
+run3 = m3["runs"]; run4 = m4["runs"]
+figs = sorted(man["figures"], key=lambda x: x["key"])
+pk = m4["persist_z_requested"]
+pincount = "sums_pin_count = %d" % g1["pin_count"]
+cleanfiles = "%d files" % lc["clean_scan_files"]
+eng = [
+    str(dl["total_bytes"]), str(dl["download_budget_bytes"]),
+    str(dl["files"]["blc00_guppi_57807_75598_PKS2134+004_0014.gpuspec.0001.fil"]["bytes"]),
+    str(seq["total_bytes"]), "%.6f" % seq["total_integration_s"],
+    "%.6f" % seq["min_pairwise_pointing_separation_deg"],
+    "%.6f" % seq["max_pairwise_scan_separation_deg"],
+    str(band["band_lo_MHz"]), str(band["band_hi_MHz"]), str(band["foff_MHz"]),
+    str(band["nchans"]), str(spl["train"]["n_channels"]), str(spl["val"]["n_channels"]),
+    str(spl["test"]["n_channels"]), str(ps["n_channels_assigned"]),
+    "%.4f" % pt["P0"]["ra_deg"], "%.4f" % pt["P1"]["ra_deg"], "%.4f" % pt["P2"]["ra_deg"],
+    "%.4f" % pt["P0"]["dec_deg"], "%.4f" % pt["P1"]["dec_deg"], "%.4f" % pt["P2"]["dec_deg"],
+    str(pt["P0"]["src_raj"]), str(pt["P1"]["src_dej"]), str(pt["P2"]["src_dej"]),
+    "%.6f" % sep["P0|P1"], "%.6f" % sep["P0|P2"],
+    g1["status"], pincount, cleanfiles,
+    lc["probe_file"], lc["probe_pattern_ids"][1],
+    "%.5f" % lt["baseline"]["threshold"], "%.6f" % lt["pointing"]["threshold"],
+    "%.6f" % lt["pointing"]["val_far_resolution"], lt["pointing"]["threshold_source"],
+    "%.6f" % pnt["auc_test"], "%.6f" % pnt["auc_test_vs_real_rfi_only"],
+    "%.6f" % bas["auc_test"], "%.4f" % bas["auc_test_localized_vs_slew_persistent"],
+    "%.6f" % pnt["test_far"], "%.2f" % pnt["retention"],
+    "%.2f" % g3["retention_gain"]["pooled"],
+    "%.6f" % gap["test"], "%.6f" % gap["localized_vs_real_RFI"],
+    "%.4f" % gap["localized_vs_slew_persistent"],
+    str(g3["hit_snr"]), str(g3["seed"]),
+    w["features"][1], w["features"][2],
+    "%.6f" % w["mean"][0], "%.6f" % w["std"][3],
+    str(g4["min_bytes"]),
+    "%.4f" % g4["figures"][0]["pixel_std"], "%.4f" % g4["figures"][1]["pixel_std"],
+    "%.4f" % g4["figures"][2]["pixel_std"],
+    str(m5["G4_rc_blank"]), str(m1["target"]["byte_offset"]),
+    "%.1f" % pk[0], "%.1f" % pk[1],
+    run3["erase"]["status"], run3["random"]["failed"][0],
+    "%.6f" % run3["erase"]["metrics"]["pointing"]["threshold"],
+    "%.6f" % run3["random"]["metrics"]["pointing"]["auc_test"],
+    "%.4f" % run3["random"]["metrics"]["pointing"]["auc_test_localized_vs_slew_persistent"],
+    "%.6f" % run3["inert"]["metrics"]["pointing"]["threshold"],
+    "%.6f" % run4["strong"]["metrics"]["baseline"]["auc_test"],
+    run4["strong"]["failed"][0], run4["penalty_off"]["failed"][1],
+    m5["failed_checks_blank"][0], m5["failed_checks_stale_pin"][0],
+    g3["mutant_flags"]["penalty_mode"], dl["transport"], dl["base_url"],
+    man["data_sha256"][:16], pin["tree_digest"][:16], pin["source_head"][:7],
+]
+for f in figs:
+    eng.append(str(f["size_bytes"]))
+    eng.append("%d \u00d7 %d" % (f["ihdr"]["width"], f["ihdr"]["height"]))
+    eng.append(f["sha256"][-24:])
+plain = [
+    str(seq["total_bytes"]), str(band["nchans"]),
+    "%.6f" % sep["P0|P1"], "%.6f" % sep["P1|P2"],
+    "%.6f" % pnt["auc_test"], "%.6f" % bas["auc_test"],
+    "%.4f" % bas["auc_test_localized_vs_slew_persistent"],
+    "%.6f" % pnt["test_far"], "%.2f" % g3["retention_gain"]["pooled"],
+    "%.2f" % pnt["retention"], "%.5f" % lt["baseline"]["threshold"],
+    "%.6f" % lt["pointing"]["threshold"],
+    "%.6f" % seq["min_pairwise_pointing_separation_deg"],
+    pin["source_head"][:7], str(pt["P2"]["src_dej"]),
+    "%.6f" % run3["random"]["metrics"]["pointing"]["auc_test"],
+    run3["random"]["failed"][0],
+]
+need = {"engineering/commensal-pointing-rfi-ranker.md": eng,
+        "plain-english/commensal-pointing-rfi-ranker.md": plain}
+bad = []
+for rel, facts in need.items():
+    f = docs / rel
+    if not f.is_file():
+        bad.append(rel + ": missing"); continue
+    txt = f.read_text(encoding="utf-8")
+    bad += ["%s: %r" % (rel, x) for x in facts if x not in txt]
+if bad:
+    print("FACT-DRIFT " + "; ".join(bad[:8])); sys.exit(1)
+print("FACT-OK facts=%d" % sum(len(v) for v in need.values()))
+PYS
+}
 # tree_digest <dir>: content hash of every file, path-independent.
 tree_digest(){ (cd "$1" && find . -type f | sort | xargs -d '\n' sha256sum | sha256sum) | cut -d' ' -f1; }
 # sync_drift <root>: every file under the sync arms' write-set the worktree holds differently from
@@ -672,7 +780,13 @@ case "${1:-}" in
   --mutant-pin-stale-seti-far)     MODE=sbffigpin ;;
   --mutant-fact-drift-seti-far)    MODE=sbffact ;;
   --mutant-g4-cross-seti-far)      MODE=sbfg4cross ;;
-  *) echo "usage: $0 [--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat|--mutant-partial-sync|--mutant-vendor-drift-six|--mutant-pin-stale-six|--mutant-stale-six-figure|--mutant-stale-six-page|--mutant-six-path-leak|--mutant-unverified-contradiction|--mutant-home-leak-vendor|--mutant-stale-scint|--mutant-fact-drift-scint|--mutant-blind-scint-page|--mutant-stale-scint-region|--mutant-stale-scint-llms|--mutant-stripped-scint-marker|--mutant-vendor-drift-scint|--mutant-pin-stale-scint|--mutant-figure-digest-scint|--sync-scint|--mutant-stale-euclid|--mutant-fact-drift-euclid|--mutant-blind-euclid-page|--mutant-stale-euclid-region|--mutant-stale-euclid-llms|--mutant-stripped-euclid-marker|--mutant-vendor-drift-euclid|--mutant-pin-stale-euclid|--mutant-figure-digest-euclid|--mutant-array-byte-euclid|--sync-euclid|--sync-spherex|--mutant-stale-spherex|--mutant-fact-drift-spherex|--mutant-blind-spherex-page|--mutant-stale-spherex-region|--mutant-stale-spherex-llms|--mutant-stripped-spherex-marker|--mutant-vendor-drift-spherex|--mutant-pin-stale-spherex|--mutant-figure-digest-spherex|--mutant-array-byte-spherex|--mutant-unembedded-spherex-figure|--mutant-live-drift-spherex|--mutant-figure-byte-exoipm|--mutant-figure-data-exoipm|--mutant-pin-stale-exoipm|--mutant-fact-drift-exoipm|--sync-milkyway|--mutant-figure-byte-milkyway|--mutant-figure-data-milkyway|--mutant-pin-stale-milkyway|--mutant-fact-drift-milkyway|--mutant-g4-cross-milkyway|--sync-galaxy|--mutant-figure-byte-galaxy|--mutant-figure-data-galaxy|--mutant-pin-stale-galaxy|--mutant-fact-drift-galaxy|--mutant-g4-cross-galaxy]"
+  --sync-commensal)                MODE=cpsync ;;
+  --mutant-figure-byte-commensal)  MODE=cpfigbytes ;;
+  --mutant-figure-data-commensal)  MODE=cpfigdata ;;
+  --mutant-pin-stale-commensal)    MODE=cppin ;;
+  --mutant-fact-drift-commensal)   MODE=cpfact ;;
+  --mutant-g4-cross-commensal)     MODE=cpg4cross ;;
+  *) echo "usage: $0 [--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat|--mutant-partial-sync|--mutant-vendor-drift-six|--mutant-pin-stale-six|--mutant-stale-six-figure|--mutant-stale-six-page|--mutant-six-path-leak|--mutant-unverified-contradiction|--mutant-home-leak-vendor|--mutant-stale-scint|--mutant-fact-drift-scint|--mutant-blind-scint-page|--mutant-stale-scint-region|--mutant-stale-scint-llms|--mutant-stripped-scint-marker|--mutant-vendor-drift-scint|--mutant-pin-stale-scint|--mutant-figure-digest-scint|--sync-scint|--mutant-stale-euclid|--mutant-fact-drift-euclid|--mutant-blind-euclid-page|--mutant-stale-euclid-region|--mutant-stale-euclid-llms|--mutant-stripped-euclid-marker|--mutant-vendor-drift-euclid|--mutant-pin-stale-euclid|--mutant-figure-digest-euclid|--mutant-array-byte-euclid|--sync-euclid|--sync-spherex|--mutant-stale-spherex|--mutant-fact-drift-spherex|--mutant-blind-spherex-page|--mutant-stale-spherex-region|--mutant-stale-spherex-llms|--mutant-stripped-spherex-marker|--mutant-vendor-drift-spherex|--mutant-pin-stale-spherex|--mutant-figure-digest-spherex|--mutant-array-byte-spherex|--mutant-unembedded-spherex-figure|--mutant-live-drift-spherex|--mutant-figure-byte-exoipm|--mutant-figure-data-exoipm|--mutant-pin-stale-exoipm|--mutant-fact-drift-exoipm|--sync-milkyway|--mutant-figure-byte-milkyway|--mutant-figure-data-milkyway|--mutant-pin-stale-milkyway|--mutant-fact-drift-milkyway|--mutant-g4-cross-milkyway|--sync-galaxy|--mutant-figure-byte-galaxy|--mutant-figure-data-galaxy|--mutant-pin-stale-galaxy|--mutant-fact-drift-galaxy||--sync-commensal|--mutant-figure-byte-commensal|--mutant-figure-data-commensal|--mutant-pin-stale-commensal|--mutant-fact-drift-commensal|--mutant-g4-cross-commensal]"
      echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2 ;;
 esac
 
@@ -1096,7 +1210,10 @@ PY
            --mutant-g4-cross-galaxy \
            --mutant-figure-byte-seti-far --mutant-figure-data-seti-far \
            --mutant-pin-stale-seti-far --mutant-fact-drift-seti-far \
-           --mutant-g4-cross-seti-far; do
+           --mutant-g4-cross-seti-far \
+--mutant-figure-byte-commensal --mutant-figure-data-commensal \
+--mutant-pin-stale-commensal --mutant-fact-drift-commensal \
+--mutant-g4-cross-commensal; do
     out="$TMP/${m#--}.out"; r=0; bash "harness/docs_gate.sh" "$m" >"$out" 2>&1 || r=$?
     # An arm that could not grade a control says so on its own stdout; that note otherwise
     # stays in the per-arm file, and an arm that graded less still exits 1 like a clean one.
@@ -1185,6 +1302,19 @@ yes_ 'all three SETI broadband figures are embedded on both served pages' \
      "$(n=0; for g in "$SBFFIG1" "$SBFFIG2" "$SBFFIG3"; do for p in $SBFPAGES; do grep -q "$g" "$DOCS/$p" && n=$((n + 1)); done; done; [ "$n" = 6 ] && printf yes || printf no)"
 yes_ 'the SETI broadband pages quote the FAR numerals the vendored receipt yields' \
      "$(yesrc sbf_fact_ok "$DOCS")"
+yes_ 'commensal_pointing_vendor verifies the vendored commensal receipts against sums, pin and cross-pins' \
+     "$(yesrc python3 "$CPTOL" --verify-vendor)"
+yes_ 'commensal-pointing served figures match their pinned bytes, IHDR geometry and receipt facts' \
+     "$(yesrc python3 "$CPTOL" --check)"
+yes_ 'all three commensal-pointing figures are embedded on both served pages' \
+     "$(n=0; for g in "$CPFIG1" "$CPFIG2" "$CPFIG3"; do for p in $CPPAGES; do grep -q "$g" "$DOCS/$p" && n=$((n + 1)); done; done; [ "$n" = 6 ] && printf yes || printf no)"
+yes_ 'the commensal-pointing pages quote the pointing numerals the vendored receipts yield' \
+     "$(yesrc cp_fact_ok "$DOCS")"
+yes_ 'both commensal-pointing pages call the audit repo local-only and the engineering page names the re-pin path' \
+     "$(grep -qi 'local-only' "$DOCS/engineering/commensal-pointing-rfi-ranker.md" \
+         && grep -qi 'local-only' "$DOCS/plain-english/commensal-pointing-rfi-ranker.md" \
+         && grep -q -- '--sync-commensal' "$DOCS/engineering/commensal-pointing-rfi-ranker.md" \
+       && printf yes || printf no)"
 yes_ 'printed_form_check accepts the vendored printed-form claim' \
        "$(yesrc python3 "$PDFCHK" --check harness/vendor/seti_plasma_pilot)"
   yes_ 'no machine-local path or username leaks into the served docs and any vendor tree' \
@@ -3253,6 +3383,130 @@ PY
   yes_ 'control: the committed SETI broadband G4 binding matches the figure receipt' "$yes"
 fi
 
+if [ "$MODE" = cpsync ]; then
+  [ -d "$CPSRC/run/receipts" ] \
+    || { echo "sync-commensal: no live audit repo at $CPSRC"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  python3 "$CPTOL" --sync-vendor --source "$CPSRC" --root "$REPO" >/dev/null \
+    || { echo "sync-commensal: sync refused"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  python3 src/tools/bundle_docs.py >/dev/null \
+    || { echo "sync-commensal: bundle rebuild failed"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  yes_ 'freshly vendored commensal-pointing snapshot verifies against sums, pin and cross-pins' \
+       "$(yesrc python3 "$CPTOL" --verify-vendor)"
+  yes_ 'served commensal-pointing figures match the re-pinned bytes and their recorded geometry' \
+       "$(yesrc python3 "$CPTOL" --check)"
+  yes_ 'the re-vendored commensal-pointing snapshot carries no machine-local path' \
+       "$(yesrc python3 src/tools/vendor_scrub.py --check "$CPVEND")"
+  site_currency
+  echo " commit harness/vendor/commensal_pointing and the re-spliced docs/ artifacts"
+fi
+
+# cpfix sets CPt to a writable copy of the tree the commensal checks read: vendored snapshot,
+# both pages, all three served figures. Called as a plain statement, never in a command
+# substitution, so the cleanup trap lands on the main shell and the fixture outlives the call.
+cpfix(){
+  CPt="$(mktemp -d)"; trap 'rm -rf "$CPt"' EXIT
+  mkdir -p "$CPt/r/$CPVEND" "$CPt/r/docs/assets/pilots" \
+           "$CPt/r/docs/engineering" "$CPt/r/docs/plain-english"
+  cp -a "$CPVEND"/. "$CPt/r/$CPVEND/"
+  cp "$DOCS/engineering/commensal-pointing-rfi-ranker.md" "$CPt/r/docs/engineering/"
+  cp "$DOCS/plain-english/commensal-pointing-rfi-ranker.md" "$CPt/r/docs/plain-english/"
+  for g in "$CPFIG1" "$CPFIG2" "$CPFIG3"; do cp "$DOCS/$g" "$CPt/r/docs/$g"; done
+  CPR="$CPt/r"
+}
+
+if [ "$MODE" = cpfigbytes ]; then
+  cpfix; root="$CPR"
+  python3 - "$root/docs/$CPFIG2" <<'PY'
+import pathlib, sys
+f = pathlib.Path(sys.argv[1]); b = bytearray(f.read_bytes()); b[len(b) // 2] ^= 0x01
+f.write_bytes(bytes(b))
+PY
+  yes=no
+  out="$(python3 "$CPTOL" --check --root "$root" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"FIG-STALE-DATA"* ]] && yes=yes || yes=no
+  yes_ 'the commensal-pointing figure row refuses a served PNG whose bytes left the pinned sample' "$yes"
+  yes=no
+  out="$(python3 "$CPTOL" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed commensal-pointing figures are the audit sample' "$yes"
+fi
+
+if [ "$MODE" = cpfigdata ]; then
+  cpfix; root="$CPR"
+  python3 - "$root/$CPVEND/fig_manifest.json" <<'PY'
+import pathlib, sys
+f = pathlib.Path(sys.argv[1]); t = f.read_text(encoding="utf-8")
+i = t.index('"data_sha256"'); h = t.index(':', i) + 1
+d = t.index('"', h) + 1; e = t.index('"', d)
+alt = "0" if t[d:e][-1] != "0" else "1"
+f.write_text(t[:e - 1] + alt + t[e:], encoding="utf-8")
+PY
+  yes=no
+  out="$(python3 "$CPTOL" --check --root "$root" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"receipt facts no longer match fig_manifest.json"* ]] && yes=yes || yes=no
+  yes_ 'the commensal-pointing manifest row refuses a data pin tied to different receipt bytes' "$yes"
+  yes=no
+  out="$(python3 "$CPTOL" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed commensal-pointing data pin vouches for the receipts it names' "$yes"
+fi
+
+if [ "$MODE" = cppin ]; then
+  cpfix; root="$CPR"
+  python3 - "$root/$CPVEND/download_receipts.json" <<'PY'
+import json, pathlib, sys
+p = pathlib.Path(sys.argv[1]); rec = json.loads(p.read_text(encoding="utf-8"))
+rec["download_budget_bytes"] = rec["download_budget_bytes"] + 1
+p.write_text(json.dumps(rec, indent=2) + "\n", encoding="utf-8")
+PY
+  yes=no
+  out="$(python3 "$CPTOL" --check --root "$root" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"PIN-STALE"* ]] && yes=yes || yes=no
+  yes_ 'the commensal-pointing pin row refuses a vendored receipt that left its digest' "$yes"
+  yes=no
+  out="$(python3 "$CPTOL" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed commensal-pointing pin vouches for the receipts it names' "$yes"
+fi
+
+if [ "$MODE" = cpfact ]; then
+  cpfix; root="$CPR"
+  python3 - "$root/docs/engineering/commensal-pointing-rfi-ranker.md" <<'PY'
+import pathlib, sys
+f = pathlib.Path(sys.argv[1])
+t = f.read_text(encoding="utf-8")
+assert "0.970339" in t, "no committed ROC-AUC to perturb"
+f.write_text(t.replace("0.970339", "0.970338"), encoding="utf-8")
+PY
+  yes=no
+  out="$(cp_fact_ok "$root/docs" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"FACT-DRIFT"* ]] && yes=yes || yes=no
+  yes_ 'the commensal-pointing fact row refuses a page whose quoted ROC-AUC drifted from the receipt' "$yes"
+  yes=no
+  out="$(cp_fact_ok "$DOCS" 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && yes=yes || yes=no
+  yes_ 'control: the committed commensal-pointing pages quote the numerals the receipt yields' "$yes"
+fi
+
+if [ "$MODE" = cpg4cross ]; then
+  cpfix; root="$CPR"
+  python3 - "$root/$CPVEND/fig_manifest.json" <<'PY'
+import json, pathlib, sys
+p = pathlib.Path(sys.argv[1]); man = json.loads(p.read_text(encoding="utf-8"))
+fig = sorted(man["figures"], key=lambda x: x["key"])[0]
+fig["g4_bytes"] = fig["g4_bytes"] + 1
+p.write_text(json.dumps(man, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+PY
+  yes=no
+  out="$(python3 "$CPTOL" --check --root "$root" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"FIG-RECEIPT-CROSS"* ]] && yes=yes || yes=no
+  yes_ 'the commensal-pointing manifest row refuses a G4 binding G4 itself denies' "$yes"
+  yes=no
+  out="$(python3 "$CPTOL" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed commensal-pointing G4 binding matches the figure receipt' "$yes"
+fi
+
 if [ "$MODE" = sixpage ]; then
   rm -rf "$TMP/dr"; mkdir -p "$TMP/dr"; cp -a docs "$TMP/dr/docs"
   python3 - "$TMP/dr/docs/plain-english/seam-01.md" <<'PY' || { echo "six mutant: no numeral to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
@@ -3444,6 +3698,8 @@ if [ "$MODE" = numeral ] || [ "$MODE" = bundle ] || [ "$MODE" = asset ] \
    || [ "$MODE" = galfigpin ] || [ "$MODE" = galfact ] || [ "$MODE" = galg4cross ] \
    || [ "$MODE" = sbffigbytes ] || [ "$MODE" = sbffigdata ] \
    || [ "$MODE" = sbffigpin ] || [ "$MODE" = sbffact ] || [ "$MODE" = sbfg4cross ] \
+   || [ "$MODE" = cpfigbytes ] || [ "$MODE" = cpfigdata ] \
+   || [ "$MODE" = cppin ] || [ "$MODE" = cpfact ] || [ "$MODE" = cpg4cross ] \
    || [ "$MODE" = homeleak ] \
    || [ "$MODE" = sixclaim ] \
    || [ "$MODE" = partialsync ]; then
