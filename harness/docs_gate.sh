@@ -159,6 +159,14 @@
 #   --mutant-pin-stale-milkyway   (rc=1) : a vendored 21 cm receipt off its pinned digest
 #   --mutant-fact-drift-milkyway  (rc=1) : a quoted 21 cm rotation numeral the receipt no longer yields
 #   --mutant-g4-cross-milkyway    (rc=1) : a manifest G4 binding G4 itself denies
+#   --sync-galaxy : refresh harness/vendor/galaxy_gradcam/ and the three served Grad-CAM
+# figures from the live audit repo ($GALAXY_SRC); that repo is local-only
+# (no git remote), so the vendored snapshot is the copy this site can grade at all
+#   --mutant-figure-byte-galaxy (rc=1) : a served Grad-CAM PNG off its pinned bytes
+#   --mutant-figure-data-galaxy (rc=1) : the figure manifest pinned to different eval receipt bytes
+#   --mutant-pin-stale-galaxy   (rc=1) : a vendored vision receipt off its pinned digest
+#   --mutant-fact-drift-galaxy  (rc=1) : a quoted vision numeral the receipt no longer yields
+#   --mutant-g4-cross-galaxy    (rc=1) : a manifest G4 binding G4 itself denies
 #   --mutant-partial-sync (rc=1) : in a throwaway clone, commit only the vendored half of a
 #       simulated sync and leave the re-spliced docs half dirty, and require the clean-worktree row
 #       to refuse the half-commit while accepting the same sync committed whole.
@@ -276,6 +284,17 @@ MWFIG2=assets/pilots/fig2_galplane_lv_heatmap.png
 MWFIG3=assets/pilots/fig3_galactic_rotation_curve.png
 MWPAGES="engineering/milkyway-21cm.md plain-english/milkyway-21cm.md"
 MWSRC="${MILKYWAY_SRC:-$HOME/Projects/milkyway-21cm-rotation-audit}"
+# Galaxy Morphology Grad-CAM vision audit: three served figures and the vendored receipts of a
+# LOCAL-ONLY audit repo (no git remote, so there is no public repository URL to link). The
+# vendored snapshot is the only source this site can read for the vision numerals, so a page
+# cannot keep a number its own receipt stopped yielding.
+GALVEND=harness/vendor/galaxy_gradcam
+GALTOL=src/tools/galaxy_gradcam_vendor.py
+GALFIG1=assets/pilots/fig1_gradcam_morphology_grid.png
+GALFIG2=assets/pilots/fig2_confusion_calibration.png
+GALFIG3=assets/pilots/fig3_embedding_projection.png
+GALPAGES="engineering/galaxy-morphology-gradcam.md plain-english/galaxy-morphology-gradcam.md"
+GALSRC="${GALAXY_SRC:-$HOME/Projects/galaxy-morphology-gradcam-audit}"
 SPVEND=harness/vendor/spherex_ice_pilot
 SPLIVE="${SPHEREX_LIVE:-$HOME/tmp/spherex_ice_pilot}"
 SPRUN=run/spherex-pilot-2026-12-19
@@ -362,6 +381,54 @@ if bad:
 print(f"FACT-OK facts={sum(len(v) for v in need.values())}")
 PYM
 }
+
+# gal_fact_ok <docs-dir>: every vision numeral the Grad-CAM pages quote, re-derived from the
+# vendored G2/G3/ingest receipts, pin and figure manifest. A page that keeps a number the receipt
+# stopped yielding is a FACT-DRIFT finding, same contract as mw_fact_ok.
+gal_fact_ok(){ python3 - "$GALVEND" "$1" <<'PYG'
+import json, pathlib, sys
+vend, docs = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+g2 = json.loads((vend / "run/receipts/G2_dataset_splits.json").read_text(encoding="utf-8"))
+g3 = json.loads((vend / "run/receipts/G3_eval_physics.json").read_text(encoding="utf-8"))
+dl = json.loads((vend / "run/preflight/download_receipts.json").read_text(encoding="utf-8"))
+pin = json.loads((vend / "pin.json").read_text(encoding="utf-8"))
+man = json.loads((vend / "fig_manifest.json").read_text(encoding="utf-8"))
+t_, sal, ua = g3["test"], g3["saliency"], g2["checks"]["usable_accounting"]
+gib = f"{dl['totals']['bytes'] / 2**30:.3f}"
+pins = f"{len((vend / 'run/preflight/SHA256SUMS').read_text(encoding='utf-8').strip().splitlines())}"
+need = {
+    "engineering/galaxy-morphology-gradcam.md":
+        [f"{t_['accuracy']:.4f}", f"{t_['macro_f1']:.4f}", f"{g3['rotation90']['agreement']:.4f}",
+         f"{sal['ratio_mean']:.4f}", f"{sal['ratio_std']:.2f}", f"{sal['per_image_ratio_min']:.4f}",
+         *[f"{x:.4f}" for x in sorted(t_['per_class_f1'].values(), reverse=True)],
+         f"{g2['n_ingested']:,}", f"{g2['n_usable']:,}",
+         f"{g2['split_sizes']['train']:,}", f"{g2['split_sizes']['val']:,}", f"{g2['split_sizes']['test']:,}",
+         f"{dl['totals']['bytes']:,}", f"{gib} GiB",
+         f"{ua['excluded_duplicate']} (every", f"{ua['excluded_uniform']} uniform",
+         f"{pins} files pinned",
+         g2["checks"]["inputs_fingerprint"]["recomputed"][:16], g3["model"]["sha256"][:16],
+         pin["tree_digest"][:16], man["data_sha256"][:16]],
+    "plain-english/galaxy-morphology-gradcam.md":
+        [f"{t_['accuracy']:.4f}", f"{t_['macro_f1']:.4f}", f"{g3['rotation90']['agreement']:.4f}",
+         f"{sal['ratio_mean']:.2f}", f"{g2['n_ingested']:,}", f"{g2['n_usable']:,}",
+         f"{g2['split_sizes']['train']:,}", f"{g2['split_sizes']['val']:,}", f"{g2['split_sizes']['test']:,}",
+         f"{gib} GiB", f"{ua['excluded_duplicate']} groups", f"{ua['excluded_uniform']} pictures",
+         f"{pins} SHA-256 lines", g2["checks"]["inputs_fingerprint"]["recomputed"][:16]],
+}
+bad = []
+for rel, facts in need.items():
+    f = docs / rel
+    if not f.is_file():
+        bad.append(rel + ": missing")
+        continue
+    txt = f.read_text(encoding="utf-8")
+    bad += [f"{rel}: {x}" for x in facts if x not in txt]
+if bad:
+    print("FACT-DRIFT " + "; ".join(bad[:4]))
+    sys.exit(1)
+print(f"FACT-OK facts={sum(len(v) for v in need.values())}")
+PYG
+}
 # tree_digest <dir>: content hash of every file, path-independent.
 tree_digest(){ (cd "$1" && find . -type f | sort | xargs -d '\n' sha256sum | sha256sum) | cut -d' ' -f1; }
 # sync_drift <root>: every file under the sync arms' write-set the worktree holds differently from
@@ -381,7 +448,11 @@ SYNC_SET=(harness/vendor docs/cfs-gate4.md docs/chemgym-v2.md docs/guppi-gate5.m
  docs/engineering/milkyway-21cm.md docs/plain-english/milkyway-21cm.md
  docs/assets/pilots/fig1_milkyway_allsky_21cm.png
  docs/assets/pilots/fig2_galplane_lv_heatmap.png
- docs/assets/pilots/fig3_galactic_rotation_curve.png)
+ docs/assets/pilots/fig3_galactic_rotation_curve.png
+ plain-english/galaxy-morphology-gradcam.md engineering/galaxy-morphology-gradcam.md
+ docs/assets/pilots/fig1_gradcam_morphology_grid.png
+ docs/assets/pilots/fig2_confusion_calibration.png
+ docs/assets/pilots/fig3_embedding_projection.png)
 sync_drift(){ git -C "$1" status --porcelain -- "${SYNC_SET[@]}" 2>/dev/null; }
 # exo_fact_ok <docs-dir>: the fitted control gain exponent the vendored GUPPI receipt yields must
 # still be the numeral the engineering page prints. The figure and its pin can both be honest
@@ -483,7 +554,13 @@ case "${1:-}" in
   --mutant-pin-stale-milkyway)   MODE=mwfigpin ;;
   --mutant-fact-drift-milkyway)  MODE=mwfact ;;
   --mutant-g4-cross-milkyway)    MODE=mwg4cross ;;
-  *) echo "usage: $0 [--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat|--mutant-partial-sync|--mutant-vendor-drift-six|--mutant-pin-stale-six|--mutant-stale-six-figure|--mutant-stale-six-page|--mutant-six-path-leak|--mutant-unverified-contradiction|--mutant-home-leak-vendor|--mutant-stale-scint|--mutant-fact-drift-scint|--mutant-blind-scint-page|--mutant-stale-scint-region|--mutant-stale-scint-llms|--mutant-stripped-scint-marker|--mutant-vendor-drift-scint|--mutant-pin-stale-scint|--mutant-figure-digest-scint|--sync-scint|--mutant-stale-euclid|--mutant-fact-drift-euclid|--mutant-blind-euclid-page|--mutant-stale-euclid-region|--mutant-stale-euclid-llms|--mutant-stripped-euclid-marker|--mutant-vendor-drift-euclid|--mutant-pin-stale-euclid|--mutant-figure-digest-euclid|--mutant-array-byte-euclid|--sync-euclid|--sync-spherex|--mutant-stale-spherex|--mutant-fact-drift-spherex|--mutant-blind-spherex-page|--mutant-stale-spherex-region|--mutant-stale-spherex-llms|--mutant-stripped-spherex-marker|--mutant-vendor-drift-spherex|--mutant-pin-stale-spherex|--mutant-figure-digest-spherex|--mutant-array-byte-spherex|--mutant-unembedded-spherex-figure|--mutant-live-drift-spherex|--mutant-figure-byte-exoipm|--mutant-figure-data-exoipm|--mutant-pin-stale-exoipm|--mutant-fact-drift-exoipm|--sync-milkyway|--mutant-figure-byte-milkyway|--mutant-figure-data-milkyway|--mutant-pin-stale-milkyway|--mutant-fact-drift-milkyway|--mutant-g4-cross-milkyway]"
+  --sync-galaxy)                 MODE=galsync ;;
+  --mutant-figure-byte-galaxy)   MODE=galfigbytes ;;
+  --mutant-figure-data-galaxy)   MODE=galfigdata ;;
+  --mutant-pin-stale-galaxy)     MODE=galfigpin ;;
+  --mutant-fact-drift-galaxy)    MODE=galfact ;;
+  --mutant-g4-cross-galaxy)      MODE=galg4cross ;;
+  *) echo "usage: $0 [--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat|--mutant-partial-sync|--mutant-vendor-drift-six|--mutant-pin-stale-six|--mutant-stale-six-figure|--mutant-stale-six-page|--mutant-six-path-leak|--mutant-unverified-contradiction|--mutant-home-leak-vendor|--mutant-stale-scint|--mutant-fact-drift-scint|--mutant-blind-scint-page|--mutant-stale-scint-region|--mutant-stale-scint-llms|--mutant-stripped-scint-marker|--mutant-vendor-drift-scint|--mutant-pin-stale-scint|--mutant-figure-digest-scint|--sync-scint|--mutant-stale-euclid|--mutant-fact-drift-euclid|--mutant-blind-euclid-page|--mutant-stale-euclid-region|--mutant-stale-euclid-llms|--mutant-stripped-euclid-marker|--mutant-vendor-drift-euclid|--mutant-pin-stale-euclid|--mutant-figure-digest-euclid|--mutant-array-byte-euclid|--sync-euclid|--sync-spherex|--mutant-stale-spherex|--mutant-fact-drift-spherex|--mutant-blind-spherex-page|--mutant-stale-spherex-region|--mutant-stale-spherex-llms|--mutant-stripped-spherex-marker|--mutant-vendor-drift-spherex|--mutant-pin-stale-spherex|--mutant-figure-digest-spherex|--mutant-array-byte-spherex|--mutant-unembedded-spherex-figure|--mutant-live-drift-spherex|--mutant-figure-byte-exoipm|--mutant-figure-data-exoipm|--mutant-pin-stale-exoipm|--mutant-fact-drift-exoipm|--sync-milkyway|--mutant-figure-byte-milkyway|--mutant-figure-data-milkyway|--mutant-pin-stale-milkyway|--mutant-fact-drift-milkyway|--mutant-g4-cross-milkyway|--sync-galaxy|--mutant-figure-byte-galaxy|--mutant-figure-data-galaxy|--mutant-pin-stale-galaxy|--mutant-fact-drift-galaxy|--mutant-g4-cross-galaxy]"
      echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2 ;;
 esac
 
@@ -901,7 +978,10 @@ PY
            --mutant-partial-sync \
            --mutant-figure-byte-milkyway --mutant-figure-data-milkyway \
            --mutant-pin-stale-milkyway --mutant-fact-drift-milkyway \
-           --mutant-g4-cross-milkyway; do
+           --mutant-g4-cross-milkyway \
+           --mutant-figure-byte-galaxy --mutant-figure-data-galaxy \
+           --mutant-pin-stale-galaxy --mutant-fact-drift-galaxy \
+           --mutant-g4-cross-galaxy; do
     out="$TMP/${m#--}.out"; r=0; bash "harness/docs_gate.sh" "$m" >"$out" 2>&1 || r=$?
     # An arm that could not grade a control says so on its own stdout; that note otherwise
     # stays in the per-arm file, and an arm that graded less still exits 1 like a clean one.
@@ -974,6 +1054,14 @@ yes_ 'all three 21 cm figures are embedded on both served pages' \
      "$(n=0; for g in "$MWFIG1" "$MWFIG2" "$MWFIG3"; do for p in $MWPAGES; do grep -q "$g" "$DOCS/$p" && n=$((n + 1)); done; done; [ "$n" = 6 ] && printf yes || printf no)"
 yes_ 'the 21 cm pages quote the rotation numerals the vendored receipt yields' \
      "$(yesrc mw_fact_ok "$DOCS")"
+yes_ 'galaxy_gradcam_vendor verifies the vendored vision receipts against sums, pin and cross-pins' \
+     "$(yesrc python3 "$GALTOL" --verify-vendor)"
+yes_ 'galaxy Grad-CAM served figures match their pinned pixels and their pinned drawn numbers' \
+     "$(yesrc python3 "$GALTOL" --check)"
+yes_ 'all three Grad-CAM figures are embedded on both served pages' \
+     "$(n=0; for g in "$GALFIG1" "$GALFIG2" "$GALFIG3"; do for p in $GALPAGES; do grep -q "$g" "$DOCS/$p" && n=$((n + 1)); done; done; [ "$n" = 6 ] && printf yes || printf no)"
+yes_ 'the Grad-CAM pages quote the vision numerals the vendored receipt yields' \
+     "$(yesrc gal_fact_ok "$DOCS")"
 yes_ 'printed_form_check accepts the vendored printed-form claim' \
        "$(yesrc python3 "$PDFCHK" --check harness/vendor/seti_plasma_pilot)"
   yes_ 'no machine-local path or username leaks into the served docs and any vendor tree' \
@@ -2785,6 +2873,138 @@ PY
   yes_ 'control: the committed 21 cm G4 binding matches the figure receipt' "$yes"
 fi
 
+# ---- Galaxy Morphology Grad-CAM: three served figures plus the vendored receipts of a
+# LOCAL-ONLY audit repo (no git remote), so the vendored snapshot is the only copy this site can
+# grade. Five arms: a re-sampled served figure, a manifest pinned to different eval receipt bytes,
+# a vendored receipt off its pin, a page numeral the receipt no longer yields, and a manifest
+# whose G4 binding contradicts G4 itself. Each fires on its perturbation and keeps its untouched
+# control green.
+
+if [ "$MODE" = galsync ]; then
+  [ -d "$GALSRC/run/receipts" ] \
+    || { echo "sync-galaxy: no live audit repo at $GALSRC"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  python3 "$GALTOL" --sync-vendor --source "$GALSRC" --root "$REPO" >/dev/null \
+    || { echo "sync-galaxy: sync refused"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  python3 src/tools/bundle_docs.py >/dev/null \
+    || { echo "sync-galaxy: bundle rebuild failed"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  yes_ 'freshly vendored Grad-CAM snapshot verifies against sums, pin and cross-pins' \
+       "$(yesrc python3 "$GALTOL" --verify-vendor)"
+  yes_ 'served Grad-CAM figures match the re-pinned bytes and their drawn numbers' \
+       "$(yesrc python3 "$GALTOL" --check)"
+  yes_ 'the re-vendored Grad-CAM snapshot carries no machine-local path' \
+       "$(yesrc python3 src/tools/vendor_scrub.py --check "$GALVEND")"
+  site_currency
+  echo " commit harness/vendor/galaxy_gradcam and the re-spliced docs/ artifacts"
+fi
+
+# galfix sets GALR to a writable copy of the tree the Grad-CAM checks read: vendored snapshot, both
+# pages, all three served figures. Called as a plain statement, never in a command substitution, so
+# the cleanup trap lands on the main shell and the fixture outlives the call.
+galfix(){
+  GALT="$(mktemp -d)"; trap 'rm -rf "$GALT"' EXIT
+  mkdir -p "$GALT/r/$GALVEND" "$GALT/r/docs/assets/pilots" \
+           "$GALT/r/docs/engineering" "$GALT/r/docs/plain-english"
+  cp -a "$GALVEND"/. "$GALT/r/$GALVEND/"
+  cp "$DOCS/engineering/galaxy-morphology-gradcam.md" "$GALT/r/docs/engineering/"
+  cp "$DOCS/plain-english/galaxy-morphology-gradcam.md" "$GALT/r/docs/plain-english/"
+  for g in "$GALFIG1" "$GALFIG2" "$GALFIG3"; do cp "$DOCS/$g" "$GALT/r/docs/$g"; done
+  GALR="$GALT/r"
+}
+
+if [ "$MODE" = galfigbytes ]; then
+  galfix; root="$GALR"
+  python3 - "$root/docs/$GALFIG2" <<'PY'
+import pathlib, sys
+f = pathlib.Path(sys.argv[1]); b = bytearray(f.read_bytes()); b[len(b) // 2] ^= 0x01
+f.write_bytes(bytes(b))
+PY
+  yes=no
+  out="$(python3 "$GALTOL" --check --root "$root" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"FIG-STALE-PIXELS"* ]] && yes=yes || yes=no
+  yes_ 'the Grad-CAM figure row refuses a served PNG whose bytes left the pinned sample' "$yes"
+  yes=no
+  out="$(python3 "$GALTOL" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed Grad-CAM figures are the audit sample' "$yes"
+fi
+
+if [ "$MODE" = galfigdata ]; then
+  galfix; root="$GALR"
+  python3 - "$root/$GALVEND/fig_manifest.json" <<'PY'
+import pathlib, sys
+f = pathlib.Path(sys.argv[1]); t = f.read_text(encoding="utf-8")
+i = t.index('"data_sha256"'); h = t.index(':', i) + 1
+d = t.index('"', h) + 1; e = t.index('"', d)
+alt = "0" if t[d:e][-1] != "0" else "1"
+f.write_text(t[:e - 1] + alt + t[e:], encoding="utf-8")
+PY
+  yes=no
+  out="$(python3 "$GALTOL" --verify-vendor --root "$root" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"FIG-STALE-DATA"* ]] && yes=yes || yes=no
+  yes_ 'the Grad-CAM manifest row refuses a pin tied to different eval receipt bytes' "$yes"
+  yes=no
+  out="$(python3 "$GALTOL" --verify-vendor 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"VERIFY-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed Grad-CAM manifest vouches for the receipts it names' "$yes"
+fi
+
+if [ "$MODE" = galfigpin ]; then
+  galfix; root="$GALR"
+  python3 - "$root/$GALVEND/run/receipts/G3_eval_physics.json" <<'PY'
+import json, pathlib, sys
+p = pathlib.Path(sys.argv[1]); rec = json.loads(p.read_text(encoding="utf-8"))
+rec["test"]["n"] = rec["test"]["n"] + 1
+p.write_text(json.dumps(rec, indent=2) + "\n", encoding="utf-8")
+PY
+  yes=no
+  out="$(python3 "$GALTOL" --verify-vendor --root "$root" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"PIN-MISMATCH"* || "$out" == *"PIN-STALE"* ]] && yes=yes || yes=no
+  yes_ 'the Grad-CAM pin row refuses a vendored receipt that left its digest' "$yes"
+  yes=no
+  out="$(python3 "$GALTOL" --verify-vendor 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"VERIFY-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed Grad-CAM pin vouches for the receipts it names' "$yes"
+fi
+
+if [ "$MODE" = galfact ]; then
+  galfix; root="$GALR"
+  python3 - "$root/docs/engineering/galaxy-morphology-gradcam.md" <<'PY'
+import pathlib, sys
+f = pathlib.Path(sys.argv[1])
+t = f.read_text(encoding="utf-8")
+assert "0.8072" in t, "no committed accuracy to perturb"
+f.write_text(t.replace("0.8072", "0.8071"), encoding="utf-8")
+PY
+  yes=no
+  out="$(gal_fact_ok "$root/docs" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"FACT-DRIFT"* ]] && yes=yes || yes=no
+  yes_ 'the Grad-CAM fact row refuses a page whose quoted accuracy drifted from the receipt' "$yes"
+  yes=no
+  out="$(gal_fact_ok "$DOCS" 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && yes=yes || yes=no
+  yes_ 'control: the committed Grad-CAM pages quote the numerals the receipt yields' "$yes"
+fi
+
+if [ "$MODE" = galg4cross ]; then
+  galfix; root="$GALR"
+  python3 - "$root/$GALVEND/fig_manifest.json" <<'PY'
+import json, pathlib, sys
+p = pathlib.Path(sys.argv[1]); man = json.loads(p.read_text(encoding="utf-8"))
+rel = sorted(man["g4_binding"])[0]
+v = man["g4_binding"][rel]
+man["g4_binding"][rel] = ("0" if v[-1] != "0" else "1") + v[1:]
+p.write_text(json.dumps(man, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+PY
+  yes=no
+  out="$(python3 "$GALTOL" --verify-vendor --root "$root" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"FIG-RECEIPT-CROSS"* ]] && yes=yes || yes=no
+  yes_ 'the Grad-CAM manifest row refuses a G4 binding G4 itself denies' "$yes"
+  yes=no
+  out="$(python3 "$GALTOL" --verify-vendor 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"VERIFY-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed Grad-CAM G4 binding matches the figure receipt' "$yes"
+fi
+
 if [ "$MODE" = sixpage ]; then
   rm -rf "$TMP/dr"; mkdir -p "$TMP/dr"; cp -a docs "$TMP/dr/docs"
   python3 - "$TMP/dr/docs/plain-english/seam-01.md" <<'PY' || { echo "six mutant: no numeral to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
@@ -2972,6 +3192,8 @@ if [ "$MODE" = numeral ] || [ "$MODE" = bundle ] || [ "$MODE" = asset ] \
    || [ "$MODE" = exofigpin ] || [ "$MODE" = exofact ] \
    || [ "$MODE" = mwfigbytes ] || [ "$MODE" = mwfigdata ] \
    || [ "$MODE" = mwfigpin ] || [ "$MODE" = mwfact ] || [ "$MODE" = mwg4cross ] \
+   || [ "$MODE" = galfigbytes ] || [ "$MODE" = galfigdata ] \
+   || [ "$MODE" = galfigpin ] || [ "$MODE" = galfact ] || [ "$MODE" = galg4cross ] \
    || [ "$MODE" = homeleak ] \
    || [ "$MODE" = sixclaim ] \
    || [ "$MODE" = partialsync ]; then

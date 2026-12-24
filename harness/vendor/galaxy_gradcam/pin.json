@@ -1,0 +1,15 @@
+{
+  "files": {
+    "run/preflight/SHA256SUMS": "ce80ed0338ef1218501fe1e48e47630dcaa3da60f3b5ec1759e5150e6d9be0ef",
+    "run/preflight/download_receipts.json": "757dfbfef5e71a2deb20fdab4707b45e3b44a126e8d099af08b36db55310c4b3",
+    "run/receipts/G0_env.json": "32c30c75b4c75c3f74efd71508168e0b2d34efe8a79147bad11b9f8f4a3a9422",
+    "run/receipts/G2_dataset_splits.json": "c481729791b85b851d0de40d859d030b26849a6718a01027d9317b470829a64c",
+    "run/receipts/G3_eval_physics.json": "3c672c5438c4612e721196cecfa563bd40bd970b414e37cd943524cbf0e58a7a",
+    "run/receipts/G4_figures.json": "e87db7c6ce180810898cd234ce49593c4b9dde64ebbeb1a1f8283a946855da81"
+  },
+  "schema": "gmgca/pin-v1",
+  "source_head": "04b23e92f0edefcc51dac71ec3777227c314a2c7",
+  "source_note": "local-only audit repository; no git remote, no public repository URL",
+  "tool": "src/tools/galaxy_gradcam_vendor.py",
+  "tree_digest": "f00aba57bcb543bf5413dffbe56a47462b1e824c5ad1282c0028d90844fa8e21"
+}

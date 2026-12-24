@@ -36,6 +36,11 @@
 - [Milky Way 21 cm Rotation Curve, Plain English](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/milkyway-21cm.html): The 1420 MHz radio glow of cold hydrogen read as a speedometer for our Galaxy: what a Doppler shift, a longitude-velocity heatmap and the tangent-point trick are, why the measured 232.9 km/s plateau 156.4 km/s above the Keplerian expectation means unseen mass, and how four mutant tests catch our own errors.
 - [Milky Way 21 cm Rotation Curve Engineering](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/milkyway-21cm.html): Full provenance for the audit in a local-only repo (no git remote): NASA LAMBDA zero-credential endpoints, 297.2 MiB under 18 SHA-256 pins, TB >= 5.00 K tangent-point extraction in Q1 (15-80 deg) and Q4 (280-345 deg) with n=66 each, pooled median V(3-8 kpc) = 232.9 km/s against a Keplerian 83.8 km/s at 7.5 kpc, gates G1-G4 rc=0 and mutants M1-M4 rc=1 including M3's real velocity-axis bug.
 
+## Galaxy Morphology Grad-CAM Audit (Vision AI)
+
+- [Galaxy Morphology Grad-CAM, Plain English](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/galaxy-morphology-gradcam.html): A vision model learns ten galaxy shapes from public Legacy Survey imaging - 17,674 usable galaxies under 22 SHA-256 pins - and heatmaps show it looks at the galaxy 32.96 times harder than at empty sky, while five mutant traps prove the score is not a shortcut.
+- [Galaxy Morphology Grad-CAM Engineering](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/galaxy-morphology-gradcam.html): Full provenance for the vision audit in a local-only repo (no git remote): anonymous Hugging Face parquet ingest under a 3.50 GiB budget, 59 label-disagreeing duplicate groups plus 3 blank images excluded, hash-disjoint stratified 12,373/2,651/2,650 splits, convnext_tiny bf16 training (test accuracy 0.8072, macro F1 0.7922, rotation-90 agreement 0.8808, centre/sky saliency 32.96), gates G1-G4 rc=0 and mutants M1-M5 rc=1, with --sync-galaxy as the re-pin path.
+
 ## Repository Source & License
 
 - [GitHub Repository](https://github.com/spoon-t8i/omp-governance-scaffold): Source scripts (`src/pre_compact_sieve.py`), Apache 2.0 `LICENSE`, and `NOTICE`.

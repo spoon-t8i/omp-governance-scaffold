@@ -1,0 +1,86 @@
+{
+  "checks": {
+    "center_vs_sky_saliency": {
+      "ok": true,
+      "threshold_min": 1.5,
+      "value": 32.9633
+    },
+    "macro_f1": {
+      "ok": true,
+      "threshold_min": 0.7,
+      "value": 0.7922
+    },
+    "rotation90_agreement": {
+      "ok": true,
+      "threshold_min": 0.85,
+      "value": 0.8808
+    },
+    "test_accuracy": {
+      "ok": true,
+      "threshold_min": 0.75,
+      "value": 0.8072
+    }
+  },
+  "created_utc": "2026-12-23T23:37:44Z",
+  "failed": [],
+  "gate": "G3",
+  "model": {
+    "arch": "convnext_tiny",
+    "epoch": 14,
+    "hyperparameters": {
+      "accum": 8,
+      "arch": "convnext_tiny",
+      "batch": 4,
+      "device": "cuda:0",
+      "epochs": 15,
+      "eval_batch": 16,
+      "freeze": 3,
+      "lr": 0.0003,
+      "ls": 0.1,
+      "min_lr": 1e-05,
+      "out": "models/best_model.pt",
+      "seed": 42,
+      "total_params": 27827818,
+      "trainable_params": 15479818,
+      "warmup_steps": 300,
+      "wd": 0.05
+    },
+    "path": "models/best_model.pt",
+    "seed": 42,
+    "sha256": "59bcc1b475f2d9cb0ffc0d89a3946285e54ffa1b47f3cf221a2a86eb8551877d",
+    "val_accuracy": 0.8053564692568842,
+    "val_macro_f1": 0.7898360406952321
+  },
+  "ok": true,
+  "result": "verified",
+  "rotation90": {
+    "agreement": 0.8808,
+    "n": 2650
+  },
+  "saliency": {
+    "disk_radius_px": 64,
+    "per_image_ratio_min": 0.1301,
+    "ratio_mean": 32.9633,
+    "ratio_std": 92.7432,
+    "sample": 64,
+    "sky_radius_px": 96
+  },
+  "schema": "gmgca/g3-v1",
+  "test": {
+    "accuracy": 0.8072,
+    "macro_f1": 0.7922,
+    "n": 2650,
+    "per_class_f1": {
+      "0": 0.4786,
+      "1": 0.8627,
+      "2": 0.8894,
+      "3": 0.8667,
+      "4": 0.7835,
+      "5": 0.8114,
+      "6": 0.6957,
+      "7": 0.6675,
+      "8": 0.9259,
+      "9": 0.9412
+    }
+  }
+}

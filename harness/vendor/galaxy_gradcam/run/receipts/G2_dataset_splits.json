@@ -1,0 +1,293 @@
+{
+  "checks": {
+    "class_counts_match": {
+      "ok": true,
+      "recomputed": {
+        "test": {
+          "0": 160,
+          "1": 276,
+          "2": 396,
+          "3": 303,
+          "4": 50,
+          "5": 306,
+          "6": 274,
+          "7": 392,
+          "8": 213,
+          "9": 280
+        },
+        "train": {
+          "0": 747,
+          "1": 1291,
+          "2": 1848,
+          "3": 1416,
+          "4": 233,
+          "5": 1429,
+          "6": 1277,
+          "7": 1829,
+          "8": 995,
+          "9": 1308
+        },
+        "val": {
+          "0": 160,
+          "1": 277,
+          "2": 396,
+          "3": 303,
+          "4": 50,
+          "5": 306,
+          "6": 274,
+          "7": 392,
+          "8": 213,
+          "9": 280
+        }
+      },
+      "recorded": {
+        "test": {
+          "0": 160,
+          "1": 276,
+          "2": 396,
+          "3": 303,
+          "4": 50,
+          "5": 306,
+          "6": 274,
+          "7": 392,
+          "8": 213,
+          "9": 280
+        },
+        "train": {
+          "0": 747,
+          "1": 1291,
+          "2": 1848,
+          "3": 1416,
+          "4": 233,
+          "5": 1429,
+          "6": 1277,
+          "7": 1829,
+          "8": 995,
+          "9": 1308
+        },
+        "val": {
+          "0": 160,
+          "1": 277,
+          "2": 396,
+          "3": 303,
+          "4": 50,
+          "5": 306,
+          "6": 274,
+          "7": 392,
+          "8": 213,
+          "9": 280
+        }
+      }
+    },
+    "class_presence": {
+      "classes_per_bucket": {
+        "test": 10,
+        "train": 10,
+        "val": 10
+      },
+      "n_classes": 10,
+      "ok": true
+    },
+    "duplicate_exclusion": {
+      "every_copy_label_conflicted": true,
+      "ok": true,
+      "recomputed_indices": [
+        10253,
+        6598,
+        9073,
+        12639,
+        12501,
+        8292,
+        6753,
+        10201
+      ],
+      "recomputed_n": 59,
+      "recorded_indices": [
+        10253,
+        6598,
+        9073,
+        12639,
+        12501,
+        8292,
+        6753,
+        10201
+      ],
+      "recorded_n": 59
+    },
+    "hash_disjoint": {
+      "ok": true,
+      "overlap": {
+        "train/test": [],
+        "train/val": [],
+        "val/test": []
+      }
+    },
+    "hash_fidelity": {
+      "errors": [],
+      "ok": true
+    },
+    "image_shape": {
+      "dtypes": [
+        "uint8"
+      ],
+      "expected": [
+        256,
+        256,
+        3
+      ],
+      "ok": true,
+      "shapes": [
+        "256x256x3"
+      ]
+    },
+    "index_coverage": {
+      "missing": [],
+      "ok": true,
+      "rows": 17674,
+      "unexpected": [],
+      "unique": 17674,
+      "usable": 17674
+    },
+    "index_disjoint": {
+      "ok": true,
+      "overlap": {
+        "train/test": [],
+        "train/val": [],
+        "val/test": []
+      }
+    },
+    "inputs_fingerprint": {
+      "ok": true,
+      "recomputed": "18e9d2d053a46ac2af44ac02a52879670ad13009e2a259147284b47e534062c9",
+      "recorded": "18e9d2d053a46ac2af44ac02a52879670ad13009e2a259147284b47e534062c9"
+    },
+    "label_alignment": {
+      "index_counts": {
+        "test": 2650,
+        "train": 12373,
+        "val": 2651
+      },
+      "label_counts": {
+        "test": 2650,
+        "train": 12373,
+        "val": 2651
+      },
+      "ok": true
+    },
+    "pixel_bounds": {
+      "mean_range": [
+        32.0,
+        167.2357
+      ],
+      "nonfinite_pixels": 0,
+      "ok": true,
+      "pixel_max": 255,
+      "pixel_min": 0,
+      "std_range": [
+        0.0,
+        72.3872
+      ]
+    },
+    "row_count": {
+      "declared": 17736,
+      "manifest_declared": 17736,
+      "observed": 17736,
+      "ok": true
+    },
+    "stratification": {
+      "ok": true,
+      "recomputed_max_deviation": {
+        "test": 0.000325,
+        "train": 0.0003,
+        "val": 0.000217
+      },
+      "recorded_max_deviation": {
+        "test": 0.000325,
+        "train": 0.0003,
+        "val": 0.000217
+      },
+      "tolerance": 0.02,
+      "violations": []
+    },
+    "uniform_exclusion": {
+      "ok": true,
+      "recomputed_indices": [
+        774,
+        7819,
+        10501
+      ],
+      "recomputed_n": 3,
+      "recorded_indices": [
+        774,
+        7819,
+        10501
+      ],
+      "recorded_n": 3
+    },
+    "usable_accounting": {
+      "excluded_duplicate": 59,
+      "excluded_uniform": 3,
+      "ok": true,
+      "recorded": 17674,
+      "usable": 17674
+    }
+  },
+  "class_names": {
+    "0": "Disturbed galaxies",
+    "1": "Merging galaxies",
+    "2": "Round smooth galaxies",
+    "3": "In-between round smooth galaxies",
+    "4": "Cigar-shaped smooth galaxies",
+    "5": "Barred spiral galaxies",
+    "6": "Unbarred tight spiral galaxies",
+    "7": "Unbarred loose spiral galaxies",
+    "8": "Edge-on galaxies without bulge",
+    "9": "Edge-on galaxies with bulge"
+  },
+  "created_utc": "2026-12-23T23:37:27Z",
+  "failed": [],
+  "fractions": {
+    "test": 0.15,
+    "train": 0.7,
+    "val": 0.15
+  },
+  "gate": "G2",
+  "n_ingested": 17736,
+  "n_usable": 17674,
+  "ok": true,
+  "pixel_audit": {
+    "blank_images": 3,
+    "dtypes": [
+      "uint8"
+    ],
+    "encoded_bytes_total": 2542291726,
+    "encoded_formats": [
+      "PNG"
+    ],
+    "mean_range": [
+      32.0,
+      167.2357
+    ],
+    "n_images": 17736,
+    "nonfinite_pixels": 0,
+    "pixel_max": 255,
+    "pixel_min": 0,
+    "shapes": [
+      "256x256x3"
+    ],
+    "std_range": [
+      0.0,
+      72.3872
+    ]
+  },
+  "result": "verified",
+  "schema": "gmgca/g2-v1",
+  "seed": 42,
+  "split_sizes": {
+    "test": 2650,
+    "train": 12373,
+    "val": 2651
+  },
+  "splits_file": "splits.json",
+  "workers": 8
+}

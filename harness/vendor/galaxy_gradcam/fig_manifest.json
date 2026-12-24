@@ -1,0 +1,16 @@
+{
+  "data_sha256": "1b42e22d117494da84ac599f1ea141d09d34177f4c7d7a992a0beeeb4b954e1a",
+  "files": {
+    "assets/pilots/fig1_gradcam_morphology_grid.png": "3de6ec9bfdd7f29471ebd337c0448568c62ded3c81c8c0182f1fc37e2191f863",
+    "assets/pilots/fig2_confusion_calibration.png": "1ef4b599070d1ac3df3493543eaa3d57f8d00f63ec431f0d356327caa6a582fc",
+    "assets/pilots/fig3_embedding_projection.png": "ad745cf1044964273e3a966c0a94d0d192e90986d674146489a92912874db3fa"
+  },
+  "g4_binding": {
+    "assets/pilots/fig1_gradcam_morphology_grid.png": "3de6ec9bfdd7f29471ebd337c0448568c62ded3c81c8c0182f1fc37e2191f863",
+    "assets/pilots/fig2_confusion_calibration.png": "1ef4b599070d1ac3df3493543eaa3d57f8d00f63ec431f0d356327caa6a582fc",
+    "assets/pilots/fig3_embedding_projection.png": "ad745cf1044964273e3a966c0a94d0d192e90986d674146489a92912874db3fa"
+  },
+  "receipt": "run/receipts/G4_figures.json",
+  "schema": "gmgca/fig-manifest-v1",
+  "tool": "src/tools/galaxy_gradcam_vendor.py"
+}

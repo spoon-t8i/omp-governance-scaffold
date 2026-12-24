@@ -1,0 +1,49 @@
+{
+  "created_utc": "2026-12-23T23:38:31Z",
+  "failed": [],
+  "failures": {},
+  "figures_dir": "figs",
+  "files": {
+    "fig1_gradcam_morphology_grid.png": {
+      "bytes": 4359643,
+      "pinned_ok": true,
+      "pixel_variance": 11016.12,
+      "sha256": "3de6ec9bfdd7f29471ebd337c0448568c62ded3c81c8c0182f1fc37e2191f863",
+      "shape": [
+        3625,
+        850,
+        3
+      ]
+    },
+    "fig2_confusion_calibration.png": {
+      "bytes": 82053,
+      "pinned_ok": true,
+      "pixel_variance": 10335.718,
+      "sha256": "1ef4b599070d1ac3df3493543eaa3d57f8d00f63ec431f0d356327caa6a582fc",
+      "shape": [
+        780,
+        1755,
+        3
+      ]
+    },
+    "fig3_embedding_projection.png": {
+      "bytes": 206701,
+      "pinned_ok": true,
+      "pixel_variance": 1206.35,
+      "sha256": "ad745cf1044964273e3a966c0a94d0d192e90986d674146489a92912874db3fa",
+      "shape": [
+        910,
+        1118,
+        3
+      ]
+    }
+  },
+  "gate": "G4",
+  "ok": true,
+  "result": "verified",
+  "schema": "gmgca/g4-v1",
+  "thresholds": {
+    "min_bytes_exclusive": 20480,
+    "min_pixel_variance": 1.0
+  }
+}

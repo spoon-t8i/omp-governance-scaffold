@@ -1,0 +1,73 @@
+{
+  "declared": {
+    "data_budget_bytes": 3758096384,
+    "dataset_images": 17736,
+    "manifest_blob_bytes": 2542637928
+  },
+  "failed": [],
+  "memory_total_gib": 94.2,
+  "module2_ready": true,
+  "nvcc_version": "13.5",
+  "nvidia_smi": {
+    "driver_version": "620.85.02",
+    "gpus": [
+      {
+        "driver_version": "620.85.02",
+        "memory_total_mib": 16311,
+        "name": "NVIDIA GeForce RTX 5060 Ti"
+      },
+      {
+        "driver_version": "620.85.02",
+        "memory_total_mib": 16311,
+        "name": "NVIDIA GeForce RTX 5060 Ti"
+      }
+    ]
+  },
+  "ok": true,
+  "packages": {
+    "h5py": "3.16.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pillow": "13.0.0",
+    "pyarrow": "27.0.0",
+    "requests": "2.34.2",
+    "scikit-learn": "1.10.0",
+    "timm": "1.0.32",
+    "torch": "2.10.0+cu130",
+    "torchvision": "0.25.0+cu130"
+  },
+  "platform": {
+    "cpu_count": 24,
+    "machine": "x86_64",
+    "release": "7.4.0-2-cachyos",
+    "system": "Linux"
+  },
+  "python": {
+    "implementation": "cpython",
+    "version": "3.13.13"
+  },
+  "schema": "gmgca/g0-env-v1",
+  "torch": {
+    "cuda_available": true,
+    "cuda_build": "13.0",
+    "cudnn": 91501,
+    "device_count": 2,
+    "devices": [
+      {
+        "capability": "12.0",
+        "index": 0,
+        "multiprocessors": 36,
+        "name": "NVIDIA GeForce RTX 5060 Ti",
+        "total_memory_bytes": 16682713088
+      },
+      {
+        "capability": "12.0",
+        "index": 1,
+        "multiprocessors": 36,
+        "name": "NVIDIA GeForce RTX 5060 Ti",
+        "total_memory_bytes": 16682713088
+      }
+    ],
+    "version": "2.10.0+cu130"
+  }
+}
