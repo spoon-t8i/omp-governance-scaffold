@@ -5,9 +5,10 @@ broadband / pulse-train FAR-locked bake-off audit (plain-English + engineering, 
 each) with a docs gate that fails closed; every published page is remote-only and every internal link resolves.
 
 Commits: @42ca6e2 +@c5144ba +@67fbef1 +@c540463 +@de9584b +@251909d +@d7b690e +@34f92e9 +@270c720 +@f09fbe6 (bake-off pages; this record updated);
-all but @f09fbe6 pushed through the `pre-push` hook that runs the gate below - `main` is one commit
-ahead of `origin/main`, held locally until the operator says push, so the live-pages arm reports INFO
-"Pages build is behind HEAD" rather than grading the un-published pair.
+pushed through the `pre-push` hook that runs the gate below (`a2a229a..d1560ba`, 253 pass / 0 fail
+inside the hook, `main` == `origin/main`); the gate reads 254/0 once the Pages build reaches HEAD, the
+extra row being the live snapshot arm that prints INFO "Pages build is behind HEAD" while a commit is
+un-published.
 
 Paths are repo-relative; the site is published under a project path, not the host root.
 
@@ -86,7 +87,7 @@ not to a sentence someone liked.
    also trace to the receipts, not to the prose it links.
 
 ## Verification at closeout
-- Bake-off pilot @f09fbe6 (LOCAL-ONLY, no push): `python3 src/tools/seti_far_vendor.py
+- Bake-off pilot @f09fbe6 +@d1560ba: `python3 src/tools/seti_far_vendor.py
   --verify-vendor` -> `CHECK-OK seti_far_vendor.py: 13 vendored files, 3 figure pins` (rc 0),
   `--check` -> 3 served figures on their pinned bytes (rc 0); served PNGs `cmp`-identical to the
   audit `figs/` at 123850 / 85447 / 121075 B. `pin.json` pins 13 receipt files under tree digest
@@ -96,6 +97,15 @@ not to a sentence someone liked.
   each exit rc=1 with their control row green (2 pass / 0 fail). `sbf_fact_ok` binds 89 quoted
   values, including the exact cliff thresholds (`0.36064451932907104`, `41.75`,
   `14.708375930786133`) and the three pixel geometries, so a page numeral cannot be re-typed.
+- Live @f09fbe6 (Pages served the new bytes within 32 s): `/plain-english/seti-broadband-far-bakeoff.html`
+  (28,662 B) and `/engineering/seti-broadband-far-bakeoff.html` (56,078 B) 200, 3 `<img>` each, all six
+  figure requests 200 at exactly their pinned byte counts (123,850 / 85,447 / 121,075), the switcher href
+  resolves in both directions, `llms.txt` indexes both pages, `llms-full.txt` (497,891 B as served) carries
+  both titles and `index.html` carries the nav entry and both cards. The only `/home/`, `.omp` and `/tmp/`
+  occurrences in the served HTML are the ellipsis forms (`/home/…`) in the engineering page's own hygiene
+  sentence, which quote the rule without a username; the negative control is real - appending one line
+  containing a literal `/home/snoop/...` path to a copy of that page makes
+  `python3 src/tools/vendor_scrub.py --check docs harness/vendor` print `HOME-LEAK …:342` and exit rc 5.
 - The bake-off source repo carries no git remote, so its receipts are vendored rather than linked:
   both pages print `source_head 67f23961e516b1924ecf1d9419e47c42ca2c15d8`, name
   `./harness/docs_gate.sh --sync-seti-far` as the re-pin path, and the engineering page says the
