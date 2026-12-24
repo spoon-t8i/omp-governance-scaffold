@@ -1,9 +1,9 @@
 # perm-record - omp-governance-scaffold (GitHub Pages site)
 **Status:** CLOSED 2026-12-23 · the site publishes the governance record, the two SETI write-ups and
-the Milky Way 21 cm rotation-curve audit (plain-English + engineering, three pinned figures) with a
-docs gate that fails closed; every published page is remote-only and every internal link resolves.
+the Milky Way 21 cm rotation-curve audit and the Galaxy Morphology Grad-CAM vision audit
+(plain-English + engineering, three pinned figures each) with a docs gate that fails closed; every published page is remote-only and every internal link resolves.
 
-Commits: @42ca6e2 +@c5144ba +@67fbef1 +@c540463 +@de9584b +@251909d +@d7b690e (this record updated);
+Commits: @42ca6e2 +@c5144ba +@67fbef1 +@c540463 +@de9584b +@251909d +@d7b690e +@34f92e9 (this record updated);
 `main` == `origin/main`, every one pushed through the `pre-push` hook that runs the gate below.
 
 Paths are repo-relative; the site is published under a project path, not the host root.
@@ -18,7 +18,7 @@ not to a sentence someone liked.
 ## Referents (coordinates, not copies)
 | what | where |
 |---|---|
-| The docs gate (225 checks, 0 fail) | `harness/docs_gate.sh` @d7b690e, run `bash harness/docs_gate.sh` |
+| The docs gate (240 checks, 0 fail) | `harness/docs_gate.sh` @34f92e9, run `bash harness/docs_gate.sh` |
 | Remote-only / image / index / link checker | `src/tools/check_docs_assets.py` @de9584b (6 synthetic-site arms: good passes, each defect class fails) |
 | Printed-form guard (paper text vs extraction) | `src/tools/printed_form_check.py` |
 | Pilot #7 ERRATUM page | `docs/engineering/seti-plasma.md`, `docs/plain-english/seti-plasma.md` @67fbef1 |
@@ -26,6 +26,9 @@ not to a sentence someone liked.
 | Milky Way 21 cm audit pages + three served figures | `docs/plain-english/milkyway-21cm.md`, `docs/engineering/milkyway-21cm.md`, `docs/assets/pilots/fig{1,2,3}_*.png` @d7b690e |
 | 21 cm vendor snapshot + figure/pin/data verifier | `harness/vendor/milkyway_21cm/` (7 files, snapshot digest `2f820448…`), `src/tools/milkyway_21cm_vendor.py` (`--sync-vendor` \| `--verify-vendor` \| `--check`) @d7b690e |
 | The 21 cm source audit (local-only, **no git remote**) | `~/Projects/milkyway-21cm-rotation-audit` @41eac90, re-pin path `bash harness/docs_gate.sh --sync-milkyway` or `MILKYWAY_SRC=…` |
+| Galaxy Grad-CAM audit pages + three served figures | `docs/plain-english/galaxy-morphology-gradcam.md`, `docs/engineering/galaxy-morphology-gradcam.md`, `docs/assets/pilots/fig{1,2,3}_*.png` @34f92e9 |
+| Grad-CAM vendor snapshot + figure/pin/data verifier | `harness/vendor/galaxy_gradcam/` (6 receipt files, snapshot digest `f00aba57…`), `src/tools/galaxy_gradcam_vendor.py` (`--sync-vendor` \| `--verify-vendor` \| `--check`) @34f92e9 |
+| The Grad-CAM source audit (local-only, **no git remote**) | `~/Projects/galaxy-morphology-gradcam-audit` @04b23e9, re-pin path `bash harness/docs_gate.sh --sync-galaxy` or `GALAXY_SRC=…` |
 | Global nav resolution | `docs/_layouts/default.html` + `docs/_config.yml` @de9584b |
 | kramdown table-boundary law | whole-row `w()` calls + fence-aware `norm_tables()` in the page generators (`src/make_*_page.py`) |
 
@@ -59,10 +62,20 @@ not to a sentence someone liked.
    chunks from the vendored receipts, so a re-sampled figure or a stale pin fails open-eyed rather
    than keeping a caption that no longer matches its own plot.
 
+7. **A verifier that re-states the leak patterns is caught by the leak scan it ships in.** The
+   Grad-CAM gate row first re-typed the home-path grep and the vendor tool carried its own byte
+   literals for it, so the site's own rule - zero hits in any changed file - flagged the detectors
+   instead of the data. Both now call the one rule set: `vendor_scrub.py --check` in the gate and
+   `scrub_str` in the tool, which also scans the latin-1-decoded pixel bytes, so a PNG that
+   carries a host path is refused at sync (`SYNC-REFUSED`, rc=2) rather than rewritten - the
+   figure pins demand byte identity.
+
 ## Verification at closeout
-- `bash harness/docs_gate.sh` -> 225 checks, 0 fail (199 -> 209 figure/nav rows -> 211 path-scrub rows
-  -> 225 = 211 + 4 21 cm positive rows + 10 21 cm mutant-registration rows); green through the
-  `pre-push` hook on @67fbef1, @c540463, @de9584b, @251909d, @d7b690e and on the commit that edits
+- `bash harness/docs_gate.sh` -> 240 checks, 0 fail (225 at the 21 cm closeout -> 240 = +14 Grad-CAM
+  rows: 4 positive (vendor verify, pinned pixels + drawn data, embed-on-both-pages, quoted
+  numerals) + 10 mutant-registration; the conditional radio `--verify-live` row grades once the
+  push is live, so an offline run honestly reads 239); green through the `pre-push` hook on
+  @67fbef1, @c540463, @de9584b, @251909d, @d7b690e, @34f92e9 and on the commit that edits
   these lines.
 - 21 cm arms @d7b690e: `--verify-vendor` -> `VERIFY-OK files=7`; `--check` -> `CHECK-OK figures=3`;
   served PNGs `cmp`-identical to the audit `figs/` at 601740 / 154681 / 123258 B; the vendored
@@ -70,6 +83,15 @@ not to a sentence someone liked.
   `--mutant-{figure-byte,figure-data,pin-stale,fact-drift,g4-cross}-milkyway` each exit rc=1 with
   their control row green (2 pass / 0 fail), and the re-typed `232.9 -> 233.0` page drift fails the
   fact row, so no published numeral is transcribed by hand.
+- Grad-CAM arms @34f92e9: `--verify-vendor` -> `VERIFY-OK receipts=6`; `--check` -> `CHECK-OK
+  figures=3`; served PNGs `cmp`-identical to the audit `figs/` at 4359643 / 82053 / 206701 B.
+  Mutant arms `--mutant-{figure-byte,figure-data,pin-stale,fact-drift,g4-cross}-galaxy` each exit
+  rc=1 with their control green (2 pass / 0 fail), and a clean re-sync reproduces the committed
+  snapshot byte-for-byte (only `pin.json`'s `source_head` differs, absent in a git-less fixture),
+  so the snapshot is derived, not typed.
+- Live @34f92e9: `/plain-english/galaxy-morphology-gradcam.html` and
+  `/engineering/galaxy-morphology-gradcam.html` 200, 3 `<img>` each, all three Grad-CAM PNGs 200
+  at exactly their pinned byte counts, the switcher hrefs resolve, served HTML 0 leak hits.
 - Live @d7b690e: `/plain-english/milkyway-21cm.html` (15918 B) and `/engineering/milkyway-21cm.html`
   (31634 B) 200, 3 `<img>` each, all three PNGs 200 at exactly their pinned byte counts, the two
   switcher hrefs resolve, served HTML 0 leak hits; `llms.txt` carries both links, `llms-full.txt`
