@@ -167,6 +167,14 @@
 #   --mutant-pin-stale-galaxy   (rc=1) : a vendored vision receipt off its pinned digest
 #   --mutant-fact-drift-galaxy  (rc=1) : a quoted vision numeral the receipt no longer yields
 #   --mutant-g4-cross-galaxy    (rc=1) : a manifest G4 binding G4 itself denies
+#   --sync-seti-far : refresh harness/vendor/seti_far/ and the three served SETI broadband
+# figures from the live audit repo ($SETI_FAR_SRC); that repo is local-only
+# (no git remote), so the vendored snapshot is the copy this site can grade at all
+#   --mutant-figure-byte-seti-far (rc=1) : a served SETI broadband PNG off its pinned bytes
+#   --mutant-figure-data-seti-far (rc=1) : the figure manifest pinned to different bake-off receipt bytes
+#   --mutant-pin-stale-seti-far   (rc=1) : a vendored FAR receipt off its pinned digest
+#   --mutant-fact-drift-seti-far  (rc=1) : a quoted FAR numeral the receipt no longer yields
+#   --mutant-g4-cross-seti-far    (rc=1) : a manifest G4 binding G4 itself denies
 #   --mutant-partial-sync (rc=1) : in a throwaway clone, commit only the vendored half of a
 #       simulated sync and leave the re-spliced docs half dirty, and require the clean-worktree row
 #       to refuse the half-commit while accepting the same sync committed whole.
@@ -295,6 +303,17 @@ GALFIG2=assets/pilots/fig2_confusion_calibration.png
 GALFIG3=assets/pilots/fig3_embedding_projection.png
 GALPAGES="engineering/galaxy-morphology-gradcam.md plain-english/galaxy-morphology-gradcam.md"
 GALSRC="${GALAXY_SRC:-$HOME/Projects/galaxy-morphology-gradcam-audit}"
+# SETI Broadband / Pulse-Train FAR-locked bake-off: three served figures and the vendored receipts
+# of a LOCAL-ONLY audit repo (no git remote, so there is no public repository URL to link). The
+# vendored snapshot is the only source this site can read for the FAR numerals, so a page cannot
+# keep a numeral its own receipt stopped yielding.
+SBFVEND=harness/vendor/seti_far
+SBFTOL=src/tools/seti_far_vendor.py
+SBFFIG1=assets/pilots/fig1_signal_zoo_waterfalls.png
+SBFFIG2=assets/pilots/fig2_far_locked_bakeoff.png
+SBFFIG3=assets/pilots/fig3_averaging_cliff.png
+SBFPAGES="engineering/seti-broadband-far-bakeoff.md plain-english/seti-broadband-far-bakeoff.md"
+SBFSRC="${SETI_FAR_SRC:-$HOME/Projects/seti-broadband-far-audit}"
 SPVEND=harness/vendor/spherex_ice_pilot
 SPLIVE="${SPHEREX_LIVE:-$HOME/tmp/spherex_ice_pilot}"
 SPRUN=run/spherex-pilot-2026-12-19
@@ -429,6 +448,89 @@ if bad:
 print(f"FACT-OK facts={sum(len(v) for v in need.values())}")
 PYG
 }
+# sbf_fact_ok <docs-dir>: every FAR-bake-off numeral the two served pages quote, re-derived from the
+# vendored receipts. The figure and its pin can both stay honest while the prose around them drifts,
+# so every quote is graded against the receipt bytes it claims to report.
+sbf_fact_ok(){ python3 - "$SBFVEND" "$1" <<'PYS'
+import json, pathlib, sys
+vend, docs = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+R = vend / "run/receipts"
+def get(rel):
+    return json.loads((vend / rel).read_text(encoding="utf-8"))
+g0, g1, g2 = get("run/receipts/G0_env.json"), get("run/receipts/G1_pins.json"), get("run/receipts/G2_splits.json")
+g3, g4, lc = get("run/receipts/G3_bakeoff_physics.json"), get("run/receipts/G4_figures.json"), get("run/receipts/LC_leak_control.json")
+m4 = get("run/receipts/M4_zero_dm_trap.json")
+dl = get("run/preflight/download_receipts.json")
+pin, man = get("pin.json"), get("fig_manifest.json")
+cnt, hdr = g2["counts"], g2["header_meta"]
+on = [h for h in hdr.values() if h["role"] == "on_source"][0]
+gchk = g2["checks"]
+tile = gchk["tiles_non_overlapping_by_construction"]["tile"]
+cov, gg = gchk["coverage_accounting_exact"], gchk["guard_gap_in_absolute_seconds"]
+blk = gg["block_duration_s"]
+thr, far, rec, auc, val = g3["locked_thresholds"], g3["test_far"], g3["test_recall"], g3["test_auc"], g3["val"]
+cl = g3["cliff"]
+drop = g3["checks"]["cliff_short_bursts_degrade_at_16x"]["drop_1x_minus_16x"]
+tone = g3["checks"]["cliff_tone_survives_time_16x"]
+cell1, cell16 = cl["grid"]["1x1"], cl["grid"]["16x1"]
+zc = m4["checks"]["cnn_rejects_zero_dm_rfi"]
+sizes = g4["sizes"]
+stds = g4["checks"]
+n = json.dumps
+eng = [
+    f"{dl['total_local_bytes']:,}", f"{dl['budget_bytes']:,}", f"{dl['budget_used_pct']:.2f}",
+    *[f"{r['bytes_streamed']:,}" for _, r in sorted(dl["files"].items())],
+    f"{g1['pinned_bytes_total']:,}", f"{g1['pinned_files']} files pinned",
+    f"{cnt['total_blocks']:,}", f"{cov['used_blocks']:,}", f"{cov['guard_blocks_total']}",
+    f"{g2['guard_gap_blocks']} blocks", f"{blk:.6f}", f"{g2['guard_gap_blocks'] * blk:.6f}",
+    f"{cnt['total_tiles']:,}", f"{cnt['tiles_per_split']['train']:,}",
+    f"{cnt['tiles_per_split']['val']:,}", f"{cnt['tiles_per_split']['test']:,}",
+    f"{tile['n_time']}x{tile['n_freq']}", f"{tile['tile_bandwidth_mhz']}",
+    n(on["tsamp_s"]), n(on["foff_mhz"]), n(on["fch1_mhz"]), n(on["tobs_s"]),
+    f"{on['nsamples']:,}", f"{on['nchans']} channels",
+    f"{thr['cnn']:.6f}", f"{thr['conv']:.6f}", f"{thr['naive_zmax']:.6f}",
+    f"{far['cnn']:.6f}", f"{far['conv']:.6f}", f"{far['naive_zmax']:.6f}",
+    *[f"{rec[k][c]:.6f}" for k in ("cnn", "conv", "naive_zmax") for c in ("A", "B", "C")],
+    f"{auc['cnn']:.6f}", f"{auc['conv']:.6f}", f"{auc['naive_zmax']:.6f}",
+    f"{val['sel']:.6f}", f"{val['n_pos_per_class']:,}", n(g3["far_target_val"]), n(g3["far_test_ceiling"]),
+    f"{drop['B']['cnn']:.6f}", f"{drop['C']['cnn']:.6f}",
+    n(tone["tone_cnn_1x"]), n(tone["tone_cnn_16x"]), n(tone["tone_conv_1x"]), n(tone["tone_conv_16x"]),
+    n(cell1["thr"]["cnn"]), n(cell1["thr"]["conv"]), n(cell16["thr"]["cnn"]), n(cell16["thr"]["conv"]),
+    *[f"{w} \u00d7 {h}" for w, h in man["pixels"].values()],
+    f"{zc['zero_dm_trigger_rate']:.6f}", f"{zc['ratio']:.6f}",
+    *[f"{sizes[k]:,}" for k in sorted(sizes)], f"{g4['min_bytes']:,}",
+    *[f"{stds['pixel_variance_' + k]['pixel_std']:.4f}"
+      for k in ("fig1_signal_zoo_waterfalls", "fig2_far_locked_bakeoff", "fig3_averaging_cliff")],
+    pin["tree_digest"][:16], man["data_sha256"][:16], g3["model"]["sha256"][:16],
+    g1["manifest_sha256"][:16], pin["source_head"][:7],
+    f"{lc['checks']['exempt_line_not_flagged']['exempt_lines']} exempt",
+    g0["checks"]["gpu_model_matches"]["models"][0],
+    g0["gpus"][0]["driver_version"],
+    g0["checks"]["torch_cuda_build_present"]["torch_version_cuda"],
+]
+plain = [
+    f"{dl['total_local_bytes']:,}", f"{cnt['total_blocks']:,}", f"{cnt['total_tiles']:,}",
+    f"{cnt['tiles_per_split']['train']:,}", f"{g2['guard_gap_blocks']} blocks",
+    f"{drop['B']['cnn']:.6f}", f"{drop['C']['cnn']:.6f}", n(g3["far_target_val"]),
+    pin["source_head"][:7], f"{g1['pinned_files']} SHA-256 lines",
+    f"{dl['budget_used_pct']:.2f}",
+]
+need = {"engineering/seti-broadband-far-bakeoff.md": eng,
+        "plain-english/seti-broadband-far-bakeoff.md": plain}
+bad = []
+for rel, facts in need.items():
+    f = docs / rel
+    if not f.is_file():
+        bad.append(rel + ": missing")
+        continue
+    txt = f.read_text(encoding="utf-8")
+    bad += [f"{rel}: {x}" for x in facts if x not in txt]
+if bad:
+    print("FACT-DRIFT " + "; ".join(bad[:8]))
+    sys.exit(1)
+print(f"FACT-OK facts={sum(len(v) for v in need.values())}")
+PYS
+}
 # tree_digest <dir>: content hash of every file, path-independent.
 tree_digest(){ (cd "$1" && find . -type f | sort | xargs -d '\n' sha256sum | sha256sum) | cut -d' ' -f1; }
 # sync_drift <root>: every file under the sync arms' write-set the worktree holds differently from
@@ -452,7 +554,11 @@ SYNC_SET=(harness/vendor docs/cfs-gate4.md docs/chemgym-v2.md docs/guppi-gate5.m
  plain-english/galaxy-morphology-gradcam.md engineering/galaxy-morphology-gradcam.md
  docs/assets/pilots/fig1_gradcam_morphology_grid.png
  docs/assets/pilots/fig2_confusion_calibration.png
- docs/assets/pilots/fig3_embedding_projection.png)
+ docs/assets/pilots/fig3_embedding_projection.png
+ docs/engineering/seti-broadband-far-bakeoff.md docs/plain-english/seti-broadband-far-bakeoff.md
+ docs/assets/pilots/fig1_signal_zoo_waterfalls.png
+ docs/assets/pilots/fig2_far_locked_bakeoff.png
+ docs/assets/pilots/fig3_averaging_cliff.png)
 sync_drift(){ git -C "$1" status --porcelain -- "${SYNC_SET[@]}" 2>/dev/null; }
 # exo_fact_ok <docs-dir>: the fitted control gain exponent the vendored GUPPI receipt yields must
 # still be the numeral the engineering page prints. The figure and its pin can both be honest
@@ -560,6 +666,12 @@ case "${1:-}" in
   --mutant-pin-stale-galaxy)     MODE=galfigpin ;;
   --mutant-fact-drift-galaxy)    MODE=galfact ;;
   --mutant-g4-cross-galaxy)      MODE=galg4cross ;;
+  --sync-seti-far)                 MODE=sbfsync ;;
+  --mutant-figure-byte-seti-far)   MODE=sbffigbytes ;;
+  --mutant-figure-data-seti-far)   MODE=sbffigdata ;;
+  --mutant-pin-stale-seti-far)     MODE=sbffigpin ;;
+  --mutant-fact-drift-seti-far)    MODE=sbffact ;;
+  --mutant-g4-cross-seti-far)      MODE=sbfg4cross ;;
   *) echo "usage: $0 [--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat|--mutant-partial-sync|--mutant-vendor-drift-six|--mutant-pin-stale-six|--mutant-stale-six-figure|--mutant-stale-six-page|--mutant-six-path-leak|--mutant-unverified-contradiction|--mutant-home-leak-vendor|--mutant-stale-scint|--mutant-fact-drift-scint|--mutant-blind-scint-page|--mutant-stale-scint-region|--mutant-stale-scint-llms|--mutant-stripped-scint-marker|--mutant-vendor-drift-scint|--mutant-pin-stale-scint|--mutant-figure-digest-scint|--sync-scint|--mutant-stale-euclid|--mutant-fact-drift-euclid|--mutant-blind-euclid-page|--mutant-stale-euclid-region|--mutant-stale-euclid-llms|--mutant-stripped-euclid-marker|--mutant-vendor-drift-euclid|--mutant-pin-stale-euclid|--mutant-figure-digest-euclid|--mutant-array-byte-euclid|--sync-euclid|--sync-spherex|--mutant-stale-spherex|--mutant-fact-drift-spherex|--mutant-blind-spherex-page|--mutant-stale-spherex-region|--mutant-stale-spherex-llms|--mutant-stripped-spherex-marker|--mutant-vendor-drift-spherex|--mutant-pin-stale-spherex|--mutant-figure-digest-spherex|--mutant-array-byte-spherex|--mutant-unembedded-spherex-figure|--mutant-live-drift-spherex|--mutant-figure-byte-exoipm|--mutant-figure-data-exoipm|--mutant-pin-stale-exoipm|--mutant-fact-drift-exoipm|--sync-milkyway|--mutant-figure-byte-milkyway|--mutant-figure-data-milkyway|--mutant-pin-stale-milkyway|--mutant-fact-drift-milkyway|--mutant-g4-cross-milkyway|--sync-galaxy|--mutant-figure-byte-galaxy|--mutant-figure-data-galaxy|--mutant-pin-stale-galaxy|--mutant-fact-drift-galaxy|--mutant-g4-cross-galaxy]"
      echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2 ;;
 esac
@@ -981,7 +1093,10 @@ PY
            --mutant-g4-cross-milkyway \
            --mutant-figure-byte-galaxy --mutant-figure-data-galaxy \
            --mutant-pin-stale-galaxy --mutant-fact-drift-galaxy \
-           --mutant-g4-cross-galaxy; do
+           --mutant-g4-cross-galaxy \
+           --mutant-figure-byte-seti-far --mutant-figure-data-seti-far \
+           --mutant-pin-stale-seti-far --mutant-fact-drift-seti-far \
+           --mutant-g4-cross-seti-far; do
     out="$TMP/${m#--}.out"; r=0; bash "harness/docs_gate.sh" "$m" >"$out" 2>&1 || r=$?
     # An arm that could not grade a control says so on its own stdout; that note otherwise
     # stays in the per-arm file, and an arm that graded less still exits 1 like a clean one.
@@ -1062,6 +1177,14 @@ yes_ 'all three Grad-CAM figures are embedded on both served pages' \
      "$(n=0; for g in "$GALFIG1" "$GALFIG2" "$GALFIG3"; do for p in $GALPAGES; do grep -q "$g" "$DOCS/$p" && n=$((n + 1)); done; done; [ "$n" = 6 ] && printf yes || printf no)"
 yes_ 'the Grad-CAM pages quote the vision numerals the vendored receipt yields' \
      "$(yesrc gal_fact_ok "$DOCS")"
+yes_ 'seti_far_vendor verifies the vendored FAR bake-off receipts against sums, pin and cross-pins' \
+     "$(yesrc python3 "$SBFTOL" --verify-vendor)"
+yes_ 'seti-broadband served figures match their pinned pixels and their pinned drawn numbers' \
+     "$(yesrc python3 "$SBFTOL" --check)"
+yes_ 'all three SETI broadband figures are embedded on both served pages' \
+     "$(n=0; for g in "$SBFFIG1" "$SBFFIG2" "$SBFFIG3"; do for p in $SBFPAGES; do grep -q "$g" "$DOCS/$p" && n=$((n + 1)); done; done; [ "$n" = 6 ] && printf yes || printf no)"
+yes_ 'the SETI broadband pages quote the FAR numerals the vendored receipt yields' \
+     "$(yesrc sbf_fact_ok "$DOCS")"
 yes_ 'printed_form_check accepts the vendored printed-form claim' \
        "$(yesrc python3 "$PDFCHK" --check harness/vendor/seti_plasma_pilot)"
   yes_ 'no machine-local path or username leaks into the served docs and any vendor tree' \
@@ -3005,6 +3128,131 @@ PY
   yes_ 'control: the committed Grad-CAM G4 binding matches the figure receipt' "$yes"
 fi
 
+if [ "$MODE" = sbfsync ]; then
+  [ -d "$SBFSRC/run/receipts" ] \
+    || { echo "sync-seti-far: no live audit repo at $SBFSRC"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  python3 "$SBFTOL" --sync-vendor --source "$SBFSRC" --root "$REPO" >/dev/null \
+    || { echo "sync-seti-far: sync refused"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  python3 src/tools/bundle_docs.py >/dev/null \
+    || { echo "sync-seti-far: bundle rebuild failed"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  yes_ 'freshly vendored SETI broadband snapshot verifies against sums, pin and cross-pins' \
+       "$(yesrc python3 "$SBFTOL" --verify-vendor)"
+  yes_ 'served SETI broadband figures match the re-pinned bytes and their drawn numbers' \
+       "$(yesrc python3 "$SBFTOL" --check)"
+  yes_ 'the re-vendored SETI broadband snapshot carries no machine-local path' \
+       "$(yesrc python3 src/tools/vendor_scrub.py --check "$SBFVEND")"
+  site_currency
+  echo " commit harness/vendor/seti_far and the re-spliced docs/ artifacts"
+fi
+
+# sbffix sets SBFt to a writable copy of the tree the SETI broadband checks read: vendored snapshot,
+# both pages, all three served figures. Called as a plain statement, never in a command
+# substitution, so the cleanup trap lands on the main shell and the fixture outlives the call.
+sbffix(){
+  SBFt="$(mktemp -d)"; trap 'rm -rf "$SBFt"' EXIT
+  mkdir -p "$SBFt/r/$SBFVEND" "$SBFt/r/docs/assets/pilots" \
+           "$SBFt/r/docs/engineering" "$SBFt/r/docs/plain-english"
+  cp -a "$SBFVEND"/. "$SBFt/r/$SBFVEND/"
+  cp "$DOCS/engineering/seti-broadband-far-bakeoff.md" "$SBFt/r/docs/engineering/"
+  cp "$DOCS/plain-english/seti-broadband-far-bakeoff.md" "$SBFt/r/docs/plain-english/"
+  for g in "$SBFFIG1" "$SBFFIG2" "$SBFFIG3"; do cp "$DOCS/$g" "$SBFt/r/docs/$g"; done
+  SBFR="$SBFt/r"
+}
+
+if [ "$MODE" = sbffigbytes ]; then
+  sbffix; root="$SBFR"
+  python3 - "$root/docs/$SBFFIG2" <<'PY'
+import pathlib, sys
+f = pathlib.Path(sys.argv[1]); b = bytearray(f.read_bytes()); b[len(b) // 2] ^= 0x01
+f.write_bytes(bytes(b))
+PY
+  yes=no
+  out="$(python3 "$SBFTOL" --check --root "$root" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"FIG-STALE-PIXELS"* ]] && yes=yes || yes=no
+  yes_ 'the SETI broadband figure row refuses a served PNG whose bytes left the pinned sample' "$yes"
+  yes=no
+  out="$(python3 "$SBFTOL" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed SETI broadband figures are the audit sample' "$yes"
+fi
+
+if [ "$MODE" = sbffigdata ]; then
+  sbffix; root="$SBFR"
+  python3 - "$root/$SBFVEND/fig_manifest.json" <<'PY'
+import pathlib, sys
+f = pathlib.Path(sys.argv[1]); t = f.read_text(encoding="utf-8")
+i = t.index('"data_sha256"'); h = t.index(':', i) + 1
+d = t.index('"', h) + 1; e = t.index('"', d)
+alt = "0" if t[d:e][-1] != "0" else "1"
+f.write_text(t[:e - 1] + alt + t[e:], encoding="utf-8")
+PY
+  yes=no
+  out="$(python3 "$SBFTOL" --verify-vendor --root "$root" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"FIG-STALE-DATA"* ]] && yes=yes || yes=no
+  yes_ 'the SETI broadband manifest row refuses a pin tied to different bake-off receipt bytes' "$yes"
+  yes=no
+  out="$(python3 "$SBFTOL" --verify-vendor 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed SETI broadband manifest vouches for the receipts it names' "$yes"
+fi
+
+if [ "$MODE" = sbffigpin ]; then
+  sbffix; root="$SBFR"
+  python3 - "$root/$SBFVEND/run/receipts/G3_bakeoff_physics.json" <<'PY'
+import json, pathlib, sys
+p = pathlib.Path(sys.argv[1]); rec = json.loads(p.read_text(encoding="utf-8"))
+rec["val"]["n_pos_per_class"] = rec["val"]["n_pos_per_class"] + 1
+p.write_text(json.dumps(rec, indent=2) + "\n", encoding="utf-8")
+PY
+  yes=no
+  out="$(python3 "$SBFTOL" --verify-vendor --root "$root" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"PIN-MISMATCH"* || "$out" == *"PIN-STALE"* ]] && yes=yes || yes=no
+  yes_ 'the SETI broadband pin row refuses a vendored receipt that left its digest' "$yes"
+  yes=no
+  out="$(python3 "$SBFTOL" --verify-vendor 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed SETI broadband pin vouches for the receipts it names' "$yes"
+fi
+
+if [ "$MODE" = sbffact ]; then
+  sbffix; root="$SBFR"
+  python3 - "$root/docs/engineering/seti-broadband-far-bakeoff.md" <<'PY'
+import pathlib, sys
+f = pathlib.Path(sys.argv[1])
+t = f.read_text(encoding="utf-8")
+assert "0.975023" in t, "no committed ROC-AUC to perturb"
+f.write_text(t.replace("0.975023", "0.975022"), encoding="utf-8")
+PY
+  yes=no
+  out="$(sbf_fact_ok "$root/docs" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"FACT-DRIFT"* ]] && yes=yes || yes=no
+  yes_ 'the SETI broadband fact row refuses a page whose quoted ROC-AUC drifted from the receipt' "$yes"
+  yes=no
+  out="$(sbf_fact_ok "$DOCS" 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && yes=yes || yes=no
+  yes_ 'control: the committed SETI broadband pages quote the numerals the receipt yields' "$yes"
+fi
+
+if [ "$MODE" = sbfg4cross ]; then
+  sbffix; root="$SBFR"
+  python3 - "$root/$SBFVEND/fig_manifest.json" <<'PY'
+import json, pathlib, sys
+p = pathlib.Path(sys.argv[1]); man = json.loads(p.read_text(encoding="utf-8"))
+rel = sorted(man["g4_binding"])[0]
+v = man["g4_binding"][rel]
+man["g4_binding"][rel] = ("0" if v[-1] != "0" else "1") + v[1:]
+p.write_text(json.dumps(man, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+PY
+  yes=no
+  out="$(python3 "$SBFTOL" --verify-vendor --root "$root" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"FIG-RECEIPT-CROSS"* ]] && yes=yes || yes=no
+  yes_ 'the SETI broadband manifest row refuses a G4 binding G4 itself denies' "$yes"
+  yes=no
+  out="$(python3 "$SBFTOL" --verify-vendor 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed SETI broadband G4 binding matches the figure receipt' "$yes"
+fi
+
 if [ "$MODE" = sixpage ]; then
   rm -rf "$TMP/dr"; mkdir -p "$TMP/dr"; cp -a docs "$TMP/dr/docs"
   python3 - "$TMP/dr/docs/plain-english/seam-01.md" <<'PY' || { echo "six mutant: no numeral to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
@@ -3194,6 +3442,8 @@ if [ "$MODE" = numeral ] || [ "$MODE" = bundle ] || [ "$MODE" = asset ] \
    || [ "$MODE" = mwfigpin ] || [ "$MODE" = mwfact ] || [ "$MODE" = mwg4cross ] \
    || [ "$MODE" = galfigbytes ] || [ "$MODE" = galfigdata ] \
    || [ "$MODE" = galfigpin ] || [ "$MODE" = galfact ] || [ "$MODE" = galg4cross ] \
+   || [ "$MODE" = sbffigbytes ] || [ "$MODE" = sbffigdata ] \
+   || [ "$MODE" = sbffigpin ] || [ "$MODE" = sbffact ] || [ "$MODE" = sbfg4cross ] \
    || [ "$MODE" = homeleak ] \
    || [ "$MODE" = sixclaim ] \
    || [ "$MODE" = partialsync ]; then

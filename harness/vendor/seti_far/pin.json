@@ -1,0 +1,22 @@
+{
+  "files": {
+    "run/preflight/SHA256SUMS": "d6ef94241071bd676c9ab35a3f44420007cd060cb058fcb97c90d06d5cbb5a71",
+    "run/preflight/download_receipts.json": "4b81c24aae48b7c2a7a18b8d1fc605a2a78412856c62c2dd79622fc3d5aecb0c",
+    "run/receipts/G0_env.json": "d9fdbd221300a7f8d14050e560b702b0180dfc2ed5d1dc1e0e271cb661fa4aca",
+    "run/receipts/G1_pins.json": "f19e41b4b08dbcd7a9f62f11f7ef97444dbb555f059752ed0c2349e4b7c611ab",
+    "run/receipts/G2_splits.json": "4a7b6045a7bd0df86eadbf11ad905aeeb3552479c38f41b9d0af38ebc9d2d993",
+    "run/receipts/G3_bakeoff_physics.json": "2fd806993a97329d492f03e7377a11313e10a0748e440791d8331d2caf37c764",
+    "run/receipts/G4_figures.json": "ce9ce82f0bbd04fb190d292af8c087a3407e795aa06ec9264d68cbd2caead82e",
+    "run/receipts/LC_leak_control.json": "a1bba526e0933d91ae70e135259791590a8c0a3094bb3725c632dd9fe4b34bb1",
+    "run/receipts/M1_pin_tamper.json": "38685c10da35425d55235d62a29c0df78b6adb57d7f2c663bb8c217e7183cd88",
+    "run/receipts/M2_temporal_leak.json": "c52c6bd55eaad34b6184f3f73050ea736da15343e273505b888a23fe379cd2ed",
+    "run/receipts/M3_far_trap.json": "4fdef298cbd2b224550a9871ff30bf5efbd66614babad9c195a10f24318dfaad",
+    "run/receipts/M4_zero_dm_trap.json": "78aebc5c471bca14b0c71bffbeb70995e7ca9c5eb9cac02a5c91dc980419b61d",
+    "run/receipts/M5_cliff_figure_trap.json": "564879853ececc0be59fb455b1d1dca9beda5e537457656234e09d02261ffe2d"
+  },
+  "schema": "sbbfar/pin-v1",
+  "source_head": "67f23961e516b1924ecf1d9419e47c42ca2c15d8",
+  "source_note": "local-only audit repository; no git remote, no public repository URL",
+  "tool": "seti_far_vendor.py",
+  "tree_digest": "c743e729b18607277124db0077943b4634d08cd0646177e0e4f354d0dc3094fa"
+}

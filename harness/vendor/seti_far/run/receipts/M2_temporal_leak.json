@@ -1,0 +1,67 @@
+{
+  "caught": true,
+  "checks": {
+    "clean_state_restored": {
+      "clean_g2_returncode": 0,
+      "ok": true
+    },
+    "digests_recomputed_so_only_semantics_can_fail": {
+      "ok": true
+    },
+    "expected_checks_failed": {
+      "failed": [
+        "guard_gap_in_absolute_seconds",
+        "guard_gap_respected",
+        "split_absolute_time_intervals_disjoint",
+        "split_order_monotonic",
+        "tile_sets_disjoint"
+      ],
+      "ok": true
+    },
+    "g2_rejects_temporal_leak": {
+      "g2_returncode": 1,
+      "ok": true
+    },
+    "guard_gap_violation_detected": {
+      "guard_report": {
+        "guard_blocks": 32,
+        "ok": false,
+        "train_to_val_blocks": 32,
+        "train_to_val_seconds": 1.431656,
+        "val_to_test_blocks": -424,
+        "val_to_test_seconds": -18.969439
+      },
+      "ok": true
+    },
+    "mutant_staged": {
+      "injected_train_time_block": 1824,
+      "ok": true
+    },
+    "overlap_detected": {
+      "ok": true,
+      "overlaps": {
+        "train/test": 8,
+        "train/val": 0,
+        "val/test": 2864
+      }
+    },
+    "scratch_removed": {
+      "ok": true
+    }
+  },
+  "clean_g2_rc": 0,
+  "clock_free": true,
+  "description": "inject a train time-block tile into test and shrink the guard gap, expect G2 rc=1",
+  "failed_checks": [
+    "guard_gap_in_absolute_seconds",
+    "guard_gap_respected",
+    "split_absolute_time_intervals_disjoint",
+    "split_order_monotonic",
+    "tile_sets_disjoint"
+  ],
+  "gate": "M2",
+  "injected_train_time_block": 1824,
+  "mutant_g2_rc": 1,
+  "rc": 0,
+  "schema": "sbbfar-receipt/1"
+}

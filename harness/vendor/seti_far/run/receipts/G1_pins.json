@@ -1,0 +1,90 @@
+{
+  "checks": {
+    "all_tracked_pinned": {
+      "count": 0,
+      "missing": [],
+      "ok": true
+    },
+    "download_budget_respected": {
+      "budget_bytes": 2684354560,
+      "data_bytes": 700449564,
+      "ok": true
+    },
+    "http200_evidence_intact": {
+      "ok": true,
+      "pins": 2,
+      "weak": {}
+    },
+    "leak_exemptions_bounded": {
+      "exempt_lines": 5,
+      "exempt_max": 8,
+      "ok": true
+    },
+    "manifest_format": {
+      "entries": 20,
+      "ok": true
+    },
+    "manifest_paths_repo_relative": {
+      "entries": 20,
+      "ok": true
+    },
+    "manifest_present": {
+      "manifest": "run/preflight/SHA256SUMS",
+      "ok": true
+    },
+    "minimum_two_pins": {
+      "data_files": 2,
+      "ok": true
+    },
+    "native_header_recorded": {
+      "headers": 2,
+      "missing_header": [],
+      "ok": true
+    },
+    "no_stale_manifest_entries": {
+      "count": 0,
+      "ok": true,
+      "stale": []
+    },
+    "sha256_matches": {
+      "count": 0,
+      "mismatched": [],
+      "ok": true
+    },
+    "sha256sum_c_cli_clean": {
+      "ok": true,
+      "output": [],
+      "returncode": 0
+    },
+    "zero_path_leaks": {
+      "hit_count": 0,
+      "hits": [],
+      "ok": true
+    }
+  },
+  "clock_free": true,
+  "gate": "G1",
+  "leak_scan": {
+    "bytes_scanned": 576233,
+    "excluded": [
+      "data/ (binary filterbank blobs)"
+    ],
+    "exempt_lines": 5,
+    "exempt_max": 8,
+    "files_scanned": 29,
+    "hit_count": 0,
+    "hits": [],
+    "hits_all": [],
+    "pattern_labels": [
+      "dot_omp",
+      "home_path",
+      "tmp_path"
+    ]
+  },
+  "manifest": "run/preflight/SHA256SUMS",
+  "manifest_sha256": "d6ef94241071bd676c9ab35a3f44420007cd060cb058fcb97c90d06d5cbb5a71",
+  "pinned_bytes_total": 700990564,
+  "pinned_files": 20,
+  "rc": 0,
+  "schema": "sbbfar-receipt/1"
+}

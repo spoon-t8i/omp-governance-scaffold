@@ -1,0 +1,52 @@
+{
+  "caught": true,
+  "checks": {
+    "clean_state_restored": {
+      "clean_g4_returncode": 0,
+      "ok": true
+    },
+    "g4_rejects_blank_figure": {
+      "g4_returncode": 1,
+      "ok": true
+    },
+    "time16_degrades_short_bursts": {
+      "drop_1x_minus_16x": {
+        "B": {
+          "cnn": 0.992008,
+          "conv": 0.0
+        },
+        "C": {
+          "cnn": 0.922954,
+          "conv": 0.0
+        }
+      },
+      "ok": true
+    },
+    "variance_and_pin_checks_failed": {
+      "failed": [
+        "pinned_fig1_signal_zoo_waterfalls",
+        "pinned_fig2_far_locked_bakeoff",
+        "pinned_fig3_averaging_cliff",
+        "pixel_variance_fig1_signal_zoo_waterfalls",
+        "size_above_min_fig1_signal_zoo_waterfalls"
+      ],
+      "ok": true
+    }
+  },
+  "clean_g4_rc": 0,
+  "clock_free": true,
+  "drop_1x_minus_16x": {
+    "B": {
+      "cnn": 0.992008,
+      "conv": 0.0
+    },
+    "C": {
+      "cnn": 0.922954,
+      "conv": 0.0
+    }
+  },
+  "gate": "M5",
+  "mutant_g4_rc": 1,
+  "rc": 0,
+  "schema": "sbbfar-receipt/1"
+}

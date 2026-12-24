@@ -1,0 +1,32 @@
+{
+  "checks": {
+    "exempt_line_not_flagged": {
+      "exempt_lines": 6,
+      "ok": true
+    },
+    "no_other_hits_introduced": {
+      "hit_count": 1,
+      "ok": true
+    },
+    "planted_leak_detected": {
+      "hits": [
+        {
+          "file": "src/_leak_control_tmp.py",
+          "line": 1,
+          "pattern": "home_path"
+        }
+      ],
+      "ok": true
+    },
+    "probe_removed": {
+      "ok": true,
+      "probe": "src/_leak_control_tmp.py"
+    }
+  },
+  "clock_free": true,
+  "exempt_lines": 6,
+  "gate": "LC",
+  "purpose": "negative control: the leak scanner fires on a planted leak",
+  "rc": 0,
+  "schema": "sbbfar-receipt/1"
+}

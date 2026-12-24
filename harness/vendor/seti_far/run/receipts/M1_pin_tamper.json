@@ -1,0 +1,46 @@
+{
+  "caught": true,
+  "checks": {
+    "clean_state_restored": {
+      "clean_g1_returncode": 0,
+      "ok": true
+    },
+    "failure_attributed_to_victim": {
+      "ok": true,
+      "reported": [
+        "data/blc00_guppi_57807_75725_DIAG_TRAPPIST1_0015.gpuspec.0001.fil"
+      ]
+    },
+    "g1_rejects_tampered_pin": {
+      "g1_returncode": 1,
+      "ok": true
+    },
+    "leak_scan_still_clean_in_stage": {
+      "ok": true
+    },
+    "mutant_staged": {
+      "ok": true,
+      "victim": "data/blc00_guppi_57807_75725_DIAG_TRAPPIST1_0015.gpuspec.0001.fil"
+    },
+    "scratch_removed": {
+      "ok": true
+    },
+    "sha256sum_c_rejects_tampered_pin": {
+      "ok": true,
+      "output": [
+        "data/blc00_guppi_57807_75725_DIAG_TRAPPIST1_0015.gpuspec.0001.fil: FAILED",
+        "sha256sum: WARNING: 1 computed checksum did NOT match"
+      ],
+      "sha256sum_returncode": 1
+    }
+  },
+  "clean_g1_rc": 0,
+  "clock_free": true,
+  "description": "flip one byte in a scratch copy of a pinned blob, expect G1 rc=1",
+  "gate": "M1",
+  "mutant_g1_rc": 1,
+  "mutant_sha256sum_c_rc": 1,
+  "rc": 0,
+  "schema": "sbbfar-receipt/1",
+  "victim": "data/blc00_guppi_57807_75725_DIAG_TRAPPIST1_0015.gpuspec.0001.fil"
+}

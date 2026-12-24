@@ -35,11 +35,13 @@ ORDER = ['architecture.md', 'compaction-sieve.md', 'attractors.md', 'workstation
     'plain-english/seti-exoipm-opendata.md',
            'plain-english/milkyway-21cm.md',
            'plain-english/galaxy-morphology-gradcam.md',
+           'plain-english/seti-broadband-far-bakeoff.md',
     'engineering/vg2-pra.md', 'engineering/lotss-dr3.md', 'engineering/seam-01.md',
     'engineering/seam-02.md', 'engineering/seti-plasma.md',
     'engineering/seti-exoipm-opendata.md',
               'engineering/milkyway-21cm.md',
               'engineering/galaxy-morphology-gradcam.md',
+              'engineering/seti-broadband-far-bakeoff.md',
     'engineering/six-pilots-audit.md']
 SEP = '=' * 80
 HEADER = '# OMP Governance Scaffold \u2014 Complete Documentation Bundle (llms-full.txt)\n\n\n'

@@ -1,0 +1,40 @@
+{
+  "burst_recall_ref": {
+    "cnn": 0.992008,
+    "conv": 0.007353
+  },
+  "caught": true,
+  "checks": {
+    "cnn_rejects_zero_dm_rfi": {
+      "burst_recall_cnn": 0.992008,
+      "ok": true,
+      "ratio": 0.088624,
+      "zero_dm_trigger_rate": 0.087916
+    },
+    "naive_energy_fires_on_zero_dm": {
+      "note": "naive |z| max detector is NOT an RFI discriminator",
+      "ok": true,
+      "zero_dm_trigger_rate": 1.0
+    },
+    "naive_vs_cnn_gap_10x": {
+      "cnn": 0.087916,
+      "naive": 1.0,
+      "ok": true
+    }
+  },
+  "clock_free": true,
+  "device": "cuda",
+  "gate": "M4",
+  "rc": 0,
+  "schema": "sbbfar-receipt/1",
+  "thr": {
+    "cnn": 0.589175,
+    "conv": 59.064533,
+    "naive_zmax": 30.00005
+  },
+  "zero_dm_trigger_rate": {
+    "cnn": 0.087916,
+    "conv": 0.008632,
+    "naive_zmax": 1.0
+  }
+}

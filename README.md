@@ -53,13 +53,14 @@ with zero external crates, `#![forbid(unsafe_code)]`, and a frozen three-tool su
 
 ## Published Science Audits — Plain English + Engineering, Every Numeral Receipt-Bound
 
-Three real-data campaigns, each published as a two-tier pair on the
+Four real-data campaigns, each published as a two-tier pair on the
 [GitHub Pages site](https://spoon-t8i.github.io/omp-governance-scaffold/): a plain-English page
 for anyone, an engineering page binding every numeral to pinned, vendored receipts — and the docs
 gate refuses publication if a page numeral drifts from its receipt.
 
 | Audit | Headline | Plain English | Engineering |
 | :--- | :--- | :--- | :--- |
+| **SETI Broadband Pulse-Train FAR-Locked Bake-Off** | A false-alarm-rate-locked bake-off on `700,449,564` B of public Breakthrough Listen TrappiST-1 recordings: at one shared `0.001` validation lock the CNN recovers `0.992008` of injected bursts, the classical matched filter `0.007353`, and the untrained max-z baseline fires on `0.869565` of pure noise; averaged `16x` past the burst the CNN goes blind (`0.992008` -> `0.0`) while its FAR never moves. `11` gates and `5` mutants (`M4`: `0.087916` zero-DM RFI triggers) - all caught. | [Plain English](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/seti-broadband-far-bakeoff.html) | [Engineering report](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/seti-broadband-far-bakeoff.html) |
 | **Galaxy Morphology Grad-CAM (Vision AI)** | A `convnext_tiny` sorts `17,674` public galaxy images into ten shape families at `0.8072` test accuracy; Grad-CAM heat sits `32.96x` denser on the galaxy than the sky; five mutant traps (`M1–M5`) attack the pipeline on purpose — all caught. | [Plain English](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/galaxy-morphology-gradcam.html) | [Engineering report](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/galaxy-morphology-gradcam.html) |
 | **Milky Way 21 cm Rotation Curve** | `132` tangent-point readings from `297.2 MiB` of pinned public survey data; a flat `232.9 km/s` plateau `156.4 km/s` above what visible matter allows; four mutants caught. | [Plain English](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/milkyway-21cm.html) | [Engineering report](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/milkyway-21cm.html) |
 | **Exo-IPM Open-Data Audit** | A published plasma-broadening paper re-run on open data — `666` real planets, `43,430` recorded solar storms, `412` pinned blobs; two headline claims survive contact with the real sky, one does not. | [Plain English](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/seti-exoipm-opendata.html) | [Engineering report](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/seti-exoipm-opendata.html) |

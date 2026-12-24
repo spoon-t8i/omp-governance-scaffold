@@ -1,0 +1,30 @@
+{
+  "data_sha256": "091d2868e05c063f62ec36ae91d3941be62792e27227d22b892263898bd9b8aa",
+  "files": {
+    "assets/pilots/fig1_signal_zoo_waterfalls.png": "5b2ae23d22bb6e313ca403a8daec1a2c5dcf3b2d07cb74fd6388f04a3451106f",
+    "assets/pilots/fig2_far_locked_bakeoff.png": "f40a4ddcbdafb860e73ab82511b08072196cd2a97e9d14b32c85be557defb16d",
+    "assets/pilots/fig3_averaging_cliff.png": "47a210b1191bfd4267deaa9c2d34ae33d8b887d99557929ae9fc4e76c0d1b2d2"
+  },
+  "g4_binding": {
+    "assets/pilots/fig1_signal_zoo_waterfalls.png": "5b2ae23d22bb6e31",
+    "assets/pilots/fig2_far_locked_bakeoff.png": "f40a4ddcbdafb860",
+    "assets/pilots/fig3_averaging_cliff.png": "47a210b1191bfd42"
+  },
+  "pixels": {
+    "assets/pilots/fig1_signal_zoo_waterfalls.png": [
+      1470,
+      1092
+    ],
+    "assets/pilots/fig2_far_locked_bakeoff.png": [
+      1652,
+      658
+    ],
+    "assets/pilots/fig3_averaging_cliff.png": [
+      1652,
+      658
+    ]
+  },
+  "receipt": "run/receipts/G4_figures.json",
+  "schema": "sbbfar/fig-manifest-v1",
+  "tool": "seti_far_vendor.py"
+}

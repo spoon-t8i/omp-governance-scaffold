@@ -1,0 +1,209 @@
+{
+  "checks": {
+    "all_headers_sane": {
+      "ok": true
+    },
+    "clock_free_flag_and_no_wall_clock": {
+      "clock_free": true,
+      "iso_hits": 0,
+      "ok": true
+    },
+    "coverage_accounting_exact": {
+      "guard_blocks_total": 64,
+      "ok": true,
+      "tail_blocks": 1,
+      "total_blocks": 2672,
+      "used_blocks": 2607
+    },
+    "guard_gap_in_absolute_seconds": {
+      "block_duration_s": 0.044739242666666665,
+      "ok": true
+    },
+    "guard_gap_respected": {
+      "guard_blocks": 32,
+      "ok": true,
+      "train_to_val_blocks": 32,
+      "train_to_val_seconds": 1.431656,
+      "val_to_test_blocks": 32,
+      "val_to_test_seconds": 1.431656
+    },
+    "header_sanity_FF_0016.gpuspec.0001.fil": {
+      "ok": true,
+      "problems": []
+    },
+    "header_sanity_T1_0015.gpuspec.0001.fil": {
+      "ok": true,
+      "problems": []
+    },
+    "per_file_time_blocks_contiguous": {
+      "ok": true
+    },
+    "reproduction_byte_identical": {
+      "ok": true,
+      "output": "splits.json byte-identical (43264 bytes, sha=c5e75fb5592c8e79)",
+      "returncode": 0
+    },
+    "sample_tile_variance_nonzero_and_matches": {
+      "ok": true,
+      "problems": [],
+      "seed": "numpy.random.default_rng(seed).permutation",
+      "tiles_checked": 96
+    },
+    "scan_time_intervals_disjoint": {
+      "intervals": [
+        [
+          4994600525.0,
+          4994600584.771628
+        ],
+        [
+          4994600605.0,
+          4994600664.771628
+        ]
+      ],
+      "ok": true
+    },
+    "seed_is_42": {
+      "ok": true,
+      "seed": 42
+    },
+    "split_absolute_time_intervals_disjoint": {
+      "intervals": {
+        "test": [
+          4994600647.233845,
+          4994600664.68215
+        ],
+        "train": [
+          4994600525.0,
+          4994600626.83275
+        ],
+        "val": [
+          4994600628.309145,
+          4994600645.75745
+        ]
+      },
+      "ok": true
+    },
+    "split_order_monotonic": {
+      "ok": true,
+      "ranges": {
+        "test": [
+          2280,
+          2671
+        ],
+        "train": [
+          0,
+          1825
+        ],
+        "val": [
+          1857,
+          2248
+        ]
+      }
+    },
+    "split_ratios_within_tolerance": {
+      "nominal": {
+        "test": 0.15,
+        "train": 0.7,
+        "val": 0.15
+      },
+      "observed": {
+        "test": 0.15,
+        "train": 0.7,
+        "val": 0.15
+      },
+      "ok": true,
+      "tolerance": 0.005
+    },
+    "splits_json_parses": {
+      "ok": true,
+      "splits": "run/preflight/splits.json"
+    },
+    "tile_counts_match": {
+      "counts": {
+        "test": 3128,
+        "train": 14600,
+        "val": 3128
+      },
+      "ok": true
+    },
+    "tile_digests_match": {
+      "mismatches": [],
+      "ok": true
+    },
+    "tile_sets_disjoint": {
+      "ok": true,
+      "overlaps": {
+        "train/test": 0,
+        "train/val": 0,
+        "val/test": 0
+      }
+    },
+    "tiles_by_role_match": {
+      "ok": true
+    },
+    "tiles_non_overlapping_by_construction": {
+      "ok": true,
+      "tile": {
+        "dtype": "float32",
+        "n_freq": 64,
+        "n_time": 128,
+        "overlap_tiles": 0,
+        "stride_freq": 64,
+        "stride_time": 128,
+        "tile_bandwidth_mhz": 23.4375,
+        "tile_duration_s": 0.044739242666666665
+      }
+    },
+    "timeline_rebuild_matches": {
+      "ok": true,
+      "rebuilt": 2672,
+      "recorded": 2672
+    }
+  },
+  "clock_free": true,
+  "counts": {
+    "freq_blocks": 8,
+    "split_ratio": {
+      "test": 0.15,
+      "train": 0.7,
+      "val": 0.15
+    },
+    "tiles_per_split": {
+      "test": 3128,
+      "train": 14600,
+      "val": 3128
+    },
+    "total_blocks": 2672,
+    "total_tiles": 21376
+  },
+  "gate": "G2",
+  "guard_gap_blocks": 32,
+  "header_meta": {
+    "blc00_guppi_57807_75725_DIAG_TRAPPIST1_0015.gpuspec.0001.fil": {
+      "fch1_mhz": 2251.28173828125,
+      "foff_mhz": -0.3662109375,
+      "nchans": 512,
+      "nsamples": 171008,
+      "role": "on_source",
+      "tobs_s": 59.77162820266666,
+      "tsamp_s": 0.0003495253333333333
+    },
+    "blc00_guppi_57807_75805_DIAG_TRAPPIST1_OFF_0016.gpuspec.0001.fil": {
+      "fch1_mhz": 2251.28173828125,
+      "foff_mhz": -0.3662109375,
+      "nchans": 512,
+      "nsamples": 171008,
+      "role": "off_source",
+      "tobs_s": 59.77162820266666,
+      "tsamp_s": 0.0003495253333333333
+    }
+  },
+  "overlaps": {
+    "train/test": 0,
+    "train/val": 0,
+    "val/test": 0
+  },
+  "rc": 0,
+  "schema": "sbbfar-receipt/1",
+  "splits": "run/preflight/splits.json"
+}

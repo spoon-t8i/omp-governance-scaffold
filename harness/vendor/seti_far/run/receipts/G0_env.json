@@ -1,0 +1,77 @@
+{
+  "authority": "anonymous local probe, run before any CUDA device masking",
+  "checks": {
+    "cuda_visible_devices_unset_before_probe": {
+      "cuda_visible_devices": null,
+      "ok": true
+    },
+    "gpu_model_matches": {
+      "models": [
+        "NVIDIA GeForce RTX 5060 Ti"
+      ],
+      "ok": true
+    },
+    "no_wall_clock": {
+      "ok": true
+    },
+    "nvidia_smi_ok": {
+      "ok": true,
+      "returncode": 0
+    },
+    "torch_cuda_build_present": {
+      "ok": true,
+      "torch_version_cuda": "13.2"
+    },
+    "torch_imports": {
+      "ok": true
+    },
+    "torch_sees_both_gpus": {
+      "device_count": 2,
+      "device_names": [
+        "NVIDIA GeForce RTX 5060 Ti"
+      ],
+      "ok": true
+    },
+    "two_gpus_recorded": {
+      "gpus_recorded": 2,
+      "ok": true
+    }
+  },
+  "clock_free": true,
+  "environment": {
+    "cuda_visible_devices": null
+  },
+  "gate": "G0",
+  "gpus": [
+    {
+      "compute_mode": "Default",
+      "driver_version": "620.85.02",
+      "index": 0,
+      "memory_total_mib": 16311,
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "uuid": "GPU-30adf428-a985-817e-74d1-82f28f77af88"
+    },
+    {
+      "compute_mode": "Default",
+      "driver_version": "620.85.02",
+      "index": 1,
+      "memory_total_mib": 16311,
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "uuid": "GPU-7a2abb66-2dac-dd79-a510-d08c6afe886d"
+    }
+  ],
+  "rc": 0,
+  "schema": "sbbfar-receipt/1",
+  "stack": {
+    "cudnn": 92801,
+    "h5py": "3.16.0",
+    "kernel": "7.4.0-2-cachyos",
+    "numpy": "2.5.5",
+    "platform_machine": "x86_64",
+    "python": "3.13.13",
+    "requests": "2.34.2",
+    "scipy": "1.18.1",
+    "torch": "2.16.0+cu132",
+    "torch_cuda_build": "13.2"
+  }
+}

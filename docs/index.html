@@ -71,6 +71,7 @@
         <a href="engineering/seti-exoipm-opendata.html">Exo-IPM Audit</a>
         <a href="engineering/milkyway-21cm.html">Milky Way 21 cm</a>
 <a href="engineering/galaxy-morphology-gradcam.html">Galaxy Grad-CAM</a>
+<a href="engineering/seti-broadband-far-bakeoff.html">SETI FAR Bake-Off</a>
         <a href="theory.html">Theory</a>
         <a href="influences.html">Influences</a>
         <a href="llms.txt">llms.txt</a>
@@ -353,6 +354,22 @@ against stored bytes. Enforced in this repo: <code>prove_gate_harness.py</code> 
           <h3>Engineering</h3>
           <p>Hardware receipt, parquet provenance and deduplication, split governance, bf16 training and evaluation (accuracy 0.8072, macro-F1 0.7922, rotation agreement 0.8808), figure pins, and the M1-M5 mutant gates on the audit itself.</p>
           <p><a href="engineering/galaxy-morphology-gradcam.html">Read the engineering report</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>SETI Broadband Pulse-Train FAR-Locked Bake-Off</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Plain English</h3>
+          <p>How a radio search counts its own false alarms instead of guessing them: the same 700 MB of public Breakthrough Listen recordings feeds a trained CNN, a classical matched filter and an untrained baseline, each re-tuned until it cries wolf once in 1,000 clean windows - then the CNN finds 99.2% of the real bursts and the classical filter 0.7%. Averaged 16x longer than the bursts, the CNN goes blind while its false-alarm rate stays exactly where it was.</p>
+          <p><a href="plain-english/seti-broadband-far-bakeoff.html">Read the plain-English version</a></p>
+        </div>
+        <div class="card pos">
+          <h3>Engineering</h3>
+          <p>Anonymous HTTP ingest of two 350 MB GUPPI dumps (20 SHA-256 lines), block-contiguous split with a 32-block guard gap, per-cell validation re-lock at FAR 0.001, test FAR 0.017263 / 0.006714 / 0.869565 against a 0.02 ceiling, ROC AUC 0.975023 / 0.701864 / 0.498993, the 5x15 averaging-cliff grid, the zero-DM RFI trap, and gates G0-G4/LC plus mutants M1-M5 - in a local-only audit repo with no git remote.</p>
+          <p><a href="engineering/seti-broadband-far-bakeoff.html">Read the engineering report</a></p>
         </div>
       </div>
     </section>

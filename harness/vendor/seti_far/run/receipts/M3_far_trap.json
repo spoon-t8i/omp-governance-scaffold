@@ -1,0 +1,73 @@
+{
+  "caught": true,
+  "checks": {
+    "clean_state_restored": {
+      "clean_g3_returncode": 0,
+      "ok": true
+    },
+    "far_ceiling_checks_failed": {
+      "failed": [
+        "npz_recompute_matches",
+        "test_far_controlled_cnn",
+        "test_far_controlled_conv"
+      ],
+      "ok": true
+    },
+    "g3_rejects_sabotage": {
+      "g3_returncode": 1,
+      "ok": true
+    },
+    "honest_arms_under_ceiling": {
+      "ceiling": 0.02,
+      "ok": true,
+      "test_far": {
+        "cnn": 0.017263,
+        "conv": 0.006714
+      }
+    },
+    "sabotage_inflates_test_far": {
+      "note": {
+        "cnn": "threshold cut to 90th percentile of TEST negatives (leaky calibration)",
+        "conv": "threshold cut to 90th percentile of val negatives (10%% FAR on val)"
+      },
+      "ok": true,
+      "sabotaged": {
+        "cnn": {
+          "test_far": 0.099744,
+          "threshold": 0.09947,
+          "val_far": 0.0997
+        },
+        "conv": {
+          "test_far": 0.258632,
+          "threshold": 13.387166,
+          "val_far": 0.1001
+        }
+      }
+    },
+    "scratch_removed": {
+      "ok": true
+    }
+  },
+  "clean_g3_rc": 0,
+  "clock_free": true,
+  "gate": "M3",
+  "honest_test_far": {
+    "cnn": 0.017263,
+    "conv": 0.006714
+  },
+  "mutant_g3_rc": 1,
+  "rc": 0,
+  "sabotaged": {
+    "cnn": {
+      "test_far": 0.099744,
+      "threshold": 0.09947,
+      "val_far": 0.0997
+    },
+    "conv": {
+      "test_far": 0.258632,
+      "threshold": 13.387166,
+      "val_far": 0.1001
+    }
+  },
+  "schema": "sbbfar-receipt/1"
+}

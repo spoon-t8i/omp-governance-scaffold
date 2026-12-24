@@ -1,0 +1,74 @@
+{
+  "checks": {
+    "exists_fig1_signal_zoo_waterfalls": {
+      "ok": true,
+      "path": "figs/fig1_signal_zoo_waterfalls.png"
+    },
+    "exists_fig2_far_locked_bakeoff": {
+      "ok": true,
+      "path": "figs/fig2_far_locked_bakeoff.png"
+    },
+    "exists_fig3_averaging_cliff": {
+      "ok": true,
+      "path": "figs/fig3_averaging_cliff.png"
+    },
+    "pinned_fig1_signal_zoo_waterfalls": {
+      "ok": true,
+      "pinned": "5b2ae23d22bb6e31",
+      "sha256": "5b2ae23d22bb6e31"
+    },
+    "pinned_fig2_far_locked_bakeoff": {
+      "ok": true,
+      "pinned": "f40a4ddcbdafb860",
+      "sha256": "f40a4ddcbdafb860"
+    },
+    "pinned_fig3_averaging_cliff": {
+      "ok": true,
+      "pinned": "47a210b1191bfd42",
+      "sha256": "47a210b1191bfd42"
+    },
+    "pixel_variance_fig1_signal_zoo_waterfalls": {
+      "ok": true,
+      "pixel_std": 121.6296
+    },
+    "pixel_variance_fig2_far_locked_bakeoff": {
+      "ok": true,
+      "pixel_std": 57.0529
+    },
+    "pixel_variance_fig3_averaging_cliff": {
+      "ok": true,
+      "pixel_std": 36.5098
+    },
+    "size_above_min_fig1_signal_zoo_waterfalls": {
+      "bytes": 123850,
+      "minimum": 20480,
+      "ok": true
+    },
+    "size_above_min_fig2_far_locked_bakeoff": {
+      "bytes": 85447,
+      "minimum": 20480,
+      "ok": true
+    },
+    "size_above_min_fig3_averaging_cliff": {
+      "bytes": 121075,
+      "minimum": 20480,
+      "ok": true
+    }
+  },
+  "clock_free": true,
+  "figs": [
+    "figs/fig1_signal_zoo_waterfalls.png",
+    "figs/fig2_far_locked_bakeoff.png",
+    "figs/fig3_averaging_cliff.png"
+  ],
+  "gate": "G4",
+  "min_bytes": 20480,
+  "pixel_std_min": 1.0,
+  "rc": 0,
+  "schema": "sbbfar-receipt/1",
+  "sizes": {
+    "figs/fig1_signal_zoo_waterfalls.png": 123850,
+    "figs/fig2_far_locked_bakeoff.png": 85447,
+    "figs/fig3_averaging_cliff.png": 121075
+  }
+}
