@@ -2,14 +2,16 @@
 **Status:** CLOSED 2026-12-25 · the site publishes the governance record, the two SETI write-ups,
 the Milky Way 21 cm rotation-curve audit, the Galaxy Morphology Grad-CAM vision audit and the SETI
 broadband / pulse-train FAR-locked bake-off audit and the pointing-aware commensal RFI ranking
-audit (plain-English + engineering, three pinned figures each) with a docs gate that fails closed; every published page is remote-only and every internal link resolves.
+audit and its unseen-band 7.5 GHz generalization follow-up (plain-English + engineering; the four figure-bearing audits carry three pinned figures each, the generalization pages are receipt-and-table driven with none) with a docs gate that fails closed; every published page is remote-only and every internal link resolves.
 
-Commits: @42ca6e2 +@c5144ba +@67fbef1 +@c540463 +@de9584b +@251909d +@d7b690e +@34f92e9 +@270c720 +@f09fbe6 +@d1573a3 +@1fb0445 (Milky Way 21 cm rotation-curve dual-track re-publication with the Sofue 2019 cross-check, superseding the @d7b690e pages; this record updated);
+Commits: @42ca6e2 +@c5144ba +@67fbef1 +@c540463 +@de9584b +@251909d +@d7b690e +@34f92e9 +@270c720 +@f09fbe6 +@d1573a3 +@1fb0445 (Milky Way 21 cm rotation-curve dual-track re-publication with the Sofue 2019 cross-check, superseding the @d7b690e pages; this record updated) +@087c570 (unseen-band commensal RFI generalization dual-track pages, this record updated);
 pushed through the `pre-push` hook that runs the gate below (`1d68f3a..d1573a3`), the hook run reading
 268 pass / 0 fail with the live arm honestly printing INFO "Pages build is behind HEAD", and 269/0 once
 Pages served HEAD (the extra row is that live arm grading green). Before the commit the gate read 269
 checks / 268 pass / 1 fail: the failing row is the sync-write-set row that refuses to call vendored
 output current while it is still untracked, and it stops registering once the output is committed.
+
+@087c570 was pushed through the same hook (`6d57c0d..087c570`), the hook run reading 283 pass / 0 fail, and Pages served HEAD within ~40 s.
 
 Paths are repo-relative; the site is published under a project path, not the host root.
 
@@ -23,7 +25,7 @@ not to a sentence someone liked.
 ## Referents (coordinates, not copies)
 | what | where |
 |---|---|
-| The docs gate (240 checks, 0 fail) | `harness/docs_gate.sh` @34f92e9, run `bash harness/docs_gate.sh` |
+| The docs gate (283 checks, 0 fail) | `harness/docs_gate.sh` @087c570, run `bash harness/docs_gate.sh` |
 | Remote-only / image / index / link checker | `src/tools/check_docs_assets.py` @de9584b (6 synthetic-site arms: good passes, each defect class fails) |
 | Printed-form guard (paper text vs extraction) | `src/tools/printed_form_check.py` |
 | Pilot #7 ERRATUM page | `docs/engineering/seti-plasma.md`, `docs/plain-english/seti-plasma.md` @67fbef1 |
@@ -37,6 +39,9 @@ not to a sentence someone liked.
 | Commensal pointing-RFI audit pages + three served figures | `docs/plain-english/commensal-pointing-rfi-ranker.md`, `docs/engineering/commensal-pointing-rfi-ranker.md`, `docs/assets/pilots/fig{1,2,3}_*.png` @d1573a3 |
 | Commensal vendor snapshot + figure/pin/data verifier | `harness/vendor/commensal_pointing/` (20 pinned files, snapshot digest `b864459f…`), `src/tools/commensal_pointing_vendor.py` (`--sync-vendor` \| `--verify-vendor` \| `--check`) @d1573a3 |
 | The commensal pointing source audit (local-only, **no git remote**) | `~/Projects/commensal-pointing-rfi-audit` @abfa555, re-pin path `bash harness/docs_gate.sh --sync-commensal` or `COMMENSAL_POINTING_SRC=…` |
+| Commensal generalization audit pages (no figures, by design) | `docs/plain-english/commensal-pointing-rfi-generalization.md`, `docs/engineering/commensal-pointing-rfi-generalization.md` @087c570 |
+| Generalization vendor snapshot + receipt/pin/contract/fact verifier | `harness/vendor/commensal_gen/` (8 pinned artifacts, `pin.json` 26 pins, derived `contract_manifest.json`), `src/tools/commensal_gen_vendor.py` (`--sync-vendor` \| `--verify-vendor` \| `--check` \| `--facts`) @087c570 |
+| The generalization source audit (local-only, **no git remote**) | `~/Projects/commensal-pointing-rfi-generalization` @0b00a27, re-pin path `bash harness/docs_gate.sh --sync-commensal-gen` or `COMMENSAL_GEN_SRC=…` |
 | Global nav resolution | `docs/_layouts/default.html` + `docs/_config.yml` @de9584b |
 | kramdown table-boundary law | whole-row `w()` calls + fence-aware `norm_tables()` in the page generators (`src/make_*_page.py`) |
 | Root README pilot surfacing | `README.md` "Published Science Audits" table @270c720 (root README carried no pilot links before it) |
@@ -101,7 +106,61 @@ not to a sentence someone liked.
     characters, not drift. The load-bearing check stays `cmp` of the served `llms-full.txt` against the
     committed one (identical), not a size quoted by the generator.
 
+12. **A mutant MODE missing from the tail allow-list exits 0 on a caught fault.** The gate's arms
+    exit 1 only when the control fired *and* the MODE is listed in the allow-list before the final
+    tally (`harness/docs_gate.sh` tail); the generalization arms caught their tokens and still
+    returned rc=0, so the self-check reported "rejects (rc=1): want 1 got 0" for exactly the two
+    MODEs whose checks it graded. A new arm registers in two places - the MODE dispatch and that
+    allow-list - or it is a silent arm.
+13. **An arm whose fixture patch raises exits 1 for the wrong reason.** The generalization pin arm
+    perturbed `dataset.bytes` (the scrubbed `G3_evaluation.json` carries no such key; the byte total
+    lives in `download_receipts.json`) and the fact arm perturbed `86.1%` (the engineering page
+    prints `0.861`); each `KeyError`/`AssertionError` made the mutant row FAIL, rc came out 1, and
+    the arm looked like a caught sabotage while the real field was untouched. Every fixture patch
+    now asserts the exact field or string it perturbs exists before writing, and an arm is graded on
+    its dedicated token plus a green control row, never on `rc` alone.
+
 ## Verification at closeout
+- Commensal generalization pilot @087c570 (source audit local-only @0b00a27, **no git remote**):
+  `python3 src/tools/commensal_gen_vendor.py --verify-vendor` -> `VERIFY-OK files=8 receipts=3
+  pins=26 downloads=9 head=0b00a27`; `--check` -> `CHECK-OK contract=4189d3729bd8 dev_head=abfa555
+  pins=11 outcome=supported prereg=pinned`; `--facts` -> `FACT-OK pages=2 facts=104`, so every
+  published numeral is re-derived from the vendored bytes at gate time (104 values across the two
+  pages, gate floor 25). `pin.json` pins 8 artifacts (3 `G*` receipts, `SHA256SUMS`,
+  `download_receipts.json`, `frozen_contract.json`, `PREREGISTRATION.md`, `perm-record.md`) under
+  26 SHA-256 pins; `contract_manifest.json` is derived at sync and deliberately excluded from the
+  pinned set so a manifest tamper dies on `CONTRACT-CROSS` rather than `PIN-MISMATCH`, and it binds
+  the contract body digest (`4189d3729bd8`), `dev_source_head=abfa555` + its 11 pinned files, the
+  `G3` recorded `contract_digest` with `outcome.class=supported`, and the download provenance
+  (9 files, all HTTP 200, sum == `total_bytes` 662,703,468). `--check` also re-derives the unseen
+  test set from `G2_preflight_pointings.json` against `G3.dataset` (9 scans, 4 pointings, separations
+  4.5454-12.8548 deg, 0 scan/frequency/pointing overlap), so the two receipts cannot disagree.
+  `bash harness/docs_gate.sh --sync-commensal-gen` re-vendors the live audit repo and prints 4 pass /
+  0 fail with the working tree left clean (0 dirty files), so the snapshot is derived, not typed.
+- Generalization arms @087c570: `--mutant-pin-stale-commensal-gen` -> `PIN-MISMATCH` (vendored
+  `G3` channel count +1), `--mutant-contract-cross-commensal-gen` -> `CONTRACT-CROSS` (manifest
+  `dev_source_head` flipped), `--mutant-fact-drift-commensal-gen` -> `FACT-DRIFT` (`0.861` ->
+  `0.862` on the engineering page), `--mutant-prereg-stale-commensal-gen` -> `PREREG-DRIFT`
+  (governance line appended to the vendored `PREREGISTRATION.md`); each exits rc=1 with its HEAD
+  control green (2 pass / 0 fail). The fact rows also bind the two local-only disclosure lines and
+  the `--sync-commensal-gen` re-pin path, so a page that stops calling the audit local-only fails.
+  `python3 src/tools/vendor_scrub.py --check docs harness/vendor` -> CHECK-OK over 327 text files
+  (0 hits), and `git show HEAD` added lines carry 0 hits for the home-path, `.omp` and temp-path
+  patterns - the new gate code delegates all leak checks to the central scrubber.
+  `bash harness/docs_gate.sh` -> 283 pass / 0 fail; `bundle_docs.py --check` current and
+  `check_docs_assets.py` ok (23 pages, 0 unresolved).
+- Live @087c570 (Pages served the new bytes within ~40 s):
+  `/plain-english/commensal-pointing-rfi-generalization.html` (17,100 B) and
+  `/engineering/commensal-pointing-rfi-generalization.html` (44,384 B) 200, **0 `<img>` on each** -
+  the audit has no figures and none were fabricated, so the pages cross-link the companion
+  `commensal-pointing-rfi-ranker` pages for the original S-band figures. All 19 hrefs on each page
+  resolve 200 (38/38, dead=0), served HTML 0 leak hits; the engineering page prints
+  `--sync-commensal-gen`, `FAR_real`, `M1-M6`, `0.861`, `20261226`, the plain-English page prints
+  `86.1%`, `85.7%`, `90.5%`, `0.492`, `12.8548`, `4.5454`, `662,703,468`, `26/26`, and both print
+  `local-only`, `0b00a27`, `abfa555`, `4189d37`. `llms.txt` indexes both pages, the served
+  `llms-full.txt` (556,039 B) is `cmp`-identical to the committed bundle and carries both page
+  titles, `index.html` carries the nav entry and both cards, and the unprefixed host-root URL still
+  404s (the negative control that keeps the path prefix load-bearing).
 - Milky Way 21 cm rotation-curve re-publication @1fb0445 (audit repo local-only @615c58e, no git
   remote): `python3 src/tools/milkyway_21cm_vendor.py --verify-vendor` -> `VERIFY-OK files=7
   receipts=4 pins=20 downloads=5`; `--check` -> `CHECK-OK figures=3 ihdr=pinned bytes=pinned`.
