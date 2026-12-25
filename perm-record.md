@@ -11,7 +11,7 @@ Pages served HEAD (the extra row is that live arm grading green). Before the com
 checks / 268 pass / 1 fail: the failing row is the sync-write-set row that refuses to call vendored
 output current while it is still untracked, and it stops registering once the output is committed.
 
-@087c570 was pushed through the same hook (`6d57c0d..087c570`), the hook run reading 283 pass / 0 fail, and Pages served HEAD within ~40 s.
+@087c570 and the record commit @0206071 went through the same hook (`6d57c0d..087c570`, then `087c570..0206071`), each hook run reading 283 pass / 0 fail with the live arm honestly printing INFO "Pages build is behind HEAD", and 284 pass / 0 fail once Pages served HEAD (the extra row is that live arm grading green).
 
 Paths are repo-relative; the site is published under a project path, not the host root.
 
@@ -25,7 +25,7 @@ not to a sentence someone liked.
 ## Referents (coordinates, not copies)
 | what | where |
 |---|---|
-| The docs gate (283 checks, 0 fail) | `harness/docs_gate.sh` @087c570, run `bash harness/docs_gate.sh` |
+| The docs gate (283 checks, 0 fail; 284 once Pages serves HEAD) | `harness/docs_gate.sh` @087c570, run `bash harness/docs_gate.sh` |
 | Remote-only / image / index / link checker | `src/tools/check_docs_assets.py` @de9584b (6 synthetic-site arms: good passes, each defect class fails) |
 | Printed-form guard (paper text vs extraction) | `src/tools/printed_form_check.py` |
 | Pilot #7 ERRATUM page | `docs/engineering/seti-plasma.md`, `docs/plain-english/seti-plasma.md` @67fbef1 |
@@ -147,7 +147,7 @@ not to a sentence someone liked.
   `python3 src/tools/vendor_scrub.py --check docs harness/vendor` -> CHECK-OK over 327 text files
   (0 hits), and `git show HEAD` added lines carry 0 hits for the home-path, `.omp` and temp-path
   patterns - the new gate code delegates all leak checks to the central scrubber.
-  `bash harness/docs_gate.sh` -> 283 pass / 0 fail; `bundle_docs.py --check` current and
+  `bash harness/docs_gate.sh` -> 283 pass / 0 fail at the commit, 284 pass / 0 fail with the live row graded; `bundle_docs.py --check` current and
   `check_docs_assets.py` ok (23 pages, 0 unresolved).
 - Live @087c570 (Pages served the new bytes within ~40 s):
   `/plain-english/commensal-pointing-rfi-generalization.html` (17,100 B) and
