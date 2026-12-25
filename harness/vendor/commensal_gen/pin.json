@@ -1,0 +1,16 @@
+{
+  "files": {
+    "PREREGISTRATION.md": "d3c038ce97d3a386457ccb5ea1a3b5ee2f7c61afd00c8221605dca7f9a167c50",
+    "perm-record.md": "47147b19d185ffb761f7eec286c64f19de715f701de31554dd390b5b426f3f26",
+    "run/preflight/SHA256SUMS": "e1b6d54d4c9af4f13c4329b712b8c1295dd993c0357eb3d2f74f390e89267971",
+    "run/preflight/download_receipts.json": "7f734244fe9f955faf166b6c685d9cebe29f05bf1a894303c022427741acac50",
+    "run/preflight/frozen_contract.json": "48d70f925fd17888d1b0b3ce679a3183aecc831e29c3bd80c20d5ae6fb6bea09",
+    "run/receipts/G0_env.json": "2b4eb7e00b0d19bb37d9cba384a544ee0171011b10b68a0b40baf1a4d9a365b1",
+    "run/receipts/G2_preflight_pointings.json": "6ec918e95b5b08c06223c5f9974b6ea5a4f4c7fdc1f3abb2cfd5ac6a6c0a8fa0",
+    "run/receipts/G3_evaluation.json": "6c6133b737a9afde6180020dcaec5531d087d5076258c346248ca431d55e53aa"
+  },
+  "source_head": "0b00a27a173cd184beb051927ebcd53b9534167b",
+  "source_repo": "commensal-pointing-rfi-generalization",
+  "tool": "src/tools/commensal_gen_vendor.py",
+  "tree_digest": "0d53740d16ada4c87cb23d86df9ca7ec88578e165e9fbd67b48f9dcd05947b43"
+}

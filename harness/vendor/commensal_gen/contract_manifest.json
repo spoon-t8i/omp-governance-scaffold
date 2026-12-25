@@ -1,0 +1,24 @@
+{
+  "audit": "commensal-pointing-rfi-generalization",
+  "contract_body_digest": "4189d3729bd81eba282114d1e5d95f7a9a84cd035009a734792a86ec4c1cf890",
+  "contract_digest": "4189d3729bd81eba282114d1e5d95f7a9a84cd035009a734792a86ec4c1cf890",
+  "contract_schema": "frozen_contract.v1",
+  "dev_overlap": {
+    "filenames": 0,
+    "sha256": 0,
+    "urls": 0
+  },
+  "dev_pinned_files": 11,
+  "dev_source_head": "abfa555405bf33f8aa8fee9fca1ff9311f975b15",
+  "dev_source_repo": "commensal-pointing-rfi-audit",
+  "download_files": 9,
+  "download_total_bytes": 662703468,
+  "g0_status": "pass",
+  "g2_contract_digest": "4189d3729bd81eba282114d1e5d95f7a9a84cd035009a734792a86ec4c1cf890",
+  "g2_status": "pass",
+  "g3_contract_digest": "4189d3729bd81eba282114d1e5d95f7a9a84cd035009a734792a86ec4c1cf890",
+  "g3_outcome_class": "supported",
+  "g3_status": "pass",
+  "perm_record_sha256": "47147b19d185ffb761f7eec286c64f19de715f701de31554dd390b5b426f3f26",
+  "prereg_sha256": "d3c038ce97d3a386457ccb5ea1a3b5ee2f7c61afd00c8221605dca7f9a167c50"
+}

@@ -1,0 +1,466 @@
+{
+ "checks": [
+  {
+   "name": "contract_digest_intact",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "contract_no_drift",
+   "ok": true,
+   "value": []
+  },
+  {
+   "name": "dev_head_matches",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "zero_overlap_filenames",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "zero_overlap_urls",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "zero_overlap_sha256",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "http_all_200",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "budget_le_2gib",
+   "ok": true,
+   "value": 662703468
+  },
+  {
+   "name": "header_blc04_guppi_57951_07376_J1707+018_0006.gpuspec.0002.fil",
+   "ok": true,
+   "value": {
+    "missing": [],
+    "nsamples_provenance": "derived_from_payload_size"
+   }
+  },
+  {
+   "name": "header_blc04_guppi_57951_07819_J1713+0747_0008.gpuspec.0002.fil",
+   "ok": true,
+   "value": {
+    "missing": [],
+    "nsamples_provenance": "derived_from_payload_size"
+   }
+  },
+  {
+   "name": "header_blc04_guppi_57951_07995_BARNARD_0009.gpuspec.0002.fil",
+   "ok": true,
+   "value": {
+    "missing": [],
+    "nsamples_provenance": "derived_from_payload_size"
+   }
+  },
+  {
+   "name": "header_blc04_guppi_57951_08348_HIP85295_0010.gpuspec.0002.fil",
+   "ok": true,
+   "value": {
+    "missing": [],
+    "nsamples_provenance": "derived_from_payload_size"
+   }
+  },
+  {
+   "name": "header_blc04_guppi_57951_08701_BARNARD_0011.gpuspec.0002.fil",
+   "ok": true,
+   "value": {
+    "missing": [],
+    "nsamples_provenance": "derived_from_payload_size"
+   }
+  },
+  {
+   "name": "header_blc04_guppi_57951_09055_HIP85295_0012.gpuspec.0002.fil",
+   "ok": true,
+   "value": {
+    "missing": [],
+    "nsamples_provenance": "derived_from_payload_size"
+   }
+  },
+  {
+   "name": "header_blc04_guppi_57951_09409_BARNARD_0013.gpuspec.0002.fil",
+   "ok": true,
+   "value": {
+    "missing": [],
+    "nsamples_provenance": "derived_from_payload_size"
+   }
+  },
+  {
+   "name": "header_blc04_guppi_57951_09763_HIP85295_0014.gpuspec.0002.fil",
+   "ok": true,
+   "value": {
+    "missing": [],
+    "nsamples_provenance": "derived_from_payload_size"
+   }
+  },
+  {
+   "name": "header_blc04_guppi_57951_10117_BARNARD_0015.gpuspec.0002.fil",
+   "ok": true,
+   "value": {
+    "missing": [],
+    "nsamples_provenance": "derived_from_payload_size"
+   }
+  },
+  {
+   "name": "metadata_complete",
+   "ok": true,
+   "value": null
+  },
+  {
+   "name": "scans_gte_5",
+   "ok": true,
+   "value": 9
+  },
+  {
+   "name": "distinct_pointings_gte_3",
+   "ok": true,
+   "value": 4
+  },
+  {
+   "name": "min_pairwise_sep_ge_floor",
+   "ok": true,
+   "value": {
+    "max": 12.8548,
+    "min": 4.5454
+   }
+  },
+  {
+   "name": "band_disjoint_vs_dev",
+   "ok": true,
+   "value": {
+    "dev": [
+     2064.14794921875,
+     2251.28173828125
+    ],
+    "unseen": [
+     7501.466274261475,
+     7688.963413238525
+    ]
+   }
+  },
+  {
+   "name": "target_disjoint_vs_dev",
+   "ok": true,
+   "value": [
+    "BARNARD",
+    "HIP85295",
+    "J1707+018",
+    "J1713+0747"
+   ]
+  }
+ ],
+ "contract_digest": "4189d3729bd81eba282114d1e5d95f7a9a84cd035009a734792a86ec4c1cf890",
+ "frozen_min_sep_deg": 0.5,
+ "gate": "G2_preflight_pointings",
+ "max_pairwise_sep_deg": 12.8548,
+ "min_pairwise_sep_deg": 4.5454,
+ "n_distinct_pointings": 4,
+ "n_scans": 9,
+ "pairwise_pointing_separations_deg": {
+  "P0-P1": 6.2153,
+  "P0-P2": 12.8548,
+  "P0-P3": 4.5454,
+  "P1-P2": 11.3459,
+  "P1-P3": 6.416,
+  "P2-P3": 8.3991
+ },
+ "pointings": [
+  {
+   "dec_deg": 1.7696,
+   "id": "P0",
+   "members": [
+    "blc04_guppi_57951_07376_J1707+018_0006.gpuspec.0002.fil"
+   ],
+   "ra_deg": 256.9064
+  },
+  {
+   "dec_deg": 7.7896,
+   "id": "P1",
+   "members": [
+    "blc04_guppi_57951_07819_J1713+0747_0008.gpuspec.0002.fil"
+   ],
+   "ra_deg": 258.4583
+  },
+  {
+   "dec_deg": 4.7037,
+   "id": "P2",
+   "members": [
+    "blc04_guppi_57951_07995_BARNARD_0009.gpuspec.0002.fil",
+    "blc04_guppi_57951_08701_BARNARD_0011.gpuspec.0002.fil",
+    "blc04_guppi_57951_09409_BARNARD_0013.gpuspec.0002.fil",
+    "blc04_guppi_57951_10117_BARNARD_0015.gpuspec.0002.fil"
+   ],
+   "ra_deg": 269.4433
+  },
+  {
+   "dec_deg": 2.1032,
+   "id": "P3",
+   "members": [
+    "blc04_guppi_57951_08348_HIP85295_0010.gpuspec.0002.fil",
+    "blc04_guppi_57951_09055_HIP85295_0012.gpuspec.0002.fil",
+    "blc04_guppi_57951_09763_HIP85295_0014.gpuspec.0002.fil"
+   ],
+   "ra_deg": 261.4421
+  }
+ ],
+ "quirks": [
+  "blc04_guppi_57951_07376_J1707+018_0006.gpuspec.0002.fil: SIGREC float32 header -> src_raj/src_dej precision ~1e-3 sexagesimal-arcsec; tstart float32 MJD",
+  "blc04_guppi_57951_07819_J1713+0747_0008.gpuspec.0002.fil: SIGREC float32 header -> src_raj/src_dej precision ~1e-3 sexagesimal-arcsec; tstart float32 MJD",
+  "blc04_guppi_57951_07995_BARNARD_0009.gpuspec.0002.fil: SIGREC float32 header -> src_raj/src_dej precision ~1e-3 sexagesimal-arcsec; tstart float32 MJD",
+  "blc04_guppi_57951_08348_HIP85295_0010.gpuspec.0002.fil: SIGREC float32 header -> src_raj/src_dej precision ~1e-3 sexagesimal-arcsec; tstart float32 MJD",
+  "blc04_guppi_57951_08701_BARNARD_0011.gpuspec.0002.fil: SIGREC float32 header -> src_raj/src_dej precision ~1e-3 sexagesimal-arcsec; tstart float32 MJD",
+  "blc04_guppi_57951_09055_HIP85295_0012.gpuspec.0002.fil: SIGREC float32 header -> src_raj/src_dej precision ~1e-3 sexagesimal-arcsec; tstart float32 MJD",
+  "blc04_guppi_57951_09409_BARNARD_0013.gpuspec.0002.fil: SIGREC float32 header -> src_raj/src_dej precision ~1e-3 sexagesimal-arcsec; tstart float32 MJD",
+  "blc04_guppi_57951_09763_HIP85295_0014.gpuspec.0002.fil: SIGREC float32 header -> src_raj/src_dej precision ~1e-3 sexagesimal-arcsec; tstart float32 MJD",
+  "blc04_guppi_57951_10117_BARNARD_0015.gpuspec.0002.fil: SIGREC float32 header -> src_raj/src_dej precision ~1e-3 sexagesimal-arcsec; tstart float32 MJD",
+  "header-declared band 7501.5-7689.0 MHz atypical for GUPPI feeds; header preserved verbatim, no re-tuning (audit note; disjointness gate above is the governance check)"
+ ],
+ "scans": [
+  {
+   "band_hi_MHz": 7688.963413238525,
+   "band_lo_MHz": 7501.466274261475,
+   "bytes": 29098368,
+   "dec_deg": 1.7696,
+   "dims": [
+    "time",
+    "frequency"
+   ],
+   "fch1_MHz": 7688.963413238525,
+   "filename": "blc04_guppi_57951_07376_J1707+018_0006.gpuspec.0002.fil",
+   "foff_MHz": -0.00286102294921875,
+   "n_time_axis": 111,
+   "nbits": 32,
+   "nchans_attr": 65536,
+   "nchans_axis": 65536,
+   "pointing_id": "P0",
+   "ra_deg": 256.9064,
+   "sha256": "f0ea03b99bf0469906d825ffbcb93adbb8ebbc9b5165cc060b3131bc1f85f4de",
+   "shape": [
+    111,
+    65536
+   ],
+   "source_name": "J1707+018",
+   "tstart_mjd": 57951.08537037037
+  },
+  {
+   "band_hi_MHz": 7688.963413238525,
+   "band_lo_MHz": 7501.466274261475,
+   "bytes": 29098370,
+   "dec_deg": 7.7896,
+   "dims": [
+    "time",
+    "frequency"
+   ],
+   "fch1_MHz": 7688.963413238525,
+   "filename": "blc04_guppi_57951_07819_J1713+0747_0008.gpuspec.0002.fil",
+   "foff_MHz": -0.00286102294921875,
+   "n_time_axis": 111,
+   "nbits": 32,
+   "nchans_attr": 65536,
+   "nchans_axis": 65536,
+   "pointing_id": "P1",
+   "ra_deg": 258.4583,
+   "sha256": "082cfdb744713c5cf8b2193c60814f674669fc37e6807097297208c83cb56299",
+   "shape": [
+    111,
+    65536
+   ],
+   "source_name": "J1713+0747",
+   "tstart_mjd": 57951.09049768518
+  },
+  {
+   "band_hi_MHz": 7688.963413238525,
+   "band_lo_MHz": 7501.466274261475,
+   "bytes": 73138556,
+   "dec_deg": 4.7037,
+   "dims": [
+    "time",
+    "frequency"
+   ],
+   "fch1_MHz": 7688.963413238525,
+   "filename": "blc04_guppi_57951_07995_BARNARD_0009.gpuspec.0002.fil",
+   "foff_MHz": -0.00286102294921875,
+   "n_time_axis": 279,
+   "nbits": 32,
+   "nchans_attr": 65536,
+   "nchans_axis": 65536,
+   "pointing_id": "P2",
+   "ra_deg": 269.4433,
+   "sha256": "a73b85009a5d892ee1545a17e571df7bd2687c0f10c6d32c2cd1f497cb20b6b4",
+   "shape": [
+    279,
+    65536
+   ],
+   "source_name": "BARNARD",
+   "tstart_mjd": 57951.09253472222
+  },
+  {
+   "band_hi_MHz": 7688.963413238525,
+   "band_lo_MHz": 7501.466274261475,
+   "bytes": 73138558,
+   "dec_deg": 2.1032,
+   "dims": [
+    "time",
+    "frequency"
+   ],
+   "fch1_MHz": 7688.963413238525,
+   "filename": "blc04_guppi_57951_08348_HIP85295_0010.gpuspec.0002.fil",
+   "foff_MHz": -0.00286102294921875,
+   "n_time_axis": 279,
+   "nbits": 32,
+   "nchans_attr": 65536,
+   "nchans_axis": 65536,
+   "pointing_id": "P3",
+   "ra_deg": 261.4421,
+   "sha256": "ede008ffd0a0dad74fffcf316fe0da1c6b1591078925d90d91922aa47609e3b6",
+   "shape": [
+    279,
+    65536
+   ],
+   "source_name": "HIP85295",
+   "tstart_mjd": 57951.09662037037
+  },
+  {
+   "band_hi_MHz": 7688.963413238525,
+   "band_lo_MHz": 7501.466274261475,
+   "bytes": 73138556,
+   "dec_deg": 4.6963,
+   "dims": [
+    "time",
+    "frequency"
+   ],
+   "fch1_MHz": 7688.963413238525,
+   "filename": "blc04_guppi_57951_08701_BARNARD_0011.gpuspec.0002.fil",
+   "foff_MHz": -0.00286102294921875,
+   "n_time_axis": 279,
+   "nbits": 32,
+   "nchans_attr": 65536,
+   "nchans_axis": 65536,
+   "pointing_id": "P2",
+   "ra_deg": 269.4447,
+   "sha256": "562143bef47d9cbedd72fbb5d9cd8259a71b8fe4aaa2f77cb332bbb6555f3f01",
+   "shape": [
+    279,
+    65536
+   ],
+   "source_name": "BARNARD",
+   "tstart_mjd": 57951.10070601852
+  },
+  {
+   "band_hi_MHz": 7688.963413238525,
+   "band_lo_MHz": 7501.466274261475,
+   "bytes": 73138558,
+   "dec_deg": 2.1204,
+   "dims": [
+    "time",
+    "frequency"
+   ],
+   "fch1_MHz": 7688.963413238525,
+   "filename": "blc04_guppi_57951_09055_HIP85295_0012.gpuspec.0002.fil",
+   "foff_MHz": -0.00286102294921875,
+   "n_time_axis": 279,
+   "nbits": 32,
+   "nchans_attr": 65536,
+   "nchans_axis": 65536,
+   "pointing_id": "P3",
+   "ra_deg": 261.4383,
+   "sha256": "e70c594fa09780f26ba4514928ecad33d94d1e86f015fce9d96bf7c3ad5f013f",
+   "shape": [
+    279,
+    65536
+   ],
+   "source_name": "HIP85295",
+   "tstart_mjd": 57951.10480324074
+  },
+  {
+   "band_hi_MHz": 7688.963413238525,
+   "band_lo_MHz": 7501.466274261475,
+   "bytes": 73138556,
+   "dec_deg": 4.6779,
+   "dims": [
+    "time",
+    "frequency"
+   ],
+   "fch1_MHz": 7688.963413238525,
+   "filename": "blc04_guppi_57951_09409_BARNARD_0013.gpuspec.0002.fil",
+   "foff_MHz": -0.00286102294921875,
+   "n_time_axis": 279,
+   "nbits": 32,
+   "nchans_attr": 65536,
+   "nchans_axis": 65536,
+   "pointing_id": "P2",
+   "ra_deg": 269.4543,
+   "sha256": "aea3b7b2a47e0480baf8e5971388e5b9a6e7f2c7434e5d87a775f42bbf5b2c64",
+   "shape": [
+    279,
+    65536
+   ],
+   "source_name": "BARNARD",
+   "tstart_mjd": 57951.10890046296
+  },
+  {
+   "band_hi_MHz": 7688.963413238525,
+   "band_lo_MHz": 7501.466274261475,
+   "bytes": 73138558,
+   "dec_deg": 2.1244,
+   "dims": [
+    "time",
+    "frequency"
+   ],
+   "fch1_MHz": 7688.963413238525,
+   "filename": "blc04_guppi_57951_09763_HIP85295_0014.gpuspec.0002.fil",
+   "foff_MHz": -0.00286102294921875,
+   "n_time_axis": 279,
+   "nbits": 32,
+   "nchans_attr": 65536,
+   "nchans_axis": 65536,
+   "pointing_id": "P3",
+   "ra_deg": 261.4368,
+   "sha256": "7d86b66437ad2fdd212099d8bba2cd63ef528136e7b7db2db321d74f8569f0b9",
+   "shape": [
+    279,
+    65536
+   ],
+   "source_name": "HIP85295",
+   "tstart_mjd": 57951.11299768519
+  },
+  {
+   "band_hi_MHz": 7688.963413238525,
+   "band_lo_MHz": 7501.466274261475,
+   "bytes": 165675388,
+   "dec_deg": 4.6807,
+   "dims": [
+    "time",
+    "frequency"
+   ],
+   "fch1_MHz": 7688.963413238525,
+   "filename": "blc04_guppi_57951_10117_BARNARD_0015.gpuspec.0002.fil",
+   "foff_MHz": -0.00286102294921875,
+   "n_time_axis": 632,
+   "nbits": 32,
+   "nchans_attr": 65536,
+   "nchans_axis": 65536,
+   "pointing_id": "P2",
+   "ra_deg": 269.4519,
+   "sha256": "c33e88c0918e8b23b0179609d9da7d5ec5499f23e7dbf3afb64accdc8a45e550",
+   "shape": [
+    632,
+    65536
+   ],
+   "source_name": "BARNARD",
+   "tstart_mjd": 57951.11709490741
+  }
+ ],
+ "status": "pass"
+}

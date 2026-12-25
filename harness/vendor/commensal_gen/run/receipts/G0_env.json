@@ -1,0 +1,13 @@
+{
+ "cuda_note": "G0 runs before any CUDA_VISIBLE_DEVICES export; presence is a gate failure, receipt text is constant for byte-stable pinning",
+ "cuda_visible_devices": "absent",
+ "gate": "G0",
+ "modules": {
+  "astropy": "8.0.3",
+  "numpy": "2.5.1",
+  "scipy": "1.18.1"
+ },
+ "platform": "Linux 7.4.0-3-cachyos x86_64",
+ "python": "3.14.10",
+ "status": "pass"
+}

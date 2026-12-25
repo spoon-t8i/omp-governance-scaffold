@@ -1,0 +1,117 @@
+{
+ "contract_digest": "4189d3729bd81eba282114d1e5d95f7a9a84cd035009a734792a86ec4c1cf890",
+ "dev_band_MHz": {
+  "hi": 2251.28173828125,
+  "lo": 2064.14794921875
+ },
+ "dev_targets": [
+  "guppi_57807_75598_PKS2134+004_0014.gpuspec.0001.fil",
+  "guppi_57807_75725_DIAG_TRAPPIST1_0015.gpuspec.0001.fil",
+  "guppi_57807_75805_DIAG_TRAPPIST1_OFF_0016.gpuspec.0001.fil",
+  "guppi_57807_75885_DIAG_TRAPPIST1_0017.gpuspec.0001.fil",
+  "guppi_57807_75965_DIAG_TRAPPIST1_OFF_0018.gpuspec.0001.fil"
+ ],
+ "digests": {
+  "run/preflight/SHA256SUMS": "9e9b1c0e940b2ac2eea7114139be3aa0c527ecbeaab1a41908784898a07bdd4e",
+  "run/preflight/download_receipts.json": "4a7aa83fbf3f424e3f327d4b4a25b39c6d6742bf67c8ef17974f3eff0a1285f6",
+  "run/preflight/pointings_splits.json": "d223a9a59660b559bf61fedb71d14bfd882a963d0dd2b7d522d4e36104affb63",
+  "run/ranker/ranker_bakeoff.json": "2530ee819e130baa1b03bb76cbdd8bb9890ca501e0fd9475e2e4815e54f0fdd9",
+  "run/receipts/G2_pointings.json": "56d4da02a8ba51104f77256b69390f227080953ea12ee556c7556e9816b86201",
+  "run/receipts/G3_ranker_physics.json": "17657254b809ada71d16e26d2f4c23177ae8c673f0837882fbf0b18cd899d0a5",
+  "src/extract_hits.py": "efe638967aa217c2dc5c1078b512dd7e22d69df994c9e2fcafdd95b91da5e0d9",
+  "src/filhead.py": "7c0bf2dfeeaf3708e3a105d4f91aa834b724434d456ff746fc45f8221b402b05",
+  "src/leakscan.py": "c3d5638adaea158c04477f82faaf26074b2c7c6fa854731fc12a56cd22d95b5f",
+  "src/make_pointings.py": "e22b7cadfe5a31963266893fddca33e6e6ed883384a54a123f03874e64386e04",
+  "src/rank_commensal.py": "fed77cd9b19f8bf5d6d80b725f87cd6101d3d3cf118300acb61b1180925c1aa1"
+ },
+ "frozen_parameters": {
+  "coordinate_handling": {
+   "dec": "src_dej ddmmss.sss float -> deg via filhead.dej_to_deg (sign-preserved d+m/60+s/3600)",
+   "ra": "src_raj hhmmss.sss float -> deg via filhead.raj_to_deg (deg = 15*(hh+mm/60+ss/3600))",
+   "separation": "filhead.angular_sep_deg (great-circle)"
+  },
+  "frequency_clustering": {
+   "channel_tol": 2,
+   "guard_channels_per_gap": 1,
+   "layout": "channels ordered by frequency (handles foff < 0); three contiguous blocks with guard gaps",
+   "min_jaccard": 0.5,
+   "split_fractions": {
+    "test": 0.2,
+    "train": 0.6,
+    "val": 0.2
+   },
+   "split_order": [
+    "train",
+    "val",
+    "test"
+   ]
+  },
+  "hit_extraction": {
+   "bins_per_scan": 1024,
+   "floor": "per-channel med, mad*1.4826, floored at 1e-12",
+   "hit_snr": 100.0,
+   "mad_floor": 1e-12,
+   "mad_scale": 1.4826,
+   "threshold_audit": [
+    8.0,
+    50.0,
+    100.0,
+    200.0
+   ],
+   "z_definition": "z = (power - med) / mad per channel over time bins"
+  },
+  "injection": {
+   "inj_z": [
+    120.0,
+    320.0
+   ],
+   "seed": 42
+  },
+  "missing_value_handling": {
+   "axes": "empty frequency or time axis is fatal; nsamples resolved from file size against header (filhead.resolve_nsamples)",
+   "coordinates": "missing/unparseable src_raj or src_dej is a fatal governance error (dev raises PointingError); NO silent fallback, NO imputation",
+   "splits": "channels not in train/val/test are guard and never scored"
+  },
+  "pointing_governance": {
+   "cluster_rule": "greedy leading-member clustering in recorded time order (make_pointings.cluster_pointings), eps = min_sep_deg",
+   "min_sep_deg": 0.5,
+   "seed": 42
+  },
+  "ranker": {
+   "far_lock_rule": "k = floor(target_val_far * N_val_negatives) (sub-unit budget => k = 0); cut = nextafter(brightest calibration negative, +inf), stepped past ties, so achieved val FAR = 0 <= target and only held-out test FAR is measured",
+   "features": [
+    "log_peak",
+    "n_pointings",
+    "spread_deg",
+    "off_frac"
+   ],
+   "max_test_far": 0.02,
+   "mean": [
+    5.430607,
+    1.884058,
+    7.934195,
+    0.242275
+   ],
+   "std": [
+    0.73851,
+    0.706141,
+    10.841905,
+    0.203735
+   ],
+   "target_val_far": 0.01,
+   "threshold_pointing_aware": -1.064843,
+   "threshold_snr_only": 9.84618,
+   "threshold_source": "frozen val_calibration locks (G3 locked_thresholds)",
+   "w": [
+    0.945441,
+    -1.828239,
+    -0.709839,
+    -0.867706,
+    -4.652656
+   ]
+  }
+ },
+ "schema": "frozen_contract.v1",
+ "source_repo": "commensal-pointing-rfi-audit",
+ "source_repo_head": "abfa555405bf33f8aa8fee9fca1ff9311f975b15"
+}

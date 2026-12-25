@@ -1,0 +1,322 @@
+{
+ "bootstrap_ci": {
+  "bootstrap": {
+   "n_resamples": 10000,
+   "percentile": [
+    2.5,
+    97.5
+   ],
+   "seed": 20261226,
+   "units": "test scans"
+  },
+  "recall_localized_pointing_aware": {
+   "hi": 0.9052224371373307,
+   "lo": 0.8565656565656565,
+   "point": 0.883629191321499,
+   "valid_draws": 10000
+  },
+  "recall_localized_snr_only": {
+   "hi": 0.0,
+   "lo": 0.0,
+   "point": 0.0,
+   "valid_draws": 10000
+  },
+  "rejection_persistent_pointing_aware": {
+   "hi": 1.0,
+   "lo": 1.0,
+   "point": 1.0,
+   "valid_draws": 10000
+  }
+ },
+ "checks": [
+  {
+   "name": "contract_no_drift",
+   "ok": true
+  },
+  {
+   "name": "dev_bakeoff_pin_verified",
+   "ok": true
+  },
+  {
+   "name": "pointing_metadata_complete",
+   "ok": true
+  },
+  {
+   "name": "injections_test_split_only",
+   "ok": true
+  },
+  {
+   "name": "quiet_pool_usable",
+   "ok": true
+  },
+  {
+   "name": "outcome_recorded",
+   "ok": true
+  }
+ ],
+ "contract_digest": "4189d3729bd81eba282114d1e5d95f7a9a84cd035009a734792a86ec4c1cf890",
+ "dataset": {
+  "bins_per_scan_contract": 1024,
+  "bins_per_scan_used": {
+   "blc04_guppi_57951_07376_J1707+018_0006.gpuspec.0002.fil": 111,
+   "blc04_guppi_57951_07819_J1713+0747_0008.gpuspec.0002.fil": 111,
+   "blc04_guppi_57951_07995_BARNARD_0009.gpuspec.0002.fil": 279,
+   "blc04_guppi_57951_08348_HIP85295_0010.gpuspec.0002.fil": 279,
+   "blc04_guppi_57951_08701_BARNARD_0011.gpuspec.0002.fil": 279,
+   "blc04_guppi_57951_09055_HIP85295_0012.gpuspec.0002.fil": 279,
+   "blc04_guppi_57951_09409_BARNARD_0013.gpuspec.0002.fil": 279,
+   "blc04_guppi_57951_09763_HIP85295_0014.gpuspec.0002.fil": 279,
+   "blc04_guppi_57951_10117_BARNARD_0015.gpuspec.0002.fil": 632
+  },
+  "n_pointings": 4,
+  "n_scans": 9,
+  "nchans": 65536,
+  "pointings": [
+   {
+    "dec_deg": 1.7696,
+    "id": "P0",
+    "ra_deg": 256.9064
+   },
+   {
+    "dec_deg": 7.7896,
+    "id": "P1",
+    "ra_deg": 258.4583
+   },
+   {
+    "dec_deg": 4.7037,
+    "id": "P2",
+    "ra_deg": 269.4433
+   },
+   {
+    "dec_deg": 2.1032,
+    "id": "P3",
+    "ra_deg": 261.4421
+   }
+  ],
+  "quiet_channels": 4370,
+  "splits": {
+   "test": 13108,
+   "train": 39320,
+   "val": 13106
+  }
+ },
+ "dev_comparison": {
+  "n_test_localized": 4,
+  "n_test_persistent": 4,
+  "recall_localized_pointing_aware": 0.25,
+  "recall_localized_snr_only": 0.0,
+  "rejection_persistent_pointing_aware": 1.0,
+  "rejection_persistent_snr_only": 1.0
+ },
+ "frozen": {
+  "channel_tol": 2,
+  "hit_snr": 100.0,
+  "mean": [
+   5.430607,
+   1.884058,
+   7.934195,
+   0.242275
+  ],
+  "std": [
+   0.73851,
+   0.706141,
+   10.841905,
+   0.203735
+  ],
+  "threshold_pointing_aware": -1.064843,
+  "threshold_snr_only": 9.84618,
+  "w": [
+   0.945441,
+   -1.828239,
+   -0.709839,
+   -0.867706,
+   -4.652656
+  ]
+ },
+ "gate": "G3_evaluation",
+ "injections": {
+  "delivered_per_class": 216,
+  "duration_bins": [
+   8,
+   48
+  ],
+  "jitter": 0.25,
+  "records": [
+   {
+    "chan": 36,
+    "chan_freq_MHz": 7688.8604,
+    "class": "localized",
+    "duration_bins": 18,
+    "inj_id": "test-00",
+    "pointings": [
+     "P0"
+    ],
+    "snr_target": 284.205,
+    "windows": {
+     "P0": [
+      23,
+      41
+     ]
+    }
+   },
+   {
+    "chan": 45,
+    "chan_freq_MHz": 7688.8347,
+    "class": "localized",
+    "duration_bins": 42,
+    "inj_id": "test-01",
+    "pointings": [
+     "P2"
+    ],
+    "snr_target": 236.9,
+    "windows": {
+     "P2": [
+      81,
+      123
+     ]
+    }
+   },
+   {
+    "chan": 96,
+    "chan_freq_MHz": 7688.6888,
+    "class": "localized",
+    "duration_bins": 43,
+    "inj_id": "test-02",
+    "pointings": [
+     "P0"
+    ],
+    "snr_target": 139.338,
+    "windows": {
+     "P0": [
+      16,
+      59
+     ]
+    }
+   },
+   {
+    "chan": 111,
+    "chan_freq_MHz": 7688.6458,
+    "class": "localized",
+    "duration_bins": 21,
+    "inj_id": "test-03",
+    "pointings": [
+     "P1"
+    ],
+    "snr_target": 281.316,
+    "windows": {
+     "P1": [
+      32,
+      53
+     ]
+    }
+   },
+   {
+    "chan": 168,
+    "chan_freq_MHz": 7688.4828,
+    "class": "localized",
+    "duration_bins": 32,
+    "inj_id": "test-04",
+    "pointings": [
+     "P0"
+    ],
+    "snr_target": 233.765,
+    "windows": {
+     "P0": [
+      26,
+      58
+     ]
+    }
+   },
+   {
+    "chan": 177,
+    "chan_freq_MHz": 7688.457,
+    "class": "localized",
+    "duration_bins": 24,
+    "inj_id": "test-05",
+    "pointings": [
+     "P0"
+    ],
+    "snr_target": 159.979,
+    "windows": {
+     "P0": [
+      72,
+      96
+     ]
+    }
+   },
+   {
+    "chan": 219,
+    "chan_freq_MHz": 7688.3368,
+    "class": "localized",
+    "duration_bins": 34,
+    "inj_id": "test-06",
+    "pointings": [
+     "P1"
+    ],
+    "snr_target": 193.935,
+    "windows": {
+     "P1": [
+      39,
+      73
+     ]
+    }
+   },
+   {
+    "chan": 240,
+    "chan_freq_MHz": 7688.2768,
+    "class": "localized",
+    "duration_bins": 12,
+    "inj_id": "test-07",
+    "pointings": [
+     "P2"
+    ],
+    "snr_target": 182.711,
+    "windows": {
+     "P2": [
+      172,
+      184
+     ]
+    }
+   }
+  ],
+  "requested_per_class": 216,
+  "seed": 20261226,
+  "seed_dev_contract": 42,
+  "z_range": [
+   120.0,
+   320.0
+  ]
+ },
+ "metrics": {
+  "clusters_test": {
+   "background": 0,
+   "localized": 216,
+   "persistent": 216
+  },
+  "pointing_aware": {
+   "auc_localized_vs_background": NaN,
+   "auc_localized_vs_persistent": 1.0,
+   "far_background": NaN,
+   "recall_localized": 0.8611111111111112,
+   "rejection_persistent": 1.0
+  },
+  "snr_only": {
+   "auc_localized_vs_background": NaN,
+   "auc_localized_vs_persistent": 0.49232681755829905,
+   "far_background": NaN,
+   "recall_localized": 0.0,
+   "rejection_persistent": 1.0
+  }
+ },
+ "mode": {
+  "inject_split": "test",
+  "perm": "clean",
+  "persist_boost": 1.0
+ },
+ "outcome": {
+  "class": "supported",
+  "note": "scientific outcome never changes the exit code (PREREG 6)",
+  "statement": "unseen pointing-aware recall (0.861) beats the SNR-only baseline (0.000); CI [0.857, 0.905] is consistent with or above dev (0.25)."
+ },
+ "status": "pass"
+}

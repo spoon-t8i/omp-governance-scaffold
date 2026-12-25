@@ -73,6 +73,7 @@
 <a href="engineering/galaxy-morphology-gradcam.html">Galaxy Grad-CAM</a>
 <a href="engineering/seti-broadband-far-bakeoff.html">SETI FAR Bake-Off</a>
 <a href="engineering/commensal-pointing-rfi-ranker.html">Commensal RFI Ranker</a>
+<a href="engineering/commensal-pointing-rfi-generalization.html">Commensal RFI Generalization</a>
         <a href="theory.html">Theory</a>
         <a href="influences.html">Influences</a>
         <a href="llms.txt">llms.txt</a>
@@ -389,6 +390,22 @@ against stored bytes. Enforced in this repo: <code>prove_gate_harness.py</code> 
           <h3>Engineering</h3>
           <p>Five anonymous GUPPI dumps (1751123900 bytes) under 30 SHA-256 pins, 3 pointings clustered at 0.5-degree tolerance (minimum separation 1.119999 degrees), frequency-disjoint 306/102/102-channel splits with 2 guard channels and a byte-identical clock-free rebuild, FAR locked on validation (val FAR 0.0; thresholds 9.84618 vs -1.064843) at equal held-out test FAR 0.016949, ROC-AUC 0.495763 to 0.970339, localized-vs-slew-persistent 0.3125 to 1.0, retention gain 0.75 pooled / 0.25 on n = 4, gates G0-G4/LC plus mutants M1-M5 including an inert-relabel control - in a local-only audit repo with no git remote.</p>
           <p><a href="engineering/commensal-pointing-rfi-ranker.html">Read the engineering report</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Commensal RFI Generalization Audit</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Plain English</h3>
+          <p>The rulebook that taught a piggyback receiver to tell sky signals from its own interference was frozen and then run, untuned, on Barnard's Star recordings at 7.5-7.7 GHz it had never seen (9 scans, 4 pointings, 632 MiB, zero overlap): it still found 86.1% of the planted sky-like signals (85.7%-90.5%) and rejected 100% of the interference that moves with the telescope, where plain brightness found 0.0% (0.492).</p>
+          <p><a href="plain-english/commensal-pointing-rfi-generalization.html">Read the plain-English version</a></p>
+        </div>
+        <div class="card pos">
+          <h3>Engineering</h3>
+          <p>Frozen contract 4189d37 over 11 pinned development files at abfa555, 0/0/0 scan/frequency/pointing overlap, 4 unseen pointings 4.5454-12.8548 degrees apart, 216+216 injections at seed 20261226, scan-clustered bootstrap B=10000, FAR_real = null on 0 observed background clusters, 26/26 SHA-256 pins, byte-identical reruns, M1-M6 sabotage all caught. Source audit repo is local-only (no git remote).</p>
+          <p><a href="engineering/commensal-pointing-rfi-generalization.html">Read the engineering report</a></p>
         </div>
       </div>
     </section>

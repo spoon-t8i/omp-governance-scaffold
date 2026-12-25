@@ -1,0 +1,85 @@
+{
+ "base_url": "http://blpd0.ssl.berkeley.edu/barnard/",
+ "budget_limit_bytes": 2147483648,
+ "dev_overlap": {
+  "filenames": 0,
+  "sha256": 0,
+  "urls": 0
+ },
+ "files": [
+  {
+   "bytes": 29098368,
+   "filename": "blc04_guppi_57951_07376_J1707+018_0006.gpuspec.0002.fil",
+   "final_url": "http://blpd0.ssl.berkeley.edu/barnard/blc04_guppi_57951_07376_J1707+018_0006.gpuspec.0002.fil",
+   "http_status": 200,
+   "sha256": "f0ea03b99bf0469906d825ffbcb93adbb8ebbc9b5165cc060b3131bc1f85f4de",
+   "url": "http://blpd0.ssl.berkeley.edu/barnard/blc04_guppi_57951_07376_J1707+018_0006.gpuspec.0002.fil"
+  },
+  {
+   "bytes": 29098370,
+   "filename": "blc04_guppi_57951_07819_J1713+0747_0008.gpuspec.0002.fil",
+   "final_url": "http://blpd0.ssl.berkeley.edu/barnard/blc04_guppi_57951_07819_J1713+0747_0008.gpuspec.0002.fil",
+   "http_status": 200,
+   "sha256": "082cfdb744713c5cf8b2193c60814f674669fc37e6807097297208c83cb56299",
+   "url": "http://blpd0.ssl.berkeley.edu/barnard/blc04_guppi_57951_07819_J1713+0747_0008.gpuspec.0002.fil"
+  },
+  {
+   "bytes": 73138556,
+   "filename": "blc04_guppi_57951_07995_BARNARD_0009.gpuspec.0002.fil",
+   "final_url": "http://blpd0.ssl.berkeley.edu/barnard/blc04_guppi_57951_07995_BARNARD_0009.gpuspec.0002.fil",
+   "http_status": 200,
+   "sha256": "a73b85009a5d892ee1545a17e571df7bd2687c0f10c6d32c2cd1f497cb20b6b4",
+   "url": "http://blpd0.ssl.berkeley.edu/barnard/blc04_guppi_57951_07995_BARNARD_0009.gpuspec.0002.fil"
+  },
+  {
+   "bytes": 73138558,
+   "filename": "blc04_guppi_57951_08348_HIP85295_0010.gpuspec.0002.fil",
+   "final_url": "http://blpd0.ssl.berkeley.edu/barnard/blc04_guppi_57951_08348_HIP85295_0010.gpuspec.0002.fil",
+   "http_status": 200,
+   "sha256": "ede008ffd0a0dad74fffcf316fe0da1c6b1591078925d90d91922aa47609e3b6",
+   "url": "http://blpd0.ssl.berkeley.edu/barnard/blc04_guppi_57951_08348_HIP85295_0010.gpuspec.0002.fil"
+  },
+  {
+   "bytes": 73138556,
+   "filename": "blc04_guppi_57951_08701_BARNARD_0011.gpuspec.0002.fil",
+   "final_url": "http://blpd0.ssl.berkeley.edu/barnard/blc04_guppi_57951_08701_BARNARD_0011.gpuspec.0002.fil",
+   "http_status": 200,
+   "sha256": "562143bef47d9cbedd72fbb5d9cd8259a71b8fe4aaa2f77cb332bbb6555f3f01",
+   "url": "http://blpd0.ssl.berkeley.edu/barnard/blc04_guppi_57951_08701_BARNARD_0011.gpuspec.0002.fil"
+  },
+  {
+   "bytes": 73138558,
+   "filename": "blc04_guppi_57951_09055_HIP85295_0012.gpuspec.0002.fil",
+   "final_url": "http://blpd0.ssl.berkeley.edu/barnard/blc04_guppi_57951_09055_HIP85295_0012.gpuspec.0002.fil",
+   "http_status": 200,
+   "sha256": "e70c594fa09780f26ba4514928ecad33d94d1e86f015fce9d96bf7c3ad5f013f",
+   "url": "http://blpd0.ssl.berkeley.edu/barnard/blc04_guppi_57951_09055_HIP85295_0012.gpuspec.0002.fil"
+  },
+  {
+   "bytes": 73138556,
+   "filename": "blc04_guppi_57951_09409_BARNARD_0013.gpuspec.0002.fil",
+   "final_url": "http://blpd0.ssl.berkeley.edu/barnard/blc04_guppi_57951_09409_BARNARD_0013.gpuspec.0002.fil",
+   "http_status": 200,
+   "sha256": "aea3b7b2a47e0480baf8e5971388e5b9a6e7f2c7434e5d87a775f42bbf5b2c64",
+   "url": "http://blpd0.ssl.berkeley.edu/barnard/blc04_guppi_57951_09409_BARNARD_0013.gpuspec.0002.fil"
+  },
+  {
+   "bytes": 73138558,
+   "filename": "blc04_guppi_57951_09763_HIP85295_0014.gpuspec.0002.fil",
+   "final_url": "http://blpd0.ssl.berkeley.edu/barnard/blc04_guppi_57951_09763_HIP85295_0014.gpuspec.0002.fil",
+   "http_status": 200,
+   "sha256": "7d86b66437ad2fdd212099d8bba2cd63ef528136e7b7db2db321d74f8569f0b9",
+   "url": "http://blpd0.ssl.berkeley.edu/barnard/blc04_guppi_57951_09763_HIP85295_0014.gpuspec.0002.fil"
+  },
+  {
+   "bytes": 165675388,
+   "filename": "blc04_guppi_57951_10117_BARNARD_0015.gpuspec.0002.fil",
+   "final_url": "http://blpd0.ssl.berkeley.edu/barnard/blc04_guppi_57951_10117_BARNARD_0015.gpuspec.0002.fil",
+   "http_status": 200,
+   "sha256": "c33e88c0918e8b23b0179609d9da7d5ec5499f23e7dbf3afb64accdc8a45e550",
+   "url": "http://blpd0.ssl.berkeley.edu/barnard/blc04_guppi_57951_10117_BARNARD_0015.gpuspec.0002.fil"
+  }
+ ],
+ "selection_rule": "cadence=57951 Barnard field; beam=blc04 (one GUPPI subband ~7501.5-7689.0 MHz per header, band-disjoint vs dev S-band); 9 scans x 4 pointing sources {J1707+018,J1713+0747,BARNARD,HIP85295}; tier=gpuspec.0002.fil; criteria = metadata only (target, band, pointing diversity, size); no RFI/signal inspection",
+ "total_bytes": 662703468
+}

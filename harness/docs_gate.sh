@@ -325,6 +325,17 @@ CPFIG2=assets/pilots/fig2_ranker_bakeoff.png
 CPFIG3=assets/pilots/fig3_radec_scramble_ablation.png
 CPPAGES="engineering/commensal-pointing-rfi-ranker.md plain-english/commensal-pointing-rfi-ranker.md"
 CPSRC="${COMMENSAL_POINTING_SRC:-$HOME/Projects/commensal-pointing-rfi-audit}"
+# Unseen-band generalization of that ranker: the frozen TRAPPIST-1 S-band contract, executed
+# byte-for-byte on Barnard's Star 7.5 GHz blc04 recordings the contract never saw. The audit repo
+# is LOCAL-ONLY (no git remote), and the audit draws no figures, so these rows are graded purely
+# against the vendored receipts, the pinned preflight bytes and the contract cross-binding.
+CGNVEND=harness/vendor/commensal_gen
+CGNTOOL=src/tools/commensal_gen_vendor.py
+CGNPAGES="engineering/commensal-pointing-rfi-generalization.md plain-english/commensal-pointing-rfi-generalization.md"
+CGNSRC="${COMMENSAL_GEN_SRC:-$HOME/Projects/commensal-pointing-rfi-generalization}"
+# cgn_fact_ok <repo-root>: every numeral both generalization pages quote, re-derived from the
+# vendored receipts rather than from the page that quotes it.
+cgn_fact_ok(){ python3 "$CGNTOOL" --facts --root "$1"; }
 SPVEND=harness/vendor/spherex_ice_pilot
 SPLIVE="${SPHEREX_LIVE:-$HOME/tmp/spherex_ice_pilot}"
 SPRUN=run/spherex-pilot-2026-12-19
@@ -806,7 +817,12 @@ case "${1:-}" in
   --mutant-pin-stale-commensal)    MODE=cppin ;;
   --mutant-fact-drift-commensal)   MODE=cpfact ;;
   --mutant-g4-cross-commensal)     MODE=cpg4cross ;;
-  *) echo "usage: $0 [--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat|--mutant-partial-sync|--mutant-vendor-drift-six|--mutant-pin-stale-six|--mutant-stale-six-figure|--mutant-stale-six-page|--mutant-six-path-leak|--mutant-unverified-contradiction|--mutant-home-leak-vendor|--mutant-stale-scint|--mutant-fact-drift-scint|--mutant-blind-scint-page|--mutant-stale-scint-region|--mutant-stale-scint-llms|--mutant-stripped-scint-marker|--mutant-vendor-drift-scint|--mutant-pin-stale-scint|--mutant-figure-digest-scint|--sync-scint|--mutant-stale-euclid|--mutant-fact-drift-euclid|--mutant-blind-euclid-page|--mutant-stale-euclid-region|--mutant-stale-euclid-llms|--mutant-stripped-euclid-marker|--mutant-vendor-drift-euclid|--mutant-pin-stale-euclid|--mutant-figure-digest-euclid|--mutant-array-byte-euclid|--sync-euclid|--sync-spherex|--mutant-stale-spherex|--mutant-fact-drift-spherex|--mutant-blind-spherex-page|--mutant-stale-spherex-region|--mutant-stale-spherex-llms|--mutant-stripped-spherex-marker|--mutant-vendor-drift-spherex|--mutant-pin-stale-spherex|--mutant-figure-digest-spherex|--mutant-array-byte-spherex|--mutant-unembedded-spherex-figure|--mutant-live-drift-spherex|--mutant-figure-byte-exoipm|--mutant-figure-data-exoipm|--mutant-pin-stale-exoipm|--mutant-fact-drift-exoipm|--sync-milkyway|--mutant-figure-byte-milkyway|--mutant-figure-data-milkyway|--mutant-pin-stale-milkyway|--mutant-fact-drift-milkyway|--mutant-g4-cross-milkyway|--sync-galaxy|--mutant-figure-byte-galaxy|--mutant-figure-data-galaxy|--mutant-pin-stale-galaxy|--mutant-fact-drift-galaxy||--sync-commensal|--mutant-figure-byte-commensal|--mutant-figure-data-commensal|--mutant-pin-stale-commensal|--mutant-fact-drift-commensal|--mutant-g4-cross-commensal]"
+  --sync-commensal-gen)                MODE=cgnsync ;;
+  --mutant-pin-stale-commensal-gen)     MODE=cgnpin ;;
+  --mutant-contract-cross-commensal-gen) MODE=cgncontract ;;
+  --mutant-fact-drift-commensal-gen)    MODE=cgnfact ;;
+  --mutant-prereg-stale-commensal-gen)  MODE=cgnprereg ;;
+  *) echo "usage: $0 [--sync-commensal-gen|--mutant-pin-stale-commensal-gen|--mutant-contract-cross-commensal-gen|--mutant-fact-drift-commensal-gen|--mutant-prereg-stale-commensal-gen|--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat|--mutant-partial-sync|--mutant-vendor-drift-six|--mutant-pin-stale-six|--mutant-stale-six-figure|--mutant-stale-six-page|--mutant-six-path-leak|--mutant-unverified-contradiction|--mutant-home-leak-vendor|--mutant-stale-scint|--mutant-fact-drift-scint|--mutant-blind-scint-page|--mutant-stale-scint-region|--mutant-stale-scint-llms|--mutant-stripped-scint-marker|--mutant-vendor-drift-scint|--mutant-pin-stale-scint|--mutant-figure-digest-scint|--sync-scint|--mutant-stale-euclid|--mutant-fact-drift-euclid|--mutant-blind-euclid-page|--mutant-stale-euclid-region|--mutant-stale-euclid-llms|--mutant-stripped-euclid-marker|--mutant-vendor-drift-euclid|--mutant-pin-stale-euclid|--mutant-figure-digest-euclid|--mutant-array-byte-euclid|--sync-euclid|--sync-spherex|--mutant-stale-spherex|--mutant-fact-drift-spherex|--mutant-blind-spherex-page|--mutant-stale-spherex-region|--mutant-stale-spherex-llms|--mutant-stripped-spherex-marker|--mutant-vendor-drift-spherex|--mutant-pin-stale-spherex|--mutant-figure-digest-spherex|--mutant-array-byte-spherex|--mutant-unembedded-spherex-figure|--mutant-live-drift-spherex|--mutant-figure-byte-exoipm|--mutant-figure-data-exoipm|--mutant-pin-stale-exoipm|--mutant-fact-drift-exoipm|--sync-milkyway|--mutant-figure-byte-milkyway|--mutant-figure-data-milkyway|--mutant-pin-stale-milkyway|--mutant-fact-drift-milkyway|--mutant-g4-cross-milkyway|--sync-galaxy|--mutant-figure-byte-galaxy|--mutant-figure-data-galaxy|--mutant-pin-stale-galaxy|--mutant-fact-drift-galaxy||--sync-commensal|--mutant-figure-byte-commensal|--mutant-figure-data-commensal|--mutant-pin-stale-commensal|--mutant-fact-drift-commensal|--mutant-g4-cross-commensal]"
      echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2 ;;
 esac
 
@@ -1233,6 +1249,8 @@ PY
            --mutant-g4-cross-seti-far \
 --mutant-figure-byte-commensal --mutant-figure-data-commensal \
 --mutant-pin-stale-commensal --mutant-fact-drift-commensal \
+--mutant-pin-stale-commensal-gen --mutant-contract-cross-commensal-gen \
+--mutant-fact-drift-commensal-gen --mutant-prereg-stale-commensal-gen \
 --mutant-g4-cross-commensal; do
     out="$TMP/${m#--}.out"; r=0; bash "harness/docs_gate.sh" "$m" >"$out" 2>&1 || r=$?
     # An arm that could not grade a control says so on its own stdout; that note otherwise
@@ -1339,6 +1357,21 @@ yes_ 'both commensal-pointing pages call the audit repo local-only and the engin
      "$(grep -qi 'local-only' "$DOCS/engineering/commensal-pointing-rfi-ranker.md" \
          && grep -qi 'local-only' "$DOCS/plain-english/commensal-pointing-rfi-ranker.md" \
          && grep -q -- '--sync-commensal' "$DOCS/engineering/commensal-pointing-rfi-ranker.md" \
+       && printf yes || printf no)"
+yes_ 'commensal_gen_vendor verifies the vendored unseen-band receipts against sums, pin and cross-pins' \
+     "$(yesrc python3 "$CGNTOOL" --verify-vendor)"
+yes_ 'commensal_gen_vendor re-derives the frozen-contract cross-binding and the pinned preregistration from the vendored bytes' \
+     "$(yesrc python3 "$CGNTOOL" --check)"
+yes_ 'the commensal generalization pages quote the unseen-band numerals the vendored receipts yield' \
+     "$(yesrc cgn_fact_ok "$REPO")"
+yes_ 'the commensal generalization fact rows re-derive at least 25 receipt-bound numerals across both pages' \
+     "$(n="$(python3 "$CGNTOOL" --facts 2>/dev/null | sed -n 's/^FACT-OK pages=2 facts=\([0-9]\{1,\}\)$/\1/p')"; [ -n "$n" ] && [ "$n" -ge 25 ] && printf yes || printf no)"
+yes_ 'both commensal generalization pages cross-link the companion pointing-aware ranker audit' \
+     "$(n=0; for pg in $CGNPAGES; do grep -q 'commensal-pointing-rfi-ranker.html' "$DOCS/$pg" && n=$((n + 1)); done; [ "$n" = 2 ] && printf yes || printf no)"
+yes_ 'both commensal generalization pages call the audit repo local-only and the engineering page names the re-pin path' \
+     "$(grep -qi 'local-only' "$DOCS/engineering/commensal-pointing-rfi-generalization.md" \
+         && grep -qi 'local-only' "$DOCS/plain-english/commensal-pointing-rfi-generalization.md" \
+         && grep -q -- '--sync-commensal-gen' "$DOCS/engineering/commensal-pointing-rfi-generalization.md" \
        && printf yes || printf no)"
 yes_ 'printed_form_check accepts the vendored printed-form claim' \
        "$(yesrc python3 "$PDFCHK" --check harness/vendor/seti_plasma_pilot)"
@@ -3532,6 +3565,112 @@ PY
   yes_ 'control: the committed commensal-pointing G4 binding matches the figure receipt' "$yes"
 fi
 
+if [ "$MODE" = cgnsync ]; then
+  [ -d "$CGNSRC/run/receipts" ] \
+    || { echo "sync-commensal-gen: no live audit repo at $CGNSRC"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  python3 "$CGNTOOL" --sync-vendor --source "$CGNSRC" --root "$REPO" >/dev/null \
+    || { echo "sync-commensal-gen: sync refused"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  python3 src/tools/bundle_docs.py >/dev/null \
+    || { echo "sync-commensal-gen: bundle rebuild failed"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  yes_ 'freshly vendored commensal generalization snapshot verifies against sums, pin and cross-pins' \
+       "$(yesrc python3 "$CGNTOOL" --verify-vendor)"
+  yes_ 'the re-derived contract cross-binding still matches the vendored contract and G3 bytes' \
+       "$(yesrc python3 "$CGNTOOL" --check)"
+  yes_ 'the re-vendored commensal generalization snapshot carries no machine-local path' \
+       "$(yesrc python3 src/tools/vendor_scrub.py --check "$CGNVEND")"
+  yes_ 'the re-vendored commensal generalization pages still quote the receipt numerals' \
+       "$(yesrc cgn_fact_ok "$REPO")"
+  site_currency
+  echo " commit harness/vendor/commensal_gen and the re-spliced docs/ artifacts"
+fi
+
+# cgnfix sets CGNt to a writable copy of the tree the generalization checks read: the vendored
+# snapshot and both pages. Called as a plain statement, never in a command substitution, so the
+# cleanup trap lands on the main shell and the fixture outlives the call.
+cgnfix(){
+  CGNt="$(mktemp -d)"; trap 'rm -rf "$CGNt"' EXIT
+  mkdir -p "$CGNt/r/$CGNVEND" "$CGNt/r/docs/engineering" "$CGNt/r/docs/plain-english"
+  cp -a "$CGNVEND"/. "$CGNt/r/$CGNVEND/"
+  for pg in $CGNPAGES; do cp "$DOCS/$pg" "$CGNt/r/docs/$pg"; done
+  CGNR="$CGNt/r"
+}
+
+if [ "$MODE" = cgnpin ]; then
+  cgnfix; root="$CGNR"
+  python3 - "$root/$CGNVEND/run/receipts/G3_evaluation.json" <<'PY'
+import json, pathlib, sys
+p = pathlib.Path(sys.argv[1]); rec = json.loads(p.read_text(encoding="utf-8"))
+assert isinstance(rec["dataset"]["nchans"], int), "no committed channel count to perturb"
+rec["dataset"]["nchans"] = rec["dataset"]["nchans"] + 1
+p.write_text(json.dumps(rec, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+PY
+  yes=no
+  out="$(python3 "$CGNTOOL" --verify-vendor --root "$root" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"PIN-MISMATCH"* ]] && yes=yes || yes=no
+  yes_ 'the commensal generalization pin row refuses a vendored receipt that left its digest' "$yes"
+  yes=no
+  out="$(python3 "$CGNTOOL" --verify-vendor 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"VERIFY-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed commensal generalization snapshot is the receipt bytes it pins' "$yes"
+fi
+
+if [ "$MODE" = cgncontract ]; then
+  cgnfix; root="$CGNR"
+  python3 - "$root/$CGNVEND/contract_manifest.json" <<'PY'
+import json, pathlib, sys
+p = pathlib.Path(sys.argv[1]); man = json.loads(p.read_text(encoding="utf-8"))
+h = man["dev_source_head"]
+man["dev_source_head"] = ("0" if h[0] != "0" else "1") + h[1:]
+p.write_text(json.dumps(man, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+PY
+  yes=no
+  out="$(python3 "$CGNTOOL" --check --root "$root" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"CONTRACT-CROSS"* ]] && yes=yes || yes=no
+  yes_ 'the commensal generalization cross-binding row refuses a manifest whose dev provenance left the contract' "$yes"
+  yes=no
+  out="$(python3 "$CGNTOOL" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed commensal generalization manifest binds contract, dev HEAD and G3 outcome' "$yes"
+fi
+
+if [ "$MODE" = cgnfact ]; then
+  cgnfix; root="$CGNR"
+  python3 - "$root/docs/engineering/commensal-pointing-rfi-generalization.md" <<'PY'
+import pathlib, sys
+f = pathlib.Path(sys.argv[1])
+t = f.read_text(encoding="utf-8")
+assert "0.861" in t, "no committed unseen-band recall to perturb"
+f.write_text(t.replace("0.861", "0.862"), encoding="utf-8")
+PY
+  yes=no
+  out="$(cgn_fact_ok "$root" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"FACT-DRIFT"* ]] && yes=yes || yes=no
+  yes_ 'the commensal generalization fact row refuses a page whose quoted recall drifted from the receipt' "$yes"
+  yes=no
+  out="$(cgn_fact_ok "$REPO" 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && yes=yes || yes=no
+  yes_ 'control: the committed commensal generalization pages quote the numerals the receipt yields' "$yes"
+fi
+
+if [ "$MODE" = cgnprereg ]; then
+  cgnfix; root="$CGNR"
+  python3 - "$root/$CGNVEND/PREREGISTRATION.md" <<'PY'
+import pathlib, sys
+f = pathlib.Path(sys.argv[1])
+t = f.read_text(encoding="utf-8")
+f.write_text(t + "\n<!-- governance line added after the audit closed -->\n", encoding="utf-8")
+PY
+  yes=no
+  out="$(python3 "$CGNTOOL" --check --root "$root" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"PREREG-DRIFT"* ]] && yes=yes || yes=no
+  yes_ 'the commensal generalization preregistration row refuses governance text that left its pin' "$yes"
+  yes=no
+  out="$(python3 "$CGNTOOL" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed commensal generalization preregistration matches the pin its manifest records' "$yes"
+fi
+
+
 if [ "$MODE" = sixpage ]; then
   rm -rf "$TMP/dr"; mkdir -p "$TMP/dr"; cp -a docs "$TMP/dr/docs"
   python3 - "$TMP/dr/docs/plain-english/seam-01.md" <<'PY' || { echo "six mutant: no numeral to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
@@ -3725,6 +3864,8 @@ if [ "$MODE" = numeral ] || [ "$MODE" = bundle ] || [ "$MODE" = asset ] \
    || [ "$MODE" = sbffigpin ] || [ "$MODE" = sbffact ] || [ "$MODE" = sbfg4cross ] \
    || [ "$MODE" = cpfigbytes ] || [ "$MODE" = cpfigdata ] \
    || [ "$MODE" = cppin ] || [ "$MODE" = cpfact ] || [ "$MODE" = cpg4cross ] \
+   || [ "$MODE" = cgnpin ] || [ "$MODE" = cgncontract ] \
+   || [ "$MODE" = cgnfact ] || [ "$MODE" = cgnprereg ] \
    || [ "$MODE" = homeleak ] \
    || [ "$MODE" = sixclaim ] \
    || [ "$MODE" = partialsync ]; then
