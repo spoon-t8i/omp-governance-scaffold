@@ -1,1 +1,28 @@
-{"data_sha256":"c3d473e6e34021eb1cb8def80d422d5ddb552f154091198fc9409956dc1701f5","files":{"assets/pilots/fig1_milkyway_allsky_21cm.png":"4c433c5beac5c241ac5c4ebe6ce35944a9092d237ec265c3c1b999add1ee1ae0","assets/pilots/fig2_galplane_lv_heatmap.png":"2ef36e97960f5944bc3b52cd1ae88cbecab73330d31ffc5a5c6286e86ac1be4d","assets/pilots/fig3_galactic_rotation_curve.png":"9e46ee28b039caada20185124130f4645839f81ca4392e553a720026cfc3912c"},"g4_binding":{"assets/pilots/fig1_milkyway_allsky_21cm.png":"4c433c5beac5c241ac5c4ebe6ce35944a9092d237ec265c3c1b999add1ee1ae0","assets/pilots/fig2_galplane_lv_heatmap.png":"2ef36e97960f5944bc3b52cd1ae88cbecab73330d31ffc5a5c6286e86ac1be4d","assets/pilots/fig3_galactic_rotation_curve.png":"9e46ee28b039caada20185124130f4645839f81ca4392e553a720026cfc3912c"},"receipt":"run/receipts/G4_figures.json","renderer":"pre-rendered by the audit repository (figs/); this tool never draws","tool":"src/tools/milkyway_21cm_vendor.py"}
+{
+  "data_sha256": "5e7262dbfed86c29a67927710f7733dceee1c603e1f23809c2cbeb06e2c95b26",
+  "dims": {
+    "assets/pilots/fig1_lv_diagram.png": [
+      1170,
+      720
+    ],
+    "assets/pilots/fig2_rotation_curve.png": [
+      1050,
+      990
+    ],
+    "assets/pilots/fig3_physics_ablation_mutants.png": [
+      1680,
+      1200
+    ]
+  },
+  "figures": {
+    "assets/pilots/fig1_lv_diagram.png": "b18b0be623bdca3b7c29ca29e8d8a05befa38fb611c39686869e37b7cf9e61c1",
+    "assets/pilots/fig2_rotation_curve.png": "cb6104890c05dfe8b9cc3239dd114b89c5cb47c81e15492130fc1872393d8af3",
+    "assets/pilots/fig3_physics_ablation_mutants.png": "f3441a4886dbca53fd029a8d142bdab108adf4f690d270b45250d22f34ffef00"
+  },
+  "g4_binding": {
+    "assets/pilots/fig1_lv_diagram.png": "b18b0be623bdca3b7c29ca29e8d8a05befa38fb611c39686869e37b7cf9e61c1",
+    "assets/pilots/fig2_rotation_curve.png": "cb6104890c05dfe8b9cc3239dd114b89c5cb47c81e15492130fc1872393d8af3",
+    "assets/pilots/fig3_physics_ablation_mutants.png": "f3441a4886dbca53fd029a8d142bdab108adf4f690d270b45250d22f34ffef00"
+  },
+  "tool": "src/tools/milkyway_21cm_vendor.py"
+}

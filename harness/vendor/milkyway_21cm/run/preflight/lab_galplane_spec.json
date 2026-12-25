@@ -1,0 +1,271 @@
+{
+ "bmax_deg": 5.0,
+ "coordsys": "GALACTIC",
+ "members": [
+  {
+   "member": "LAB_Healpix/LAB_cut-210.fits",
+   "sha256": "d83d3e1cecd3766367b104a162ac295dfcaab965c10a6433ee13aac41692a9d0",
+   "v_lower_km_s": -210
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut-200.fits",
+   "sha256": "fa31ecb938f0b619eefa2c591bf8c1e2a95bd81ef797c7b1540eea94e42b3e35",
+   "v_lower_km_s": -200
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut-190.fits",
+   "sha256": "654e02cb1ccfc0e2c26581055dedb1e71bf603ec3f87f23417308d56691d12ec",
+   "v_lower_km_s": -190
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut-180.fits",
+   "sha256": "167ec26dc66ace269b425386db6f0e15a58bb457fdc12d9cbf4071a3b38069c7",
+   "v_lower_km_s": -180
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut-170.fits",
+   "sha256": "5b255f8e570f355070c1bc00fd8c2224c8f8fa84d8a6fcfdf6f1a7c6702b2e4e",
+   "v_lower_km_s": -170
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut-160.fits",
+   "sha256": "3480d9b27533a31637012a03a9e45ae7ab1a82c0fbcc03c78d71e80af5d5c859",
+   "v_lower_km_s": -160
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut-150.fits",
+   "sha256": "c2c42e89cf3fc56c8e72cf906dd5c14e8ecb09d86a7784e3ff29ad1d8daca7d1",
+   "v_lower_km_s": -150
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut-140.fits",
+   "sha256": "22bad6333a9f3ee1a725cb114d43afef32bb372ad2b80f9113d1b33d2c03d3ed",
+   "v_lower_km_s": -140
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut-130.fits",
+   "sha256": "4613b01b0f4ee289d38920727456aacd870b2da621a66b31b2bc0b2f26d7be98",
+   "v_lower_km_s": -130
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut-120.fits",
+   "sha256": "958b7b6ce29842c842983cd796c12aa272575d17d8dcbb89ddf46496b291da52",
+   "v_lower_km_s": -120
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut-110.fits",
+   "sha256": "6d70fd2761268587c1d2a13bffd906db4d266453fdbaa0c9adc6206f7a88ad23",
+   "v_lower_km_s": -110
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut-100.fits",
+   "sha256": "3601ad46b4e5e5727b7bed8a386fc454aa45c20d6b3831afe7d522d6c014bfbd",
+   "v_lower_km_s": -100
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut-90.fits",
+   "sha256": "0a8fbfd755833a8c04ee884b2f763a49d51819b202d93a9e3543ad69c749cb90",
+   "v_lower_km_s": -90
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut-80.fits",
+   "sha256": "8d84fc1f3346ae2083750c9633592975aec52dcc04504e75953e055b36df396b",
+   "v_lower_km_s": -80
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut-70.fits",
+   "sha256": "99dee1ee49573646042e23aacb29aad1a562cfc6a4420cc9a3daa50024d6eda1",
+   "v_lower_km_s": -70
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut-60.fits",
+   "sha256": "73b585ea795772aa4d2177391dd88ca896c78cb9ada8adcc68562113ddfb3894",
+   "v_lower_km_s": -60
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut-50.fits",
+   "sha256": "5c7a24e9399231dff47349ec07db0f1f14531a9076436f3ba42ebc83d39dc0da",
+   "v_lower_km_s": -50
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut-40.fits",
+   "sha256": "d60293832e71e934c3b642606a6cf2415000ba0799391a54d5faae76861459d2",
+   "v_lower_km_s": -40
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut-30.fits",
+   "sha256": "35a5c60f2f12c3a66e4694807bae86f4ff28e8f348b01abc6b9a4c83d75762ab",
+   "v_lower_km_s": -30
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut-20.fits",
+   "sha256": "069142cea634ee0b49f973d8c579831369f9b61afdfeb4838ba7a0573b9d3ed4",
+   "v_lower_km_s": -20
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut-10.fits",
+   "sha256": "6b1306ae6e5dd93e91af935c2f98139c063a5044941d02589abd82eda9c62b2a",
+   "v_lower_km_s": -10
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut+0.fits",
+   "sha256": "737515ccf91d56a2ffb649ca15f5ec8ce65a17e40c5867bb486b8f548a9b52e4",
+   "v_lower_km_s": 0
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut+10.fits",
+   "sha256": "de06e3060fa901c587a6ac4706a109392acc0ffba96b51bfae23d706353996b6",
+   "v_lower_km_s": 10
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut+20.fits",
+   "sha256": "c0c38b614dc8dc25d0344a78943eea688024a97aa199ee5ad5f9109e82adf32d",
+   "v_lower_km_s": 20
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut+30.fits",
+   "sha256": "6be6abde8905c38939df63e2638a8e0eb47367efa1c9aafd03cf7ff7007f3fa1",
+   "v_lower_km_s": 30
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut+40.fits",
+   "sha256": "918c08523010d63b241afbf7290e1862639cf7ee100afef30d2e0288d6834c8d",
+   "v_lower_km_s": 40
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut+50.fits",
+   "sha256": "9ec2cfa181f8054bbc1218559fed2b095ffb52e9dad5df0502013bb95ef85f90",
+   "v_lower_km_s": 50
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut+60.fits",
+   "sha256": "4b1a2dcedc7286add21a397806186e15479bb00490bc0fdb01fe08954198b5f9",
+   "v_lower_km_s": 60
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut+70.fits",
+   "sha256": "a3f60438fd2327606187a25deaa31eea981165f165658db4fb7585d874ed5c5c",
+   "v_lower_km_s": 70
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut+80.fits",
+   "sha256": "d9861304cffe8cc23ebfb2a49c861a4bc0b6d3e0de6bbb2c0696c863f5e6f8f2",
+   "v_lower_km_s": 80
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut+90.fits",
+   "sha256": "6be7c484a5333e84052a1c2def606a7e6d65a6741f93b363ebe845fc3309cd8a",
+   "v_lower_km_s": 90
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut+100.fits",
+   "sha256": "308dcd5aaf8807c678c113a160bd6b703c65bacdb9247fb2e51a2993305ba4ca",
+   "v_lower_km_s": 100
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut+110.fits",
+   "sha256": "b1f4a25d9c353e1bd67ccecc72d0853b36c6edf9e5fe96adab5601e509f67cd9",
+   "v_lower_km_s": 110
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut+120.fits",
+   "sha256": "465a0daf8c9b54ce6f0f856978cfd035cd24aeae345f6aba721dd52b61293d00",
+   "v_lower_km_s": 120
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut+130.fits",
+   "sha256": "d1861ef01d86294c770e329e8fdfe7028ee5ca8e9104e5a27a7b5f492ac3cca0",
+   "v_lower_km_s": 130
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut+140.fits",
+   "sha256": "2c144709c7564aed2bfadfe49ed323904b09669c6e92824d94aaa7946980d93a",
+   "v_lower_km_s": 140
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut+150.fits",
+   "sha256": "179643f4356a8b15d67c061ada2f78882913ca527a80b82b52e4d3d691c59b79",
+   "v_lower_km_s": 150
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut+160.fits",
+   "sha256": "a6e96d286a5e1e37afb3361272428dbaf83866a5c334d54c0a2856b9ef0a150f",
+   "v_lower_km_s": 160
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut+170.fits",
+   "sha256": "aa02f4393d7380cd4d900ce545229731fed5ccdc743bb041f75ae284b2283961",
+   "v_lower_km_s": 170
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut+180.fits",
+   "sha256": "82fdd907012d32774c39bf4f5a8ace787f8d531a449a7ca9f027bcb933b0be19",
+   "v_lower_km_s": 180
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut+190.fits",
+   "sha256": "2680f1ca4104ecd12d80fbee28485dcf9c3e3070f71cb549ad1bdacc445b01cd",
+   "v_lower_km_s": 190
+  },
+  {
+   "member": "LAB_Healpix/LAB_cut+200.fits",
+   "sha256": "3e26ddeeea859f1b50382cc0f342a505b466b56790e8b7737eafcc7329abb3b6",
+   "v_lower_km_s": 200
+  }
+ ],
+ "n_pix_selected": 272384,
+ "n_pix_total": 3145728,
+ "nside": 512,
+ "ordering": "RING",
+ "schema": "md21cm/lab-galplane-spec/1",
+ "source_tar": "data/lab/lab_healpix.tar.bz2",
+ "source_url": "https://lambda.gsfc.nasa.gov/data/foregrounds/HI/lab_healpix.tar.bz2",
+ "v_axis_edges_km_s": [
+  -210,
+  210
+ ],
+ "v_lower_edges_km_s": [
+  -210,
+  -200,
+  -190,
+  -180,
+  -170,
+  -160,
+  -150,
+  -140,
+  -130,
+  -120,
+  -110,
+  -100,
+  -90,
+  -80,
+  -70,
+  -60,
+  -50,
+  -40,
+  -30,
+  -20,
+  -10,
+  0,
+  10,
+  20,
+  30,
+  40,
+  50,
+  60,
+  70,
+  80,
+  90,
+  100,
+  110,
+  120,
+  130,
+  140,
+  150,
+  160,
+  170,
+  180,
+  190,
+  200
+ ]
+}

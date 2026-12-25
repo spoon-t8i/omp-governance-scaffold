@@ -287,10 +287,10 @@ EXOFIGREL=assets/pilots/fig_exoipm_gain_vs_r.png
 # yielding.
 MWVEND=harness/vendor/milkyway_21cm
 MWTOL=src/tools/milkyway_21cm_vendor.py
-MWFIG1=assets/pilots/fig1_milkyway_allsky_21cm.png
-MWFIG2=assets/pilots/fig2_galplane_lv_heatmap.png
-MWFIG3=assets/pilots/fig3_galactic_rotation_curve.png
-MWPAGES="engineering/milkyway-21cm.md plain-english/milkyway-21cm.md"
+MWFIG1=assets/pilots/fig1_lv_diagram.png
+MWFIG2=assets/pilots/fig2_rotation_curve.png
+MWFIG3=assets/pilots/fig3_physics_ablation_mutants.png
+MWPAGES="engineering/milkyway-21cm-rotation-curve.md plain-english/milkyway-21cm-rotation-curve.md"
 MWSRC="${MILKYWAY_SRC:-$HOME/Projects/milkyway-21cm-rotation-audit}"
 # Galaxy Morphology Grad-CAM vision audit: three served figures and the vendored receipts of a
 # LOCAL-ONLY audit repo (no git remote, so there is no public repository URL to link). The
@@ -375,27 +375,47 @@ yesrc(){ local r; "$@" >/dev/null 2>&1; r=$?; [ "$r" = 0 ] && printf yes || prin
 parses(){ yesrc python3 -c 'import json,sys; json.load(open(sys.argv[1]))' "$1"; }
 mw_fact_ok(){ python3 - "$MWVEND" "$1" <<'PYM'
 import json, pathlib, sys
-# Both served pages quote the pooled plateau, the flat-vs-Keplerian excess and the ingest totals;
-# the engineering page additionally quotes the per-quadrant medians, the tangent-point medians and
-# the plateau/Kepler pair at 7.5 kpc. Every numeral is re-derived from the vendored receipt bytes,
-# never from the page.
+# Both served pages quote the measured rise, the flat-vs-Keplerian excess, the literature
+# cross-check and the ingest totals; the engineering page additionally quotes the quadrant/GC
+# direction anchors and the served figure bytes and IHDR geometry. Every numeral is re-derived
+# from the vendored receipt bytes, never from the page.
 vend, docs = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
-g3 = json.loads((vend / "run/receipts/G3_rotation_curve.json").read_text(encoding="utf-8"))
+g3 = json.loads((vend / "run/receipts/G3_physics.json").read_text(encoding="utf-8"))
+g4 = json.loads((vend / "run/receipts/G4_figures.json").read_text(encoding="utf-8"))
+pin = json.loads((vend / "pin.json").read_text(encoding="utf-8"))
+man = json.loads((vend / "fig_manifest.json").read_text(encoding="utf-8"))
 dl = json.loads((vend / "run/preflight/download_receipts.json").read_text(encoding="utf-8"))
-s = g3["summary"]
+lit, kp, sl = g3["literature_crosscheck"], g3["kepler_proof"], g3["kepler_proof"]["slopes"][0]
+rc = g3["rotation_curve"]
+medians = [bx["median"] for bx in rc["bins"]]
 mib = f"{sum(int(r['bytes']) for r in dl['files'].values()) / 2**20:.1f}"
-pins = f"{len((vend / 'run/preflight/SHA256SUMS').read_text(encoding='utf-8').strip().splitlines())}"
-nboth = int(s["n_q1"]) + int(s["n_q4"])
+pins = len((vend / "run/preflight/SHA256SUMS").read_text(encoding="utf-8").strip().splitlines())
+head, dsha = pin["source_head"][:7], man["data_sha256"][:16]
+fig2 = g4["figures"]["fig2_rotation_curve.png"]
 need = {
-    "engineering/milkyway-21cm.md":
-        [f"{s[k]:.1f}" for k in ("median_V_R3_8_pooled_kms", "kepler_excess_R7_8_kms",
-                                 "median_V_R3_8_q1_kms", "median_V_R3_8_q4_kms",
-                                 "median_V_R7_8_kms", "V_kepler_at_R7_5_kms",
-                                 "median_vterm_q1_kms", "median_vterm_q4_kms")]
-        + [f"n={int(s['n_q1'])}", f"{mib} MiB", f"{pins} SHA"],
-    "plain-english/milkyway-21cm.md":
-        [f"{s['median_V_R3_8_pooled_kms']:.1f}", f"{s['kepler_excess_R7_8_kms']:.1f}",
-         f"{mib} MiB", f"{pins} SHA", f"{nboth} tangent"],
+    "engineering/milkyway-21cm-rotation-curve.md":
+        [f"{kp['anchor']['theta_km_s']:.3f}", f"{kp['outer_band']['excess_km_s']:.3f}",
+         f"{kp['outer_band']['kepler_at_7.5_km_s']:.3f}", f"{kp['outer_band']['theta_km_s']:.3f}",
+         f"{g3['flatness']['ratio']:.4f}", f"{sl['dlntheta_dlnr']:.4f}",
+         f"{sl['kepler_gap_sigma']:.1f}",
+         f"{g3['quadrant_symmetry']['max_abs_gap_km_s']:.1f} km/s",
+         f"{g3['gc_anticentre_kinematics']['centre']['peak_T_K']:.3f}",
+         f"{g3['gc_anticentre_kinematics']['anticentre']['peak_T_K']:.3f}",
+         f"{lit['pearson_r']:.4f}", f"{lit['median_delta_window_km_s']:.3f}",
+         f"{lit['median_delta_outer_km_s']:.3f}", f"{lit['theta0_pub_km_s']:.1f}",
+         f"{rc['n_points']} tangent-point", f"{rc['bins_filled']}/{len(rc['bins'])} radial bins",
+         f"{mib} MiB", f"{pins} pins", head, dsha,
+         str(fig2["bytes"]), f"{fig2['width_px']}x{fig2['height_px']}"],
+    "plain-english/milkyway-21cm-rotation-curve.md":
+        [f"{min(medians):.1f}", f"{max(medians):.1f}", f"{kp['outer_band']['theta_km_s']:.1f}",
+         f"{kp['outer_band']['kepler_at_7.5_km_s']:.1f}",
+         f"{kp['outer_band']['excess_km_s']:.0f} km/s", f"{sl['kepler_gap_sigma']:.0f}-sigma",
+         f"{sl['dlntheta_dlnr']:.2f}", f"{rc['bins_filled']}/{len(rc['bins'])}",
+         f"{rc['n_points']} clean", f"{mib} MiB", f"{lit['pearson_r']:.2f}",
+         f"{lit['median_delta_outer_km_s']:.0f} km/s", f"{lit['constant_shift_km_s']:.0f} km/s",
+         f"{lit['hi_dispersion_expected_km_s']:.0f}-{lit['constant_shift_km_s']:.0f} km/s",
+         f"{lit['theta0_pub_km_s']:.0f} km/s",
+         f"{g3['quadrant_symmetry']['max_abs_gap_km_s']:.0f} km/s", head, dsha],
 }
 bad = []
 for rel, facts in need.items():
@@ -403,8 +423,8 @@ for rel, facts in need.items():
     if not f.is_file():
         bad.append(rel + ": missing")
         continue
-    t = f.read_text(encoding="utf-8")
-    bad += [f"{rel}: {x}" for x in facts if x not in t]
+    tt = f.read_text(encoding="utf-8")
+    bad += [f"{rel}: {x}" for x in facts if x not in tt]
 if bad:
     print("FACT-DRIFT " + "; ".join(bad[:4]))
     sys.exit(1)
@@ -655,10 +675,10 @@ SYNC_SET=(harness/vendor docs/cfs-gate4.md docs/chemgym-v2.md docs/guppi-gate5.m
           docs/assets/scint_leg2_summary_and_budget.png
           docs/plain-english/seti-plasma.md docs/engineering/seti-plasma.md
           docs/assets/pilots/fig_exoipm_gain_vs_r.png
- docs/engineering/milkyway-21cm.md docs/plain-english/milkyway-21cm.md
- docs/assets/pilots/fig1_milkyway_allsky_21cm.png
- docs/assets/pilots/fig2_galplane_lv_heatmap.png
- docs/assets/pilots/fig3_galactic_rotation_curve.png
+ docs/engineering/milkyway-21cm-rotation-curve.md docs/plain-english/milkyway-21cm-rotation-curve.md
+ docs/assets/pilots/fig1_lv_diagram.png
+ docs/assets/pilots/fig2_rotation_curve.png
+ docs/assets/pilots/fig3_physics_ablation_mutants.png
  plain-english/galaxy-morphology-gradcam.md engineering/galaxy-morphology-gradcam.md
  docs/assets/pilots/fig1_gradcam_morphology_grid.png
  docs/assets/pilots/fig2_confusion_calibration.png
@@ -1286,6 +1306,11 @@ yes_ 'all three 21 cm figures are embedded on both served pages' \
      "$(n=0; for g in "$MWFIG1" "$MWFIG2" "$MWFIG3"; do for p in $MWPAGES; do grep -q "$g" "$DOCS/$p" && n=$((n + 1)); done; done; [ "$n" = 6 ] && printf yes || printf no)"
 yes_ 'the 21 cm pages quote the rotation numerals the vendored receipt yields' \
      "$(yesrc mw_fact_ok "$DOCS")"
+yes_ 'both 21 cm pages say the audit repo is local-only and the engineering page names the re-pin path' \
+     "$(grep -q 'local-only' "$DOCS/plain-english/milkyway-21cm-rotation-curve.md" \
+       && grep -q 'local-only' "$DOCS/engineering/milkyway-21cm-rotation-curve.md" \
+       && grep -q -- '--sync-milkyway' "$DOCS/engineering/milkyway-21cm-rotation-curve.md" \
+       && printf yes || printf no)"
 yes_ 'galaxy_gradcam_vendor verifies the vendored vision receipts against sums, pin and cross-pins' \
      "$(yesrc python3 "$GALTOL" --verify-vendor)"
 yes_ 'galaxy Grad-CAM served figures match their pinned pixels and their pinned drawn numbers' \
@@ -3016,7 +3041,7 @@ if [ "$MODE" = mwsync ]; then
   yes_ 'served 21 cm figures match the re-pinned bytes and their drawn numbers' \
        "$(yesrc python3 "$MWTOL" --check)"
   yes_ 'the re-vendored 21 cm snapshot carries no machine-local path' \
-       "$(grep -rq '/home/\|\.omp' "$MWVEND" && printf no || printf yes)"
+       "$(yesrc python3 "$VSCRUB" --check "$MWVEND")"
   site_currency
   echo " commit harness/vendor/milkyway_21cm and the re-spliced docs/ artifacts"
 fi
@@ -3029,8 +3054,8 @@ mwdir(){
   mkdir -p "$MWT/r/$MWVEND" "$MWT/r/docs/assets/pilots" \
            "$MWT/r/docs/engineering" "$MWT/r/docs/plain-english"
   cp -a "$MWVEND"/. "$MWT/r/$MWVEND/"
-  cp "$DOCS/engineering/milkyway-21cm.md" "$MWT/r/docs/engineering/"
-  cp "$DOCS/plain-english/milkyway-21cm.md" "$MWT/r/docs/plain-english/"
+  cp "$DOCS/engineering/milkyway-21cm-rotation-curve.md" "$MWT/r/docs/engineering/"
+  cp "$DOCS/plain-english/milkyway-21cm-rotation-curve.md" "$MWT/r/docs/plain-english/"
   for g in "$MWFIG1" "$MWFIG2" "$MWFIG3"; do cp "$DOCS/$g" "$MWT/r/docs/$g"; done
   MWR="$MWT/r"
 }
@@ -3074,7 +3099,7 @@ fi
 
 if [ "$MODE" = mwfigpin ]; then
   mwdir; root="$MWR"
-  python3 - "$root/$MWVEND/run/receipts/G3_rotation_curve.json" <<'PY'
+  python3 - "$root/$MWVEND/run/receipts/G0_env.json" <<'PY'
 import pathlib, sys
 f = pathlib.Path(sys.argv[1]); b = bytearray(f.read_bytes()); b[-3] ^= 0x02
 f.write_bytes(bytes(b))
@@ -3091,15 +3116,15 @@ fi
 
 if [ "$MODE" = mwfact ]; then
   mwdir; root="$MWR"
-  python3 - "$root/docs/engineering/milkyway-21cm.md" <<'PY'
+  python3 - "$root/docs/engineering/milkyway-21cm-rotation-curve.md" <<'PY'
 import pathlib, sys
 f = pathlib.Path(sys.argv[1])
-f.write_text(f.read_text(encoding="utf-8").replace("232.9", "233.0"), encoding="utf-8")
+f.write_text(f.read_text(encoding="utf-8").replace("138.435", "138.436"), encoding="utf-8")
 PY
   yes=no
   out="$(mw_fact_ok "$root/docs" 2>&1)"; rc=$?
   [ $rc -ne 0 ] && [[ "$out" == *"FACT-DRIFT"* ]] && yes=yes || yes=no
-  yes_ 'the 21 cm fact row refuses a page whose quoted plateau drifted from the receipt' "$yes"
+  yes_ 'the 21 cm fact row refuses a page whose quoted anchor drifted from the receipt' "$yes"
   yes=no
   out="$(mw_fact_ok "$DOCS" 2>&1)"; rc=$?
   [ $rc -eq 0 ] && yes=yes || yes=no

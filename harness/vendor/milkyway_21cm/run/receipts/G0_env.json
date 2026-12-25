@@ -1,0 +1,31 @@
+{
+ "gate_order": {
+  "cuda_visible_devices_export": "set by the runner after G0",
+  "g0_precedes_cuda_export": true
+ },
+ "import_check": {
+  "PIL": true,
+  "astropy.io.fits": true,
+  "astropy_healpix": true,
+  "matplotlib": true,
+  "numpy": true
+ },
+ "note": "host paths scrubbed; versions captured from the interpreter that runs the gates",
+ "packages": {
+  "astropy": "8.0.3",
+  "astropy_healpix": "2.0.1",
+  "healpy": null,
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.1",
+  "pillow": "12.3.0",
+  "requests": "2.34.2",
+  "scipy": "1.18.1"
+ },
+ "platform": {
+  "machine": "x86_64",
+  "release": "7.4.0-2-cachyos",
+  "system": "Linux"
+ },
+ "python_version": "3.14.10",
+ "schema": "md21cm/G0-env/2"
+}

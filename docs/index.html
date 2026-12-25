@@ -69,7 +69,7 @@
         <a href="radio-mdwarf.html">UV Ceti Pilot</a>
         <a href="radio-scint.html">Scintillation Arc Pilot</a>
         <a href="engineering/seti-exoipm-opendata.html">Exo-IPM Audit</a>
-        <a href="engineering/milkyway-21cm.html">Milky Way 21 cm</a>
+        <a href="engineering/milkyway-21cm-rotation-curve.html">Milky Way 21 cm</a>
 <a href="engineering/galaxy-morphology-gradcam.html">Galaxy Grad-CAM</a>
 <a href="engineering/seti-broadband-far-bakeoff.html">SETI FAR Bake-Off</a>
 <a href="engineering/commensal-pointing-rfi-ranker.html">Commensal RFI Ranker</a>
@@ -327,18 +327,20 @@ against stored bytes. Enforced in this repo: <code>prove_gate_harness.py</code> 
         <div class="card">
           <h3>Plain English</h3>
           <p>How the free radio glow of cold hydrogen tells us how fast the Galaxy spins at every
-          radius: <code>132</code> tangent-point readings from <code>297.2</code> MiB of pinned public
-          survey data, a flat <code>232.9</code> km/s plateau sitting <code>156.4</code> km/s above
-          what the visible matter alone allows, and four mutant tests that catch our own mistakes.</p>
-          <p><a href="plain-english/milkyway-21cm.html">Read the plain-English version</a></p>
+          radius: <code>156</code> tangent-point readings from <code>297.2</code> MiB of pinned public
+          survey data, a curve that climbs <code>79.4 &rarr; 241.0</code> km/s and refuses the
+          <code>156</code> km/s Keplerian fall-off, and six mutant tests that catch our own
+          mistakes.</p>
+          <p><a href="plain-english/milkyway-21cm-rotation-curve.html">Read the plain-English version</a></p>
         </div>
         <div class="card pos">
           <h3>Engineering</h3>
-          <p>Zero-credential NASA LAMBDA ingest (<code>18</code> SHA-256 pins), the header-driven
-          velocity-axis fix mutant <code>M3</code> forced, Q1/Q4 tangent-point extraction
-          (<code>n=66</code> each), and gates <code>G1-G4</code> <code>rc=0</code> against mutants
-          <code>M1-M4</code> <code>rc=1</code> - in a local-only audit repo with no git remote.</p>
-          <p><a href="engineering/milkyway-21cm.html">Read the engineering report</a></p>
+          <p>Zero-credential ingest of the LAB HI cube plus the Sofue 2019 <code>LogRC</code>
+          reference (<code>20</code> SHA-256 pins), tangent-point extraction with GC/anti-centre
+          direction anchors, the literature cross-check (<code>r = 0.83</code>), and gates
+          <code>G0-G4+LC</code> <code>rc=0</code> against mutants <code>M1-M6</code>
+          <code>rc=1</code> - in a local-only audit repo with no git remote.</p>
+          <p><a href="engineering/milkyway-21cm-rotation-curve.html">Read the engineering report</a></p>
         </div>
       </div>
     </section>

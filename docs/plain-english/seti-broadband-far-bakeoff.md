@@ -257,5 +257,5 @@ absent.
 ---
 
 **Siblings**: [Exoplanet IP&M Open-Data Audit](seti-exoipm-opendata.html) ·
-[Plasma-Broadening Audit](seti-plasma.html) · [Milky Way 21 cm](milkyway-21cm.html) ·
+[Plasma-Broadening Audit](seti-plasma.html) · [Milky Way 21 cm](milkyway-21cm-rotation-curve.html) ·
 [Galaxy Morphology Grad-CAM](galaxy-morphology-gradcam.html) · [Hub](../index.html)

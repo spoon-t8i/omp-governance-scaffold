@@ -39,6 +39,16 @@
    "sha256": "468954e9721b28e0877fd478b74bf16ada7f53a3c5ef420a22b33162d35678cc",
    "url": "https://lambda.gsfc.nasa.gov/data/foregrounds/HI/lab_healpix.tar.bz2",
    "utc_timestamp": "2026-12-23T06:12:39Z"
+  },
+  "data/reference/LogRC_data.dat": {
+   "bytes": 3389,
+   "final_url": "https://www.ioa.s.u-tokyo.ac.jp/~sofue/htdocs/2013rc/LogRC_data.dat",
+   "http_status": 200,
+   "kind": "literature_reference",
+   "note": "published MW rotation curve; columns R(kpc), dR, V(km/s), dV; Sofue, Y.: public Milky Way rotation-curve table LogRC_data.dat, ioa.s.u-tokyo.ac.jp/~sofue/htdocs/2013rc/",
+   "sha256": "e22750bf8680b1dd6deb531f5f525d9f6a9b0763b8be9ef2d2ea4ba86a4a8552",
+   "url": "https://www.ioa.s.u-tokyo.ac.jp/~sofue/htdocs/2013rc/LogRC_data.dat",
+   "utc_timestamp": "2026-12-25T13:36:34Z"
   }
  },
  "schema": "md21cm/download-receipts/1"
