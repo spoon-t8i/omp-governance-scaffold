@@ -1,10 +1,10 @@
 # perm-record - omp-governance-scaffold (GitHub Pages site)
-**Status:** CLOSED 2026-12-24 · the site publishes the governance record, the two SETI write-ups,
+**Status:** CLOSED 2026-12-25 · the site publishes the governance record, the two SETI write-ups,
 the Milky Way 21 cm rotation-curve audit, the Galaxy Morphology Grad-CAM vision audit and the SETI
 broadband / pulse-train FAR-locked bake-off audit and the pointing-aware commensal RFI ranking
 audit (plain-English + engineering, three pinned figures each) with a docs gate that fails closed; every published page is remote-only and every internal link resolves.
 
-Commits: @42ca6e2 +@c5144ba +@67fbef1 +@c540463 +@de9584b +@251909d +@d7b690e +@34f92e9 +@270c720 +@f09fbe6 +@d1573a3 (commensal pointing pages; this record updated);
+Commits: @42ca6e2 +@c5144ba +@67fbef1 +@c540463 +@de9584b +@251909d +@d7b690e +@34f92e9 +@270c720 +@f09fbe6 +@d1573a3 +@1fb0445 (Milky Way 21 cm rotation-curve dual-track re-publication with the Sofue 2019 cross-check, superseding the @d7b690e pages; this record updated);
 pushed through the `pre-push` hook that runs the gate below (`1d68f3a..d1573a3`), the hook run reading
 268 pass / 0 fail with the live arm honestly printing INFO "Pages build is behind HEAD", and 269/0 once
 Pages served HEAD (the extra row is that live arm grading green). Before the commit the gate read 269
@@ -102,6 +102,34 @@ not to a sentence someone liked.
     committed one (identical), not a size quoted by the generator.
 
 ## Verification at closeout
+- Milky Way 21 cm rotation-curve re-publication @1fb0445 (audit repo local-only @615c58e, no git
+  remote): `python3 src/tools/milkyway_21cm_vendor.py --verify-vendor` -> `VERIFY-OK files=7
+  receipts=4 pins=20 downloads=5`; `--check` -> `CHECK-OK figures=3 ihdr=pinned bytes=pinned`.
+  `fig_manifest.json` is derived at sync and deliberately excluded from the pinned file set (a
+  pinned manifest would die on `PIN-MISMATCH` before its data/G4 content checks could read it,
+  blinding both content arms); it binds the three served PNG geometries (1170x720, 1050x990,
+  1680x1200), a recomputable `data_sha256=5e7262dbfed86c29…` over the `G3_physics.json` values and
+  a `g4_binding` cross-checked against `G4_figures.json`. Served figures `cmp`-identical to the
+  audit `figs/` at 150512 / 120558 / 457024 B. All 40 page numerals (22 engineering + 18
+  plain-English) are re-derived from the vendored receipts at gate time, never transcribed
+  (`138.435`, `+155.951`, `53.4σ`, `r=0.8334`, `+35.757`, `20 pins`, `615c58e`, fig2 bytes/IHDR);
+  a one-digit page drift fails the fact row. Mutant arms
+  `--mutant-{figure-byte,figure-data,pin-stale,fact-drift,g4-cross}-milkyway` each exit rc=1 on
+  their own token (`FIG-STALE-PIXELS`, `FIG-STALE-DATA`, `PIN-MISMATCH`, `FACT-DRIFT`,
+  `FIG-RECEIPT-CROSS`) with the HEAD control green (2 pass / 0 fail each). The new gate code holds
+  no `/home/` literals - the sync leak row delegates to central `vendor_scrub` (315 text files,
+  0 hits). `bash harness/docs_gate.sh` -> 269 pass / 0 fail: the tally holds at 269 because the 5
+  positive and 10 mutant-registration milkyway rows were re-pointed at the new pages, net zero;
+  the 270 -> 269 pre/post-commit swing is the conditional `live published page == HEAD` row, an
+  honest signal, not lost coverage.
+- Live @1fb0445: `/plain-english/milkyway-21cm-rotation-curve.html` (11962 B) and
+  `/engineering/milkyway-21cm-rotation-curve.html` (25344 B) 200, 3 `<img>` each, all three PNGs
+  200 at exactly their pinned byte counts, the switcher href resolves, served HTML 0 leak hits;
+  the served engineering page carries `138.435`, `0.8334`, `local-only` and `--sync-milkyway`;
+  `llms.txt` carries both links, `llms-full.txt` (527782 B, `bundle_docs.py --check` = current)
+  names the new pages 5x, `index.html` carries the nav entry and both cards; the superseded
+  `milkyway-21cm.html` pages now 404. Pushed through the same `pre-push` hook
+  (`f485943..1fb0445`, rc=0); Pages served HEAD within ~45 s.
 - Commensal pointing pilot @d1573a3: `python3 src/tools/commensal_pointing_vendor.py --verify-vendor`
   -> `VERIFY-VENDOR: 19 vendored files + 3 served figures byte-identical to
   commensal-pointing-rfi-audit@abfa555405bf`; `--check` -> `CHECK-OK commensal_pointing_vendor.py:
