@@ -1,14 +1,15 @@
 # perm-record - omp-governance-scaffold (GitHub Pages site)
 **Status:** CLOSED 2026-12-24 · the site publishes the governance record, the two SETI write-ups,
 the Milky Way 21 cm rotation-curve audit, the Galaxy Morphology Grad-CAM vision audit and the SETI
-broadband / pulse-train FAR-locked bake-off audit (plain-English + engineering, three pinned figures
-each) with a docs gate that fails closed; every published page is remote-only and every internal link resolves.
+broadband / pulse-train FAR-locked bake-off audit and the pointing-aware commensal RFI ranking
+audit (plain-English + engineering, three pinned figures each) with a docs gate that fails closed; every published page is remote-only and every internal link resolves.
 
-Commits: @42ca6e2 +@c5144ba +@67fbef1 +@c540463 +@de9584b +@251909d +@d7b690e +@34f92e9 +@270c720 +@f09fbe6 (bake-off pages; this record updated);
-pushed through the `pre-push` hook that runs the gate below (`a2a229a..d1560ba`, 253 pass / 0 fail
-inside the hook, `main` == `origin/main`); the gate reads 254/0 once the Pages build reaches HEAD, the
-extra row being the live snapshot arm that prints INFO "Pages build is behind HEAD" while a commit is
-un-published.
+Commits: @42ca6e2 +@c5144ba +@67fbef1 +@c540463 +@de9584b +@251909d +@d7b690e +@34f92e9 +@270c720 +@f09fbe6 +@d1573a3 (commensal pointing pages; this record updated);
+pushed through the `pre-push` hook that runs the gate below (`1d68f3a..d1573a3`), the hook run reading
+268 pass / 0 fail with the live arm honestly printing INFO "Pages build is behind HEAD", and 269/0 once
+Pages served HEAD (the extra row is that live arm grading green). Before the commit the gate read 269
+checks / 268 pass / 1 fail: the failing row is the sync-write-set row that refuses to call vendored
+output current while it is still untracked, and it stops registering once the output is committed.
 
 Paths are repo-relative; the site is published under a project path, not the host root.
 
@@ -33,6 +34,9 @@ not to a sentence someone liked.
 | Galaxy Grad-CAM audit pages + three served figures | `docs/plain-english/galaxy-morphology-gradcam.md`, `docs/engineering/galaxy-morphology-gradcam.md`, `docs/assets/pilots/fig{1,2,3}_*.png` @34f92e9 |
 | Grad-CAM vendor snapshot + figure/pin/data verifier | `harness/vendor/galaxy_gradcam/` (6 receipt files, snapshot digest `f00aba57…`), `src/tools/galaxy_gradcam_vendor.py` (`--sync-vendor` \| `--verify-vendor` \| `--check`) @34f92e9 |
 | The Grad-CAM source audit (local-only, **no git remote**) | `~/Projects/galaxy-morphology-gradcam-audit` @04b23e9, re-pin path `bash harness/docs_gate.sh --sync-galaxy` or `GALAXY_SRC=…` |
+| Commensal pointing-RFI audit pages + three served figures | `docs/plain-english/commensal-pointing-rfi-ranker.md`, `docs/engineering/commensal-pointing-rfi-ranker.md`, `docs/assets/pilots/fig{1,2,3}_*.png` @d1573a3 |
+| Commensal vendor snapshot + figure/pin/data verifier | `harness/vendor/commensal_pointing/` (20 pinned files, snapshot digest `b864459f…`), `src/tools/commensal_pointing_vendor.py` (`--sync-vendor` \| `--verify-vendor` \| `--check`) @d1573a3 |
+| The commensal pointing source audit (local-only, **no git remote**) | `~/Projects/commensal-pointing-rfi-audit` @abfa555, re-pin path `bash harness/docs_gate.sh --sync-commensal` or `COMMENSAL_POINTING_SRC=…` |
 | Global nav resolution | `docs/_layouts/default.html` + `docs/_config.yml` @de9584b |
 | kramdown table-boundary law | whole-row `w()` calls + fence-aware `norm_tables()` in the page generators (`src/make_*_page.py`) |
 | Root README pilot surfacing | `README.md` "Published Science Audits" table @270c720 (root README carried no pilot links before it) |
@@ -86,7 +90,41 @@ not to a sentence someone liked.
    repo page could not find Grad-CAM, 21 cm, or Exo-IPM. Fixed by a README table whose numerals
    also trace to the receipts, not to the prose it links.
 
+10. **A mode block inserted after another mode's `if ... then` line is nested, not appended.** The
+    commensal rows first landed one line late, inside the `sixpage` arm's body; `bash -n` still passed
+    and the arms printed `passed: 0 failed: 0 / checks: 0`, which is what a dead code path looks like
+    from the outside. The insertion helper now anchors *before* the following block, asserts the anchor
+    is unique, and an arm that registers zero rows is read as a broken arm, not a clean one.
+11. **A `bytes` label on a `len(str)` is a false STALE alarm waiting for a non-ASCII page.**
+    `bundle_docs.py` measures the rebuild and the on-disk bundle in characters, so the commensal bundle
+    reads `current (533264 bytes)` while `wc -c` says 534246 - the 982-byte gap is 982 multi-byte
+    characters, not drift. The load-bearing check stays `cmp` of the served `llms-full.txt` against the
+    committed one (identical), not a size quoted by the generator.
+
 ## Verification at closeout
+- Commensal pointing pilot @d1573a3: `python3 src/tools/commensal_pointing_vendor.py --verify-vendor`
+  -> `VERIFY-VENDOR: 19 vendored files + 3 served figures byte-identical to
+  commensal-pointing-rfi-audit@abfa555405bf`; `--check` -> `CHECK-OK commensal_pointing_vendor.py:
+  20 vendored files, 3 figure pins, data_sha256=cb5a20743029, source_head=abfa555405bf local-only`.
+  `pin.json` pins 20 receipt files under tree digest `b864459f16933756…` and the vendored
+  `SHA256SUMS` keeps its 30 lines; `fig_manifest.json` binds the served IHDR geometry (1642x660,
+  1277x588, 1480x713), so the printed pixel sizes are a checked value. `--sync-commensal` against the
+  live audit repo prints 3 pass / 0 fail and re-derives the committed snapshot unchanged.
+  `--mutant-{figure-byte,figure-data,pin-stale,fact-drift,g4-cross}-commensal` each exit rc=1 with
+  their control row green (2 pass / 0 fail); the fact probe binds `FACT-OK facts=102`, including the
+  minimum pointing separation `1.119999` deg and the locked pointing threshold, so a page numeral
+  cannot be re-typed.
+- Live @d1573a3 (Pages served the new bytes within ~40 s): `/engineering/commensal-pointing-rfi-ranker.html`
+  (52,827 B) and `/plain-english/commensal-pointing-rfi-ranker.html` (26,683 B) 200, all three PNGs 200 at
+  exactly their pinned byte counts (393,574 / 80,389 / 110,733) with live SHA-256 equal to the pinned
+  digest (`c8d487d75c48…`, `7e8f2e697c54…`, `57a04701084c…`), `llms.txt` indexes both pages, the
+  served `llms-full.txt` (534,246 B) `cmp`-identical to the committed bundle, `index.html` carrying the nav
+  entry and both cards. `python3 src/tools/vendor_scrub.py --check docs harness/vendor` -> CHECK-OK over
+  313 text files, rc 0.
+- The commensal source repo carries no git remote, so its receipts are vendored rather than linked: both
+  pages print `source_head abfa555405bf33f8aa8fee9fca1ff9311f975b15`, say the audit is local-only, and the
+  engineering page names `./harness/docs_gate.sh --sync-commensal` as the re-pin path; a gate row fails
+  closed if either page stops calling it local-only or the engineering page drops the re-pin path.
 - Bake-off pilot @f09fbe6 +@d1560ba: `python3 src/tools/seti_far_vendor.py
   --verify-vendor` -> `CHECK-OK seti_far_vendor.py: 13 vendored files, 3 figure pins` (rc 0),
   `--check` -> 3 served figures on their pinned bytes (rc 0); served PNGs `cmp`-identical to the
@@ -104,7 +142,7 @@ not to a sentence someone liked.
   both titles and `index.html` carries the nav entry and both cards. The only `/home/`, `.omp` and `/tmp/`
   occurrences in the served HTML are the ellipsis forms (`/home/…`) in the engineering page's own hygiene
   sentence, which quote the rule without a username; the negative control is real - appending one line
-  containing a literal `/home/snoop/...` path to a copy of that page makes
+  containing a literal home path (`/home/<user>/…`) to a copy of that page makes
   `python3 src/tools/vendor_scrub.py --check docs harness/vendor` print `HOME-LEAK …:342` and exit rc 5.
 - The bake-off source repo carries no git remote, so its receipts are vendored rather than linked:
   both pages print `source_head 67f23961e516b1924ecf1d9419e47c42ca2c15d8`, name
