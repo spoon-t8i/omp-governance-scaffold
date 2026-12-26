@@ -8,16 +8,16 @@ vendored bytes.*
 
 :::important Where this work lives
 The audit repository (`htru2-pulsar-governance-audit`) exists **only on the author's disk** — no GitHub page, no
-remote, nothing to click. It is identified by its commit `b4f1d33`, and the numbers below are copied
+remote, nothing to click. It is identified by its commit `261b995`, and the numbers below are copied
 from a byte-for-byte snapshot of its receipts stored inside this website
-(`harness/vendor/htru2/`, 23 files pinned by
+(`harness/vendor/htru2/`, 26 files pinned by
 `run/preflight/SHA256SUMS`, 44 digests). A reader can re-check every figure here
 without the author's hard drive.
 :::
 
 ## Abstract
 
-Modules 1 and 2 of a governance audit over the HTRU2 pulsar-candidate table
+Modules 1, 2 and 4 of a governance audit over the HTRU2 pulsar-candidate table
 (17,898 rows × 9 columns, 1,639 positives,
 9.1574% positive). Module 1 pins the data — download receipts, schema, finite-value and
 duplicate audits, 3 disjoint splits; Module 2 scores a 11-cell model bake-off
@@ -30,8 +30,9 @@ stay comparable. Headline test results at that locked threshold: best
 0.8689 recall@tau (full/A2), physics baseline
 0.8293 recall at 0.9680 ROC-AUC, weakest
 0.0091 (dmsnr/A2). Governance verdict:
-`M2G PASS=13 FAIL=0 rc=0`, with all 6 sabotage mutants caught on their exact tokens. The scientific
-outcome is reported, not graded.
+`M2G PASS=13 FAIL=0 rc=0`, with all 6 sabotage mutants caught on their exact tokens. Module 4 then sweeps that ceiling across 7 levels (3, 8, 16, 32, 65, 162, 325 validation
+negatives at the floor) and pairs every arm with exact McNemar tables (63 comparisons).
+The scientific outcome is reported, not graded.
 
 ## Run environment (`G0_env.json`)
 
@@ -172,6 +173,101 @@ named checks: `protocol`, `csv-pinned`, `env-vs-G0`, `splits-row-hash`, `na-cell
 and recomputes `tau`, the false-alarm ratio and the ranking metrics (`recall@tau`, ROC-AUC, PR-AUC)
 rather than trusting the receipt's own fields, and it compares the run's libraries against `G0`.
 
+## Module 4 — the false-alarm ceiling, swept to the floor (`run/module4/`)
+
+Module 2 published one operating point at the locked 1.0148% ceiling. Module 4 re-runs
+the same 11 protocol cells across 7 ceilings
+(α = 0.1%, 0.25%, 0.5%, 1%, 2%, 5%, 10%) and re-derives each ceiling exactly:
+`k_max = floor(α × 3,252)` = 3, 8, 16, 32, 65, 162, 325 validation negatives. The ceiling is
+an integer floor, never a rounded float, because a 1-ULP wobble in `α × n` moves a published ceiling
+by one score. Thresholds stay validation-only, verbatim from the sweep receipt:
+
+> val-only strict floor: t=k_max-th largest val neg; tau=t if count(val_neg>=t)<=k_max else tau=nextafter(t,+inf)
+
+7 of the 77 operating points land strictly *under* their own ceiling: the
+floor is a promise about validation, not a target to aim at.
+
+### Recall at every ceiling
+
+| α ceiling | k_max | full/A1 | full/A2 | full/A3 | full/A4 | profile/A4 | dmsnr/A2 | dmsnr/A4 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.1% | 3 | 0.6524 | 0.6311 | 0.7439 | 0.7500 | 0.5823 | 0.0030 | 0.2287 |
+| 0.25% | 8 | 0.7561 | 0.7683 | 0.7988 | 0.7652 | 0.7622 | 0.0030 | 0.3933 |
+| 0.5% | 16 | 0.8110 | 0.8293 | 0.8293 | 0.8110 | 0.7927 | 0.0030 | 0.4695 |
+| 1% | 32 | 0.8293 | 0.8689 | 0.8628 | 0.8689 | 0.8384 | 0.0091 | 0.5701 |
+| 2% | 65 | 0.8476 | 0.9055 | 0.9116 | 0.8994 | 0.8811 | 0.0091 | 0.6799 |
+| 5% | 162 | 0.8780 | 0.9177 | 0.9329 | 0.9207 | 0.8933 | 0.2195 | 0.7561 |
+| 10% | 325 | 0.8902 | 0.9329 | 0.9482 | 0.9360 | 0.9177 | 0.7713 | 0.8567 |
+
+Two findings, each graded against the vendored sweep receipt by `htru2_vendor.py --facts`:
+
+- **The ceiling binds validation; the test set pays the discretisation tax.** 64 of 77 rows
+  report a test FPR above their own α. At the tightest ceiling (`k_max = 3`) all
+  8 of 77 published rows that are not `dmsnr` arms overshoot, landing at
+  0.19%-0.40% of test false alarms — 6-13 test negatives where
+  3 were allowed. Point estimates also hide sampling error: `full/A4` at
+  1% has recall 0.8689 with Wilson interval
+  0.8281-0.9012.
+- **A dispersion-SNR-only baseline does not survive a strict ceiling.** `dmsnr/A2` keeps
+  0.0030 of the test positives at 0.1% against 0.7713 at
+  10%, collapsing linearly with α (0.0030 → 0.0091 over
+  0.1%–1%), while `full/A2` moves 0.6311 →
+  0.9329 and the tree arms hold 0.7500–0.9360.
+
+### Paired tables: exact McNemar over 63 comparisons
+
+Every comparison is paired on the same 328 test positives and scored by the exact
+two-sided sign test on the discordant counts: 57 of 63 comparisons fall under p < 0.05, the
+smallest at p = 6.3e-89. At the tightest ceiling:
+
+| arm | pair | a vs b | p |
+| --- | --- | --- | --- |
+| A2 | full/profile | 12 vs 3 | 3.5e-02 |
+| A2 | full/dmsnr | 207 vs 1 | 1.0e-60 |
+| A2 | profile/dmsnr | 198 vs 1 | 5.0e-58 |
+| A3 | full/profile | 27 vs 5 | 1.1e-04 |
+| A3 | full/dmsnr | 199 vs 2 | 1.3e-56 |
+| A3 | profile/dmsnr | 178 vs 3 | 6.4e-49 |
+| A4 | full/profile | 56 vs 1 | 8.0e-16 |
+| A4 | full/dmsnr | 173 vs 2 | 6.4e-49 |
+| A4 | profile/dmsnr | 123 vs 7 | 1.6e-28 |
+
+The rescue lives at the floor. `A4/full` catches 56 test
+positives that `A4/profile` misses against 1 the other way
+(p = 8.0e-16), and `A3/full` 27 vs 5
+(p = 1.1e-04); the same `A4` pair at 10% narrows to 9 vs 3
+(p = 1.5e-01, not significant) — the dispersion-SNR columns rescue signals
+the folded profiles drop **only** under a brutal ceiling, and the advantage converges away as the
+ceiling loosens. Against `dmsnr` nothing converges: `A4/full` 173 vs 2 at
+0.1%, 30 vs 4 at 10%.
+
+:::important Astrophysics qualification (verbatim from the sweep receipt)
+> HTRU2 pulse-profile features are already folded/dedispersed at the candidate's trial DM; this audit measures feature dominance within the 8 derived HTRU2 features, not the physical irrelevance of dispersion in raw pulsar search.
+:::
+
+## Integrity gate `M4G` (`run/module4/M4G_gate.json`)
+
+Status `PASS` over 77 operating points and
+63 McNemar tables, 15 named checks:
+`protocol`, `cell-set-lock`, `alpha-set-lock`, `stream-pin-vs-preflight`, `frozen-hashes-vs-receipt`, `kmax-rational-floor`, `tau-provenance-val-only`, `test-tau-leak`, `fpr-ceiling`, `val-fp-count`, `test-counts`, `recall-fpr-recompute`, `wilson-recompute`, `pair-2x2-recompute`, `mcnemar-integer-exact`. The gate re-reads the score streams with its own
+loader and recomputes `tau`, the ceiling, every count, the Wilson intervals and every McNemar p-value
+instead of trusting the sweep receipt; it locks the cell and α sets against the pre-registered stream
+names (`cell-set-lock`, `alpha-set-lock`), proves the pinned streams are the preflight ones
+(`stream-pin-vs-preflight`), and proves no test score entered a threshold (`test-tau-leak`).
+24 pinned digests are verified inside the gate. Module 4 ships its own sums file —
+9 pins (both receipts, the sweep runner, the gate, the sums maker and the `M7`-`M9`
+mutant sources); `SHA256SUMS` cannot pin its own bytes, so it joins `pin.json` exactly like the
+preflight one. The source-repo runner ledger, verbatim:
+
+> Gate ledger (`run_module4.sh`, PASS=8 FAIL=0): M4G PASS rows=77 ablations=63 pins=24 (own CSV
+> loader + own tau, checks row/pair set completeness, ceiling, tau provenance val-not-test,
+> pair alignment via frozen candidate order, Wilson + McNemar recompute, exact float match);
+> M7 `FPR-CEILING-BREACH` (full__A2@1% tau->33rd-largest, val_fp 33>32, tau!=tau_test guard);
+> M8 `TEST-TAU-LEAK` (full__A2@1% test-derived tau, honest recount val_fp=25); M9
+> `PAIR-ALIGNMENT-BROKEN` (profile test-order reversed, 21/63 tables changed); green control rc=0
+> AFTER mutants; run_module2.sh still 13/0; LC 57 files 0 hits; preflight 44 pins + module4 9
+> pins verified.
+
 ## Sabotage mutants
 
 Module 1 mutants (`M1`–`M3`) and the full ledger, quoted verbatim from the vendored closeout record:
@@ -242,12 +338,12 @@ list (`label_leak` among them) no longer matches the pinned
 | artifact | value |
 | --- | --- |
 | source repository | `htru2-pulsar-governance-audit` (local-only, 0 remotes) |
-| source commit | `b4f1d33` |
-| vendored snapshot | `harness/vendor/htru2/` — 23 files, tree SHA-256 `3b2a60f01ec9` |
-| pinned digests | 44 in `run/preflight/SHA256SUMS`; G1 reports 44 pins |
+| source commit | `261b995` |
+| vendored snapshot | `harness/vendor/htru2/` — 26 files, tree SHA-256 `5f541d6da8cd` |
+| pinned digests | 44 in `run/preflight/SHA256SUMS` + 9 in `run/module4/SHA256SUMS`; G1 reports 44 preflight pins, `M4G` verifies 24 inside the gate |
 | score streams staged | 11 `.bin` files — the `valneg` stream of every scored cell, which is what `tau` and the lock are re-derived from |
 | pre-registration SHA-256 | `e60a09d8fe19` |
-| closeout record SHA-256 | `cb5f2e96e546` |
+| closeout record SHA-256 | `78d4715c4639` |
 
 `SHA256SUMS` cannot pin its own bytes and the closeout record was written after the tree was pinned:
 both are frozen in `pin.json` and cross-graded against the manifest instead of against the sums.
@@ -259,6 +355,7 @@ both are frozen in `pin.json` and cross-graded against the manifest instead of a
 | `src/tools/htru2_vendor.py --verify-vendor` | a vendored byte that no longer matches `SHA256SUMS`, a moved source HEAD, a leaked path |
 | `src/tools/htru2_vendor.py --check` | a manifest claim that the staged receipts no longer support (lock, tau, splits, protocol, environment, mutants) |
 | `src/tools/htru2_vendor.py --facts` | a numeral on either page that the receipts do not print |
+| `run/module4/M4G_gate.json` (15 checks) | a ceiling moved by float rounding, a threshold taken from test scores, a McNemar p-value its own 2x2 cells reject |
 | `src/tools/htru2_docs_gen.py --check` | a hand-edited page whose sibling or receipt moved |
 | `src/tools/htru2_vendor.py --site` | the index card, README row and `llms.txt` entry quoting a moved numeral |
 | `src/tools/htru2_vendor.py --sync-vendor` (`harness/docs_gate.sh --sync-htru2`) | re-vendoring from the local-only audit repo, the only path that may move a pinned byte |
@@ -275,6 +372,6 @@ both are frozen in `pin.json` and cross-graded against the manifest instead of a
 - **Pin** — a recorded SHA-256 that later runs are checked against.
 
 ---
-*Served from a vendored snapshot of a local-only repository (commit `b4f1d33`).
+*Served from a vendored snapshot of a local-only repository (commit `261b995`).
 Plain-English sibling:
 [`docs/plain-english/htru2-pulsar-governance.md`](../plain-english/htru2-pulsar-governance.html).*

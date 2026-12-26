@@ -135,7 +135,7 @@
 #       audit repo present; the audit repo has 0 git remotes, so this snapshot is the only link from
 #       a published numeral to the bytes that earned it.
 #   --mutant-*-htru2 (rc=1)   : both HTRU2 pulsar pages, the index card, the README row and the
-#       llms.txt entry re-derive from harness/vendor/htru2/ (Module 1+2 receipts, frozen
+#       llms.txt entry re-derive from harness/vendor/htru2/ (Module 1, 2 and 4 receipts, frozen
 #       pre-registration, 44 pinned preflight digests, the float64 score streams the false-alarm
 #       lock is recomputed from, six planted-sabotage receipts and the pin naming the audit HEAD).
 #       scores-cross-htru2 edits one vendored split-definition byte the duplicate audit contradicts;
@@ -353,7 +353,7 @@ CGNSRC="${COMMENSAL_GEN_SRC:-$HOME/Projects/commensal-pointing-rfi-generalizatio
 # cgn_fact_ok <repo-root>: every numeral both generalization pages quote, re-derived from the
 # vendored receipts rather than from the page that quotes it.
 cgn_fact_ok(){ python3 "$CGNTOOL" --facts --root "$1"; }
-# HTRU2 pulsar governance audit (Modules 1+2): a frozen-rulebook pulsar search over the public
+# HTRU2 pulsar governance audit (Modules 1, 2 and 4): a frozen-rulebook pulsar search over the public
 # HTRU2 table, executed in a LOCAL-ONLY repo (0 git remotes) that draws no figures. Every numeral on
 # both pages is therefore graded against the vendored receipts, the pinned preflight digests and the
 # float64 score streams the false-alarm lock is recomputed from - never against the page quoting it.
@@ -1419,8 +1419,8 @@ yes_ 'htru2_vendor re-derives the FPR lock, split overlaps, protocol and mutant 
      "$(yesrc python3 "$HTVTOOL" --check)"
 yes_ 'the HTRU2 pulsar pages quote the numerals the vendored receipts yield' \
      "$(yesrc htru2_fact_ok "$REPO")"
-yes_ 'the HTRU2 fact rows re-derive at least 60 receipt-bound numerals across both pages' \
-     "$(n="$(python3 "$HTVTOOL" --facts 2>/dev/null | sed -n 's/^FACT-OK pages=2 facts=\([0-9]\{1,\}\)$/\1/p')"; [ -n "$n" ] && [ "$n" -ge 60 ] && printf yes || printf no)"
+yes_ 'the HTRU2 fact rows re-derive at least 150 receipt-bound numerals across both pages' \
+     "$(n="$(python3 "$HTVTOOL" --facts 2>/dev/null | sed -n 's/^FACT-OK pages=2 facts=\([0-9]\{1,\}\)$/\1/p')"; [ -n "$n" ] && [ "$n" -ge 150 ] && printf yes || printf no)"
 yes_ 'htru2_docs_gen regenerates both served HTRU2 pages byte-for-byte' \
      "$(yesrc python3 "$HTDOCGEN" --check)"
 yes_ 'the HTRU2 index card, README row and llms.txt entry quote only receipt-derived numerals' \
@@ -1429,6 +1429,25 @@ yes_ 'both HTRU2 pages call the audit repo local-only and the engineering page n
      "$(grep -qi 'local-only' "$DOCS/engineering/htru2-pulsar-governance.md" \
          && grep -qi 'local-only' "$DOCS/plain-english/htru2-pulsar-governance.md" \
          && grep -q -- '--sync-htru2' "$DOCS/engineering/htru2-pulsar-governance.md" \
+       && printf yes || printf no)"
+yes_ 'the vendored Module 4 sums pin 9 artifacts and its gate covers 77 operating points over 63 McNemar tables' \
+     "$(python3 -c 'import json,sys,pathlib; v=pathlib.Path(sys.argv[1]); ls=[l.split() for l in (v/"run/module4/SHA256SUMS").read_text(encoding="utf-8").split("\n") if l.strip()]; g=json.loads((v/"run/module4/M4G_gate.json").read_text(encoding="utf-8")); sys.exit(0 if len(ls)==9 and all(len(w)==2 and len(w[0])==64 and w[1].startswith("run/module4/") or w[1].startswith("src/") for w in ls) and all((v/w[1]).exists() for w in ls if (v/w[1]).exists()) and g["status"]=="PASS" and g["operating_points_checked"]==77 and g["ablations_checked"]==63 and g["pins_verified"]==24 and len(g["checks"])==15 else 1)' "$HTVEND" && printf yes || printf no)"
+yes_ 'both HTRU2 pages publish the Module 4 integer-floor ceiling, the strict-ceiling overshoot band and the McNemar rescue' \
+     "$(grep -q 'k_max = floor' "$DOCS/engineering/htru2-pulsar-governance.md" \
+         && grep -q 'k_max = floor' "$DOCS/plain-english/htru2-pulsar-governance.md" \
+         && grep -q '0.19%-0.40%' "$DOCS/engineering/htru2-pulsar-governance.md" \
+         && grep -q '56 vs 1' "$DOCS/engineering/htru2-pulsar-governance.md" \
+         && grep -q '56 vs 1' "$DOCS/plain-english/htru2-pulsar-governance.md" \
+         && grep -q '9 vs 3' "$DOCS/engineering/htru2-pulsar-governance.md" \
+         && grep -q '8.0e-16' "$DOCS/plain-english/htru2-pulsar-governance.md" \
+         && grep -q '| α ceiling | k_max | full/A1' "$DOCS/engineering/htru2-pulsar-governance.md" \
+       && printf yes || printf no)"
+yes_ 'the engineering page reproduces the Module 4 runner ledger and gate vocabulary token for token' \
+     "$(for tok in 'M4G' 'PASS=8 FAIL=0' 'FPR-CEILING-BREACH' 'TEST-TAU-LEAK' 'PAIR-ALIGNMENT-BROKEN' 'green control rc=0' '44 pins + module4 9'; do \
+          grep -qF -- "$tok" "$DOCS/engineering/htru2-pulsar-governance.md" || exit 1; done; printf yes || printf no)"
+yes_ 'the index card, README row and llms.txt entry all carry the Module 4 ceiling sweep' \
+     "$(grep -q 'Module 4' docs/index.html && grep -q 'Module 4' README.md \
+         && [ "$(grep -c 'Module 4' docs/llms.txt)" -eq 2 ] \
        && printf yes || printf no)"
 yes_ 'printed_form_check accepts the vendored printed-form claim' \
        "$(yesrc python3 "$PDFCHK" --check harness/vendor/seti_plasma_pilot)"

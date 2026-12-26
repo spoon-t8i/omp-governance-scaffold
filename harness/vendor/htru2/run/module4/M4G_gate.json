@@ -1,0 +1,23 @@
+{
+  "ablations_checked": 63,
+  "checks": [
+    "protocol",
+    "cell-set-lock",
+    "alpha-set-lock",
+    "stream-pin-vs-preflight",
+    "frozen-hashes-vs-receipt",
+    "kmax-rational-floor",
+    "tau-provenance-val-only",
+    "test-tau-leak",
+    "fpr-ceiling",
+    "val-fp-count",
+    "test-counts",
+    "recall-fpr-recompute",
+    "wilson-recompute",
+    "pair-2x2-recompute",
+    "mcnemar-integer-exact"
+  ],
+  "operating_points_checked": 77,
+  "pins_verified": 24,
+  "status": "PASS"
+}

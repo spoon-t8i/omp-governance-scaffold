@@ -97,6 +97,35 @@ def doc_line(vend: pathlib.Path, doc: str, start: str) -> str:
     raise SystemExit(f"{TOOL}: no line starting {start!r} in {doc}")
 
 
+def alab(a: float) -> str:
+    """a ceiling as the pages label it: 0.1%, 0.25%, ... 10%."""
+    return f"{100 * a:g}%"
+
+
+def _rows_by_alpha(man: dict) -> dict:
+    return {(r["cell"], r["alpha"]): r for r in man["sweep"]["rows"]}
+
+
+def _tabi(man: dict) -> dict:
+    return {(x["arm"], tuple(x["pair"]), x["alpha"]): x for x in man["sweep"]["ablation"]}
+
+
+def sweep_table_rows(man: dict, cols: tuple, alphas: tuple) -> list:
+    """one row per ceiling: the integer floor plus recall@tau for each quoted cell."""
+    sw, rowi = man["sweep"], _rows_by_alpha(man)
+    return [(alab(a), H.n_i(rowi[(cols[0], a)]["k_max"])) + tuple(H.f4(rowi[(c, a)]["recall"]) for c in cols)
+            for a in alphas]
+
+
+def mcnemar_rows(man: dict, alpha: float, picks: tuple) -> list:
+    tabi = _tabi(man)
+    out = []
+    for arm, pair in picks:
+        x = tabi[(arm, pair, alpha)]
+        out.append((arm, "/".join(pair), f"{x['a']} vs {x['b']}", H.pex(x["p"])))
+    return out
+
+
 # --------------------------------------------------------------------------- engineering page
 def render_eng(man: dict, vend: pathlib.Path) -> str:
     d, g, sp, lock, proto = man["data"], man["global"], man["splits"], man["lock"], man["protocol"]
@@ -107,6 +136,18 @@ def render_eng(man: dict, vend: pathlib.Path) -> str:
     head7 = man["source_head"][:7]
     pin = json.loads((vend / H.PIN).read_text(encoding="utf-8"))
     sums = [ln for ln in (vend / "run/preflight/SHA256SUMS").read_text(encoding="utf-8").splitlines() if ln.strip()]
+    sw, m4g = man["sweep"], man["m4g"]
+    m4sums = [ln for ln in (vend / H.M4_SUMS).read_text(encoding="utf-8").splitlines() if ln.strip()]
+    rowi, tabi = _rows_by_alpha(man), _tabi(man)
+    a_lo, a_mid, a_hi = sw["alpha_list"][0], sw["alpha_list"][3], sw["alpha_list"][-1]
+    rec = lambda cell, a: H.f4(rowi[(cell, a)]["recall"])  # noqa: E731 page-local recall
+    mx = lambda arm, pair, a: tabi[(arm, pair, a)]  # noqa: E731 page-local paired McNemar table
+    a3_lo = mx("A3", ("full", "profile"), a_lo)
+    a4d_lo, a4d_hi = mx("A4", ("full", "dmsnr"), a_lo), mx("A4", ("full", "dmsnr"), a_hi)
+    m4_late = mx("A4", ("full", "profile"), a_hi)
+    sweep_cols = ("full__A1", "full__A2", "full__A3", "full__A4", "profile__A4", "dmsnr__A2", "dmsnr__A4")
+    mcn_picks = tuple((arm, pair) for arm in ("A2", "A3", "A4")
+                      for pair in (("full", "profile"), ("full", "dmsnr"), ("profile", "dmsnr")))
     n_mut = len(mutant_ids())
 
     env_rows = [(k, env[k] if env[k] is not None else "not installed")
@@ -143,7 +184,7 @@ without the author's hard drive.
 
 ## Abstract
 
-Modules 1 and 2 of a governance audit over the HTRU2 pulsar-candidate table
+Modules 1, 2 and 4 of a governance audit over the HTRU2 pulsar-candidate table
 ({H.n_i(d["csv_rows"])} rows × {d["columns"]} columns, {H.n_i(g["n_pos"])} positives,
 {H.pct4(g["pos_rate"])}% positive). Module 1 pins the data — download receipts, schema, finite-value and
 duplicate audits, {len(sp)} disjoint splits; Module 2 scores a {man["arms"]["cells"]}-cell model bake-off
@@ -156,8 +197,9 @@ stay comparable. Headline test results at that locked threshold: best
 {H.f4(best["recall_at_tau"])} recall@tau ({best["group"]}/{best["arm"]}), physics baseline
 {H.f4(a1["recall_at_tau"])} recall at {H.f4(a1["roc_auc"])} ROC-AUC, weakest
 {H.f4(worst["recall_at_tau"])} ({worst["group"]}/{worst["arm"]}). Governance verdict:
-`{man["outcome"]}`, with all {n_mut} sabotage mutants caught on their exact tokens. The scientific
-outcome is reported, not graded.
+`{man["outcome"]}`, with all {n_mut} sabotage mutants caught on their exact tokens. Module 4 then sweeps that ceiling across {sw["alphas"]} levels ({sw["kmax_str"]} validation
+negatives at the floor) and pairs every arm with exact McNemar tables ({sw["n_abl"]} comparisons).
+The scientific outcome is reported, not graded.
 
 ## Run environment (`G0_env.json`)
 
@@ -256,6 +298,76 @@ named checks: {", ".join(f'`{c}`' for c in man["m2g"]["checks"])}. The gate re-r
 and recomputes `tau`, the false-alarm ratio and the ranking metrics (`recall@tau`, ROC-AUC, PR-AUC)
 rather than trusting the receipt's own fields, and it compares the run's libraries against `G0`.
 
+## Module 4 — the false-alarm ceiling, swept to the floor (`run/module4/`)
+
+Module 2 published one operating point at the locked {H.pct4(lock["ratio"])}% ceiling. Module 4 re-runs
+the same {sw["cells"]} protocol cells across {sw["alphas"]} ceilings
+(α = {", ".join(alab(a) for a in sw["alpha_list"])}) and re-derives each ceiling exactly:
+`k_max = floor(α × {H.n_i(sw["n_val_neg"])})` = {sw["kmax_str"]} validation negatives. The ceiling is
+an integer floor, never a rounded float, because a 1-ULP wobble in `α × n` moves a published ceiling
+by one score. Thresholds stay validation-only, verbatim from the sweep receipt:
+
+> {sw["tau_rule"]}
+
+{sw["undershoot"]} of the {sw["n_rows"]} operating points land strictly *under* their own ceiling: the
+floor is a promise about validation, not a target to aim at.
+
+### Recall at every ceiling
+
+{tbl(("α ceiling", "k_max", "full/A1", "full/A2", "full/A3", "full/A4", "profile/A4", "dmsnr/A2", "dmsnr/A4"), sweep_table_rows(man, sweep_cols, tuple(sw["alpha_list"])))}
+
+Two findings, each graded against the vendored sweep receipt by `htru2_vendor.py --facts`:
+
+- **The ceiling binds validation; the test set pays the discretisation tax.** {sw["over_alpha_str"]} rows
+  report a test FPR above their own α. At the tightest ceiling (`k_max = {H.n_i(sw["kmax"][0])}`) all
+  {sw["band_n"]} of {sw["n_rows"]} published rows that are not `dmsnr` arms overshoot, landing at
+  {sw["band_str"]} of test false alarms — {sw["band_fp"][0]}-{sw["band_fp"][1]} test negatives where
+  {H.n_i(sw["kmax"][0])} were allowed. Point estimates also hide sampling error: `full/A4` at
+  {alab(a_mid)} has recall {rec("full__A4", a_mid)} with Wilson interval
+  {H.f4(rowi[("full__A4", a_mid)]["wil_rec"][0])}-{H.f4(rowi[("full__A4", a_mid)]["wil_rec"][1])}.
+- **A dispersion-SNR-only baseline does not survive a strict ceiling.** `dmsnr/A2` keeps
+  {rec("dmsnr__A2", a_lo)} of the test positives at {alab(a_lo)} against {rec("dmsnr__A2", a_hi)} at
+  {alab(a_hi)}, collapsing linearly with α ({rec("dmsnr__A2", a_lo)} → {rec("dmsnr__A2", a_mid)} over
+  {alab(a_lo)}–{alab(a_mid)}), while `full/A2` moves {rec("full__A2", a_lo)} →
+  {rec("full__A2", a_hi)} and the tree arms hold {rec("full__A4", a_lo)}–{rec("full__A4", a_hi)}.
+
+### Paired tables: exact McNemar over {sw["n_abl"]} comparisons
+
+Every comparison is paired on the same {H.n_i(sw["n_test_pos"])} test positives and scored by the exact
+two-sided sign test on the discordant counts: {sw["p_lt05_str"]} comparisons fall under p < 0.05, the
+smallest at p = {sw["min_p_str"]}. At the tightest ceiling:
+
+{tbl(("arm", "pair", "a vs b", "p"), mcnemar_rows(man, a_lo, mcn_picks))}
+
+The rescue lives at the floor. `A4/full` catches {mx("A4", ("full", "profile"), a_lo)["a"]} test
+positives that `A4/profile` misses against {mx("A4", ("full", "profile"), a_lo)["b"]} the other way
+(p = {H.pex(mx("A4", ("full", "profile"), a_lo)["p"])}), and `A3/full` {a3_lo["a"]} vs {a3_lo["b"]}
+(p = {H.pex(a3_lo["p"])}); the same `A4` pair at {alab(a_hi)} narrows to {m4_late["a"]} vs {m4_late["b"]}
+(p = {H.pex(m4_late["p"])}, not significant) — the dispersion-SNR columns rescue signals
+the folded profiles drop **only** under a brutal ceiling, and the advantage converges away as the
+ceiling loosens. Against `dmsnr` nothing converges: `A4/full` {a4d_lo["a"]} vs {a4d_lo["b"]} at
+{alab(a_lo)}, {a4d_hi["a"]} vs {a4d_hi["b"]} at {alab(a_hi)}.
+
+:::important Astrophysics qualification (verbatim from the sweep receipt)
+> {sw["qualification"]}
+:::
+
+## Integrity gate `M4G` (`run/module4/M4G_gate.json`)
+
+Status `{m4g["status"]}` over {H.n_i(m4g["operating_points"])} operating points and
+{H.n_i(m4g["ablations"])} McNemar tables, {m4g["checks"]} named checks:
+{", ".join(f'`{c}`' for c in m4g["check_names"])}. The gate re-reads the score streams with its own
+loader and recomputes `tau`, the ceiling, every count, the Wilson intervals and every McNemar p-value
+instead of trusting the sweep receipt; it locks the cell and α sets against the pre-registered stream
+names (`cell-set-lock`, `alpha-set-lock`), proves the pinned streams are the preflight ones
+(`stream-pin-vs-preflight`), and proves no test score entered a threshold (`test-tau-leak`).
+{sw["pins_verified"]} pinned digests are verified inside the gate. Module 4 ships its own sums file —
+{H.n_i(len(m4sums))} pins (both receipts, the sweep runner, the gate, the sums maker and the `M7`-`M9`
+mutant sources); `SHA256SUMS` cannot pin its own bytes, so it joins `pin.json` exactly like the
+preflight one. The source-repo runner ledger, verbatim:
+
+> {doc_span(vend, "perm-record.md", "Gate ledger (`run_module4.sh`", 8)}
+
 ## Sabotage mutants
 
 Module 1 mutants (`M1`–`M3`) and the full ledger, quoted verbatim from the vendored closeout record:
@@ -307,7 +419,7 @@ list ({", ".join(f'`{f}`' for f in m6["features"])} among them) no longer matche
 | source repository | `{man["source_repo"]}` (local-only, 0 remotes) |
 | source commit | `{man["source_head"]}` |
 | vendored snapshot | `harness/vendor/htru2/` — {H.n_i(pin["files"])} files, tree SHA-256 `{pin["tree_sha256"][:12]}` |
-| pinned digests | {H.n_i(len(sums))} in `run/preflight/SHA256SUMS`; G1 reports {man["g1_pins"]} pins |
+| pinned digests | {H.n_i(len(sums))} in `run/preflight/SHA256SUMS` + {H.n_i(len(m4sums))} in `run/module4/SHA256SUMS`; G1 reports {man["g1_pins"]} preflight pins, `M4G` verifies {sw["pins_verified"]} inside the gate |
 | score streams staged | {sum(1 for f in sorted(vend.rglob("*.bin")))} `.bin` files — the `valneg` stream of every scored cell, which is what `tau` and the lock are re-derived from |
 | pre-registration SHA-256 | `{H.sha12(man["docs_sha256"]["PREREGISTRATION.md"])}` |
 | closeout record SHA-256 | `{H.sha12(man["docs_sha256"]["perm-record.md"])}` |
@@ -322,6 +434,7 @@ both are frozen in `pin.json` and cross-graded against the manifest instead of a
 | `src/tools/htru2_vendor.py --verify-vendor` | a vendored byte that no longer matches `SHA256SUMS`, a moved source HEAD, a leaked path |
 | `src/tools/htru2_vendor.py --check` | a manifest claim that the staged receipts no longer support (lock, tau, splits, protocol, environment, mutants) |
 | `src/tools/htru2_vendor.py --facts` | a numeral on either page that the receipts do not print |
+| `run/module4/M4G_gate.json` ({m4g["checks"]} checks) | a ceiling moved by float rounding, a threshold taken from test scores, a McNemar p-value its own 2x2 cells reject |
 | `src/tools/htru2_docs_gen.py --check` | a hand-edited page whose sibling or receipt moved |
 | `src/tools/htru2_vendor.py --site` | the index card, README row and `llms.txt` entry quoting a moved numeral |
 | `src/tools/htru2_vendor.py --sync-vendor` (`harness/docs_gate.sh --sync-htru2`) | re-vendoring from the local-only audit repo, the only path that may move a pinned byte |
@@ -353,6 +466,15 @@ def render_plain(man: dict, vend: pathlib.Path) -> str:
     da2 = H._cell(man, "dmsnr", "A2")
     head7 = man["source_head"][:7]
     pin = json.loads((vend / H.PIN).read_text(encoding="utf-8"))
+    sw = man["sweep"]
+    rowi, tabi = _rows_by_alpha(man), _tabi(man)
+    a_lo, a_mid, a_hi = sw["alpha_list"][0], sw["alpha_list"][3], sw["alpha_list"][-1]
+    r = lambda cell, a: H.f4(rowi[(cell, a)]["recall"])  # noqa: E731 page-local recall
+    x4 = tabi[("A4", ("full", "profile"), a_lo)]
+    x4_late = tabi[("A4", ("full", "profile"), a_hi)]
+    plain_rows = [(alab(a), H.n_i(rowi[("full__A1", a)]["k_max"]),
+                   r("full__A1", a), r("full__A2", a), r("dmsnr__A2", a))
+                  for a in (a_lo, a_mid, a_hi)]
     ids = mutant_ids()
     n_mut, n_mut1 = len(ids), len([m for m in ids if m in ("M1", "M2", "M3")])
 
@@ -437,6 +559,36 @@ The honest summary: the sharp information lives in the *shape* of each signal, n
 background looks. Under the rules, a "no difference" result would have been just as valid as this one
 — the gates grade honesty, not ambition.
 
+## Turning the dial down: {sw["alphas"]} stricter filters
+
+Module 2 used one filter, set so that {lock["count"]} of {H.n_i(lock["denominator"])} noise signals slip
+through. Module 4 swept {sw["alphas"]} levels instead, from tolerating {alab(a_lo)} of the noise to
+tolerating {alab(a_hi)}, and each level's allowance is a whole number of noise signals:
+`k_max = floor(α × {H.n_i(sw["n_val_neg"])})`, which gives {sw["kmax_str"]}. You cannot be allowed 3.25
+false alarms; you can be allowed 3, and this audit refuses to round up. The grid is
+{man["arms"]["cells"]} feature/learner combinations × {sw["alphas"]} ceilings = {sw["n_rows"]}
+published operating points, and {sw["undershoot"]} of them land *under* their own allowance.
+
+{tbl(("filter", "noise allowed", "physics filter", "best shape model", "noise-only statistic"), plain_rows)}
+
+Read the last column against the middle one. At the strictest filter the noise-only statistic keeps
+{r("dmsnr__A2", a_lo)} of the real pulsars while the best shape model keeps {r("full__A2", a_lo)};
+loosen all the way to {alab(a_hi)} and the two close to {r("dmsnr__A2", a_hi)} and
+{r("full__A2", a_hi)}. The noise-only statistic only looks like it works once you accept a lot of false
+alarms.
+
+And one honest surprise at the strict end: at the {alab(a_lo)} filter the full feature bundle and the
+folded-profile bundle disagree {x4["a"]} vs {x4["b"]} — {x4["a"]} pulsars the full bundle catches that
+the folded-profile bundle misses, {x4["b"]} the other way (p = {H.pex(x4["p"])}) — the extra
+dispersion information rescues signals the folded profiles drop.
+Loosen to {alab(a_hi)} and the same comparison is {x4_late["a"]} vs {x4_late["b"]}
+(p = {H.pex(x4_late["p"])}), which is not significant. So the audit calls it a tight-ceiling effect
+rather than a permanent law, and says so in the same receipt that reports the win.
+
+:::important What this does *not* say about real pulsar searches (verbatim from the sweep receipt)
+> {sw["qualification"]}
+:::
+
 ## Breaking it on purpose
 
 A score is only trustworthy if a cheater gets caught. {n_mut} deliberate breaks were built, and each
@@ -462,7 +614,7 @@ a pipeline whose failure modes were rehearsed, and receipts that let anyone re-c
 ## What this does not claim
 
 - It is not a claim about pulsars, or about this dataset's suitability for deployment.
-- Only the preflight and the one bake-off are published here; the rest of the audit's design exists
+- Only the preflight, the one bake-off and the Module 4 false-alarm sweep are published here; the rest of the audit's design exists
   as pre-registration text, and no gates were re-run for this page.
 - The audit repository has no remote. If the author's disk dies, only the snapshot inside this
   website survives — which is the reason the snapshot is {H.n_i(pin["files"])} files and
@@ -474,7 +626,7 @@ a pipeline whose failure modes were rehearsed, and receipts that let anyone re-c
 | --- | --- |
 | vendored snapshot + fingerprints | a number here that the receipts do not print |
 | re-counting the lock from the raw scores | a rounded or copied percentage |
-| the {n_mut} sabotage runs | a gate that reports success when the science is wrong |
+| the {n_mut} vendored sabotage runs (`M7`-`M9` are quoted from the runner ledger) | a gate that reports success when the science is wrong |
 | `--check` on the page generator | an edited page whose receipts moved underneath it |
 
 ## Glossary

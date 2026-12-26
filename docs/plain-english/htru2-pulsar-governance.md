@@ -6,9 +6,9 @@
 
 :::important Where this work lives
 The audit repository (`htru2-pulsar-governance-audit`) exists **only on the author's disk** — no GitHub page, no
-remote, nothing to click. It is identified by its commit `b4f1d33`, and every number below is copied
+remote, nothing to click. It is identified by its commit `261b995`, and every number below is copied
 from a byte-for-byte snapshot of its receipts stored inside this website
-(`harness/vendor/htru2/`, 23 files). That is what makes "check it yourself"
+(`harness/vendor/htru2/`, 26 files). That is what makes "check it yourself"
 possible without the author's hard drive.
 :::
 
@@ -79,6 +79,40 @@ The honest summary: the sharp information lives in the *shape* of each signal, n
 background looks. Under the rules, a "no difference" result would have been just as valid as this one
 — the gates grade honesty, not ambition.
 
+## Turning the dial down: 7 stricter filters
+
+Module 2 used one filter, set so that 33 of 3,252 noise signals slip
+through. Module 4 swept 7 levels instead, from tolerating 0.1% of the noise to
+tolerating 10%, and each level's allowance is a whole number of noise signals:
+`k_max = floor(α × 3,252)`, which gives 3, 8, 16, 32, 65, 162, 325. You cannot be allowed 3.25
+false alarms; you can be allowed 3, and this audit refuses to round up. The grid is
+11 feature/learner combinations × 7 ceilings = 77
+published operating points, and 7 of them land *under* their own allowance.
+
+| filter | noise allowed | physics filter | best shape model | noise-only statistic |
+| --- | --- | --- | --- | --- |
+| 0.1% | 3 | 0.6524 | 0.6311 | 0.0030 |
+| 1% | 32 | 0.8293 | 0.8689 | 0.0091 |
+| 10% | 325 | 0.8902 | 0.9329 | 0.7713 |
+
+Read the last column against the middle one. At the strictest filter the noise-only statistic keeps
+0.0030 of the real pulsars while the best shape model keeps 0.6311;
+loosen all the way to 10% and the two close to 0.7713 and
+0.9329. The noise-only statistic only looks like it works once you accept a lot of false
+alarms.
+
+And one honest surprise at the strict end: at the 0.1% filter the full feature bundle and the
+folded-profile bundle disagree 56 vs 1 — 56 pulsars the full bundle catches that
+the folded-profile bundle misses, 1 the other way (p = 8.0e-16) — the extra
+dispersion information rescues signals the folded profiles drop.
+Loosen to 10% and the same comparison is 9 vs 3
+(p = 1.5e-01), which is not significant. So the audit calls it a tight-ceiling effect
+rather than a permanent law, and says so in the same receipt that reports the win.
+
+:::important What this does *not* say about real pulsar searches (verbatim from the sweep receipt)
+> HTRU2 pulse-profile features are already folded/dedispersed at the candidate's trial DM; this audit measures feature dominance within the 8 derived HTRU2 features, not the physical irrelevance of dispersion in raw pulsar search.
+:::
+
 ## Breaking it on purpose
 
 A score is only trustworthy if a cheater gets caught. 6 deliberate breaks were built, and each
@@ -104,10 +138,10 @@ a pipeline whose failure modes were rehearsed, and receipts that let anyone re-c
 ## What this does not claim
 
 - It is not a claim about pulsars, or about this dataset's suitability for deployment.
-- Only the preflight and the one bake-off are published here; the rest of the audit's design exists
+- Only the preflight, the one bake-off and the Module 4 false-alarm sweep are published here; the rest of the audit's design exists
   as pre-registration text, and no gates were re-run for this page.
 - The audit repository has no remote. If the author's disk dies, only the snapshot inside this
-  website survives — which is the reason the snapshot is 23 files and
+  website survives — which is the reason the snapshot is 26 files and
   44 fingerprints rather than a summary.
 
 ## How this page stays honest
@@ -116,7 +150,7 @@ a pipeline whose failure modes were rehearsed, and receipts that let anyone re-c
 | --- | --- |
 | vendored snapshot + fingerprints | a number here that the receipts do not print |
 | re-counting the lock from the raw scores | a rounded or copied percentage |
-| the 6 sabotage runs | a gate that reports success when the science is wrong |
+| the 6 vendored sabotage runs (`M7`-`M9` are quoted from the runner ledger) | a gate that reports success when the science is wrong |
 | `--check` on the page generator | an edited page whose receipts moved underneath it |
 
 ## Glossary
@@ -129,5 +163,5 @@ a pipeline whose failure modes were rehearsed, and receipts that let anyone re-c
 - **Fingerprint (SHA-256)** — a file's unique summary, so any edit is visible.
 
 ---
-*Served from a vendored snapshot of a local-only repository (commit `b4f1d33`).
+*Served from a vendored snapshot of a local-only repository (commit `261b995`).
 Engineering sibling: [`docs/engineering/htru2-pulsar-governance.md`](../engineering/htru2-pulsar-governance.html).*

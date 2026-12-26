@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""htru2_vendor.py - vendored HTRU2 pulsar governance receipts (Module 1 + Module 2).
+"""htru2_vendor.py - vendored HTRU2 pulsar governance receipts (Modules 1, 2 and 4).
 
 The audit lives in a local-only repo (`~/Projects/htru2-pulsar-governance-audit`, 0 remotes),
 so its receipts have no GitHub Pages presence. This tool stages a read-only, privacy-scrubbed
@@ -8,7 +8,8 @@ snapshot under `harness/vendor/htru2`, derives every cross-binding from the stag
 served pages and the site prose quote (`--facts`, `--site`).
 
 The staged snapshot is small on purpose: the preflight receipts, the three gate receipts, the
-Module 2 bake-off receipt, the 11 validation-negative score streams (so the headline 33/3252
+Module 2 bake-off receipt, the Module 4 strict-ceiling sweep receipt with its own gate and
+sums file, the 11 validation-negative score streams (so the headline 33/3252
 false-alarm lock and every cell threshold re-derive from vendored bytes alone), the three
 Module 2 mutant receipts, and the two governance documents. The test score streams stay in the
 source repo: recall-at-threshold cannot be re-derived from them without the test labels.
@@ -24,7 +25,8 @@ Failure tokens (each is what a gate arm sabotages, and what the pages quote):
   SOURCE-DIRTY, SOURCE-REMOTE, SOURCE-MISSING, VENDOR-MISSING, VENDOR-EXTRA, VENDOR-CROSS,
   PIN-FORMAT, PIN-MISMATCH, PIN-STALE, HOME-LEAK, SUMS-CROSS, SUMS-GAP, RECEIPT-STATUS,
   DATA-CROSS, SPLIT-CROSS, PROTOCOL-CROSS, FPR-CROSS, ENV-CROSS, GATE-CROSS, NAU-CROSS,
-  MUTANT-CROSS, CONTRACT-FORMAT, AUDIT-CROSS, PREREG-DRIFT, PREREG-FORMAT, FACT-DRIFT,
+  MUTANT-CROSS, SWEEP-CROSS, CEILING-BREACH, RATIO-CROSS, WILSON-CROSS, MCNEMAR-CROSS,
+  CONTRACT-FORMAT, AUDIT-CROSS, PREREG-DRIFT, PREREG-FORMAT, FACT-DRIFT,
   SITE-DRIFT.
 """
 from __future__ import annotations
@@ -34,6 +36,7 @@ import hashlib
 import json
 import math
 import pathlib
+from fractions import Fraction
 import re
 import struct
 import subprocess
@@ -52,6 +55,8 @@ SITE_FILES = ("docs/index.html", "README.md", "docs/llms.txt")  # repo-root-rela
 
 RECEIPTS = ("G0_env.json", "G2_preflight_data.json", "M2G_gate.json")
 PREFLIGHT = ("SHA256SUMS", "download_receipts.json", "splits.json")
+M4_RECEIPTS = ("fpr_sweep_receipt.json", "M4G_gate.json")
+M4_SUMS = "run/module4/SHA256SUMS"  # cannot pin its own bytes, so it joins OUTSIDE_SUMS
 DOCS_TXT = ("PREREGISTRATION.md", "perm-record.md")
 MUTANTS = (("run/mutants/m4_label_shuffle.json", "scratch/mutants/m4_label_shuffle/receipt.json"),
            ("run/mutants/m5_threshold_drift.json", "scratch/mutants/m5_threshold_drift/receipt.tampered.json"),
@@ -62,11 +67,12 @@ EXCLUDE = {PIN, MANIFEST}  # derived sidecars: excluded from pin.json and the tr
 # SHA256SUMS cannot pin its own bytes, the closeout record was written after the audit pinned its
 # tree, and the mutant receipts live under the source repo's gitignored scratch/ - all three are
 # frozen in pin.json, just never cross-graded against the sums.
-OUTSIDE_SUMS = {"perm-record.md", "run/preflight/SHA256SUMS"} | {s for _, s in MUTANTS}
+OUTSIDE_SUMS = {"perm-record.md", "run/preflight/SHA256SUMS", M4_SUMS} | {s for _, s in MUTANTS}
 
 # The audit's own numbers, quoted only to name what the source repo promises; every graded value
 # below is re-derived from the staged bytes.
 FPR_QUANTILE = 0.99
+Z95 = 1.959963984540054  # the sweep's Wilson 95% z, pinned so the interval re-derives
 TIE_BUDGET_RX = r"\+(\d+)_ties$"
 
 
@@ -251,10 +257,13 @@ def load(vend: pathlib.Path):
         "dl": j("run/preflight/download_receipts.json"),
         "sp": j("run/preflight/splits.json"),
         "green": j("run/module2/bakeoff_receipt.json"),
+        "m4g": j("run/module4/M4G_gate.json"),
+        "sweep": j("run/module4/fpr_sweep_receipt.json"),
         "m4": j("run/mutants/m4_label_shuffle.json"),
         "m5": j("run/mutants/m5_threshold_drift.json"),
         "m6": j("run/mutants/m6_feature_leak.json"),
         "sums": sums_lines((vend / "run/preflight/SHA256SUMS").read_text(encoding="utf-8")),
+        "m4sums": sums_lines((vend / M4_SUMS).read_text(encoding="utf-8")),
     }
 
 
@@ -264,6 +273,8 @@ def vend_files(vend: pathlib.Path) -> list:
     out += [(f"run/preflight/{n}", f"run/preflight/{n}") for n in PREFLIGHT]
     out += [(n, n) for n in DOCS_TXT]
     out += [("run/module2/bakeoff_receipt.json", "run/module2/bakeoff_receipt.json")]
+    out += [(f"run/module4/{n}", f"run/module4/{n}") for n in M4_RECEIPTS]
+    out += [(M4_SUMS, M4_SUMS)]
     green = json.loads((vend / "run/module2/bakeoff_receipt.json").read_text(encoding="utf-8"))
     out += [(score_rel(c, "valneg"), score_rel(c, "valneg")) for c in green["cells"]]
     out += list(MUTANTS)
@@ -281,6 +292,131 @@ class Cross(Exception):
 def _need(cond: bool, token: str, detail: str) -> None:
     if not cond:
         raise Cross(token, detail)
+
+
+def floor_alpha_k(alpha: float, n: int) -> int:
+    """The strict ceiling `k_max = floor(alpha * n)`, in exact rational arithmetic.
+
+    Floats are not trusted here: `0.001 * 3252` lands on 3.252 and rounds cleanly, but the audit
+    promises a rational floor, so the product is formed as a Fraction of the decimal literal and
+    truncated once. A 1-ULP float wobble could otherwise move a published ceiling by one test
+    score, which is the whole difference between 0.984% and 1.015%.
+    """
+    k = Fraction(str(alpha)) * n
+    return k.numerator // k.denominator
+
+
+def wilson95(k: int, n: int) -> tuple:
+    """Wilson score interval, the sweep's own closed form at z = Z95."""
+    p = k / n
+    den = 1.0 + Z95 * Z95 / n
+    half = Z95 * math.sqrt(p * (1.0 - p) / n + Z95 * Z95 / (4.0 * n * n)) / den
+    mid = (p + Z95 * Z95 / (2.0 * n)) / den
+    return (mid - half, mid + half)
+
+
+def mcnemar_exact(a: int, b: int) -> float:
+    """Exact two-sided McNemar sign test on the discordant counts: integer arithmetic, cap at 1.
+
+    p = min(1, 2 * sum_{i <= min(a,b)} C(a+b, i) / 2^(a+b)). The normal approximation would call
+    56 vs 1 "p ~ 4e-14" and invent a continuity correction; the exact sum gives the published
+    8.0e-16, and it stays exact for a 1-vs-1 table where an approximation is meaningless.
+    """
+    n, lo = a + b, min(a, b)
+    if n == 0:
+        return 1.0
+    return min(1.0, 2.0 * sum(math.comb(n, i) for i in range(lo + 1)) / 2.0 ** n)
+
+
+def sweep_binding(vend: pathlib.Path, d: dict, n_test_pos: int) -> dict:
+    """Module 4: re-derive the strict-ceiling sweep and every paired table from staged bytes.
+
+    Thresholds come from the staged validation-negative streams (the test streams stay in the
+    source repo, so no test count is recomputed here): tau, the honest false-alarm count at tau,
+    the ceiling, both Wilson intervals, and every ratio from its own numerator and pinned
+    denominator. Each of the 63 McNemar p-values is recomputed from its two discordant counts.
+    """
+    rec, gate, counts = d["sweep"], d["m4g"], d["sweep"]["counts"]
+    rows, abl = rec["rows"], rec["ablation"]
+    n_val_neg, n_test_neg = counts["n_val_neg"], counts["n_test_neg"]
+    _need(gate["status"].startswith("PASS"), "GATE-CROSS",
+          f"the Module 4 gate is no longer PASS: {gate['status']}")
+    _need(gate["operating_points_checked"] == len(rows) and gate["ablations_checked"] == len(abl),
+          "GATE-CROSS", f"M4G claims {gate['operating_points_checked']} operating points and "
+          f"{gate['ablations_checked']} ablations for {len(rows)} rows and {len(abl)} tables")
+    _need(len(rows) == len(rec["cells"]) * len({r["alpha"] for r in rows}), "SWEEP-CROSS",
+          f"the sweep is no longer one grid: {len(rec['cells'])} cells x 1 alpha list != {len(rows)} rows")
+    _need(n_test_pos == counts["n_test_pos"] and n_test_neg == n_val_neg, "SWEEP-CROSS",
+          f"sweep denominators {n_test_pos}/{n_test_neg}/{n_val_neg} are not the split's "
+          f"{counts['n_test_pos']}/{counts['n_test_neg']}/{n_val_neg}")
+    out, undershoot, over, hashes = [], 0, 0, 0
+    for r in rows:
+        vals, digest = read_scores(vend, r, "valneg")
+        if digest != rec["frozen"]["streams"][score_rel(r, "valneg")]:
+            hashes += 1
+        k = floor_alpha_k(r["alpha"], n_val_neg)
+        _need(k == r["k_max"], "CEILING-BREACH",
+              f'{r["cell"]} at alpha={r["alpha"]}: the exact floor of alpha x {n_val_neg} is {k}, '
+              f'the receipt publishes k_max={r["k_max"]}')
+        ordered = sorted(vals, reverse=True)
+        _need(len(ordered) >= r["k_max"], "CEILING-BREACH",
+              f'{r["cell"]} has {len(ordered)} validation negatives, fewer than k_max={r["k_max"]}')
+        t = ordered[r["k_max"] - 1]
+        tau = t if fpr_count(vals, t) <= r["k_max"] else math.nextafter(t, math.inf)
+        vfp = fpr_count(vals, tau)
+        _need(tau == r["tau"] and vfp == r["val_fp_count"], "CEILING-BREACH",
+              f'{r["cell"]} at alpha={r["alpha"]}: re-derived tau={tau!r} with {vfp} false alarms, '
+              f'the receipt publishes tau={r["tau"]!r} with {r["val_fp_count"]}')
+        _need(vfp <= r["k_max"], "CEILING-BREACH",
+              f'{r["cell"]} breaches its own ceiling: {vfp} validation false alarms over k_max={r["k_max"]}')
+        _need(abs(r["val_fpr_achieved"] - vfp / n_val_neg) < 1e-15
+              and abs(r["test_recall"] - r["test_tp_count"] / n_test_pos) < 1e-15
+              and abs(r["test_fpr_achieved"] - r["test_fp_count"] / n_test_neg) < 1e-15, "RATIO-CROSS",
+              f'{r["cell"]} at alpha={r["alpha"]} publishes a ratio its own counts do not give')
+        _need(all(abs(x - y) < 1e-12 for x, y in
+                  (*zip(wilson95(r["test_fp_count"], n_test_neg), r["wilson_fpr"]),
+                   *zip(wilson95(r["test_tp_count"], n_test_pos), r["wilson_recall"]))), "WILSON-CROSS",
+              f'{r["cell"]} at alpha={r["alpha"]} publishes a Wilson interval the counts reject')
+        undershoot += vfp < r["k_max"]
+        over += r["test_fpr_achieved"] > r["alpha"]
+        out.append({"cell": r["cell"], "group": r["group"], "arm": r["arm"], "alpha": r["alpha"],
+                    "k_max": r["k_max"], "val_fp": vfp, "test_tp": r["test_tp_count"],
+                    "test_fp": r["test_fp_count"], "recall": r["test_recall"],
+                    "fpr": r["test_fpr_achieved"], "wil_fpr": list(r["wilson_fpr"]),
+                    "wil_rec": list(r["wilson_recall"])})
+    _need(hashes == 0, "STREAM-CROSS",
+          f"{hashes} swept validation-negative stream(s) are off the digests the sweep froze")
+    tables = []
+    for x in abl:
+        p = mcnemar_exact(x["a_only"], x["b_only"])
+        _need(abs(p - x["mcnemar_p"]) < 1e-18 * max(1.0, x["mcnemar_p"] ** 0), "MCNEMAR-CROSS",
+              f'{x["arm"]} {"-".join(x["pair"])} at alpha={x["alpha"]}: exact McNemar on '
+              f'{x["a_only"]} vs {x["b_only"]} gives {p:g}, the receipt publishes {x["mcnemar_p"]:g}')
+        _need(x["a_only"] + x["b_only"] + x["both_caught"] + x["both_missed"] == n_test_pos,
+              "MCNEMAR-CROSS", f'{x["arm"]} {"-".join(x["pair"])} at alpha={x["alpha"]}: the 2x2 '
+              f"cells do not sum to the {n_test_pos} test positives")
+        tables.append({"arm": x["arm"], "pair": list(x["pair"]), "alpha": x["alpha"],
+                       "a": x["a_only"], "b": x["b_only"], "p": x["mcnemar_p"],
+                       "caught": x["both_caught"], "missed": x["both_missed"]})
+    alphas = sorted({r["alpha"] for r in rows})
+    kmax = sorted({r["k_max"] for r in rows})
+    tight = [r for r in rows if r["k_max"] == kmax[0] and r["group"] != "dmsnr"]
+    band = [r["test_fpr_achieved"] for r in tight if r["test_fpr_achieved"] > r["alpha"]]
+    return {"n_rows": len(rows), "n_abl": len(abl), "cells": len(rec["cells"]),
+            "alphas": len(alphas), "alpha_list": alphas, "kmax": kmax,
+            "kmax_str": ", ".join(n_i(k) for k in kmax), "n_val_neg": n_val_neg,
+            "n_test_neg": n_test_neg, "n_test_pos": n_test_pos, "undershoot": undershoot,
+            "over_alpha": over, "p_lt_05": sum(1 for x in abl if x["mcnemar_p"] < 0.05),
+            "min_p": min(x["mcnemar_p"] for x in abl), "pins_verified": gate["pins_verified"],
+            "over_alpha_str": f"{over} of {len(rows)}",
+            "p_lt05_str": f"{sum(1 for x in abl if x['mcnemar_p'] < 0.05)} of {len(abl)}",
+            "min_p_str": pex(min(x["mcnemar_p"] for x in abl)),
+            "gate_checks": len(gate["checks"]), "tau_rule": rec["protocol"]["tau_rule"],
+            "qualification": rec["protocol"]["astrophysics_qualification"],
+            "band": [math.ceil(min(band) * 10000) / 100, math.ceil(max(band) * 10000) / 100] if band else [],
+            "band_str": f"{math.ceil(min(band) * 10000) / 100:.2f}%-{math.ceil(max(band) * 10000) / 100:.2f}%",
+            "band_fp": [min(r["test_fp_count"] for r in tight), max(r["test_fp_count"] for r in tight)],
+            "band_n": len(band), "rows": out, "ablation": tables}
 
 
 def derive_manifest(vend: pathlib.Path, source_head: str = "") -> dict:
@@ -379,6 +515,8 @@ def derive_manifest(vend: pathlib.Path, source_head: str = "") -> dict:
     _need(m6b["test_roc_auc"] == 1.0 and m6b["cells"] == armb["cells"] + 1, "MUTANT-CROSS",
           "the M6 injected arm no longer scores 1.0000 over one extra cell")
 
+    sw = sweep_binding(vend, d, g2["splits"]["test"]["n_pos"])
+
     return {
         "tool": TOOL,
         "source_repo": "htru2-pulsar-governance-audit",
@@ -413,6 +551,12 @@ def derive_manifest(vend: pathlib.Path, source_head: str = "") -> dict:
                    "test_n": c["test"]["n"], "test_n_pos": c["test"]["n_pos"],
                    "recall_at_tau": c["test"]["recall_at_tau"], "pr_auc": c["test"]["pr_auc"],
                    "roc_auc": c["test"]["roc_auc"]} for c in green["cells"]],
+        "m4g": {"status": d["m4g"]["status"], "checks": len(d["m4g"]["checks"]),
+                "operating_points": d["m4g"]["operating_points_checked"],
+                "ablations": d["m4g"]["ablations_checked"], "pins_verified": d["m4g"]["pins_verified"],
+                "check_names": list(d["m4g"]["checks"])},
+        "m4_pins": len(d["m4sums"]),
+        "sweep": sw,
         "docs_sha256": {n: sha(vend / n) for n in DOCS_TXT},
     }
 
@@ -468,6 +612,8 @@ def sync_vendor(src: pathlib.Path, root: pathlib.Path) -> int:
                               + [(f"run/preflight/{n}", f"run/preflight/{n}") for n in PREFLIGHT]
                               + [(n, n) for n in DOCS_TXT]
                               + [("run/module2/bakeoff_receipt.json", "run/module2/bakeoff_receipt.json")]
+                              + [(f"run/module4/{n}", f"run/module4/{n}") for n in M4_RECEIPTS]
+                              + [(M4_SUMS, M4_SUMS)]
                               + list(MUTANTS)]:
         f = src / src_rel
         if not f.is_file():
@@ -506,6 +652,11 @@ def sync_vendor(src: pathlib.Path, root: pathlib.Path) -> int:
 # only reach a page by passing through this file, and --facts re-derives the same strings.
 def n_i(v: int) -> str:
     return f"{v:,}"
+
+
+def pex(v: float) -> str:
+    """A small p-value the way the pages quote it: one mantissa digit, signed exponent."""
+    return f"{v:.1e}"
 
 
 def f4(v: float) -> str:
@@ -552,6 +703,9 @@ PREREG_PINS = (
     ("module2 ledger", "perm-record.md", r"PASS=13 FAIL=0"),
     ("false-alarm lock row", "perm-record.md", r"33/3252 = 0\.01014760147601476"),
     ("G1 pin count row", "perm-record.md", r"G1 44 pins"),
+    ("M4 pin count row", "perm-record.md", r"module4 9"),
+    ("M4 gate ledger row", "perm-record.md", r"M4G PASS rows=77 ablations=63 pins=24"),
+    ("M4 ledger runs", "perm-record.md", r"PASS=8 FAIL=0"),
     ("leak-control row", "perm-record.md", r"LC\s+46->47 files 0 hits"),
     ("M1 token", "perm-record.md", r"M1 `PIN-MISMATCH`"),
     ("M2 token", "perm-record.md", r"M2 `SPLIT-LEAKAGE`"),
@@ -609,13 +763,15 @@ def verify_vendor(root: pathlib.Path, source: pathlib.Path) -> int:
     rc = doc_pin_check(vend, man)
     if rc:
         return rc
-    sums = load(vend)["sums"]
+    ld = load(vend)
+    sums = dict(ld["sums"])
+    sums.update(ld["m4sums"])  # the audit splits its pins across two sums files
     for vend_rel, src_rel in vend_files(vend):
         if src_rel in OUTSIDE_SUMS:
             continue
         want = sums.get(src_rel)
         if want is None:
-            return _fail("SUMS-GAP", f"run/preflight/SHA256SUMS cannot pin {src_rel}")
+            return _fail("SUMS-GAP", f"no audit SHA256SUMS line pins {src_rel}")
         got = sha(vend / vend_rel)
         if got != want:
             return _fail("SUMS-CROSS", f"{vend_rel} hash {got[:12]} is not the audit-pinned {want[:12]}")
@@ -732,6 +888,47 @@ def derive_facts(man: dict) -> list:
         f.append((f"pr-auc {tag}", f4(c["pr_auc"]), (ENG_PAGE,)))
         f.append((f"roc-auc {tag}", f4(c["roc_auc"]), (ENG_PAGE,)))
         f.append((f"tau {tag}", repr(c["tau"]), (ENG_PAGE,)))
+    sw, m4g = man["sweep"], man["m4g"]
+    rowi = {(r["cell"], r["alpha"]): r for r in sw["rows"]}
+    tabi = {(x["arm"], tuple(x["pair"]), x["alpha"]): x for x in sw["ablation"]}
+    SWEEP_COLS = ("full__A1", "full__A2", "full__A3", "full__A4", "profile__A4",
+                  "dmsnr__A2", "dmsnr__A4")
+    PLAIN_SWEEP_CELLS = ("full__A1", "full__A2", "dmsnr__A2")
+    PLAIN_SWEEP_ALPHAS = (0.001, 0.01, 0.1)  # the plain page shows three ceilings, not ten
+    f += [("mod4 sweep rows", n_i(sw["n_rows"]), (PLAIN_PAGE, ENG_PAGE)),
+          ("mod4 ablations", n_i(sw["n_abl"]), (PLAIN_PAGE, ENG_PAGE)),
+          ("mod4 cells", str(sw["cells"]), (PLAIN_PAGE, ENG_PAGE)),
+          ("mod4 alphas", str(sw["alphas"]), (PLAIN_PAGE, ENG_PAGE)),
+          ("mod4 kmax set", sw["kmax_str"], (PLAIN_PAGE, ENG_PAGE)),
+          ("mod4 pins", str(man["m4_pins"]), (PLAIN_PAGE, ENG_PAGE)),
+          ("mod4 gate checks", str(m4g["checks"]), (ENG_PAGE,)),
+          ("mod4 gate pins", str(sw["pins_verified"]), (ENG_PAGE,)),
+          ("mod4 undershoot", str(sw["undershoot"]), (PLAIN_PAGE, ENG_PAGE)),
+          ("mod4 over alpha", sw["over_alpha_str"], (ENG_PAGE,)),
+          ("mod4 p<0.05", sw["p_lt05_str"], (ENG_PAGE,)),
+          ("mod4 min p", sw["min_p_str"], (ENG_PAGE,)),
+          ("mod4 band", sw["band_str"], (ENG_PAGE,)),
+          ("mod4 band test counts", f"{sw['band_fp'][0]}-{sw['band_fp'][1]}", (ENG_PAGE,)),
+          ("mod4 band rows", f'{sw["band_n"]} of {sw["n_rows"]}', (ENG_PAGE,)),
+          ("mod4 tau rule", sw["tau_rule"], (ENG_PAGE,)),
+          ("mod4 qualification", sw["qualification"], (PLAIN_PAGE, ENG_PAGE))]
+    for a in sw["alpha_list"]:
+        for c in SWEEP_COLS:
+            on_plain = c in PLAIN_SWEEP_CELLS and a in PLAIN_SWEEP_ALPHAS
+            f.append((f"mod4 recall {c} @ {a}", f4(rowi[(c, a)]["recall"]),
+                      (PLAIN_PAGE if on_plain else ENG_PAGE, ENG_PAGE)))
+    for arm in ("A2", "A3", "A4"):
+        for pair in (("full", "profile"), ("full", "dmsnr"), ("profile", "dmsnr")):
+            x = tabi[(arm, pair, sw["alpha_list"][0])]
+            f.append((f"mod4 mcn {arm} {'/'.join(pair)} @0.1%", f'{x["a"]} vs {x["b"]}',
+                      (PLAIN_PAGE if (arm, pair) == ("A4", ("full", "profile")) else ENG_PAGE, ENG_PAGE)))
+            f.append((f"mod4 mcn p {arm} {'/'.join(pair)} @0.1%", pex(x["p"]),
+                      (PLAIN_PAGE if (arm, pair) == ("A4", ("full", "profile")) else ENG_PAGE, ENG_PAGE)))
+    late = tabi[("A4", ("full", "profile"), sw["alpha_list"][-1])]
+    f += [("mod4 mcn A4 full/profile @10%", f'{late["a"]} vs {late["b"]}', (PLAIN_PAGE, ENG_PAGE)),
+          ("mod4 mcn p A4 full/profile @10%", pex(late["p"]), (PLAIN_PAGE, ENG_PAGE))]
+    hi = rowi[("full__A4", 0.01)]  # the 1% ceiling the label names
+    f.append(("m4 wilson full/A4 recall @1%", f'{f4(hi["wil_rec"][0])}-{f4(hi["wil_rec"][1])}', (ENG_PAGE,)))
     return f
 
 

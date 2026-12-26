@@ -95,3 +95,34 @@ M5 `THRESHOLD-DRIFT`; M6 `FEATURE-LEAKAGE` (injected leak scores test AUC 1.0000
   theoretical [0.45, 0.55] band rejects the honest pipeline.
 - Near-duplicates matter for leakage policy, exact duplicates need not exist: audit both, pin
   the audit (`n_duplicate_extra_rows=0`), split group-whole regardless.
+\n
+## 8. Module 4 closeout: validation-locked strict-ceiling FPR sweep + paired ablation
+
+**Status:** CLOSED 2026-12-26 (human-approved; gate-green; local-only, 0 remotes)
+
+Protocol: zero retraining on the frozen Module 2 float64 streams; k_max = floor(alpha * 3252)
+= {3, 8, 16, 32, 65, 162, 325}; tau = strict-integer-floor from val negatives only, ties via
+descending-sorted rank guard (7 rows undershoot k_max honestly: A4-family + dmsnr__A4,
+worst profile__A4@10% 307/325); tau applied unchanged to test; Module 2's 33/3252 overshoot
+structurally impossible (sweep self-asserts val_fp <= k_max; M4G re-derives independently).
+77 operating points x Wilson 95% CIs; 63 paired 2x2 tables (328 test pulsars) with exact
+two-sided McNemar (Fraction binomial, no float scipy). A1 full==profile streams identical.
+
+Headlines (1% ceiling): A2 full recall 0.869 vs dmsnr 0.009 (McNemar p=2.6e-85); A3 0.863 vs
+0.561; A4 0.869 vs 0.570; full-vs-profile A2 p=0.0063 significant, A3 p=0.18 n.s.; at 10%
+full-vs-profile A2 p=0.022, A3 p=0.013, A4 p=0.146 n.s. Astrophysics qualification in receipt
+protocol_note: HTRU2 profiles are pre-dedispersed at trial DM; this measures dominance WITHIN
+the 8 derived features, not dispersion's role in raw search.
+
+Gate ledger (`run_module4.sh`, PASS=8 FAIL=0): M4G PASS rows=77 ablations=63 pins=24 (own CSV
+loader + own tau, checks row/pair set completeness, ceiling, tau provenance val-not-test,
+pair alignment via frozen candidate order, Wilson + McNemar recompute, exact float match);
+M7 `FPR-CEILING-BREACH` (full__A2@1% tau->33rd-largest, val_fp 33>32, tau!=tau_test guard);
+M8 `TEST-TAU-LEAK` (full__A2@1% test-derived tau, honest recount val_fp=25); M9
+`PAIR-ALIGNMENT-BROKEN` (profile test-order reversed, 21/63 tables changed); green control rc=0
+AFTER mutants; run_module2.sh still 13/0; LC 57 files 0 hits; preflight 44 pins + module4 9
+pins verified.
+
+Durable laws: test.bin = full test split (3580 = 328 pos + 3252 neg), valneg.bin = val
+negatives only - never assume test.bin = negatives; set-equality gate checks must add the SAME
+type they compare (string id vs tuple set diff silently fails a green receipt).
