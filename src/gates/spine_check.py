@@ -308,6 +308,10 @@ ROOTS = [
     pathlib.Path.home() / "Projects/omp-constitutional",
     pathlib.Path.home() / "Projects/omp-failure-taxonomy",
     pathlib.Path.home() / "Projects/omp-fractal-crucible",
+    # The spine's own tooling repo: its docs/, harness/ and src/ trees are cited by relative
+    # path across EVENTS and PERM, so leaving it out made every such line read as a dead
+    # path (12 DANGLING, 2026-12-26) - same failure mode as amber_particles above.
+    pathlib.Path.home() / "Projects/omp-governance-scaffold",
     pathlib.Path.home() / "Projects/omp-vnext-synthesis",
     pathlib.Path.home() / "Projects/omp_surprise_tournament",
     pathlib.Path.home() / "Projects/orbital_mandel",
