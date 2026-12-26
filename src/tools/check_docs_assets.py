@@ -16,9 +16,14 @@ Three checks, one exit code:
   3. index      - docs/llms.txt is two-sided: every published page is indexed AND nothing it
                   indexes lacks a page. A one-sided "every index target exists" check cannot
                   see a page that shipped without ever being indexed, so it is not a control.
+  4. tables     - every markdown table must open on a blank-line-separated block. kramdown
+                  (the Pages build) opens a table only there, so a header row glued to the end
+                  of a prose paragraph publishes as raw pipes the reader reads literally -
+                  invisible to fresh-generation parity, because the bytes are what the
+                  generator wrote and the renderer, not the generator, drops the structure.
 An index with no site hrefs at all is reported as every page missing, never as clean.
 Remote, data:, anchor-only and mailto: references are skipped; docs/llms-full.txt is a text
-bundle with no server surface, so its mirrored hrefs are not graded.
+bundle with no server surface, so its mirrored hrefs and pipes are not graded.
 
 Usage
   check_docs_assets.py [--docs DIR]    exit 1, listing each unresolved reference
@@ -83,6 +88,28 @@ def broken(docs: pathlib.Path):
     return out
 
 
+def glued_tables(docs: pathlib.Path):
+    """Tables the Pages build will not render, as '<page>:<line>: TABLE-GLUE'.
+
+    A table header that follows a prose line with no blank between it and that line is part of
+    the paragraph to kramdown, so the published page shows literal pipes.
+    """
+    out = []
+    for p in sorted(docs.rglob('*.md')):
+        if not p.is_file():
+            continue
+        lines = p.read_text().splitlines()
+        for i, ln in enumerate(lines):
+            if (is_row(ln) and i and lines[i - 1].strip() and not is_row(lines[i - 1])):
+                out.append(f'{p.relative_to(docs).as_posix()}:{i + 1}: TABLE-GLUE')
+    return out
+
+
+def is_row(line: str) -> bool:
+    """A table row, even when a pinned-fact comment sits in front of its first cell."""
+    return bool(re.match(r'(?:<!--[\s\S]*?-->)*\s*\|', line))
+
+
 def index_gaps(docs: pathlib.Path):
     """(indexed with no page, published but unindexed) for docs/llms.txt."""
     pub = pages(docs)
@@ -110,8 +137,11 @@ def main():
         print(f'index phantom: llms.txt indexes {h} but no page publishes it')
     for h in missing:
         print(f'index gap: {h} is published but llms.txt does not index it')
+    glued = glued_tables(docs)
+    for g in glued:
+        print(f'unrendered table: {g} (blank line required before the header row)')
     n = sum(1 for p in list(docs.glob('*.md')) + [docs / 'index.html'] if p.is_file())
-    fails = len(bad) + len(phantom) + len(missing)
+    fails = len(bad) + len(phantom) + len(missing) + len(glued)
     print(f'check_docs_assets: {"BROKEN" if fails else "ok"} ({n} pages, {fails} unresolved)')
     return 1 if fails else 0
 

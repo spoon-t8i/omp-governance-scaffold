@@ -44,6 +44,7 @@ a source is.
 ## Which evidence predicts repetition
 All three arms share the same rows, the same threshold rule and the same false-alarm ceiling; only the
 input columns differ. Every number below is test-set, taken at the head false-alarm ceiling.
+
 | what the model may see | columns | test PR-AUC | test ROC-AUC | recall at 10% ceiling |
 |---|---|---|---|---|
 | morphology only | 11 | 0.7177 | 0.8987 | 73.3% |
@@ -60,6 +61,7 @@ Across the whole bake-off the strongest single cell is `full/A4 0.7830` and the 
 These `4` sources landed in the top 20 of *all three* arms at once - the
 agreement is the signal, not the score. Each score is that arm's maximum test score for the source;
 `rank` is its position inside that arm's own shortlist.
+
 | source | both seams | morphology only | observational only |
 |---|---|---|---|
 | FRB20230107D | 0.976 (rank 1) | 0.868 (rank 13) | 0.942 (rank 1) |
@@ -73,6 +75,7 @@ morphological signature the exposure features do not corroborate. Both readings 
 is a verdict.
 
 ## The data, in one table
+
 | thing | count | what it means |
 |---|---|---|
 | catalog rows | 5,045 | one row per detected burst (plus split-out sub-bursts) |

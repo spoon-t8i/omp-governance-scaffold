@@ -29,6 +29,7 @@ Galactic-constant shift plus an ~15 km/s HI-dispersion term. Six causal sabotage
 mutants (M1-M6) each drive the gates to rc=1; the leak control is clean.
 
 ## 1. Run environment (G0)
+
 | Item | Value |
 |---|---|
 | python | 3.14.10 |
@@ -76,6 +77,7 @@ SHA-256 `e22750bf8680b1dd`.
 
 ## 3. Tangent-point extraction (G3)
 - Threshold: `thr(l) = max(T_FLOOR_K, K_SIGMA_EDGE * sigma(l))`, `sigma(l)` = 1.4826*MAD over
+
   |v| > 150 km/s channels; applied threshold median 5.0 K, edge-noise
   median 0.00932 K / max 0.06661403 K, floor 5.0 K.
 - Terminal velocity: outermost quadrant channel above `thr(l)` whose inward neighbour is also above
@@ -114,6 +116,7 @@ prominence >= 1 K) both confirmed. Transform: `R = R0|sin l|, Theta = |v_term| +
 ![L-v diagram: terminal envelope, arm ridges, quadrant overlay](../assets/pilots/fig1_lv_diagram.png)
 
 ## 4. Flat vs Keplerian
+
 | Quantity | Value |
 |---|---|
 | Inner anchor | 2.5-3.0 kpc, r = 2.75 kpc, Theta = 138.435 km/s |
@@ -184,6 +187,7 @@ Per-bin comparison (lab minus published, km/s):
 ![Rotation curve vs Kepler and Sofue overlay](../assets/pilots/fig2_rotation_curve.png)
 
 ## 6. Causal sabotage (M1-M6) - audit permanent record
+
 | Mutant | rc | Outcome |
 |---|---|---|
 | M1 pin tamper | 1 | tampered pin caught (Module 1) |
@@ -215,6 +219,7 @@ digest recomputed from `G3_physics.json` values, and the G4 cross-check; the sit
 all of it and fails (`FIG-STALE-DIMS`) on any geometry mismatch.
 
 ## 8. Verification ledger
+
 | Gate | rc | Detail |
 |---|---|---|
 | G0 env | 0 | CPU-only, python 3.14.10 |

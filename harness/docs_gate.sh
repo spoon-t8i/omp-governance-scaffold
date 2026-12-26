@@ -162,6 +162,8 @@
 #                                       operating-point test_tp_count it must equal (MARGINAL-CROSS)
 #   --mutant-fact-drift-chime (rc=1)    : a CHIME page quotes a numeral the receipts do not yield
 #   --mutant-prereg-stale-chime (rc=1)  : the vendored rulebook drifted from its sealed digest
+#   --mutant-table-glue-chime (rc=1)   : a published CHIME table lost the blank line that opens
+#                                        its block, so the Pages build renders raw pipes
 #   --mutant-site-drift-chime (rc=1)    : index.html, README.md or docs/llms.txt quotes a CHIME
 #                                       numeral the vendored receipts do not support
 # #   --mutant-*-spherex (rc=1) : docs/spherex-ice.md, its projects.md region, its llms.txt line,
@@ -888,6 +890,7 @@ case "${1:-}" in
   --mutant-fact-drift-chime)           MODE=cpfact ;;
   --mutant-prereg-stale-chime)         MODE=cpprereg ;;
   --mutant-site-drift-chime)           MODE=cpsite ;;
+  --mutant-table-glue-chime)           MODE=cptable ;;
   *) echo "usage: $0 [--sync-commensal-gen|--mutant-pin-stale-commensal-gen|--mutant-contract-cross-commensal-gen|--mutant-fact-drift-commensal-gen|--mutant-prereg-stale-commensal-gen|--sync-htru2|--mutant-scores-cross-htru2|--mutant-manifest-cross-htru2|--mutant-fact-drift-htru2|--mutant-prereg-stale-htru2|--mutant-mutant-cross-htru2|--mutant-leak-cross-htru2|--mutant-site-drift-htru2|--sync-chime|--mutant-scores-data-cross-chime|--mutant-marginal-cross-chime|--mutant-fact-drift-chime|--mutant-prereg-stale-chime|--mutant-site-drift-chime|--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat|--mutant-partial-sync|--mutant-vendor-drift-six|--mutant-pin-stale-six|--mutant-stale-six-figure|--mutant-stale-six-page|--mutant-six-path-leak|--mutant-unverified-contradiction|--mutant-home-leak-vendor|--mutant-stale-scint|--mutant-fact-drift-scint|--mutant-blind-scint-page|--mutant-stale-scint-region|--mutant-stale-scint-llms|--mutant-stripped-scint-marker|--mutant-vendor-drift-scint|--mutant-pin-stale-scint|--mutant-figure-digest-scint|--sync-scint|--mutant-stale-euclid|--mutant-fact-drift-euclid|--mutant-blind-euclid-page|--mutant-stale-euclid-region|--mutant-stale-euclid-llms|--mutant-stripped-euclid-marker|--mutant-vendor-drift-euclid|--mutant-pin-stale-euclid|--mutant-figure-digest-euclid|--mutant-array-byte-euclid|--sync-euclid|--sync-spherex|--mutant-stale-spherex|--mutant-fact-drift-spherex|--mutant-blind-spherex-page|--mutant-stale-spherex-region|--mutant-stale-spherex-llms|--mutant-stripped-spherex-marker|--mutant-vendor-drift-spherex|--mutant-pin-stale-spherex|--mutant-figure-digest-spherex|--mutant-array-byte-spherex|--mutant-unembedded-spherex-figure|--mutant-live-drift-spherex|--mutant-figure-byte-exoipm|--mutant-figure-data-exoipm|--mutant-pin-stale-exoipm|--mutant-fact-drift-exoipm|--sync-milkyway|--mutant-figure-byte-milkyway|--mutant-figure-data-milkyway|--mutant-pin-stale-milkyway|--mutant-fact-drift-milkyway|--mutant-g4-cross-milkyway|--sync-galaxy|--mutant-figure-byte-galaxy|--mutant-figure-data-galaxy|--mutant-pin-stale-galaxy|--mutant-fact-drift-galaxy||--sync-commensal|--mutant-figure-byte-commensal|--mutant-figure-data-commensal|--mutant-pin-stale-commensal|--mutant-fact-drift-commensal|--mutant-g4-cross-commensal]"
      echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2 ;;
 esac
@@ -1322,7 +1325,8 @@ PY
 --mutant-prereg-stale-htru2 --mutant-mutant-cross-htru2 --mutant-leak-cross-htru2 \
 --mutant-site-drift-htru2 \
 --mutant-scores-data-cross-chime --mutant-marginal-cross-chime \
---mutant-fact-drift-chime --mutant-prereg-stale-chime --mutant-site-drift-chime; do
+--mutant-fact-drift-chime --mutant-prereg-stale-chime --mutant-site-drift-chime \
+--mutant-table-glue-chime; do
     out="$TMP/${m#--}.out"; r=0; bash "harness/docs_gate.sh" "$m" >"$out" 2>&1 || r=$?
     # An arm that could not grade a control says so on its own stdout; that note otherwise
     # stays in the per-arm file, and an arm that graded less still exits 1 like a clean one.
@@ -4127,6 +4131,40 @@ if [ "$MODE" = cpsite ]; then
   yes_ 'control: the committed site files quote only receipt-derived CHIME numerals' "$yes"
 fi
 
+
+if [ "$MODE" = cptable ]; then
+  # kramdown opens a table only on a blank-line-separated block: a header glued to the sentence
+  # above it publishes as literal pipes, and fresh-generation parity cannot see the fault because
+  # the generator wrote exactly those bytes. The renderer, not the generator, drops the structure,
+  # so the control grades the published surface (check_docs_assets.py TABLE-GLUE).
+  cp -a "$DOCS" "$TMP/m"
+  r=0; python3 - "$TMP/m" >"$TMP/glue.log" 2>&1 <<'PYM' || r=$?
+import pathlib, re, sys
+is_row = lambda s: bool(re.match(r'(?:<!--[\s\S]*?-->)*\s*\|', s))
+for name in ("plain-english/chime-frb-cat2-repeater-governance.md",
+             "engineering/chime-frb-cat2-repeater-governance.md"):
+    f = pathlib.Path(sys.argv[1]) / name
+    lines = f.read_text().splitlines()
+    for i, ln in enumerate(lines):
+        if not is_row(ln) or not i or lines[i - 1].strip():
+            continue                       # not the first row of a separated block
+        if i < 2 or not lines[i - 2].strip():
+            continue                       # nothing above the blank line to glue onto
+        del lines[i - 1]                   # drop the blank that opens the table block
+        f.write_text('\n'.join(lines) + '\n')
+        print(f"glued {name} line {i}")
+        sys.exit(0)
+sys.exit("no CHIME table separated from prose")
+PYM
+  yes_ 'perturbation glued a CHIME table onto the prose above it' \
+       "$([ "$r" = 0 ] && grep -q '^glued ' "$TMP/glue.log" && printf yes || printf no)"
+  out="$TMP/cptable.out"; r=0; python3 "$ASSET" --docs "$TMP/m" >"$out" 2>&1 || r=$?
+  yes_ 'the asset check refuses the unrendered CHIME table' \
+       "$([ "$r" = 1 ] && grep -q 'TABLE-GLUE' "$out" && printf yes || printf no)"
+  yes_ 'control: the asset check accepts the committed docs' \
+       "$(yesrc python3 "$ASSET" --docs "$DOCS")"
+fi
+
 if [ "$MODE" = sixpage ]; then
   rm -rf "$TMP/dr"; mkdir -p "$TMP/dr"; cp -a docs "$TMP/dr/docs"
   python3 - "$TMP/dr/docs/plain-english/seam-01.md" <<'PY' || { echo "six mutant: no numeral to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
@@ -4328,6 +4366,7 @@ if [ "$MODE" = numeral ] || [ "$MODE" = bundle ] || [ "$MODE" = asset ] \
    || [ "$MODE" = hpsite ] \
    || [ "$MODE" = cpsync ] || [ "$MODE" = cpscores ] || [ "$MODE" = cpmarg ] \
    || [ "$MODE" = cpfact ] || [ "$MODE" = cpprereg ] || [ "$MODE" = cpsite ] \
+   || [ "$MODE" = cptable ] \
    || [ "$MODE" = homeleak ] \
    || [ "$MODE" = sixclaim ] \
    || [ "$MODE" = partialsync ]; then

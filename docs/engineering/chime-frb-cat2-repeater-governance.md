@@ -7,6 +7,7 @@ Every number below is recomputed from `harness/vendor/chime_frb_cat2/` at build 
 source repo's own `SHA256SUMS`, so a receipt edited on either side changes the pin and fails the gate.
 
 ## Provenance
+
 | field | value |
 |---|---|
 | audit source commit | `f3e2af7` |
@@ -34,6 +35,7 @@ source repo's own `SHA256SUMS`, so a receipt edited on either side changes the p
 - Scoring contract: candidate = test repeater source (max score over its test bursts); observational group includes survey metadata (exp_up, exp_low, peak_freq, mjd_inf); FPR is measured against test one-off rows; ranking/prioritization only, no astrophysical causal claim
 
 ## Data and splits
+
 | catalog receipt | value |
 |---|---|
 | rows | 5,045 |
@@ -62,6 +64,7 @@ and `340` events carry the catalog's split-out sub-burst rows
 (`506` extra rows, max `9` rows per event).
 
 ## Gates
+
 | gate | verdict | receipt checks |
 |---|---|---|
 | G2 preflight data | green | catalog bytes/columns/hashes, split sha trio, `0` overlap |
@@ -72,6 +75,7 @@ and `340` events carry the catalog's split-out sub-burst rows
 ## Bake-off: which seam, which model family
 Ten arm/seam cells (`observational` has no morphology-defined A1). Thresholds come from validation
 negatives only; test rows are never consulted for calibration.
+
 | cell | features | val PR-AUC | test PR-AUC | test ROC-AUC | head tau | head TP | head FP | achieved FPR | recall | recall 95% CI |
 |---|---|---|---|---|---|---|---|---|---|---|
 | full/A2 | 27 | 0.6237 | 0.7569 | 0.9137 | 0.5729 | 178 | 59 | 7.8% | 70.9% | 65.0%-76.2% |
@@ -126,6 +130,7 @@ prioritization regime and explicitly declines it for the tail.
 `4` all three). Consensus rule as recorded: top-20 per arm of test one-off sources by max source score; shared = in >=2 of the three top-20 lists.
 Ranks are positions inside each arm's own top list; scores are the arm's max test score over the
 source's bursts.
+
 | source | both seams | morphology | observational | sub-bursts | review properties |
 |---|---|---|---|---|---|
 | FRB20230107D | 0.976 (rank 1) | 0.868 (rank 13) | 0.942 (rank 1) | 1 | bc_width, dec, dm_fitb, exp_up, fluence, ra, scat_time, sp_idx, sp_run, width_fitb |
@@ -142,6 +147,7 @@ confirmation claim would over-sell.
 Packet provenance as recorded by the source repo: `{'m2_receipt_sha256': 'cf2997169bd260e2f9da1f647d3bc8701abf0b489a685e7eb72691c0a2fcf9e6', 'rule': 'post-hoc, zero retraining; frozen float64 streams verified against M2 streams_sha256; properties from raw CSV rows', 'shortlist_selection': 'observational-group cell with highest VAL PR-AUC (val only)', 'streams_sha256': {'full__A4': 'ff8ecbd82efbdb1119ed0dbe581db4c2fff4ae81b9254aca36d5f92f687fd388', 'morphology__A4': '4ca79fec48cde6ea6e37ed2250867a325a57311fa7654825e07de00eb71550c8', 'observational__A4': '58ab8a1884b433fcc1770698f48b9e8a3a5564532085ca63c7ff2126e3a6141a'}}`.
 
 ## Fault forensics: the shared-tau bug
+
 | field | value |
 |---|---|
 | introduced | `fdc80d4` (`run_fpr_sweep.py` and `M4G`) |
@@ -161,6 +167,7 @@ by construction rather than by review: a mismatched `tau` produces inconsistent 
 that the same code path emits.
 
 ## Vendored inventory
+
 | vendored file | sha256 | in `SHA256SUMS` |
 |---|---|---|
 | PREREGISTRATION.md | 60dd7c13e9bc | yes |
