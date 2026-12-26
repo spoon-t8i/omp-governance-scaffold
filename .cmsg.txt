@@ -1,0 +1,7 @@
+refactor(docs): adopt the 2026-12-20 kramdown table-boundary law verbatim in the CHIME track
+
+notes/2026-12-20_kramdown-table-boundary-law.md (scaffold @c5144ba) already states this law: one blank line before every table header row AND after every table block, fenced code left alone -- the reason the euclid and six-pilot pages rendered clean from day one. The first CHIME fix (f5c44f4) reimplemented it one-sided and fence-blind, so a pipe inside a code sample would have gained a spurious separator in the generator and been reported as TABLE-GLUE by the checker.
+
+- chime_docs_gen.py: spaced() replaced by norm_tables(), a faithful copy of euclid_docs_gen.norm_tables; output bytes unchanged (23203), so the committed pages are already canonical
+- check_docs_assets.py: TABLE-GLUE skips fenced regions, matching the law
+- docs_gate.sh: --mutant-table-glue-chime mutates a real table only, never a fenced pipe

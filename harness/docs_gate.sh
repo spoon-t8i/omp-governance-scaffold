@@ -4145,7 +4145,12 @@ for name in ("plain-english/chime-frb-cat2-repeater-governance.md",
              "engineering/chime-frb-cat2-repeater-governance.md"):
     f = pathlib.Path(sys.argv[1]) / name
     lines = f.read_text().splitlines()
+    fence = False
     for i, ln in enumerate(lines):
+        if ln.startswith('```'):
+            fence = not fence
+        if fence:
+            continue                       # pipes inside a code sample are not rows
         if not is_row(ln) or not i or lines[i - 1].strip():
             continue                       # not the first row of a separated block
         if i < 2 or not lines[i - 2].strip():

@@ -99,7 +99,12 @@ def glued_tables(docs: pathlib.Path):
         if not p.is_file():
             continue
         lines = p.read_text().splitlines()
+        fence = False
         for i, ln in enumerate(lines):
+            if ln.startswith('```'):
+                fence = not fence
+            if fence:
+                continue                       # pipes inside a code sample are not rows
             if (is_row(ln) and i and lines[i - 1].strip() and not is_row(lines[i - 1])):
                 out.append(f'{p.relative_to(docs).as_posix()}:{i + 1}: TABLE-GLUE')
     return out
