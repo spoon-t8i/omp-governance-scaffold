@@ -5452,6 +5452,165 @@ Engineering sibling: [`docs/engineering/htru2-pulsar-governance.md`](../engineer
 
 
 ================================================================================
+FILE: docs/plain-english/chime-frb-cat2-repeater-governance.md
+================================================================================
+
+
+# Can a frozen rulebook sort hidden CHIME repeaters? - Plain-English Report
+*Plain-English track of this audit (12th-grade level). Sibling engineering track:
+[`docs/engineering/chime-frb-cat2-repeater-governance.md`](../engineering/chime-frb-cat2-repeater-governance.html) ·
+[Home](../index.html).*
+:::important Where this work lives
+The audit repository (`chime-frb-cat2-repeater-audit`) exists **only on the author's disk** - no GitHub page,
+no remote, nothing to click. It is identified by its commit `f3e2af7`, and every number below is
+recomputed from a byte-for-byte snapshot of its receipts stored inside this website
+(`harness/vendor/chime_frb_cat2/`, `13` files, `56` SHA-256 pins against the
+source repo's own `SHA256SUMS` manifest). Nothing here was typed from a summary. That is what makes
+"check it yourself" possible without the author's hard drive.
+:::
+
+## The one-paragraph version
+CHIME's second public catalog lists `5,045` burst rows from `3,641` different sky
+sources - `4,539` of those bursts come from `83` sources with more than one burst
+on record, and `3,558` sources have exactly one. The question is whether a model can tell which of
+the single-burst sources are really repeaters we simply have not watched enough, using only the numbers
+attached to each detection. The rulebook was frozen before any model was fit, and the verdict is a clean
+**feature-seam verdict**: morphology (`0.7177` test PR-AUC, `0.8987` ROC-AUC,
+`73.3%` of known repeaters recovered at a 10% false-alarm ceiling) decisively beats
+observational/exposure metadata (`0.5900`, 
+`52.6%`; paired McNemar `p <= 4.9e-06` at
+10% in all `3` model families), and putting both seams together is best
+(`0.7830`, `0.9364`, `82.9%`). The packet then names
+`4` sources that all three arms independently rank in their top 20, plus one
+morphology-only standout, `FRB20220621D` at `0.982`. And the audit publishes its own
+failure: an executor bug (`fdc80d4`) made both a sweep script and the gate use one arm's
+threshold for a different arm, so a `1%` false-alarm claim (`p <= 0.004`) rode through green until a
+cross-table audit caught it - the correction is in Section "How a green gate still lied".
+
+:::important What "one-off" does not mean (read this before any number below)
+Labels here come from the catalog, and the catalog is *incomplete by construction*. A source is marked
+repeatable only if someone detected it twice. So the `3,558` one-off sources are an unlabeled
+mix: genuine non-repeaters **and** repeaters whose second burst has not been found yet (this is the
+"positive-unlabeled" problem - we know what a repeater looks like, we do not know what a non-repeater
+is). On top of that, CHIME sees much of its sky through **side-lobes**: a genuinely repeating source can
+show up once, away from its real position, at a low localized significance, wearing the exact clothing of a
+one-off. Every candidate below is therefore a **prioritization lead for follow-up monitoring, not a
+confirmed repeater**, and a model score is a ranking of who to look at first, not a measurement of what
+a source is.
+:::
+
+## Which evidence predicts repetition
+All three arms share the same rows, the same threshold rule and the same false-alarm ceiling; only the
+input columns differ. Every number below is test-set, taken at the head false-alarm ceiling.
+| what the model may see | columns | test PR-AUC | test ROC-AUC | recall at 10% ceiling |
+|---|---|---|---|---|
+| morphology only | 11 | 0.7177 | 0.8987 | 73.3% |
+| observational / exposure only | 16 | 0.5900 | 0.8437 | 52.6% |
+| both seams | 27 | 0.7830 | 0.9364 | 82.9% |
+
+Paired McNemar tests on the caught/missed pairs at that ceiling: morphology beats observational in all
+`3` model families - `p <= 6.3e-05` (`A2`),
+`p <= 7.9e-07` (`A3`), `p <= 4.9e-06` (`A4`).
+Across the whole bake-off the strongest single cell is `full/A4 0.7830` and the weakest is
+`morphology/A1 0.4752`, so this is a seam effect and not one lucky fit.
+
+## Candidates worth a human hour
+These `4` sources landed in the top 20 of *all three* arms at once - the
+agreement is the signal, not the score. Each score is that arm's maximum test score for the source;
+`rank` is its position inside that arm's own shortlist.
+| source | both seams | morphology only | observational only |
+|---|---|---|---|
+| FRB20230107D | 0.976 (rank 1) | 0.868 (rank 13) | 0.942 (rank 1) |
+| FRB20230825E | 0.814 (rank 2) | 0.890 (rank 11) | 0.814 (rank 2) |
+| FRB20210925F | 0.764 (rank 3) | 0.966 (rank 4) | 0.598 (rank 3) |
+| FRB20230502E | 0.764 (rank 4) | 0.894 (rank 10) | 0.482 (rank 8) |
+
+The informative disagreement is `FRB20220621D`: morphology-only scores it `0.982`
+(rank rank 1), while the combined seam ranks it rank 5 - a
+morphological signature the exposure features do not corroborate. Both readings justify a look; neither
+is a verdict.
+
+## The data, in one table
+| thing | count | what it means |
+|---|---|---|
+| catalog rows | 5,045 | one row per detected burst (plus split-out sub-bursts) |
+| sky sources | 3,641 | distinct sources behind those rows |
+| TNS-linked bursts | 4,539 | bursts tied to a known repeating source |
+| known repeater sources | 83 | the positive class the models are graded on |
+| one-off sources | 3,558 | seen once - unlabeled, not proven single |
+| multi-burst events | 340 | events the catalog splits into sub-bursts |
+| validation negatives | 754 | one-offs that only ever pick the threshold |
+| test negatives | 752 | one-offs the model never saw, used for the false-alarm rate |
+| test positives | 251 | repeater rows in test, from 16 sources |
+| repeater rows | 1,282 | burst rows the catalog labels as known repeaters |
+| train rows | 3,030 | rows in the fitting pool (2,185 sources) |
+| validation rows | 1,012 | threshold-picking rows (729 sources) |
+| test rows | 1,003 | held-out rows (727 sources) |
+| catalog DOI | 10.11570/25.0066 | the catalog version every number here refers to |
+
+Sources never move between the three slices - no source, no event and no catalog identifier appears
+twice, so a high score cannot be borrowed from having seen the same sky object before.
+
+## What the frozen rulebook locked down
+
+
+## How a green gate still lied: the shared-threshold bug
+The audit's most useful artifact is its own bug, published instead of quietly rewritten.
+
+Two pieces of code swept false-alarm ceilings: the sweep script (`c3718d0` era) and the
+Module 4 gate (`de0506f`). Both compared arm A against arm B by sorting arm B's scores
+with arm A's threshold. For identical arms that is invisible; for a real pair it silently moves the
+goalposts on one side of every comparison.
+
+- **What was claimed:** at a `1%` false-alarm ceiling, morphology beat observational metadata with
+  `p <= 0.004` - and the gate said green.
+- **What caught it:** an audit that cross-checked the paired-ablation tables against each operating
+  point's own counts. The marginals of the 2x2 tables (caught-by-A-only plus missed-by-both, versus
+  caught-by-B-only plus missed-by-both) must add up to the same number of positives as the operating
+  point they came from. `0/63` tables survived the corrected check; the pre-fix
+  tables did not.
+- **What is true now:** at `1%`, full beats morphology `p = 0.0039` and full beats
+  observational `p = 0.0052`, while morphology-vs-observational is `p = 0.2100-1.0`
+  (not significant). At 10% the seam verdict stands: `p <= 1e-4`.
+- **Where it is recorded:** introduced at `fdc80d4`, fixed at `de0506f`, with the
+  durable rule "paired-ablation marginals MUST equal the operating-point count" added to the audit's
+  permanent record, and the corrected check re-run over all `63` row-level and
+  `63` source-level tables.
+
+The lesson is not "the gate was bad". The gate checked eleven things, all of them real, and every
+one of them passed; none of them was the thing that was wrong. Marginal consistency between two
+artifacts that were generated by the same buggy call was the only check that could see it, which is
+why it is now a durable law instead of a fix.
+
+## What the machine re-checks on every run
+- `13` vendored files re-hashed against the source repo's `56`-entry
+  `SHA256SUMS` (`.bin` score streams stay on the source disk; their names are still pinned).
+- every metric, threshold, true-positive count and recall interval recomputed from the receipts, not
+  read out of a summary field.
+- `0` source/event/row/identifier overlap across train, validation and test.
+- `10` bake-off cells, `50` Module 2 and `70
+  Module 4 operating points, `126` paired-ablation tables.
+- `0/63` marginal contradictions between ablation-table marginals and the
+  operating points they claim to describe.
+- `20` packet entries, `10` properties each, and the
+  `top-20 per arm of test one-off sources by max source score; shared = in >=2 of the three top-20 lists` rule reproduced from the scores.
+- the rulebook and the permanent record quoted here digested byte-for-byte against the snapshot.
+
+## What this does not say
+- No candidate above is a confirmed repeater. They are the list to point a telescope at first.
+- No model here claims a physical mechanism; scores rank who to look at, not why a source repeats.
+- Catalog labels are a moving target: the same source can flip from one-off to repeater the day a
+  second burst is found, and the audit's numbers are a snapshot of
+  `20251231`, not a standing truth.
+- The engineering track lists every artifact, threshold and command this page was built from:
+  [`docs/engineering/chime-frb-cat2-repeater-governance.md`](../engineering/chime-frb-cat2-repeater-governance.html).
+
+---
+*Built by `src/tools/chime_docs_gen.py` from `harness/vendor/chime_frb_cat2/` (source commit `f3e2af7`).
+Regenerate: `python3 src/tools/chime_docs_gen.py --write`; verify: `--check`.*
+
+
+================================================================================
 FILE: docs/engineering/vg2-pra.md
 ================================================================================
 
@@ -7651,6 +7810,223 @@ both are frozen in `pin.json` and cross-graded against the manifest instead of a
 *Served from a vendored snapshot of a local-only repository (commit `261b995`).
 Plain-English sibling:
 [`docs/plain-english/htru2-pulsar-governance.md`](../plain-english/htru2-pulsar-governance.html).*
+
+
+================================================================================
+FILE: docs/engineering/chime-frb-cat2-repeater-governance.md
+================================================================================
+
+
+# CHIME/FRB Catalog 2 Repeater-Governance Audit - Engineering Report
+*Engineering track. Sibling plain-English track:
+[`docs/plain-english/chime-frb-cat2-repeater-governance.md`](../plain-english/chime-frb-cat2-repeater-governance.html) · [Home](../index.html).*
+
+Every number below is recomputed from `harness/vendor/chime_frb_cat2/` at build time by
+`src/tools/chime_docs_gen.py` + `src/tools/chime_vendor.py`; the generator holds no metric literals. The snapshot is digest-pinned against the
+source repo's own `SHA256SUMS`, so a receipt edited on either side changes the pin and fails the gate.
+
+## Provenance
+| field | value |
+|---|---|
+| audit source commit | `f3e2af7` |
+| vendored snapshot | `harness/vendor/chime_frb_cat2/` (13 files) |
+| pin manifest entries | `56` (`.bin` score streams pinned by name, not copied) |
+| catalog version | `20251231` (DOI `10.11570/25.0066`) |
+| catalog csv | `4,057,396` bytes, `60` columns, sha `5108ada779d2` |
+| catalog api sample | sha `180f717edea2` |
+| runtime | python `3.14.10 (main, Dec  8 2026, 12:11:07) [GCC 16.2.1 20261122]`, `glibc 2.44`, `x86_64` |
+| gpu rule | G0 exits rc=1 whenever CUDA_VISIBLE_DEVICES is set (any value, including empty) - the run is CPU-only by contract |
+| packages | numpy `2.5.5`, scikit-learn `1.10.0`, pandas `absent` |
+| random seed | `20261226` |
+| rulebook digest | `60dd7c13e9bc` (`PREREGISTRATION.md`) |
+| permanent-record digest | `f30dfba7369c` (`perm-record.md`) |
+| bake-off receipt sha | `cf2997169bd2` |
+
+## Frozen protocol
+- Alpha grid: 0.10%, 0.25%, 0.50%, 1.0%, 2.0%, 5.0%, 10.0%.
+- `k_max`: 10.0%→75, 5.0%→37, 2.0%→15, 1.0%→7, 0.50%→3, 0.25%→1, 0.10%→0 = floor(alpha x 754).
+- M2G threshold rule: tau from val negatives only; strict ceiling count(val_neg>=tau)<=k_max; ties reduce count, recorded honestly.
+- M4G threshold rule: tau from val negatives only; k_max=floor(alpha*n_val_neg); strict ceiling count(val_neg>=tau)<=k_max; ties reduce count, recorded honestly; tau applied unchanged to test; paired ablation thresholds each arm at its own val-locked tau at that alpha.
+- Score streams vendored as pin names: `10`; streams read by the gate: `20`.
+- Module 4 shortlist arm: `observational__A4`.
+- Applicability: observational/A1: A1 is morphology-defined (n_subburst only); full/A1: A1 is morphology-defined (n_subburst only).
+- Scoring contract: candidate = test repeater source (max score over its test bursts); observational group includes survey metadata (exp_up, exp_low, peak_freq, mjd_inf); FPR is measured against test one-off rows; ranking/prioritization only, no astrophysical causal claim
+
+## Data and splits
+| catalog receipt | value |
+|---|---|
+| rows | 5,045 |
+| unique sources | 3,641 |
+| TNS-linked burst rows | 4,539 |
+| repeater rows | 1,282 |
+| one-off sources | 3,558 |
+| known repeater sources | 83 |
+| multi-burst events | 340 |
+| global positive rate | 25.4113% |
+
+| split | rows | sources | positive rows | pos rate | repeater sources | bursts | one-off sources | row sha |
+|---|---|---|---|---|---|---|---|---|
+| train | 3,030 | 2,185 | 773 | 25.5116% | 50 | 2,742 | 2,135 | `c80505b28d43` |
+| val | 1,012 | 729 | 258 | 25.4941% | 17 | 909 | 712 | `a153ee563150` |
+| test | 1,003 | 727 | 251 | 25.0249% | 16 | 888 | 711 | `c011dfef6722` |
+
+| overlap pair | rows/sources/events/TNS ids |
+|---|---|
+| train_test | 0/0/0/0 |
+| train_val | 0/0/0/0 |
+| val_test | 0/0/0/0 |
+
+Global positive rate `25.4113%`; every split sits within a fraction of a point of it,
+and `340` events carry the catalog's split-out sub-burst rows
+(`506` extra rows, max `9` rows per event).
+
+## Gates
+| gate | verdict | receipt checks |
+|---|---|---|
+| G2 preflight data | green | catalog bytes/columns/hashes, split sha trio, `0` overlap |
+| M2G bake-off | True | `10` cells, `50` operating points, `20` streams |
+| M3G review packet | True | `20` entries, `13` shared, `3` arms |
+| M4G sweep | True | `10` cells, `70` operating points, `126` ablation tables |
+
+## Bake-off: which seam, which model family
+Ten arm/seam cells (`observational` has no morphology-defined A1). Thresholds come from validation
+negatives only; test rows are never consulted for calibration.
+| cell | features | val PR-AUC | test PR-AUC | test ROC-AUC | head tau | head TP | head FP | achieved FPR | recall | recall 95% CI |
+|---|---|---|---|---|---|---|---|---|---|---|
+| full/A2 | 27 | 0.6237 | 0.7569 | 0.9137 | 0.5729 | 178 | 59 | 7.8% | 70.9% | 65.0%-76.2% |
+| full/A3 | 15 | 0.6766 | 0.6778 | 0.8886 | 0.0801 | 154 | 65 | 8.6% | 61.4% | 55.2%-67.2% |
+| full/A4 | 27 | 0.7069 | 0.7830 | 0.9364 | 0.2860 | 208 | 72 | 9.6% | 82.9% | 77.7%-87.0% |
+| morphology/A1 | 1 | 0.3985 | 0.4752 | 0.6918 | 0.3573 | 117 | 72 | 9.6% | 46.6% | 40.5%-52.8% |
+| morphology/A2 | 11 | 0.5786 | 0.7075 | 0.8911 | 0.5708 | 170 | 62 | 8.2% | 67.7% | 61.7%-73.2% |
+| morphology/A3 | 6 | 0.6113 | 0.7195 | 0.8896 | 0.4355 | 172 | 66 | 8.8% | 68.5% | 62.5%-74.0% |
+| morphology/A4 | 11 | 0.6321 | 0.7177 | 0.8987 | 0.4440 | 184 | 69 | 9.2% | 73.3% | 67.5%-78.4% |
+| observational/A2 | 16 | 0.5363 | 0.5592 | 0.8234 | 0.6195 | 132 | 87 | 11.6% | 52.6% | 46.4%-58.7% |
+| observational/A3 | 9 | 0.5245 | 0.5250 | 0.7943 | 0.0927 | 116 | 67 | 8.9% | 46.2% | 40.2%-52.4% |
+| observational/A4 | 16 | 0.6013 | 0.5900 | 0.8437 | 0.2180 | 132 | 75 | 10.0% | 52.6% | 46.4%-58.7% |
+
+Best cell `full/A4 0.7830`; worst cell `morphology/A1 0.4752` - the feature seam dominates the model
+family choice, which is the point of the bake-off.
+
+## Module 4 sweep and paired ablations
+`70` operating points over `10` cells and
+`126` paired-ablation tables (`63` row-level, `63
+ source-level). On top of the statistics the gate enforces one arithmetic law:
+
+> Durable law: paired-ablation marginals MUST equal - the marginals of each 2x2 table must reproduce the operating point's own
+positive count, so a threshold applied to the wrong arm cannot hide inside the table it produced.
+Current state: `0/63` contradictions.
+
+| row-level 2x2 @ 10% FPR | units | both catch | A only | B only | neither | McNemar p |
+|---|---|---|---|---|---|---|
+| full vs morphology (A2) | 251 | 158 | 20 | 12 | 61 | 0.2153 |
+| full vs observational (A2) | 251 | 124 | 54 | 8 | 65 | 1.7e-09 |
+| morphology vs observational (A2) | 251 | 107 | 63 | 25 | 56 | 6.3e-05 |
+| full vs morphology (A3) | 251 | 117 | 37 | 55 | 42 | 0.0758 |
+| full vs observational (A3) | 251 | 98 | 56 | 18 | 79 | 1.1e-05 |
+| morphology vs observational (A3) | 251 | 80 | 92 | 36 | 43 | 7.9e-07 |
+| full vs morphology (A4) | 251 | 178 | 30 | 6 | 37 | 7.0e-05 |
+| full vs observational (A4) | 251 | 117 | 91 | 15 | 28 | 1.9e-14 |
+| morphology vs observational (A4) | 251 | 94 | 90 | 38 | 29 | 4.9e-06 |
+
+Each row's marginals (`both catch + A only`, `both catch + B only`) are the two arms' own caught-positive
+counts at that threshold, and `M4G` requires both sums to equal `251`.
+
+At the 10% head the seam verdict is unanimous: `p <= 6.3e-05`, `p <= 7.9e-07`, `p <= 4.9e-06`
+(`3` arms significant). At the 1% tail morphology and observational
+metadata are indistinguishable (`p = 0.2100-1.0`), while `full/A2` still beats both
+(`p = 0.0039` vs morphology, `p = 0.0052` vs observational);
+`2` pair/alpha combinations clear significance at 1%. Tightening the ceiling
+shrinks the discordant pairs to single digits, which is why the audit states the seam verdict for the
+prioritization regime and explicitly declines it for the tail.
+
+## Review packet and consensus candidates
+`20` test one-off entries, `10` catalog properties per entry,
+`13` sources shared by two or more arms (`9` exactly two,
+`4` all three). Consensus rule as recorded: top-20 per arm of test one-off sources by max source score; shared = in >=2 of the three top-20 lists.
+Ranks are positions inside each arm's own top list; scores are the arm's max test score over the
+source's bursts.
+| source | both seams | morphology | observational | sub-bursts | review properties |
+|---|---|---|---|---|---|
+| FRB20230107D | 0.976 (rank 1) | 0.868 (rank 13) | 0.942 (rank 1) | 1 | bc_width, dec, dm_fitb, exp_up, fluence, ra, scat_time, sp_idx, sp_run, width_fitb |
+| FRB20230825E | 0.814 (rank 2) | 0.890 (rank 11) | 0.814 (rank 2) | 2 | bc_width, dec, dm_fitb, exp_up, fluence, ra, scat_time, sp_idx, sp_run, width_fitb |
+| FRB20210925F | 0.764 (rank 3) | 0.966 (rank 4) | 0.598 (rank 3) | 2 | bc_width, dec, dm_fitb, exp_up, fluence, ra, scat_time, sp_idx, sp_run, width_fitb |
+| FRB20230502E | 0.764 (rank 4) | 0.894 (rank 10) | 0.482 (rank 8) | 3 | bc_width, dec, dm_fitb, exp_up, fluence, ra, scat_time, sp_idx, sp_run, width_fitb |
+| FRB20220621D | 0.678 (rank rank 5) | 0.982 (rank rank 1) | not shortlisted | - | - |
+
+The standout is the informative disagreement: morphology ranks it first among test one-offs while the
+observational arm does not shortlist it at all. Under the side-lobe caveat that is exactly the lead
+worth monitoring (morphology says repeater, pointing history says nothing) and exactly the lead a
+confirmation claim would over-sell.
+
+Packet provenance as recorded by the source repo: `{'m2_receipt_sha256': 'cf2997169bd260e2f9da1f647d3bc8701abf0b489a685e7eb72691c0a2fcf9e6', 'rule': 'post-hoc, zero retraining; frozen float64 streams verified against M2 streams_sha256; properties from raw CSV rows', 'shortlist_selection': 'observational-group cell with highest VAL PR-AUC (val only)', 'streams_sha256': {'full__A4': 'ff8ecbd82efbdb1119ed0dbe581db4c2fff4ae81b9254aca36d5f92f687fd388', 'morphology__A4': '4ca79fec48cde6ea6e37ed2250867a325a57311fa7654825e07de00eb71550c8', 'observational__A4': '58ab8a1884b433fcc1770698f48b9e8a3a5564532085ca63c7ff2126e3a6141a'}}`.
+
+## Fault forensics: the shared-tau bug
+| field | value |
+|---|---|
+| introduced | `fdc80d4` (`run_fpr_sweep.py` and `M4G`) |
+| fixed | `de0506f` |
+| defect | both arms of a paired comparison were thresholded with arm A's validation `tau`, so |
+|  | arm B's false-alarm rate was measured against arm A's goalposts |
+| survived | every green M4G check - none compared table marginals to operating points |
+| bogus claim | `1%` FPR morphology-vs-observational `p <= 0.004` |
+| detection | cross-table marginal audit (`0/63` contradictions on the | ['', 'corrected receipts; nonzero on the pre-fix run'] |
+| corrected 1% | `full/A2` vs morphology `p = 0.0039`, vs observational `p = 0.0052`; morphology-vs-observational `p = 0.2100-1.0` (n.s.) |
+| corrected 10% | morphology vs observational `p <= 1e-4` |
+| durable law | Durable law: paired-ablation marginals MUST equal |
+| tables re-audited | `63` row + `63` source |
+
+The gate now recomputes those marginals from the receipts it already reads, so the fault class is closed
+by construction rather than by review: a mismatched `tau` produces inconsistent counts in two artifacts
+that the same code path emits.
+
+## Vendored inventory
+| vendored file | sha256 | in `SHA256SUMS` |
+|---|---|---|
+| PREREGISTRATION.md | 60dd7c13e9bc | yes |
+| perm-record.md | sidecar | n/a |
+| run/module2/bakeoff_receipt.json | cf2997169bd2 | yes |
+| run/module3/review_packet.json | b6815deca226 | yes |
+| run/module4/fpr_sweep_receipt.json | 446bd35dde06 | yes |
+| run/preflight/SHA256SUMS | sidecar | n/a |
+| run/preflight/download_receipts.json | a95671ea03c4 | yes |
+| run/preflight/splits.json | bd515d98b18f | yes |
+| run/receipts/G0_env.json | 7d33faafbfc5 | yes |
+| run/receipts/G2_preflight_data.json | 209bd7bb693c | yes |
+| run/receipts/M2G_gate.json | 7efda31ff9a9 | yes |
+| run/receipts/M3G_gate.json | 2c0ffcb0d90f | yes |
+| run/receipts/M4G_gate.json | ecb959a2e476 | yes |
+
+The snapshot copies 13 receipt/text files; the `56`-entry manifest also pins
+`45` score-stream files (`.bin`) that stay on the source disk
+rather than in the website tree - they are hashed by name so a stream swap still breaks the pin.
+
+## Reproduction
+- `python3 src/tools/chime_vendor.py --sync-vendor`
+- `python3 src/tools/chime_vendor.py --verify-vendor`
+- `python3 src/tools/chime_vendor.py --check`
+- `python3 src/tools/chime_vendor.py --facts`
+- `python3 src/tools/chime_vendor.py --site`
+- `python3 src/tools/chime_docs_gen.py --check`
+- `bash harness/docs_gate.sh`
+
+Every command runs against the vendored snapshot only; the source repository is never written to.
+`--check` is the gate the CI-equivalent harness calls, and `harness/docs_gate.sh` runs it plus the
+sabotage arms that prove the checks still bite.
+
+## Scope limits
+- Positive-unlabeled data: catalog one-off labels are `not known non-repeaters`; undiscovered repeaters
+  sit inside the negative class, so precision against them is a lower bound and the reported recall
+  of known repeaters is an optimistic slice of true repeater recall.
+- Side-lobe detections can reproduce narrow-band one-off morphology, so a morphology-first ranking is
+  a prioritization rule over catalog metadata, not a repeater detector.
+- Candidates are `prioritization leads, not confirmed repeaters`; nothing here has been followed up.
+- Statistics are catalog-`20251231`-specific; the labels move the moment a second burst
+  is published, and the audit claims no astrophysical mechanism.
+
+---
+*Generated by `src/tools/chime_docs_gen.py` from `harness/vendor/chime_frb_cat2/` (source commit `f3e2af7`),
+facts re-derived by `src/tools/chime_vendor.py`. Plain sibling:
+[`docs/plain-english/chime-frb-cat2-repeater-governance.md`](../plain-english/chime-frb-cat2-repeater-governance.html).*
 
 
 ================================================================================

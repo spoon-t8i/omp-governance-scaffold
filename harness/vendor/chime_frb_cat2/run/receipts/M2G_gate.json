@@ -1,0 +1,9 @@
+{
+  "checks": {
+    "cells": 10,
+    "operating_points": 50,
+    "streams": 20
+  },
+  "ok": true,
+  "receipt": "run/module2/bakeoff_receipt.json"
+}

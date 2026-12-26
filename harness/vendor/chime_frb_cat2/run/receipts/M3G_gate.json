@@ -1,0 +1,10 @@
+{
+  "arms": 3,
+  "checks": {
+    "entries": 20,
+    "props_per_entry": 10,
+    "shared": 13
+  },
+  "ok": true,
+  "packet": "run/module3/review_packet.json"
+}

@@ -150,7 +150,21 @@
 #   --sync-euclid             : refresh harness/vendor/euclid_lenses_pilot/ from the live pilot
 #       and its log dir, re-pin SHA256SUMS and re-splice the three derived artifacts. Writes only
 #       with a live campaign present.
-#   --mutant-*-spherex (rc=1) : docs/spherex-ice.md, its projects.md region, its llms.txt line,
+# The CHIME/FRB Catalog 2 arms bind the vendored hidden-repeater audit
+# (harness/vendor/chime_frb_cat2, source HEAD f3e2af7) to both CHIME pages and the three site
+# files. --sync-chime re-vendors from the local-only audit repo, re-splices both pages, rebuilds
+# docs/llms-full.txt and re-verifies the seam metrics, both FPR sweeps, the review packet, the
+# paired McNemar marginals and the shared-tau bug record; it never commits.
+#   --sync-chime                         : re-vendor, re-splice and re-verify CHIME/FRB
+#   --mutant-scores-data-cross-chime (rc=1): the vendored module 2 bake-off recall contradicts the
+#                                       module 4 sweep operating point it must match (OP-DRIFT)
+#   --mutant-marginal-cross-chime (rc=1): a vendored row-level McNemar marginal contradicts the
+#                                       operating-point test_tp_count it must equal (MARGINAL-CROSS)
+#   --mutant-fact-drift-chime (rc=1)    : a CHIME page quotes a numeral the receipts do not yield
+#   --mutant-prereg-stale-chime (rc=1)  : the vendored rulebook drifted from its sealed digest
+#   --mutant-site-drift-chime (rc=1)    : index.html, README.md or docs/llms.txt quotes a CHIME
+#                                       numeral the vendored receipts do not support
+# #   --mutant-*-spherex (rc=1) : docs/spherex-ice.md, its projects.md region, its llms.txt line,
 #       its three real-data figures and its five sealed derivation arrays all re-derive from
 #       harness/vendor/spherex_ice_pilot/ (sealed SPHEREx ice pilot receipt, budget ledger,
 #       detector/null/injection verdicts, preflight-gate and harness logs, sealed scripts, figure
@@ -365,6 +379,15 @@ HTSRC="${HTRU2_SRC:-$HOME/Projects/htru2-pulsar-governance-audit}"
 # htru2_fact_ok <repo-root>: every numeral both HTRU2 pages quote, re-derived from the vendored
 # receipts rather than from the page that quotes it.
 htru2_fact_ok(){ python3 "$HTVTOOL" --facts --root "$1"; }
+
+CVEND=harness/vendor/chime_frb_cat2
+CVTOOL=src/tools/chime_vendor.py
+CDOCGEN=src/tools/chime_docs_gen.py
+CENG="engineering/chime-frb-cat2-repeater-governance.md"
+CPLAIN="plain-english/chime-frb-cat2-repeater-governance.md"
+CPAGES="$CENG $CPLAIN"
+CSRC="${CHIME_SRC:-$HOME/Projects/chime-frb-cat2-repeater-audit}"
+chime_fact_ok(){ python3 "$CVTOOL" --facts --root "$1"; }
 SPVEND=harness/vendor/spherex_ice_pilot
 SPLIVE="${SPHEREX_LIVE:-$HOME/tmp/spherex_ice_pilot}"
 SPRUN=run/spherex-pilot-2026-12-19
@@ -859,7 +882,13 @@ case "${1:-}" in
   --mutant-mutant-cross-htru2)         MODE=hpmutok ;;
   --mutant-leak-cross-htru2)           MODE=hpleak ;;
   --mutant-site-drift-htru2)           MODE=hpsite ;;
-  *) echo "usage: $0 [--sync-commensal-gen|--mutant-pin-stale-commensal-gen|--mutant-contract-cross-commensal-gen|--mutant-fact-drift-commensal-gen|--mutant-prereg-stale-commensal-gen|--sync-htru2|--mutant-scores-cross-htru2|--mutant-manifest-cross-htru2|--mutant-fact-drift-htru2|--mutant-prereg-stale-htru2|--mutant-mutant-cross-htru2|--mutant-leak-cross-htru2|--mutant-site-drift-htru2|--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat|--mutant-partial-sync|--mutant-vendor-drift-six|--mutant-pin-stale-six|--mutant-stale-six-figure|--mutant-stale-six-page|--mutant-six-path-leak|--mutant-unverified-contradiction|--mutant-home-leak-vendor|--mutant-stale-scint|--mutant-fact-drift-scint|--mutant-blind-scint-page|--mutant-stale-scint-region|--mutant-stale-scint-llms|--mutant-stripped-scint-marker|--mutant-vendor-drift-scint|--mutant-pin-stale-scint|--mutant-figure-digest-scint|--sync-scint|--mutant-stale-euclid|--mutant-fact-drift-euclid|--mutant-blind-euclid-page|--mutant-stale-euclid-region|--mutant-stale-euclid-llms|--mutant-stripped-euclid-marker|--mutant-vendor-drift-euclid|--mutant-pin-stale-euclid|--mutant-figure-digest-euclid|--mutant-array-byte-euclid|--sync-euclid|--sync-spherex|--mutant-stale-spherex|--mutant-fact-drift-spherex|--mutant-blind-spherex-page|--mutant-stale-spherex-region|--mutant-stale-spherex-llms|--mutant-stripped-spherex-marker|--mutant-vendor-drift-spherex|--mutant-pin-stale-spherex|--mutant-figure-digest-spherex|--mutant-array-byte-spherex|--mutant-unembedded-spherex-figure|--mutant-live-drift-spherex|--mutant-figure-byte-exoipm|--mutant-figure-data-exoipm|--mutant-pin-stale-exoipm|--mutant-fact-drift-exoipm|--sync-milkyway|--mutant-figure-byte-milkyway|--mutant-figure-data-milkyway|--mutant-pin-stale-milkyway|--mutant-fact-drift-milkyway|--mutant-g4-cross-milkyway|--sync-galaxy|--mutant-figure-byte-galaxy|--mutant-figure-data-galaxy|--mutant-pin-stale-galaxy|--mutant-fact-drift-galaxy||--sync-commensal|--mutant-figure-byte-commensal|--mutant-figure-data-commensal|--mutant-pin-stale-commensal|--mutant-fact-drift-commensal|--mutant-g4-cross-commensal]"
+  --sync-chime)                        MODE=cpsync ;;
+  --mutant-scores-data-cross-chime)    MODE=cpscores ;;
+  --mutant-marginal-cross-chime)       MODE=cpmarg ;;
+  --mutant-fact-drift-chime)           MODE=cpfact ;;
+  --mutant-prereg-stale-chime)         MODE=cpprereg ;;
+  --mutant-site-drift-chime)           MODE=cpsite ;;
+  *) echo "usage: $0 [--sync-commensal-gen|--mutant-pin-stale-commensal-gen|--mutant-contract-cross-commensal-gen|--mutant-fact-drift-commensal-gen|--mutant-prereg-stale-commensal-gen|--sync-htru2|--mutant-scores-cross-htru2|--mutant-manifest-cross-htru2|--mutant-fact-drift-htru2|--mutant-prereg-stale-htru2|--mutant-mutant-cross-htru2|--mutant-leak-cross-htru2|--mutant-site-drift-htru2|--sync-chime|--mutant-scores-data-cross-chime|--mutant-marginal-cross-chime|--mutant-fact-drift-chime|--mutant-prereg-stale-chime|--mutant-site-drift-chime|--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat|--mutant-partial-sync|--mutant-vendor-drift-six|--mutant-pin-stale-six|--mutant-stale-six-figure|--mutant-stale-six-page|--mutant-six-path-leak|--mutant-unverified-contradiction|--mutant-home-leak-vendor|--mutant-stale-scint|--mutant-fact-drift-scint|--mutant-blind-scint-page|--mutant-stale-scint-region|--mutant-stale-scint-llms|--mutant-stripped-scint-marker|--mutant-vendor-drift-scint|--mutant-pin-stale-scint|--mutant-figure-digest-scint|--sync-scint|--mutant-stale-euclid|--mutant-fact-drift-euclid|--mutant-blind-euclid-page|--mutant-stale-euclid-region|--mutant-stale-euclid-llms|--mutant-stripped-euclid-marker|--mutant-vendor-drift-euclid|--mutant-pin-stale-euclid|--mutant-figure-digest-euclid|--mutant-array-byte-euclid|--sync-euclid|--sync-spherex|--mutant-stale-spherex|--mutant-fact-drift-spherex|--mutant-blind-spherex-page|--mutant-stale-spherex-region|--mutant-stale-spherex-llms|--mutant-stripped-spherex-marker|--mutant-vendor-drift-spherex|--mutant-pin-stale-spherex|--mutant-figure-digest-spherex|--mutant-array-byte-spherex|--mutant-unembedded-spherex-figure|--mutant-live-drift-spherex|--mutant-figure-byte-exoipm|--mutant-figure-data-exoipm|--mutant-pin-stale-exoipm|--mutant-fact-drift-exoipm|--sync-milkyway|--mutant-figure-byte-milkyway|--mutant-figure-data-milkyway|--mutant-pin-stale-milkyway|--mutant-fact-drift-milkyway|--mutant-g4-cross-milkyway|--sync-galaxy|--mutant-figure-byte-galaxy|--mutant-figure-data-galaxy|--mutant-pin-stale-galaxy|--mutant-fact-drift-galaxy||--sync-commensal|--mutant-figure-byte-commensal|--mutant-figure-data-commensal|--mutant-pin-stale-commensal|--mutant-fact-drift-commensal|--mutant-g4-cross-commensal]"
      echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2 ;;
 esac
 
@@ -1291,7 +1320,9 @@ PY
 --mutant-g4-cross-commensal \
 --mutant-scores-cross-htru2 --mutant-manifest-cross-htru2 --mutant-fact-drift-htru2 \
 --mutant-prereg-stale-htru2 --mutant-mutant-cross-htru2 --mutant-leak-cross-htru2 \
---mutant-site-drift-htru2; do
+--mutant-site-drift-htru2 \
+--mutant-scores-data-cross-chime --mutant-marginal-cross-chime \
+--mutant-fact-drift-chime --mutant-prereg-stale-chime --mutant-site-drift-chime; do
     out="$TMP/${m#--}.out"; r=0; bash "harness/docs_gate.sh" "$m" >"$out" 2>&1 || r=$?
     # An arm that could not grade a control says so on its own stdout; that note otherwise
     # stays in the per-arm file, and an arm that graded less still exits 1 like a clean one.
@@ -1448,6 +1479,32 @@ yes_ 'the engineering page reproduces the Module 4 runner ledger and gate vocabu
 yes_ 'the index card, README row and llms.txt entry all carry the Module 4 ceiling sweep' \
      "$(grep -q 'Module 4' docs/index.html && grep -q 'Module 4' README.md \
          && [ "$(grep -c 'Module 4' docs/llms.txt)" -eq 2 ] \
+       && printf yes || printf no)"
+yes_ 'chime_vendor verifies the vendored CHIME/FRB receipts against sums, pin and the audit digests' \
+     "$(yesrc python3 "$CVTOOL" --verify-vendor)"
+yes_ 'chime_vendor re-derives the seam metrics, both sweeps, the packet and the marginals from bytes' \
+     "$(yesrc python3 "$CVTOOL" --check)"
+yes_ 'chime_vendor re-derives every numeral both served CHIME pages quote' \
+     "$(yesrc chime_fact_ok "$REPO")"
+yes_ 'chime_docs_gen regenerates both served CHIME pages byte-for-byte' \
+     "$(yesrc python3 "$CDOCGEN" --check)"
+yes_ 'the CHIME index card, README row and llms.txt entry quote only receipt-derived numerals' \
+     "$(yesrc python3 "$CVTOOL" --site)"
+yes_ 'both CHIME pages carry the positive-unlabeled, side-lobe and lead-not-verdict caveat' \
+     "$(for tok in 'side-lobe' 'confirmed repeater' 'prioritization lead'; do \
+          grep -qF -- "$tok" "$DOCS/$CENG" && grep -qF -- "$tok" "$DOCS/$CPLAIN" || exit 1; done; printf yes || printf no)"
+yes_ 'both CHIME pages carry the seam verdict numerals the receipts derive' \
+     "$(for tok in '73.3%' '52.6%' '82.9%' 'p <= 1e-4' '0/63'; do \
+          grep -qF -- "$tok" "$DOCS/$CENG" && grep -qF -- "$tok" "$DOCS/$CPLAIN" || exit 1; done; printf yes || printf no)"
+yes_ 'the CHIME engineering page publishes the shared-tau bug with both commit SHAs' \
+     "$(for tok in 'fdc80d4' 'de0506f' 'p = 0.21' '0/63'; do \
+          grep -qF -- "$tok" "$DOCS/$CENG" || exit 1; done; printf yes || printf no)"
+yes_ 'both CHIME pages publish the four consensus candidates and the morphology-only standout' \
+     "$(for tok in 'FRB20230107D' 'FRB20230825E' 'FRB20210925F' 'FRB20230502E' 'FRB20220621D'; do \
+          grep -qF -- "$tok" "$DOCS/$CENG" && grep -qF -- "$tok" "$DOCS/$CPLAIN" || exit 1; done; printf yes || printf no)"
+yes_ 'the index card, README row and llms.txt entry all carry the CHIME/FRB repeater audit' \
+     "$(grep -q 'CHIME/FRB Catalog 2' docs/index.html && grep -q 'CHIME/FRB Catalog 2' README.md \
+         && [ "$(grep -c 'chime-frb-cat2-repeater-governance.html' docs/llms.txt)" -eq 2 ] \
        && printf yes || printf no)"
 yes_ 'printed_form_check accepts the vendored printed-form claim' \
        "$(yesrc python3 "$PDFCHK" --check harness/vendor/seti_plasma_pilot)"
@@ -3770,6 +3827,29 @@ if [ "$MODE" = hpsync ]; then
   echo " commit harness/vendor/htru2 and the re-spliced docs/ artifacts"
 fi
 
+if [ "$MODE" = cpsync ]; then
+  [ -f "$CSRC/run/preflight/SHA256SUMS" ] \
+    || { echo "sync-chime: no live audit repo at $CSRC"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  python3 "$CVTOOL" --sync-vendor --source "$CSRC" --root "$REPO" >/dev/null \
+    || { echo "sync-chime: sync refused"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  python3 "$CDOCGEN" --write --root "$REPO" >/dev/null \
+    || { echo "sync-chime: page regeneration refused"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  python3 src/tools/bundle_docs.py >/dev/null \
+    || { echo "sync-chime: bundle rebuild failed"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  yes_ 'freshly vendored CHIME snapshot verifies against sums, pin and the audit digests' \
+       "$(yesrc python3 "$CVTOOL" --verify-vendor --root "$REPO")"
+  yes_ 'the re-vendored CHIME manifest re-derives the seam, both sweeps, the packet and marginals' \
+       "$(yesrc python3 "$CVTOOL" --check --root "$REPO")"
+  yes_ 'the re-vendored CHIME pages match the re-spliced pages byte-for-byte' \
+       "$(yesrc python3 "$CDOCGEN" --check --root "$REPO")"
+  yes_ 'the re-vendored CHIME pages still quote the receipt numerals' \
+       "$(yesrc chime_fact_ok "$REPO")"
+  yes_ 'the re-vendored CHIME snapshot carries no machine-local path' \
+       "$(yesrc python3 src/tools/vendor_scrub.py --check "$CVEND")"
+  site_currency
+  echo " commit harness/vendor/chime_frb_cat2 and the re-spliced docs/ artifacts"
+fi
+
 # htru2fix sets HPR to a writable copy of everything the HTRU2 checks read: the vendored snapshot,
 # both pages and the three site files. Called as a plain statement, never in a command substitution,
 # so the cleanup trap lands on the main shell and the fixture outlives the call.
@@ -3919,6 +3999,132 @@ PY
   out="$(python3 "$HTVTOOL" --site 2>&1)"; rc=$?
   [ $rc -eq 0 ] && [[ "$out" == *"SITE-OK"* ]] && yes=yes || yes=no
   yes_ 'control: the committed index card, README row and llms.txt entry match the receipts' "$yes"
+fi
+
+
+# chimefix sets CPR to a writable copy of everything the CHIME checks read: the vendored snapshot,
+# both pages and the three site files. Called as a plain statement, never in a command
+# substitution, so the cleanup trap lands on the main shell and the fixture outlives the call.
+chimefix(){
+  CPT="$(mktemp -d)"; trap 'rm -rf "$CPT"' EXIT
+  mkdir -p "$CPT/r/$CVEND" "$CPT/r/docs/engineering" "$CPT/r/docs/plain-english"
+  cp -a "$CVEND"/. "$CPT/r/$CVEND/"
+  for pg in $CPAGES; do cp "$DOCS/$pg" "$CPT/r/docs/$pg"; done
+  cp docs/index.html "$CPT/r/docs/index.html"
+  cp docs/llms.txt "$CPT/r/docs/llms.txt"
+  cp README.md "$CPT/r/README.md"
+  CPR="$CPT/r"
+}
+
+# chime_resign rewrites one vendored file's SHA256SUMS line in the fixture, so an arm that fakes a
+# consistent re-signature is rejected by the semantic cross-check it claims to test, not by the
+# byte pin it walks past.
+chime_resign(){
+  python3 - "$1/$CVEND/run/preflight/SHA256SUMS" "$2" <<'PY'
+import hashlib, pathlib, sys
+sums, rel = pathlib.Path(sys.argv[1]), sys.argv[2]
+vend = sums.parent.parent.parent
+lines = sums.read_text(encoding="utf-8").splitlines()
+hit = [i for i, l in enumerate(lines) if l.split(None, 1)[1].strip().lstrip("*") == rel]
+assert len(hit) == 1, f"{rel} pinned once, found {len(hit)}"
+lines[hit[0]] = hashlib.sha256((vend / rel).read_bytes()).hexdigest() + "  " + lines[hit[0]].split(None, 1)[1].strip()
+sums.write_text("\n".join(lines) + "\n", encoding="utf-8")
+PY
+}
+
+if [ "$MODE" = cpscores ]; then
+  chimefix; root="$CPR"
+  python3 - "$root/$CVEND/run/module2/bakeoff_receipt.json" <<'PY' || { echo "chime scores arm: no head operating point to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import json, pathlib, sys
+p = pathlib.Path(sys.argv[1]); d = json.loads(p.read_text(encoding="utf-8"))
+cell = [c for c in d["cells"] if (c["group"], c["arm"]) == ("full", "A4")]
+assert len(cell) == 1, "no full/A4 bake-off cell"
+ops = [o for o in cell[0]["operating_points"] if abs(o["alpha"] - 0.10) < 1e-12]
+assert len(ops) == 1, "no head-alpha operating point to perturb"
+ops[0]["test_tp_count"] = ops[0]["test_tp_count"] + 1
+p.write_text(json.dumps(d, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+PY
+  chime_resign "$root" run/module2/bakeoff_receipt.json
+  yes=no
+  out="$(python3 "$CVTOOL" --check --root "$root" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"OP-DRIFT"* ]] && [[ "$out" == *"module 2"* ]] && [[ "$out" == *"module 4"* ]] && yes=yes || yes=no
+  yes_ 'the CHIME bake-off arm refuses a module 2 recall count the module 4 sweep denies' "$yes"
+  yes=no
+  out="$(python3 "$CVTOOL" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed module 2 bake-off and module 4 sweep report one operating point' "$yes"
+fi
+
+if [ "$MODE" = cpmarg ]; then
+  chimefix; root="$CPR"
+  python3 - "$root/$CVEND/run/module4/fpr_sweep_receipt.json" <<'PY' || { echo "chime marginal arm: no head row table to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import json, pathlib, sys
+p = pathlib.Path(sys.argv[1]); d = json.loads(p.read_text(encoding="utf-8"))
+row = [t for t in d["ablation"] if t["level"] == "row" and t["arm"] == "A4"
+       and t["pair"] == ["morphology", "observational"] and abs(t["alpha"] - 0.10) < 1e-12]
+assert len(row) == 1, "no head row-level marginal to perturb"
+row[0]["caught_a"] = row[0]["caught_a"] + 1
+p.write_text(json.dumps(d, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+PY
+  chime_resign "$root" run/module4/fpr_sweep_receipt.json
+  yes=no
+  out="$(python3 "$CVTOOL" --check --root "$root" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"MARGINAL-CROSS"* ]] && [[ "$out" == *"1/63"* ]] && yes=yes || yes=no
+  yes_ 'the CHIME marginal arm refuses a row-level McNemar count the operating point denies' "$yes"
+  yes=no
+  out="$(python3 "$CVTOOL" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"marginals 0/63"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed row-level marginals equal the operating-point recall counts' "$yes"
+fi
+
+
+if [ "$MODE" = cpfact ]; then
+  chimefix; root="$CPR"
+  grep -qF '0.7830' "$root/docs/$CENG" || { echo "chime fact arm: no pinned numeral to drift"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  sed -i 's/0\.7830/0.7831/g' "$root/docs/$CENG"
+  yes=no
+  out="$(python3 "$CVTOOL" --facts --root "$root" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"FACT-DRIFT"* ]] && [[ "$out" == *"0.7830"* ]] && yes=yes || yes=no
+  yes_ 'the CHIME fact arm refuses a page that quotes a numeral the receipts do not yield' "$yes"
+  yes=no
+  out="$(chime_fact_ok "$REPO" 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"FACT-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed CHIME pages quote only receipt-derived numerals' "$yes"
+fi
+
+if [ "$MODE" = cpprereg ]; then
+  chimefix; root="$CPR"
+  python3 - "$root/$CVEND/PREREGISTRATION.md" <<'PY' || { echo "chime prereg arm: no title to stale"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import pathlib, sys
+f = pathlib.Path(sys.argv[1]); lines = f.read_text(encoding="utf-8").splitlines(keepends=True)
+hit = [i for i, l in enumerate(lines) if l.startswith("# ")]
+assert hit, "no title line"
+lines[hit[0]] = lines[hit[0]].rstrip("\n") + " (stale)\n"
+f.write_text("".join(lines), encoding="utf-8")
+PY
+  chime_resign "$root" PREREGISTRATION.md
+  yes=no
+  out="$(python3 "$CVTOOL" --check --root "$root" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"PREREG-DRIFT"* ]] && yes=yes || yes=no
+  yes_ 'the CHIME prereg arm refuses a rulebook whose bytes no longer match its sealed digest' "$yes"
+  yes=no
+  out="$(python3 "$CVTOOL" --verify-vendor 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"VERIFY-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed vendored rulebook and record match their sealed digests' "$yes"
+fi
+
+if [ "$MODE" = cpsite ]; then
+  chimefix; root="$CPR"
+  grep -qF '0.7830' "$root/docs/index.html" || { echo "chime site arm: no pinned numeral to drift"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  sed -i 's/0\.7830/0.7831/g' "$root/docs/index.html"
+  yes=no
+  out="$(python3 "$CVTOOL" --site --root "$root" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"SITE-DRIFT"* ]] && [[ "$out" == *"docs/index.html"* ]] && yes=yes || yes=no
+  yes_ 'the CHIME site arm refuses an index card quoting a numeral the receipts do not support' "$yes"
+  yes=no
+  out="$(python3 "$CVTOOL" --site 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"SITE-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed site files quote only receipt-derived CHIME numerals' "$yes"
 fi
 
 if [ "$MODE" = sixpage ]; then
@@ -4120,6 +4326,8 @@ if [ "$MODE" = numeral ] || [ "$MODE" = bundle ] || [ "$MODE" = asset ] \
    || [ "$MODE" = hpfact ] || [ "$MODE" = hpprereg ] \
    || [ "$MODE" = hpmutok ] || [ "$MODE" = hpleak ] \
    || [ "$MODE" = hpsite ] \
+   || [ "$MODE" = cpsync ] || [ "$MODE" = cpscores ] || [ "$MODE" = cpmarg ] \
+   || [ "$MODE" = cpfact ] || [ "$MODE" = cpprereg ] || [ "$MODE" = cpsite ] \
    || [ "$MODE" = homeleak ] \
    || [ "$MODE" = sixclaim ] \
    || [ "$MODE" = partialsync ]; then

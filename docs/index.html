@@ -442,6 +442,50 @@ against stored bytes. Enforced in this repo: <code>prove_gate_harness.py</code> 
     </section>
 
     <section>
+      <h2>CHIME/FRB Catalog 2 Hidden-Repeater Governance Audit</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Plain English</h3>
+          <p>A search for repeaters hiding among one-off radio bursts, run with its rulebook frozen before any
+          model was fit: 5,045 public burst rows from 3,641 sources, of which
+          3,558 sources have exactly one burst on record. Only the numbers attached to each
+          detection are allowed as input. Intrinsic burst morphology recovers 73.3% of
+          known repeaters at a 10% false-alarm ceiling (PR-AUC 0.7177, ROC-AUC
+          0.8987) where exposure metadata alone recovers 52.6%
+          (0.5900, 0.8437) &mdash; paired McNemar favours morphology in
+          3 of 3 model families
+          (p <= 6.3e-05, p <= 7.9e-07, p <= 4.9e-06) &mdash; and the
+          combined seam leads at 0.7830 with 82.9%. 4
+          sources sit in the top-20 of all three arms at once, plus one morphology-only standout
+          (FRB20220621D at 0.982). These are prioritization leads, not confirmed
+          repeaters: the one-off label is an unlabelled mix of true non-repeaters and undiscovered repeaters, and
+          side-lobe detections can imitate narrow-band repeater morphology. The audit also publishes its own
+          mistake: a shared threshold bug (fdc80d4 &rarr; de0506f) made a green gate assert
+          p <= 0.004 that the corrected per-arm rule does not support.</p>
+          <p><a href="plain-english/chime-frb-cat2-repeater-governance.html">Read the plain-English version</a></p>
+        </div>
+        <div class="card pos">
+          <h3>Engineering</h3>
+          <p>Vendored receipt set of 13 files pinned by a 56-line
+          <code>SHA256SUMS</code> at source HEAD <code>f3e2af7</code>; stratified source-disjoint splits
+          with <code>0</code> source overlap in every pair, <code>754</code>
+          validation negatives and thresholds frozen once per arm on validation negatives only
+          (<code>k_max(&alpha;) = floor(&alpha; &times; 754)</code>). The bake-off is
+          10 cells (20 score-stream digests, 50 operating
+          points) and the sweep 70 published operating points with
+          126 paired McNemar tables; a marginal audit on the 63 row-level tables
+          reports <code>0/63</code> contradictions with the published operating points. The
+          seam order is a seam effect, not one lucky fit: best cell <code>full/A4 0.7830</code>, worst cell
+          <code>morphology/A1 0.4752</code>. Module 4 documents the correlated executor/gate <code>tau</code> bug
+          (<code>fdc80d4</code> &rarr; <code>de0506f</code>) and its corrected verdict:
+          <code>p <= 1e-4</code> at 10% still holds, <code>p = 0.2100-1.0</code> at 1%
+          does not. Source audit repo is local-only (0 git remotes).</p>
+          <p><a href="engineering/chime-frb-cat2-repeater-governance.html">Read the engineering report</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section>
       <h2>Why Signal-to-Noise Ratio Beats Giant Context Windows</h2>
       <p>
         Every token in an AI model's <strong>context window</strong> (active working memory) competes for a fixed

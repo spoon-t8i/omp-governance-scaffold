@@ -1,0 +1,14 @@
+{
+  "checks": {
+    "ablation_tables": 126,
+    "cells": 10,
+    "operating_points": 70
+  },
+  "counts": {
+    "n_test_neg": 752,
+    "n_test_pos": 251,
+    "n_test_pos_sources": 16,
+    "n_val_neg": 754
+  },
+  "ok": true
+}

@@ -1,0 +1,35 @@
+{
+  "api": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Sat, 26 Dec 2026 15:10:53 GMT"
+    },
+    "sha256": "180f717edea280555b23098a658922f5331b444a1314df4cb4a66dc318ccc54c",
+    "size_bytes": 9955,
+    "status": 200,
+    "url": "https://chime-frb.ca/api/v1/catalogs/catalog2"
+  },
+  "credentials": "none (public API, public asset; User-Agent only)",
+  "csv": {
+    "downloaded_bytes": 4057396,
+    "fallback_endpoint": "https://chime-frb.ca/api/v1/catalogs/catalog2/bursts?version=20251231&per_page=1000&page=N",
+    "fallback_used": false,
+    "headers": {
+      "content-length": "4057396",
+      "content-type": "text/csv",
+      "date": "Sat, 26 Dec 2026 15:10:54 GMT",
+      "etag": "\"e8e8458a1e07bf990fdc14bf51aca048\"",
+      "last-modified": "Mon, 05 Oct 2026 18:27:37 GMT",
+      "server": "nginx"
+    },
+    "sha256": "5108ada779d279a2547d9f9e73ae25bfdd40d8496d6ba7255ec29c6629057a48",
+    "source_url": "https://assets.chime-frb.ca/catalogs/catalog2/releases/20251231/data/chimefrbcat2.csv",
+    "status": 200
+  },
+  "doi": "10.11570/25.0066",
+  "files": {
+    "data/chime_cat2/chime_catalog2_api_meta.json": "180f717edea280555b23098a658922f5331b444a1314df4cb4a66dc318ccc54c",
+    "data/chime_cat2/chimefrbcat2.csv": "5108ada779d279a2547d9f9e73ae25bfdd40d8496d6ba7255ec29c6629057a48"
+  },
+  "version": "20251231"
+}

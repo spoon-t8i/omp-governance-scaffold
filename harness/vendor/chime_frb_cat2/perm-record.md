@@ -1,0 +1,18 @@
+# perm-record — chime-frb-cat2-repeater-audit
+
+## Module 2 closeout: FPR-locked bake-off @c3718d0
+**Status:** CLOSED 2026-12-26 (human review pending)
+- Frozen inputs: `run/preflight/splits.json` + `chimefrbcat2.csv`; 42 pins in `run/preflight/SHA256SUMS` (100% verified by `sha256sum -c` and G1).
+- Locked counts (from splits, receipt-of-record = PREREGISTRATION.md lines 16-20): train 3030 (773 pos), val 1012 (258 pos -> **N_val_neg = 754**), test 1003 (251 pos, N_test_neg = 752). An interim chat table transposed val/test (1006/1012) yielding a bogus 748; disk truth is 754, k_max = floor(alpha*754) = {0.5%:3, 1%:7, 2%:15, 5%:37, 10%:75}.
+- 10 cells (full/morphology/observational x A1-A4; A1 x dmsnr N/A), 50 operating points; tau from val negatives only, strict integer ceiling, applied unchanged to test; zero test-label use before tau lock (M2G recomputes all independently).
+- Gate ledger: `run_module2.sh` 12/0; M4-COLLAPSED, TEST-TAU-LEAK, FEATURE-LEAKAGE all caught on exact tokens with green control after mutants; LC 45 tracked files, 0 leaks.
+- Durable law: mutant receipts must be graded against the same scores dir as truth unless stream-path is the mutation; shuffle-style mutants record TRUE split counts, gates replicate public shuffle rules from the seed, never from receipt-supplied labels.
+
+## Module 4 closeout: validation-locked strict-ceiling FPR sweep + paired ablation @de0506f
+**Status:** CLOSED 2026-12-26 (human-approved 2026-12-26; covers M2 re-approval too)
+- Post-hoc, zero retraining on the 20 frozen Module 2 float64 streams; digests verified against `run/preflight/SHA256SUMS` before any metric (56 pins, 100% OK).
+- 10 cells x 7 alphas (0.1%-10%) = 70 operating points; k_max = floor(alpha*754) = {0.1%:0, 0.25%:1, 0.5%:3, 1%:7, 2%:15, 5%:37, 10%:75}; strict ceiling held at every point (val_fp <= k_max, ties honestly reduced), tau applied unchanged to test; Wilson 95% CIs on test recall (251 pos rows) and test FPR (752 neg rows).
+- Dual-level paired McNemar ablation, 3 pairs x 3 arms x 7 alphas x 2 levels = 126 tables. CHIME grouping by source_id leaves only **16** distinct test repeater sources (251 bursts): source-level (n=16) is near-powerless (all p >= 0.125); row-level (n=251) is the primary read.
+- BUG caught by human chat-vs-receipt marginal audit (fdc80d4): ablation thresholded arm B at arm A's val tau, contradicting operating-point tp counts (e.g. morph/A4 caught_b=115 vs recorded 9). Fix de0506f: each arm at its own val-locked tau at that alpha; M4G re-derives per-arm taus so a shared-tau regression now fails as PAIR-TABLE-MISMATCH; 0 of 63 row tables contradict marginals after fix. RETRACTED claim: "morph >> observational below ~1%, p<=0.004 across arms" (bug artifact). Corrected: at 1% only full/A2 > morph/A2 (p=0.0039) and full/A2 > obs/A2 (p=0.0052) are significant; morph > obs significant only at 10% (p <= 1e-4, all three arms); full/A4 dominance >= 5% unaffected (recall 82.9% [77.7,87.0] at 9.6% FPR).
+- Durable law: paired-ablation marginals MUST equal each arm's recorded operating-point test_tp_count (row level) — internal consistency belongs in the gate, not just cross-checks; a shared cross-arm tau across heterogeneous score distributions is always a bug; auditing chat tables against raw receipt entries is a legitimate gate that caught what an "independent" gate (reusing the same wrong rule) passed.
+- Gate ledger: `bash src/run_module4.sh` PASS=9 FAIL=0 (M4G 70 ops + 126 tables green; M8-FPR-CEILING-BREACH, M9-TEST-TAU-LEAK, M10-PAIR-ALIGNMENT-BROKEN on exact tokens + green control; M2G/M3G intact; sha256sum -c 56/56; LC 0 hits). Commits: fdc80d4 (sweep+gate+mutants), de0506f (per-arm-tau fix).
