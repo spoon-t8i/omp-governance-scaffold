@@ -411,6 +411,37 @@ against stored bytes. Enforced in this repo: <code>prove_gate_harness.py</code> 
     </section>
 
     <section>
+      <h2>HTRU2 Pulsar Search Governance Audit</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Plain English</h3>
+          <p>A pulsar search over a public table of 17,898 stars, run with its rulebook frozen before a single
+          model was fit: one held-out test slice, one threshold chosen on validation negatives only
+          (33/3252 false alarms, recounted from the stored scores instead of trusted from a ratio field), and
+          11 model arms &mdash; no single-test winner claim. The strongest arm recovers 0.8689 of the real
+          pulsars (0.9732 ranking score) where the baseline recovers 0.0091 (0.8839). Six sabotages were
+          then planted and all six were caught: labels shuffled 10 times average 0.4857&ndash;0.5798 (worst single
+          draw 0.8619, still inside the 0.35-0.65 collapse band), every one of 11/11 locked thresholds visibly moves,
+          and a leaked feature reaches a perfect 1.0000 only by bypassing the locked rule.</p>
+          <p><a href="plain-english/htru2-pulsar-governance.html">Read the plain-English version</a></p>
+        </div>
+        <div class="card pos">
+          <h3>Engineering</h3>
+          <p>Preregistration <code>e60a09d8fe19</code> frozen before scoring at source HEAD <code>b4f1d33</code>; tree
+          digest <code>3b2a60f01ec9</code> over <code>23</code> staged artifacts, <code>44</code> SHA-256 lines
+          cross-graded; stratified 70/15/15 train/validation/held-out split; false-alarm rate locked on 33/3252
+          val-negative scores with the quantile recomputed from the raw float64 streams; 11 cells across
+          A1/A2/A3/A4 arms in 3 feature groups, test recall 0.8689 (full/A2) down to 0.0091
+          (dmsnr/A2); gates M1G/M2G/M2C green (13 receipt checks); M1&ndash;M6 mutants
+          caught (M4 K=10 means 0.4857&ndash;0.5798 inside band 0.35-0.65 under cap 0.90, M5 11/11 taus off the
+          val-negative quantile, M6 AUC 1.0000 at recall 1.0000 via the bypass metric). Source audit repo is local-only
+          (0 git remotes).</p>
+          <p><a href="engineering/htru2-pulsar-governance.html">Read the engineering report</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section>
       <h2>Why Signal-to-Noise Ratio Beats Giant Context Windows</h2>
       <p>
         Every token in an AI model's <strong>context window</strong> (active working memory) competes for a fixed

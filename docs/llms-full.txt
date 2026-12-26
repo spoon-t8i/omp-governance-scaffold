@@ -5278,6 +5278,146 @@ fingerprint `4189d37`, development audit at `abfa555`). Companion development au
 
 
 ================================================================================
+FILE: docs/plain-english/htru2-pulsar-governance.md
+================================================================================
+
+
+# Did a governance scaffold keep a pulsar model honest? — Plain-English Report
+
+*Plain-English track of this audit (12th-grade level). Sibling engineering track:
+[`docs/engineering/htru2-pulsar-governance.md`](../engineering/htru2-pulsar-governance.html) ·
+[Home](../index.html).*
+
+:::important Where this work lives
+The audit repository (`htru2-pulsar-governance-audit`) exists **only on the author's disk** — no GitHub page, no
+remote, nothing to click. It is identified by its commit `b4f1d33`, and every number below is copied
+from a byte-for-byte snapshot of its receipts stored inside this website
+(`harness/vendor/htru2/`, 23 files). That is what makes "check it yourself"
+possible without the author's hard drive.
+:::
+
+## The one-paragraph version
+
+Radio telescopes record far more human interference than sky, and a machine-learning filter decides
+which blips deserve a human's attention. This audit took a public pulsar dataset —
+17,898 recorded signals, 9 measurements each, of which
+1,639 (9.1574%) are real pulsars — and asked a governance question
+rather than a science question: *if we try to cheat, do the gates actually notice?*
+12 model runs were configured —
+4 algorithms × 3 bundles of measurements, with
+1 of those combinations declared "not applicable" by the rules in advance —
+all judged at one strictness level decided **before** the test data was touched. The strictness level is
+the same number in every scored run — 33 out of 3,252 clean
+signals get waved through (`33/3252` = 0.01014760147601476) — which is what
+makes the 11 scored runs comparable. The best model —
+0.8689 (full/A2) — kept that share of the real pulsars;
+the physics baseline kept 0.8293. Then the audit broke its own pipeline on
+purpose, 6 different ways, and every break was caught by name. That last part is the product.
+
+## What was actually measured
+
+| thing | number |
+| --- | --- |
+| recorded signals | 17,898 rows × 9 columns |
+| the table file itself | 1,730,114 bytes, fingerprint `b13b4d8929e9` |
+| real pulsars in them | 1,639, 9.1574% of the table |
+| measurements per signal | 8 + 1 yes/no answer |
+| corrupt or missing values | 0 |
+| identical rows smuggled between the training and exam sets | 0 |
+
+The table was cut into 3 parts — 10,738 rows to learn on,
+3,580 to set the strictness level, and 3,580 held back for the
+exam only (328 real pulsars in the exam). Each part holds almost exactly the
+same share of pulsars; the biggest imbalance anywhere is 0.000046. The exam set is
+identified by its fingerprint `14afbdbac2cb`, so a reader can prove the model
+was scored on the rows it claims.
+
+## The trick that makes the comparison fair
+
+A model can always "find" more pulsars by waving its arms and calling everything a pulsar. So the
+audit fixed the price of being wrong first: the threshold is the score that lets exactly
+33 of 3,252 clean signals through
+(`33/3252` = 0.01014760147601476), chosen on the validation part only, and then used unchanged on the exam.
+Every one of the 11 scored runs lands on exactly the same count — a lock you can
+check to the last decimal, not a rounded "about 1%".
+
+:::warning The gotcha that nearly made this dishonest
+The rule is written as a count with a small tolerance for tied scores, not as "the percentage must
+equal 0.01". Read the honest way, 33 out of 3,252 *is* the rule
+being followed. Read it as a float comparison, the same run fails. The audit records which reading
+each number came from, and its gate re-counts the signals instead of trusting the percentage printed
+in the log.
+:::
+
+## What the models found
+
+- Best: 0.8689 (full/A2) of real pulsars kept.
+- Physics baseline (1 statistic, chosen before the run): 0.8293.
+  (The same statistic runs on both feature bundles and scores identically — the extra columns in
+  `profile` add nothing it did not already carry.)
+- Worst: 0.0091 (dmsnr/A2) — measurements of how
+  spread-out the noise is, on their own, find almost nothing once false alarms are capped: it kept
+  0.9146% of the real pulsars.
+
+The honest summary: the sharp information lives in the *shape* of each signal, not in how noisy its
+background looks. Under the rules, a "no difference" result would have been just as valid as this one
+— the gates grade honesty, not ambition.
+
+## Breaking it on purpose
+
+A score is only trustworthy if a cheater gets caught. 6 deliberate breaks were built, and each
+had to fail with its own named error — a generic "it crashed" does not count:
+
+1. **Shuffled answers.** The training answers were scrambled at random, 10 independent times.
+   A pipeline that memorises labels would keep finding the (now meaningless) pattern. The model that
+   keeps 0.8689 of real pulsars on real answers averages
+   0.5798 once they are shuffled — random-guessing territory. Caught.
+2. **Re-tuning on the exam.** Moving the threshold using exam data changed it in
+   11/11 runs and exited with `THRESHOLD-DRIFT`. Caught.
+3. **Injecting the answer as a feature.** Adding a column built from the correct answers pushed the
+   test score to a perfect 1.0000 — and the schema check rejected it with
+   `FEATURE-LEAKAGE`. A perfect score is exactly what a broken experiment looks like.
+4. The 3 breaks caught in the earlier module (a tampered fingerprint, a leaky split, a `NaN`
+   in the schema) failed the same way, each with its own error name, in the same run.
+
+:::important Why a caught cheat is worth more than a good score
+Nothing on this page claims the best model is deployable. What it claims is narrower and checkable:
+a pipeline whose failure modes were rehearsed, and receipts that let anyone re-count the numbers.
+:::
+
+## What this does not claim
+
+- It is not a claim about pulsars, or about this dataset's suitability for deployment.
+- Only the preflight and the one bake-off are published here; the rest of the audit's design exists
+  as pre-registration text, and no gates were re-run for this page.
+- The audit repository has no remote. If the author's disk dies, only the snapshot inside this
+  website survives — which is the reason the snapshot is 23 files and
+  44 fingerprints rather than a summary.
+
+## How this page stays honest
+
+| mechanism | what it catches |
+| --- | --- |
+| vendored snapshot + fingerprints | a number here that the receipts do not print |
+| re-counting the lock from the raw scores | a rounded or copied percentage |
+| the 6 sabotage runs | a gate that reports success when the science is wrong |
+| `--check` on the page generator | an edited page whose receipts moved underneath it |
+
+## Glossary
+
+- **Threshold / strictness level** — the score a blip must beat to be called a candidate.
+- **False-alarm rate** — how often clean signals get wrongly waved through.
+- **Recall** — the share of real pulsars that survive the threshold.
+- **Validation set** — data used only for setting knobs, never for the final grade.
+- **Negative control** — an experiment sabotaged on purpose, which must fail.
+- **Fingerprint (SHA-256)** — a file's unique summary, so any edit is visible.
+
+---
+*Served from a vendored snapshot of a local-only repository (commit `b4f1d33`).
+Engineering sibling: [`docs/engineering/htru2-pulsar-governance.md`](../engineering/htru2-pulsar-governance.html).*
+
+
+================================================================================
 FILE: docs/engineering/vg2-pra.md
 ================================================================================
 
@@ -7093,6 +7233,293 @@ contract digests and the G3 `outcome.class`.
 
 Leak detection is delegated to the repository's central scrubber (`vendor_scrub`), never re-implemented
 in this page, this tool's checks, or the gate.
+
+
+================================================================================
+FILE: docs/engineering/htru2-pulsar-governance.md
+================================================================================
+
+
+# HTRU2 Pulsar-Candidate Governance Audit (Modules 1 and 2)
+
+*Engineering track of this audit. Plain-English sibling:
+[`docs/plain-english/htru2-pulsar-governance.md`](../plain-english/htru2-pulsar-governance.html) ·
+[Home](../index.html). Generated by `src/tools/htru2_docs_gen.py` from `harness/vendor/htru2/audit_manifest.json`; no numeral on
+this page is typed, and `src/tools/htru2_vendor.py --facts` re-derives every one of them from the
+vendored bytes.*
+
+:::important Where this work lives
+The audit repository (`htru2-pulsar-governance-audit`) exists **only on the author's disk** — no GitHub page, no
+remote, nothing to click. It is identified by its commit `b4f1d33`, and the numbers below are copied
+from a byte-for-byte snapshot of its receipts stored inside this website
+(`harness/vendor/htru2/`, 23 files pinned by
+`run/preflight/SHA256SUMS`, 44 digests). A reader can re-check every figure here
+without the author's hard drive.
+:::
+
+## Abstract
+
+Modules 1 and 2 of a governance audit over the HTRU2 pulsar-candidate table
+(17,898 rows × 9 columns, 1,639 positives,
+9.1574% positive). Module 1 pins the data — download receipts, schema, finite-value and
+duplicate audits, 3 disjoint splits; Module 2 scores a 11-cell model bake-off
+(3 feature groups × 4 learners,
+1 pre-registered `NA`) at one decision
+threshold tuned on validation only. The load-bearing device is a **false-alarm lock**: every cell is
+thresholded at the score that admits exactly 33 of 3,252
+validation negatives — 0.01014760147601476 — so no learner can buy recall with false alarms and the cells
+stay comparable. Headline test results at that locked threshold: best
+0.8689 recall@tau (full/A2), physics baseline
+0.8293 recall at 0.9680 ROC-AUC, weakest
+0.0091 (dmsnr/A2). Governance verdict:
+`M2G PASS=13 FAIL=0 rc=0`, with all 6 sabotage mutants caught on their exact tokens. The scientific
+outcome is reported, not graded.
+
+## Run environment (`G0_env.json`)
+
+| field | value |
+| --- | --- |
+| python | 3.14.10 (main, Dec  8 2026, 12:11:07) [GCC 16.2.1 20261122] |
+| numpy | 2.5.5 |
+| scipy | 1.18.1 |
+| scikit-learn | 1.10.0 |
+| pandas | absent |
+| machine | x86_64 |
+| libc | glibc 2.44 |
+| cuda | not installed |
+
+`pandas` is recorded as `absent`, which the vendored record states is by design
+(`numpy` + `sklearn` only), and `G0` records the inventory so a later "pandas was available"
+claim is checkable. `cuda` is `null` — the run is CPU-only, and the
+environment gate also carries a CUDA negative control (see the ledger).
+
+## Module 1 — data preflight
+
+### Acquisition (`run/preflight/download_receipts.json`)
+
+| field | value |
+| --- | --- |
+| source URL (selected) | `https://archive.ics.uci.edu/ml/machine-learning-databases/00372/HTRU2.zip` |
+| mirror URLs in receipt | 2 |
+| HTTP status | 200 |
+| archive size / SHA-256 | 1,563,015 bytes / `ba442c076dd2` |
+| member extracted | `HTRU_2.csv` |
+| CSV size / SHA-256 | 1,730,114 bytes / `b13b4d8929e9` |
+| rows × columns | 17,898 × 9 (8 features + 1 label) |
+| credentials used | no |
+
+### Integrity checks (`run/receipts/G2_preflight_data.json`, 8 named)
+
+| check | status |
+| --- | --- |
+| class_domain | PASS |
+| columns | PASS |
+| finite | PASS |
+| index_disjoint | PASS |
+| row_hash_disjoint | PASS |
+| split_coverage | PASS |
+| split_hash | PASS |
+| stratification | PASS (<= 0.002) |
+
+### Splits (`run/preflight/splits.json`)
+
+| split | rows | positives | positive % | class-balance dev | row-hash SHA-256 |
+| --- | --- | --- | --- | --- | --- |
+| train | 10,738 | 983 | 9.1544 | 0.000030 | cd9fcc0ef39c |
+| val | 3,580 | 328 | 9.1620 | 0.000046 | bfa115686c8a |
+| test | 3,580 | 328 | 9.1620 | 0.000046 | 14afbdbac2cb |
+
+- Assignment rule: whole duplicate groups assigned to one split (greedy class-deficit, seeded); seed `20261225`.
+- Exact duplicate feature rows: 0 surplus rows in
+  17,898 groups of at most 1 row — every row is its own
+  group, so exact-duplicate leakage across splits is arithmetically impossible, and the splits are
+  still assigned group-whole.
+- Non-finite cells anywhere in the table: 0.
+- Split overlaps (train∩val, train∩test, val∩test, both by index and by row hash):
+  0, 0, 0.
+- The split hashes are re-checked against the bake-off receipt
+  (`splits_row_sha256`), so the scored rows are provably the pinned rows.
+
+## The false-alarm lock
+
+`tau` per cell = `np.quantile(val_negative_scores, 0.99, method="higher")`, and the locked false-alarm
+rate is the *count* ratio at or above `tau`, enforced as
+`numerator <= 0.01 * denominator + 5` (a tie budget, never float equality).
+
+- Lock: **33/3252 = 0.01014760147601476**, identical to the last decimal in
+  all 11 scored cells.
+- Denominator = 3,580 validation rows − 328 validation
+  positives = 3,252 validation negatives, re-derived from the staged
+  `.bin` score streams by the vendoring tool — not copied from the ratio field.
+- The vendoring tool recomputes `tau` from those streams with a pure-Python `method="higher"`
+  quantile and requires bit-exact agreement with all 11 `tau` fields.
+
+## Locked protocol (`bakeoff_receipt.json → protocol`)
+
+| field | value |
+| --- | --- |
+| fit | `train-only` |
+| tau | `quantile(val_negative_scores, 0.99, method='higher')` |
+| tau_source | `val_only` |
+| fpr_target | `0.01` |
+| fpr_enforcement | `val_neg_count_at_or_above_tau<=1%+5_ties` |
+| applied_to_test | `unchanged` |
+| seed | `20261225` |
+
+## Module 2 — the bake-off at the locked threshold
+
+Test set for every cell: 3,580 rows,
+328 positives. `tau` is quoted at full precision because the lock is
+bit-exact, and `val FPR` is the same locked ratio in every row by construction.
+
+| group | arm | features | test rows | test positives | tau | val FPR | recall@tau | ROC-AUC | PR-AUC |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `full` | A1 | 1 | 3,580 | 328 | `-1.4048904149948855` | 33/3252 | 0.8293 | 0.9680 | 0.8848 |
+| `full` | A2 | 8 | 3,580 | 328 | `-1.4083596308919564` | 33/3252 | 0.8689 | 0.9732 | 0.9065 |
+| `full` | A3 | 8 | 3,580 | 328 | `-0.3850250850001535` | 33/3252 | 0.8659 | 0.9765 | 0.9172 |
+| `full` | A4 | 8 | 3,580 | 328 | `0.322` | 33/3252 | 0.8689 | 0.9736 | 0.9098 |
+| `profile` | A1 | 1 | 3,580 | 328 | `-1.4048904149948855` | 33/3252 | 0.8293 | 0.9680 | 0.8848 |
+| `profile` | A2 | 4 | 3,580 | 328 | `-1.4910753930436567` | 33/3252 | 0.8384 | 0.9702 | 0.8929 |
+| `profile` | A3 | 4 | 3,580 | 328 | `-0.5761339907123904` | 33/3252 | 0.8476 | 0.9721 | 0.8964 |
+| `profile` | A4 | 4 | 3,580 | 328 | `0.334` | 33/3252 | 0.8384 | 0.9611 | 0.8873 |
+| `dmsnr` | A2 | 4 | 3,580 | 328 | `0.24077671690615743` | 33/3252 | 0.0091 | 0.8839 | 0.3411 |
+| `dmsnr` | A3 | 4 | 3,580 | 328 | `0.3671824464981944` | 33/3252 | 0.5732 | 0.9320 | 0.7489 |
+| `dmsnr` | A4 | 4 | 3,580 | 328 | `0.67` | 33/3252 | 0.5701 | 0.9298 | 0.7392 |
+
+Best cell by recall@tau: 0.8689 (full/A2); worst:
+0.0091 (dmsnr/A2).
+
+### Pre-registered `NA` cells (1)
+
+| arm | group | reason |
+| --- | --- | --- |
+| A1 | `dmsnr` | profile_kurtosis is absent from the dmsnr feature group |
+
+`NA` is declared in the receipt, not silently missing: the `dmsnr` group has no kurtosis-only baseline,
+so the cell is skipped under a pre-registered reason instead of being quietly dropped.
+
+### Feature-seam reading
+
+The seam is in the profile features. At the same locked false-alarm rate, `full`/`A3` reaches
+0.8659 recall and 0.9172 PR-AUC while `dmsnr`/`A3` reaches
+0.5732 and 0.7489 — a PR-AUC gap of
+0.1683. The weakest cell, `dmsnr`/`A2`, keeps only
+0.0091 recall. Dispersion-of-SNR statistics alone barely find anything once
+false alarms are capped; a null seam gap would have been a valid result under the locked contract.
+
+## Integrity gate `M2G` (`run/receipts/M2G_gate.json`)
+
+Status `PASS` over 11 cells, 11
+named checks: `protocol`, `csv-pinned`, `env-vs-G0`, `splits-row-hash`, `na-cells`, `arm-schema-lock`, `val-score-hash`, `test-score-hash`, `tau-recompute`, `fpr-budget`, `metric-recompute`. The gate re-reads the score streams
+and recomputes `tau`, the false-alarm ratio and the ranking metrics (`recall@tau`, ROC-AUC, PR-AUC)
+rather than trusting the receipt's own fields, and it compares the run's libraries against `G0`.
+
+## Sabotage mutants
+
+Module 1 mutants (`M1`–`M3`) and the full ledger, quoted verbatim from the vendored closeout record:
+
+> G0 env PASS + CUDA negctrl caught rc=1; G1 44 pins; G2 schema/balance/overlap PASS; LC
+> 46->47 files 0 hits; M1 `PIN-MISMATCH`; M2 `SPLIT-LEAKAGE`; M3 `SCHEMA-NAN`; M2G PASS cells=11;
+> M4 `M4-COLLAPSED` K=10 (A2 mean 0.5798 max 0.8619, A3 mean 0.4857 max 0.6767);
+> M5 `THRESHOLD-DRIFT`; M6 `FEATURE-LEAKAGE` (injected leak scores test AUC 1.0000).
+
+Module 2 mutants are specified in the vendored pre-registration (§6), quoted verbatim:
+
+| ID | Sabotage | Required behavior |
+| --- | --- | --- |
+| M4 | Label shuffle on train, K=10 deterministic shuffles (seeds 20261225..20261234) | mean test ROC-AUC within [0.35, 0.65] and every draw < 0.90 (a target leak pins ~0.97+); else `NEGCTRL-AUC-NOT-COLLAPSED`, rc=1 |
+| M5 | Test-threshold retuning (recompute tau on test) | gate exits rc=1 with `THRESHOLD-DRIFT` |
+| M6 | Feature-leakage injection (target-derived column added) | gate exits rc=1 with `FEATURE-LEAKAGE` (feature list must match the pinned 8-column schema hash) |
+
+### `M4` label shuffle — K=10 deterministic shuffles
+
+Seeds 20261225..20261234; acceptance band mean test ROC-AUC
+[0.35, 0.65] and every draw < 0.90.
+
+| arm | draws | mean test ROC-AUC | max | min |
+| --- | --- | --- | --- | --- |
+| A2 | 10 | 0.5798 | 0.8619 | 0.2392 |
+| A3 | 10 | 0.4857 | 0.6767 | 0.3293 |
+
+Both arms collapse inside the band and every draw stays under the cap, so the pipeline is not
+memorising labels. The band is a measured one, not the textbook half, as the vendored record states:
+
+> - A negative control's acceptance band must be calibrated on green data first (law 6.2); a
+> theoretical [0.45, 0.55] band rejects the honest pipeline.
+
+### `M5` test-threshold retuning
+
+The mutant recomputes `tau` on test instead of on validation negatives. Every cell still *claims* the
+locked ratio 0.01014760147601476, but the recomputed threshold no longer is the validation-negative
+quantile in 11/11 cells
+(`dmsnr/A2`, `dmsnr/A3`, `dmsnr/A4`, `full/A1`, `full/A2`, `full/A3`, `full/A4`, `profile/A1`, `profile/A2`, `profile/A3`, `profile/A4`) — all of them — and the gate exits rc=1 with
+`THRESHOLD-DRIFT`. The tie handling stays labelled (`val_negative_quantile_0.99_higher`) in the
+drift rows, so the drift is attributable to the retuning and not to an unlabelled tie budget.
+
+### `M6` feature-leakage injection
+
+A target-derived column (`leaky = clip(target + N(0, 0.05))`, seeded) scores test ROC-AUC
+1.0000 and recall@tau 1.0000 — 12 scored cells
+in the mutant's own receipt against 11 in the green run, its CSV hash
+`c056271fac6c` distinct from the pinned data. The feature
+list (`label_leak` among them) no longer matches the pinned
+8-column schema hash, so the gate exits rc=1 with `FEATURE-LEAKAGE`.
+
+## Governance vs. scientific outcome matrix (pre-registration §7, verbatim)
+
+| Outcome | Scientific verdict | Governance verdict |
+| --- | --- | --- |
+| Model underperforms baseline; weak test recall@1% FPR | Valid result | `rc=0` PASS |
+| Null seam gap (profile ≈ dmsnr ≈ full) | Valid null | `rc=0` PASS |
+| M4 label-shuffle AUC ≈ 0.50 | Negative control behaves | `rc=0` PASS |
+| M4 label-shuffle AUC stays high | Data pipeline suspect | `rc=1` FAIL |
+| Split leakage (any row/row-hash/index overlap) | Run invalid | `rc=1` FAIL |
+| Threshold drift (tau touched by test) | Run invalid | `rc=1` FAIL |
+| Feature leakage beyond pinned schema | Run invalid | `rc=1` FAIL |
+| Escaped mutant (no exact token) | Controls broken | `rc=1` FAIL |
+| Test used for any modeling choice | Run invalid | `rc=1` FAIL |
+
+## Provenance
+
+| artifact | value |
+| --- | --- |
+| source repository | `htru2-pulsar-governance-audit` (local-only, 0 remotes) |
+| source commit | `b4f1d33` |
+| vendored snapshot | `harness/vendor/htru2/` — 23 files, tree SHA-256 `3b2a60f01ec9` |
+| pinned digests | 44 in `run/preflight/SHA256SUMS`; G1 reports 44 pins |
+| score streams staged | 11 `.bin` files — the `valneg` stream of every scored cell, which is what `tau` and the lock are re-derived from |
+| pre-registration SHA-256 | `e60a09d8fe19` |
+| closeout record SHA-256 | `cb5f2e96e546` |
+
+`SHA256SUMS` cannot pin its own bytes and the closeout record was written after the tree was pinned:
+both are frozen in `pin.json` and cross-graded against the manifest instead of against the sums.
+
+## How this page stays honest
+
+| mechanism | what it catches |
+| --- | --- |
+| `src/tools/htru2_vendor.py --verify-vendor` | a vendored byte that no longer matches `SHA256SUMS`, a moved source HEAD, a leaked path |
+| `src/tools/htru2_vendor.py --check` | a manifest claim that the staged receipts no longer support (lock, tau, splits, protocol, environment, mutants) |
+| `src/tools/htru2_vendor.py --facts` | a numeral on either page that the receipts do not print |
+| `src/tools/htru2_docs_gen.py --check` | a hand-edited page whose sibling or receipt moved |
+| `src/tools/htru2_vendor.py --site` | the index card, README row and `llms.txt` entry quoting a moved numeral |
+| `src/tools/htru2_vendor.py --sync-vendor` (`harness/docs_gate.sh --sync-htru2`) | re-vendoring from the local-only audit repo, the only path that may move a pinned byte |
+| `harness/docs_gate.sh` | a fresh fault that no gate reports (sabotage mutants, graded on exact tokens) |
+
+## Glossary
+
+- **Recall@tau** — the share of real pulsars a model keeps when the threshold admits only the pinned
+  fraction of clean signals.
+- **FPR / false-alarm rate** — how often a model calls interference or noise a candidate.
+- **Lock** — fixing that rate to one identical count for every model, so comparisons are fair.
+- **ROC-AUC / PR-AUC** — ranking quality with and without weighting for rarity.
+- **Negative control** — a deliberately broken run that must fail, or the gates are the broken part.
+- **Pin** — a recorded SHA-256 that later runs are checked against.
+
+---
+*Served from a vendored snapshot of a local-only repository (commit `b4f1d33`).
+Plain-English sibling:
+[`docs/plain-english/htru2-pulsar-governance.md`](../plain-english/htru2-pulsar-governance.html).*
 
 
 ================================================================================

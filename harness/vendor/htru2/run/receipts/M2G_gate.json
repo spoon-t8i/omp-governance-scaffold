@@ -1,0 +1,17 @@
+{
+  "cells_checked": 11,
+  "checks": [
+    "protocol",
+    "csv-pinned",
+    "env-vs-G0",
+    "splits-row-hash",
+    "na-cells",
+    "arm-schema-lock",
+    "val-score-hash",
+    "test-score-hash",
+    "tau-recompute",
+    "fpr-budget",
+    "metric-recompute"
+  ],
+  "status": "PASS"
+}

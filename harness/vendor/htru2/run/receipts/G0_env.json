@@ -1,0 +1,14 @@
+{
+  "cuda_hard_rule": "G0 exits rc=1 whenever CUDA_VISIBLE_DEVICES is set (any value, including empty)",
+  "cuda_visible_devices": null,
+  "libc": "glibc 2.44",
+  "machine": "x86_64",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "absent",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1"
+  },
+  "python_implementation": "CPython",
+  "python_version": "3.14.10 (main, Dec  8 2026, 12:11:07) [GCC 16.2.1 20261122]"
+}

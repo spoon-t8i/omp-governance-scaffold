@@ -130,6 +130,23 @@
 #       tree digest; figure-digest-euclid rewrites a pinned figure digest while SHA256SUMS stay
 #       true; array-byte-euclid flips one byte inside a sealed .npy under an intact checksum.
 #       Each requires the matching refusal, and each keeps its untouched control green.
+#   --sync-htru2              : refresh harness/vendor/htru2/ from the local-only HTRU2 audit repo
+#       (HTRU2_SRC), re-derive both served pages and rebuild llms-full.txt. Writes only with a live
+#       audit repo present; the audit repo has 0 git remotes, so this snapshot is the only link from
+#       a published numeral to the bytes that earned it.
+#   --mutant-*-htru2 (rc=1)   : both HTRU2 pulsar pages, the index card, the README row and the
+#       llms.txt entry re-derive from harness/vendor/htru2/ (Module 1+2 receipts, frozen
+#       pre-registration, 44 pinned preflight digests, the float64 score streams the false-alarm
+#       lock is recomputed from, six planted-sabotage receipts and the pin naming the audit HEAD).
+#       scores-cross-htru2 edits one vendored split-definition byte the duplicate audit contradicts;
+#       manifest-cross-htru2 rewrites the audit verdict under an intact pin; fact-drift-htru2 moves a
+#       published recall on both occurrences; prereg-stale-htru2 appends governance text after the
+#       pinned pre-registration, so the manifest fields stop re-deriving; mutant-cross-htru2 lowers
+#       the declared collapse cap under the shuffled draws; leak-cross-htru2 makes the injected arm
+#       claim the pinned csv digest, which cancels the out-of-band file the leak needs;
+#       site-drift-htru2 moves the headline numeral the index card quotes. Every arm is graded on its exact failure token plus
+#       its untouched green control row, and every MODE is registered in the tail allow-list, so a
+#       caught fault exits 1 instead of silently exiting 0.
 #   --sync-euclid             : refresh harness/vendor/euclid_lenses_pilot/ from the live pilot
 #       and its log dir, re-pin SHA256SUMS and re-splice the three derived artifacts. Writes only
 #       with a live campaign present.
@@ -336,6 +353,18 @@ CGNSRC="${COMMENSAL_GEN_SRC:-$HOME/Projects/commensal-pointing-rfi-generalizatio
 # cgn_fact_ok <repo-root>: every numeral both generalization pages quote, re-derived from the
 # vendored receipts rather than from the page that quotes it.
 cgn_fact_ok(){ python3 "$CGNTOOL" --facts --root "$1"; }
+# HTRU2 pulsar governance audit (Modules 1+2): a frozen-rulebook pulsar search over the public
+# HTRU2 table, executed in a LOCAL-ONLY repo (0 git remotes) that draws no figures. Every numeral on
+# both pages is therefore graded against the vendored receipts, the pinned preflight digests and the
+# float64 score streams the false-alarm lock is recomputed from - never against the page quoting it.
+HTVEND=harness/vendor/htru2
+HTVTOOL=src/tools/htru2_vendor.py
+HTDOCGEN=src/tools/htru2_docs_gen.py
+HTPAGES="engineering/htru2-pulsar-governance.md plain-english/htru2-pulsar-governance.md"
+HTSRC="${HTRU2_SRC:-$HOME/Projects/htru2-pulsar-governance-audit}"
+# htru2_fact_ok <repo-root>: every numeral both HTRU2 pages quote, re-derived from the vendored
+# receipts rather than from the page that quotes it.
+htru2_fact_ok(){ python3 "$HTVTOOL" --facts --root "$1"; }
 SPVEND=harness/vendor/spherex_ice_pilot
 SPLIVE="${SPHEREX_LIVE:-$HOME/tmp/spherex_ice_pilot}"
 SPRUN=run/spherex-pilot-2026-12-19
@@ -822,7 +851,15 @@ case "${1:-}" in
   --mutant-contract-cross-commensal-gen) MODE=cgncontract ;;
   --mutant-fact-drift-commensal-gen)    MODE=cgnfact ;;
   --mutant-prereg-stale-commensal-gen)  MODE=cgnprereg ;;
-  *) echo "usage: $0 [--sync-commensal-gen|--mutant-pin-stale-commensal-gen|--mutant-contract-cross-commensal-gen|--mutant-fact-drift-commensal-gen|--mutant-prereg-stale-commensal-gen|--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat|--mutant-partial-sync|--mutant-vendor-drift-six|--mutant-pin-stale-six|--mutant-stale-six-figure|--mutant-stale-six-page|--mutant-six-path-leak|--mutant-unverified-contradiction|--mutant-home-leak-vendor|--mutant-stale-scint|--mutant-fact-drift-scint|--mutant-blind-scint-page|--mutant-stale-scint-region|--mutant-stale-scint-llms|--mutant-stripped-scint-marker|--mutant-vendor-drift-scint|--mutant-pin-stale-scint|--mutant-figure-digest-scint|--sync-scint|--mutant-stale-euclid|--mutant-fact-drift-euclid|--mutant-blind-euclid-page|--mutant-stale-euclid-region|--mutant-stale-euclid-llms|--mutant-stripped-euclid-marker|--mutant-vendor-drift-euclid|--mutant-pin-stale-euclid|--mutant-figure-digest-euclid|--mutant-array-byte-euclid|--sync-euclid|--sync-spherex|--mutant-stale-spherex|--mutant-fact-drift-spherex|--mutant-blind-spherex-page|--mutant-stale-spherex-region|--mutant-stale-spherex-llms|--mutant-stripped-spherex-marker|--mutant-vendor-drift-spherex|--mutant-pin-stale-spherex|--mutant-figure-digest-spherex|--mutant-array-byte-spherex|--mutant-unembedded-spherex-figure|--mutant-live-drift-spherex|--mutant-figure-byte-exoipm|--mutant-figure-data-exoipm|--mutant-pin-stale-exoipm|--mutant-fact-drift-exoipm|--sync-milkyway|--mutant-figure-byte-milkyway|--mutant-figure-data-milkyway|--mutant-pin-stale-milkyway|--mutant-fact-drift-milkyway|--mutant-g4-cross-milkyway|--sync-galaxy|--mutant-figure-byte-galaxy|--mutant-figure-data-galaxy|--mutant-pin-stale-galaxy|--mutant-fact-drift-galaxy||--sync-commensal|--mutant-figure-byte-commensal|--mutant-figure-data-commensal|--mutant-pin-stale-commensal|--mutant-fact-drift-commensal|--mutant-g4-cross-commensal]"
+  --sync-htru2)                        MODE=hpsync ;;
+  --mutant-scores-cross-htru2)         MODE=hppin ;;
+  --mutant-manifest-cross-htru2)       MODE=hpmanifest ;;
+  --mutant-fact-drift-htru2)           MODE=hpfact ;;
+  --mutant-prereg-stale-htru2)         MODE=hpprereg ;;
+  --mutant-mutant-cross-htru2)         MODE=hpmutok ;;
+  --mutant-leak-cross-htru2)           MODE=hpleak ;;
+  --mutant-site-drift-htru2)           MODE=hpsite ;;
+  *) echo "usage: $0 [--sync-commensal-gen|--mutant-pin-stale-commensal-gen|--mutant-contract-cross-commensal-gen|--mutant-fact-drift-commensal-gen|--mutant-prereg-stale-commensal-gen|--sync-htru2|--mutant-scores-cross-htru2|--mutant-manifest-cross-htru2|--mutant-fact-drift-htru2|--mutant-prereg-stale-htru2|--mutant-mutant-cross-htru2|--mutant-leak-cross-htru2|--mutant-site-drift-htru2|--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat|--mutant-partial-sync|--mutant-vendor-drift-six|--mutant-pin-stale-six|--mutant-stale-six-figure|--mutant-stale-six-page|--mutant-six-path-leak|--mutant-unverified-contradiction|--mutant-home-leak-vendor|--mutant-stale-scint|--mutant-fact-drift-scint|--mutant-blind-scint-page|--mutant-stale-scint-region|--mutant-stale-scint-llms|--mutant-stripped-scint-marker|--mutant-vendor-drift-scint|--mutant-pin-stale-scint|--mutant-figure-digest-scint|--sync-scint|--mutant-stale-euclid|--mutant-fact-drift-euclid|--mutant-blind-euclid-page|--mutant-stale-euclid-region|--mutant-stale-euclid-llms|--mutant-stripped-euclid-marker|--mutant-vendor-drift-euclid|--mutant-pin-stale-euclid|--mutant-figure-digest-euclid|--mutant-array-byte-euclid|--sync-euclid|--sync-spherex|--mutant-stale-spherex|--mutant-fact-drift-spherex|--mutant-blind-spherex-page|--mutant-stale-spherex-region|--mutant-stale-spherex-llms|--mutant-stripped-spherex-marker|--mutant-vendor-drift-spherex|--mutant-pin-stale-spherex|--mutant-figure-digest-spherex|--mutant-array-byte-spherex|--mutant-unembedded-spherex-figure|--mutant-live-drift-spherex|--mutant-figure-byte-exoipm|--mutant-figure-data-exoipm|--mutant-pin-stale-exoipm|--mutant-fact-drift-exoipm|--sync-milkyway|--mutant-figure-byte-milkyway|--mutant-figure-data-milkyway|--mutant-pin-stale-milkyway|--mutant-fact-drift-milkyway|--mutant-g4-cross-milkyway|--sync-galaxy|--mutant-figure-byte-galaxy|--mutant-figure-data-galaxy|--mutant-pin-stale-galaxy|--mutant-fact-drift-galaxy||--sync-commensal|--mutant-figure-byte-commensal|--mutant-figure-data-commensal|--mutant-pin-stale-commensal|--mutant-fact-drift-commensal|--mutant-g4-cross-commensal]"
      echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2 ;;
 esac
 
@@ -1251,7 +1288,10 @@ PY
 --mutant-pin-stale-commensal --mutant-fact-drift-commensal \
 --mutant-pin-stale-commensal-gen --mutant-contract-cross-commensal-gen \
 --mutant-fact-drift-commensal-gen --mutant-prereg-stale-commensal-gen \
---mutant-g4-cross-commensal; do
+--mutant-g4-cross-commensal \
+--mutant-scores-cross-htru2 --mutant-manifest-cross-htru2 --mutant-fact-drift-htru2 \
+--mutant-prereg-stale-htru2 --mutant-mutant-cross-htru2 --mutant-leak-cross-htru2 \
+--mutant-site-drift-htru2; do
     out="$TMP/${m#--}.out"; r=0; bash "harness/docs_gate.sh" "$m" >"$out" 2>&1 || r=$?
     # An arm that could not grade a control says so on its own stdout; that note otherwise
     # stays in the per-arm file, and an arm that graded less still exits 1 like a clean one.
@@ -1372,6 +1412,23 @@ yes_ 'both commensal generalization pages call the audit repo local-only and the
      "$(grep -qi 'local-only' "$DOCS/engineering/commensal-pointing-rfi-generalization.md" \
          && grep -qi 'local-only' "$DOCS/plain-english/commensal-pointing-rfi-generalization.md" \
          && grep -q -- '--sync-commensal-gen' "$DOCS/engineering/commensal-pointing-rfi-generalization.md" \
+       && printf yes || printf no)"
+yes_ 'htru2_vendor verifies the vendored pulsar receipts against sums, pin and the score-stream digests' \
+     "$(yesrc python3 "$HTVTOOL" --verify-vendor)"
+yes_ 'htru2_vendor re-derives the FPR lock, split overlaps, protocol and mutant bindings from the vendored bytes' \
+     "$(yesrc python3 "$HTVTOOL" --check)"
+yes_ 'the HTRU2 pulsar pages quote the numerals the vendored receipts yield' \
+     "$(yesrc htru2_fact_ok "$REPO")"
+yes_ 'the HTRU2 fact rows re-derive at least 60 receipt-bound numerals across both pages' \
+     "$(n="$(python3 "$HTVTOOL" --facts 2>/dev/null | sed -n 's/^FACT-OK pages=2 facts=\([0-9]\{1,\}\)$/\1/p')"; [ -n "$n" ] && [ "$n" -ge 60 ] && printf yes || printf no)"
+yes_ 'htru2_docs_gen regenerates both served HTRU2 pages byte-for-byte' \
+     "$(yesrc python3 "$HTDOCGEN" --check)"
+yes_ 'the HTRU2 index card, README row and llms.txt entry quote only receipt-derived numerals' \
+     "$(yesrc python3 "$HTVTOOL" --site)"
+yes_ 'both HTRU2 pages call the audit repo local-only and the engineering page names the re-pin path' \
+     "$(grep -qi 'local-only' "$DOCS/engineering/htru2-pulsar-governance.md" \
+         && grep -qi 'local-only' "$DOCS/plain-english/htru2-pulsar-governance.md" \
+         && grep -q -- '--sync-htru2' "$DOCS/engineering/htru2-pulsar-governance.md" \
        && printf yes || printf no)"
 yes_ 'printed_form_check accepts the vendored printed-form claim' \
        "$(yesrc python3 "$PDFCHK" --check harness/vendor/seti_plasma_pilot)"
@@ -3671,6 +3728,180 @@ PY
 fi
 
 
+if [ "$MODE" = hpsync ]; then
+  [ -f "$HTSRC/run/module2/audit_manifest.json" ] \
+    || { echo "sync-htru2: no live audit repo at $HTSRC"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  python3 "$HTVTOOL" --sync-vendor --source "$HTSRC" --root "$REPO" >/dev/null \
+    || { echo "sync-htru2: sync refused"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  python3 "$HTDOCGEN" --write --root "$REPO" >/dev/null \
+    || { echo "sync-htru2: page regeneration refused"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  python3 src/tools/bundle_docs.py >/dev/null \
+    || { echo "sync-htru2: bundle rebuild failed"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  yes_ 'freshly vendored HTRU2 snapshot verifies against sums, pin and the score-stream digests' \
+       "$(yesrc python3 "$HTVTOOL" --verify-vendor)"
+  yes_ 'the re-vendored HTRU2 manifest re-derives the lock, protocol and mutant bindings' \
+       "$(yesrc python3 "$HTVTOOL" --check)"
+  yes_ 'the served HTRU2 pages match the re-vendored receipts byte-for-byte' \
+       "$(yesrc python3 "$HTDOCGEN" --check)"
+  yes_ 'the re-vendored HTRU2 pages still quote the receipt numerals' \
+       "$(yesrc htru2_fact_ok "$REPO")"
+  yes_ 'the re-vendored HTRU2 snapshot carries no machine-local path' \
+       "$(yesrc python3 src/tools/vendor_scrub.py --check "$HTVEND")"
+  site_currency
+  echo " commit harness/vendor/htru2 and the re-spliced docs/ artifacts"
+fi
+
+# htru2fix sets HPR to a writable copy of everything the HTRU2 checks read: the vendored snapshot,
+# both pages and the three site files. Called as a plain statement, never in a command substitution,
+# so the cleanup trap lands on the main shell and the fixture outlives the call.
+htru2fix(){
+  HPT="$(mktemp -d)"; trap 'rm -rf "$HPT"' EXIT
+  mkdir -p "$HPT/r/$HTVEND" "$HPT/r/docs/engineering" "$HPT/r/docs/plain-english"
+  cp -a "$HTVEND"/. "$HPT/r/$HTVEND/"
+  for pg in $HTPAGES; do cp "$DOCS/$pg" "$HPT/r/docs/$pg"; done
+  cp docs/index.html "$HPT/r/docs/index.html"
+  cp docs/llms.txt "$HPT/r/docs/llms.txt"
+  cp README.md "$HPT/r/README.md"
+  HPR="$HPT/r"
+}
+
+if [ "$MODE" = hppin ]; then
+  htru2fix; root="$HPR"
+  python3 - "$root/$HTVEND/run/preflight/splits.json" <<'PY' || { echo "htru2 scores arm: no split numeral to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import json, pathlib, sys
+p = pathlib.Path(sys.argv[1]); d = json.loads(p.read_text(encoding="utf-8"))
+assert isinstance(d.get("max_group_size"), int), "no committed group size to perturb"
+d["max_group_size"] = d["max_group_size"] + 1
+p.write_text(json.dumps(d, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+PY
+  yes=no
+  out="$(python3 "$HTVTOOL" --verify-vendor --root "$root" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"DATA-CROSS"* ]] && [[ "$out" == *"max_group_size"* ]] \
+    && yes=yes || yes=no
+  yes_ 'the HTRU2 score-stream row refuses a vendored split definition the duplicate audit denies' "$yes"
+  yes=no
+  out="$(python3 "$HTVTOOL" --verify-vendor 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"VERIFY-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed HTRU2 snapshot is the receipt and float64 bytes it pins' "$yes"
+fi
+
+if [ "$MODE" = hpmanifest ]; then
+  htru2fix; root="$HPR"
+  python3 - "$root/$HTVEND/audit_manifest.json" <<'PY' || { echo "htru2 manifest arm: no verdict field to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import json, pathlib, sys
+p = pathlib.Path(sys.argv[1]); d = json.loads(p.read_text(encoding="utf-8"))
+assert d.get("outcome", "").startswith("M2G PASS="), "no committed outcome tally to perturb"
+d["outcome"] = d["outcome"].replace("PASS=13 FAIL=0", "PASS=12 FAIL=1", 1)
+p.write_text(json.dumps(d, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+PY
+  yes=no
+  out="$(python3 "$HTVTOOL" --verify-vendor --root "$root" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"PIN-MISMATCH"* ]] && yes=yes || yes=no
+  yes_ 'the HTRU2 manifest row refuses an audit verdict the pin does not carry' "$yes"
+  yes=no
+  out="$(python3 "$HTVTOOL" --verify-vendor 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"VERIFY-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed HTRU2 manifest is the verdict its pin digests' "$yes"
+fi
+
+if [ "$MODE" = hpfact ]; then
+  htru2fix; root="$HPR"
+  python3 - "$root/docs/engineering/htru2-pulsar-governance.md" <<'PY' || { echo "htru2 fact arm: no numeral to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import pathlib, re, sys
+f = pathlib.Path(sys.argv[1]); t = f.read_text(encoding="utf-8")
+if "0.8689" not in t:
+    raise SystemExit(1)
+f.write_text(t.replace("0.8689", "0.8688"), encoding="utf-8")
+PY
+  yes=no
+  out="$(python3 "$HTVTOOL" --facts --root "$root" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"FACT-DRIFT"* ]] && yes=yes || yes=no
+  yes_ 'the HTRU2 fact row refuses a page whose quoted test recall drifted from the receipt' "$yes"
+  yes=no
+  out="$(python3 "$HTVTOOL" --facts 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"FACT-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed HTRU2 pages quote the numerals the receipts yield' "$yes"
+fi
+
+if [ "$MODE" = hpprereg ]; then
+  htru2fix; root="$HPR"
+  python3 - "$root/$HTVEND/PREREGISTRATION.md" <<'PY' || { echo "htru2 prereg arm: no pinned pre-registration to stale"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import pathlib, sys
+f = pathlib.Path(sys.argv[1])
+f.write_text(f.read_text(encoding="utf-8") + "\n<!-- governance line added after the audit closed -->\n", encoding="utf-8")
+PY
+  yes=no
+  out="$(python3 "$HTVTOOL" --check --root "$root" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"AUDIT-CROSS"* ]] && [[ "$out" == *"docs_sha256"* ]] \
+    && yes=yes || yes=no
+  yes_ 'the HTRU2 pre-registration row refuses governance text that left its pin' "$yes"
+  yes=no
+  out="$(python3 "$HTVTOOL" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed HTRU2 pre-registration matches the digest its manifest records' "$yes"
+fi
+
+if [ "$MODE" = hpmutok ]; then
+  htru2fix; root="$HPR"
+  python3 - "$root/$HTVEND/run/mutants/m4_label_shuffle.json" <<'PY' || { echo "htru2 mutant arm: no shuffled draw to lift"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import json, pathlib, sys
+p = pathlib.Path(sys.argv[1]); d = json.loads(p.read_text(encoding="utf-8"))
+assert isinstance(d.get("max_cap"), float) and d["arms"], "no collapse cap to lower"
+d["max_cap"] = min(a["max"] for a in d["arms"].values()) - 0.05
+p.write_text(json.dumps(d, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+PY
+  yes=no
+  out="$(python3 "$HTVTOOL" --check --root "$root" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"MUTANT-CROSS"* ]] && [[ "$out" == *"collapsed flag disagrees"* ]] \
+    && yes=yes || yes=no
+  yes_ 'the HTRU2 mutant row refuses a shuffle receipt whose band denies its own collapse cap' "$yes"
+  yes=no
+  out="$(python3 "$HTVTOOL" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed HTRU2 label-shuffle receipt is inside the collapse band it claims' "$yes"
+fi
+
+if [ "$MODE" = hpleak ]; then
+  htru2fix; root="$HPR"
+  python3 - "$root/$HTVEND/run/mutants/m6_feature_leak.json" <<'PY' || { echo "htru2 leak arm: no csv digest to rewrite"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import json, pathlib, sys
+p = pathlib.Path(sys.argv[1]); d = json.loads(p.read_text(encoding="utf-8"))
+green = json.loads((p.parent.parent / "module2/bakeoff_receipt.json").read_text(encoding="utf-8"))
+hits = [c for c in d["cells"] if "label_leak" in c["features"]]
+assert len(hits) == 1 and len(green.get("csv_sha256", "")) == 64, "no injected leak cell to re-anchor"
+hits[0]["csv_sha256"] = green["csv_sha256"]
+p.write_text(json.dumps(d, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+PY
+  yes=no
+  out="$(python3 "$HTVTOOL" --check --root "$root" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"MUTANT-CROSS"* ]] && [[ "$out" == *"no out-of-band CSV"* ]] \
+    && yes=yes || yes=no
+  yes_ 'the HTRU2 leak row refuses an injected arm claiming the pinned table it never scored on' "$yes"
+  yes=no
+  out="$(python3 "$HTVTOOL" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed HTRU2 leaked-feature run reports on the csv its pin seals' "$yes"
+fi
+
+if [ "$MODE" = hpsite ]; then
+  htru2fix; root="$HPR"
+  python3 - "$root/docs/index.html" <<'PY' || { echo "htru2 site arm: no headline numeral to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import pathlib, sys
+f = pathlib.Path(sys.argv[1]); t = f.read_text(encoding="utf-8")
+if "17,898" not in t:
+    raise SystemExit(1)
+f.write_text(t.replace("17,898", "17,897", 1), encoding="utf-8")
+PY
+  yes=no
+  out="$(python3 "$HTVTOOL" --site --root "$root" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"SITE-DRIFT"* ]] && yes=yes || yes=no
+  yes_ 'the HTRU2 site row refuses an index card quoting a row count the receipts do not print' "$yes"
+  yes=no
+  out="$(python3 "$HTVTOOL" --site 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"SITE-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed index card, README row and llms.txt entry match the receipts' "$yes"
+fi
+
 if [ "$MODE" = sixpage ]; then
   rm -rf "$TMP/dr"; mkdir -p "$TMP/dr"; cp -a docs "$TMP/dr/docs"
   python3 - "$TMP/dr/docs/plain-english/seam-01.md" <<'PY' || { echo "six mutant: no numeral to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
@@ -3866,6 +4097,10 @@ if [ "$MODE" = numeral ] || [ "$MODE" = bundle ] || [ "$MODE" = asset ] \
    || [ "$MODE" = cppin ] || [ "$MODE" = cpfact ] || [ "$MODE" = cpg4cross ] \
    || [ "$MODE" = cgnpin ] || [ "$MODE" = cgncontract ] \
    || [ "$MODE" = cgnfact ] || [ "$MODE" = cgnprereg ] \
+   || [ "$MODE" = hppin ] || [ "$MODE" = hpmanifest ] \
+   || [ "$MODE" = hpfact ] || [ "$MODE" = hpprereg ] \
+   || [ "$MODE" = hpmutok ] || [ "$MODE" = hpleak ] \
+   || [ "$MODE" = hpsite ] \
    || [ "$MODE" = homeleak ] \
    || [ "$MODE" = sixclaim ] \
    || [ "$MODE" = partialsync ]; then

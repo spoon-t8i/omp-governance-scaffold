@@ -1,0 +1,34 @@
+{
+  "content_length_header": "",
+  "credentials_used": false,
+  "csv_bytes": 1730114,
+  "csv_rows": 17898,
+  "csv_rows_with_9_columns": 17898,
+  "csv_sha256": "b13b4d8929e96ecd196e464c1c8a454c3ac2ffa631015f6388957531a9923f59",
+  "expected_feature_count": 8,
+  "http_status": 200,
+  "schema": [
+    "profile_mean",
+    "profile_std",
+    "profile_kurtosis",
+    "profile_skewness",
+    "dmsnr_mean",
+    "dmsnr_std",
+    "dmsnr_kurtosis",
+    "dmsnr_skewness",
+    "class"
+  ],
+  "selected_url": "https://archive.ics.uci.edu/ml/machine-learning-databases/00372/HTRU2.zip",
+  "urls_tried": [
+    "https://archive.ics.uci.edu/ml/machine-learning-databases/00372/HTRU2.zip",
+    "https://archive.ics.uci.edu/static/public/372/htru2.zip"
+  ],
+  "zip_bytes": 1563015,
+  "zip_member": "HTRU_2.csv",
+  "zip_members": [
+    "HTRU_2.arff",
+    "HTRU_2.csv",
+    "Readme.txt"
+  ],
+  "zip_sha256": "ba442c076dd22a8952700f26e38499fc1806037dcf7bea0e125e6bfba393f379"
+}

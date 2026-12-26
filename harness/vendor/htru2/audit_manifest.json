@@ -1,0 +1,369 @@
+{
+ "arms": {
+  "arms": [
+   "A1",
+   "A2",
+   "A3",
+   "A4"
+  ],
+  "cells": 11,
+  "groups": {
+   "dmsnr": [
+    "A2",
+    "A3",
+    "A4"
+   ],
+   "full": [
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+   ],
+   "profile": [
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+   ]
+  }
+ },
+ "cells": [
+  {
+   "arm": "A1",
+   "features": 1,
+   "fpr_val": 0.01014760147601476,
+   "group": "full",
+   "pr_auc": 0.8847645164266714,
+   "recall_at_tau": 0.8292682926829268,
+   "roc_auc": 0.9680159301593017,
+   "tau": -1.4048904149948855,
+   "test_n": 3580,
+   "test_n_pos": 328
+  },
+  {
+   "arm": "A2",
+   "features": 8,
+   "fpr_val": 0.01014760147601476,
+   "group": "full",
+   "pr_auc": 0.9065490739265614,
+   "recall_at_tau": 0.8689024390243902,
+   "roc_auc": 0.9732481699816998,
+   "tau": -1.4083596308919564,
+   "test_n": 3580,
+   "test_n_pos": 328
+  },
+  {
+   "arm": "A3",
+   "features": 8,
+   "fpr_val": 0.01014760147601476,
+   "group": "full",
+   "pr_auc": 0.9171962297606278,
+   "recall_at_tau": 0.8658536585365854,
+   "roc_auc": 0.9764633583835838,
+   "tau": -0.3850250850001535,
+   "test_n": 3580,
+   "test_n_pos": 328
+  },
+  {
+   "arm": "A4",
+   "features": 8,
+   "fpr_val": 0.01014760147601476,
+   "group": "full",
+   "pr_auc": 0.9098072935194385,
+   "recall_at_tau": 0.8689024390243902,
+   "roc_auc": 0.9736212987129871,
+   "tau": 0.322,
+   "test_n": 3580,
+   "test_n_pos": 328
+  },
+  {
+   "arm": "A1",
+   "features": 1,
+   "fpr_val": 0.01014760147601476,
+   "group": "profile",
+   "pr_auc": 0.8847645164266714,
+   "recall_at_tau": 0.8292682926829268,
+   "roc_auc": 0.9680159301593017,
+   "tau": -1.4048904149948855,
+   "test_n": 3580,
+   "test_n_pos": 328
+  },
+  {
+   "arm": "A2",
+   "features": 4,
+   "fpr_val": 0.01014760147601476,
+   "group": "profile",
+   "pr_auc": 0.8929107623378421,
+   "recall_at_tau": 0.8384146341463414,
+   "roc_auc": 0.9701731392313925,
+   "tau": -1.4910753930436567,
+   "test_n": 3580,
+   "test_n_pos": 328
+  },
+  {
+   "arm": "A3",
+   "features": 4,
+   "fpr_val": 0.01014760147601476,
+   "group": "profile",
+   "pr_auc": 0.8964270109049537,
+   "recall_at_tau": 0.8475609756097561,
+   "roc_auc": 0.9721034710347104,
+   "tau": -0.5761339907123904,
+   "test_n": 3580,
+   "test_n_pos": 328
+  },
+  {
+   "arm": "A4",
+   "features": 4,
+   "fpr_val": 0.01014760147601476,
+   "group": "profile",
+   "pr_auc": 0.8873023667470247,
+   "recall_at_tau": 0.8384146341463414,
+   "roc_auc": 0.9611078923289234,
+   "tau": 0.334,
+   "test_n": 3580,
+   "test_n_pos": 328
+  },
+  {
+   "arm": "A2",
+   "features": 4,
+   "fpr_val": 0.01014760147601476,
+   "group": "dmsnr",
+   "pr_auc": 0.3410781192839566,
+   "recall_at_tau": 0.009146341463414634,
+   "roc_auc": 0.8838913389133891,
+   "tau": 0.24077671690615743,
+   "test_n": 3580,
+   "test_n_pos": 328
+  },
+  {
+   "arm": "A3",
+   "features": 4,
+   "fpr_val": 0.01014760147601476,
+   "group": "dmsnr",
+   "pr_auc": 0.7488841058353843,
+   "recall_at_tau": 0.573170731707317,
+   "roc_auc": 0.9320057263072631,
+   "tau": 0.3671824464981944,
+   "test_n": 3580,
+   "test_n_pos": 328
+  },
+  {
+   "arm": "A4",
+   "features": 4,
+   "fpr_val": 0.01014760147601476,
+   "group": "dmsnr",
+   "pr_auc": 0.7391603407755074,
+   "recall_at_tau": 0.5701219512195121,
+   "roc_auc": 0.9298396108961089,
+   "tau": 0.67,
+   "test_n": 3580,
+   "test_n_pos": 328
+  }
+ ],
+ "data": {
+  "columns": 9,
+  "credentials": false,
+  "csv_bytes": 1730114,
+  "csv_rows": 17898,
+  "csv_sha256": "b13b4d8929e96ecd196e464c1c8a454c3ac2ffa631015f6388957531a9923f59",
+  "features": 8,
+  "http_status": 200,
+  "urls": 2,
+  "urls_selected": "https://archive.ics.uci.edu/ml/machine-learning-databases/00372/HTRU2.zip",
+  "zip_bytes": 1563015,
+  "zip_member": "HTRU_2.csv",
+  "zip_sha256": "ba442c076dd22a8952700f26e38499fc1806037dcf7bea0e125e6bfba393f379"
+ },
+ "docs_sha256": {
+  "PREREGISTRATION.md": "e60a09d8fe199903a3a617efa29ed7dff0d5c2add389f1c313ca8437493f83aa",
+  "perm-record.md": "cb5f2e96e54628029e01c0e5b5591deaeb03a34632071a402fa1713c7654e385"
+ },
+ "env": {
+  "cuda": null,
+  "libc": "glibc 2.44",
+  "machine": "x86_64",
+  "numpy": "2.5.5",
+  "pandas": "absent",
+  "python": "3.14.10 (main, Dec  8 2026, 12:11:07) [GCC 16.2.1 20261122]",
+  "scikit-learn": "1.10.0",
+  "scipy": "1.18.1"
+ },
+ "g1_pins": 44,
+ "g2_checks": {
+  "class_domain": "PASS",
+  "columns": "PASS",
+  "finite": "PASS",
+  "index_disjoint": "PASS",
+  "row_hash_disjoint": "PASS",
+  "split_coverage": "PASS",
+  "split_hash": "PASS",
+  "stratification": "PASS (<= 0.002)"
+ },
+ "global": {
+  "assignment_rule": "whole duplicate groups assigned to one split (greedy class-deficit, seeded)",
+  "max_group_size": 1,
+  "n_duplicate_extra_rows": 0,
+  "n_pos": 1639,
+  "n_rows": 17898,
+  "n_unique_row_groups": 17898,
+  "nan_or_inf": 0,
+  "pos_rate": 0.091574,
+  "seed": 20261225
+ },
+ "lock": {
+  "cells": 11,
+  "count": 33,
+  "denominator": 3252,
+  "ratio": 0.01014760147601476
+ },
+ "m2g": {
+  "cells_checked": 11,
+  "checks": [
+   "protocol",
+   "csv-pinned",
+   "env-vs-G0",
+   "splits-row-hash",
+   "na-cells",
+   "arm-schema-lock",
+   "val-score-hash",
+   "test-score-hash",
+   "tau-recompute",
+   "fpr-budget",
+   "metric-recompute"
+  ],
+  "status": "PASS"
+ },
+ "m4": {
+  "arms": {
+   "A2": {
+    "collapsed": true,
+    "draws": 10,
+    "max": 0.8619320568205682,
+    "mean": 0.5797770790207901,
+    "min": 0.23920364203642036
+   },
+   "A3": {
+    "collapsed": true,
+    "draws": 10,
+    "max": 0.6766773917739178,
+    "mean": 0.4856900912759127,
+    "min": 0.32931048060480606
+   }
+  },
+  "collapsed": true,
+  "k": 10,
+  "max_cap": 0.9,
+  "mean_band": [
+   0.35,
+   0.65
+  ],
+  "scope": "train labels only; features and test untouched",
+  "seeds": [
+   20261225,
+   20261234
+  ]
+ },
+ "m5": {
+  "cells": 11,
+  "claimed_ratio": 0.01014760147601476,
+  "drifted": [
+   "dmsnr/A2",
+   "dmsnr/A3",
+   "dmsnr/A4",
+   "full/A1",
+   "full/A2",
+   "full/A3",
+   "full/A4",
+   "profile/A1",
+   "profile/A2",
+   "profile/A3",
+   "profile/A4"
+  ],
+  "ties": [
+   "val_negative_quantile_0.99_higher"
+  ]
+ },
+ "m6": {
+  "arm": "A2",
+  "cells": 12,
+  "features": [
+   "label_leak"
+  ],
+  "green_cells": 11,
+  "group": "full",
+  "own_csv_sha256": "c056271fac6ce0b1fe91fee183cf80c5b3e64e30a04643c4526ef8a554021574",
+  "pinned_feature_count": 8,
+  "test_pr_auc": 1.0,
+  "test_recall_at_tau": 1.0,
+  "test_roc_auc": 1.0
+ },
+ "na_cells": {
+  "cells": 1,
+  "detail": [
+   {
+    "arm": "A1",
+    "group": "dmsnr",
+    "reason": "profile_kurtosis is absent from the dmsnr feature group"
+   }
+  ]
+ },
+ "outcome": "M2G PASS=13 FAIL=0 rc=0",
+ "protocol": {
+  "applied_to_test": "unchanged",
+  "fit": "train-only",
+  "fpr_enforcement": "val_neg_count_at_or_above_tau<=1%+5_ties",
+  "fpr_target": 0.01,
+  "seed": 20261225,
+  "tau": "quantile(val_negative_scores, 0.99, method='higher')",
+  "tau_source": "val_only"
+ },
+ "schema": [
+  "profile_mean",
+  "profile_std",
+  "profile_kurtosis",
+  "profile_skewness",
+  "dmsnr_mean",
+  "dmsnr_std",
+  "dmsnr_kurtosis",
+  "dmsnr_skewness",
+  "class"
+ ],
+ "source_head": "b4f1d33",
+ "source_repo": "htru2-pulsar-governance-audit",
+ "split_fractions": {
+  "test": 0.2,
+  "train": 0.6,
+  "val": 0.2
+ },
+ "split_overlaps": {
+  "train_test": 0,
+  "train_val": 0,
+  "val_test": 0
+ },
+ "splits": {
+  "test": {
+   "dev": 4.6e-05,
+   "n": 3580,
+   "n_pos": 328,
+   "pos_rate": 0.09162,
+   "row_sha256": "14afbdbac2cb0e1bc546d3230d4d7c8d62cd9e30a402e3ef35edeea16e607d53"
+  },
+  "train": {
+   "dev": 3e-05,
+   "n": 10738,
+   "n_pos": 983,
+   "pos_rate": 0.091544,
+   "row_sha256": "cd9fcc0ef39cee03715e4dbb87e86d63dc2b78a7e33a392b5a021a8161bff282"
+  },
+  "val": {
+   "dev": 4.6e-05,
+   "n": 3580,
+   "n_pos": 328,
+   "pos_rate": 0.09162,
+   "row_sha256": "bfa115686c8aa4d1e38a289fc9e65416f4e8446250698960f6c8ea0161679150"
+  }
+ },
+ "tie_budget": 5,
+ "tool": "src/tools/htru2_vendor.py"
+}
