@@ -1564,6 +1564,8 @@ yes_ 'all four ASKAP figure embeds are live: both PNGs on both served pages' \
      "$(n=0; for g in "$AFIG1" "$AFIG2"; do for p in "$AENG" "$APLAIN"; do grep -q "$g" "$DOCS/$p" && n=$((n + 1)); done; done; [ "$n" -eq 4 ] && printf yes || printf no)"
 yes_ 'both served ASKAP figures carry real ink at their pinned pixel size' \
      "$(yesrc askap_ink_ok)"
+yes_ 'both served ASKAP pages embed every figure as markdown image syntax: zero raw <img> tags' \
+     "$(if grep -qi '<img' "$DOCS/$AENG" || grep -qi '<img' "$DOCS/$APLAIN"; then printf no; else printf yes; fi)"
 yes_ 'askap_vendor scans the vendored ASKAP files and both pages for local path leaks' \
      "$(yesrc python3 "$AVTOOL" --leaks)"
 yes_ 'the ASKAP index card, README row and llms.txt entry quote only receipt-derived numerals' \

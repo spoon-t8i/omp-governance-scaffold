@@ -9,7 +9,7 @@ Grades the published surface, not the filesystem: GitHub Pages serves <stem>.htm
 <stem>.md, so a relative href to a source file resolves fine on disk and 404s for the reader -
 which is exactly the class this refuses.
 
-Three checks, one exit code:
+Six checks, one exit code:
   1. images     - every local `![alt](path)` / `<img src="...">` resolves under docs/.
   2. page links - every relative link resolves to a page the site publishes, or to an asset
                   on disk; any href at a `.md` source is a dead link on the site.
@@ -21,6 +21,13 @@ Three checks, one exit code:
                   of a prose paragraph publishes as raw pipes the reader reads literally -
                   invisible to fresh-generation parity, because the bytes are what the
                   generator wrote and the renderer, not the generator, drops the structure.
+  5. raw img - figures in served markdown pages ride as `![alt](path)`, never a raw `<img>`
+     tag: the Pages build publishes these pages from markdown source, and a raw tag there
+     drops alt text from the reader and hides the figure from the asset walker above.
+  6. figure pins - every `harness/vendor/*/fig_manifest.json` figure digest must match the
+     served PNG byte-for-byte. A render tool reproduces its own output forever; this grades
+     the served tree against the pin, so a figure repinned without a re-render - or edited
+     in place - fails even where fresh-generation parity passes.
 An index with no site hrefs at all is reported as every page missing, never as clean.
 Remote, data:, anchor-only and mailto: references are skipped; docs/llms-full.txt is a text
 bundle with no server surface, so its mirrored hrefs and pipes are not graded.
@@ -32,6 +39,8 @@ import argparse
 import pathlib
 import posixpath
 import re
+import hashlib
+import json
 import sys
 
 # Where the committed docs are published; the Pages build turns each docs/*.md into this.
@@ -127,6 +136,42 @@ def index_gaps(docs: pathlib.Path):
     return sorted(hrefs - pub), sorted(pub - hrefs)
 
 
+def raw_imgs(docs: pathlib.Path):
+    """Raw HTML <img> tags in served markdown pages, as '<rel>:<line>: RAW-IMG'."""
+    out = []
+    for p in sorted(docs.rglob("*.md")):
+        if not p.is_file():
+            continue
+        for i, ln in enumerate(p.read_text(encoding="utf-8").splitlines()):
+            if "<img" in ln.lower():
+                out.append(f"{p.relative_to(docs).as_posix()}:{i + 1}: RAW-IMG")
+    return out
+
+
+def pin_stale_figures(docs: pathlib.Path):
+    """Pinned figure digests that no longer match the served bytes, as '<rel>: <why>'.
+
+    A docs dir with no vendor tree beside it (a mutant's copied page dir) has no pins to
+    grade and is skipped rather than failed.
+    """
+    out = []
+    vend = docs.parent / "harness" / "vendor"
+    if not vend.is_dir():
+        return out
+    for mf in sorted(vend.glob("*/fig_manifest.json")):
+        man = json.loads(mf.read_text(encoding="utf-8"))
+        figs = man.get("figures")
+        if not isinstance(figs, dict):
+            continue  # only the rel->sha256 map is a pin schema; metric rows are not
+        for rel, want in sorted(figs.items()):
+            f = docs / rel
+            if not f.is_file():
+                out.append(f"{rel}: pinned figure missing from the served tree")
+            elif hashlib.sha256(f.read_bytes()).hexdigest() != want:
+                out.append(f"{rel}: served bytes do not match the {mf.parent.name} pin")
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description='fail when a docs page references a missing asset, '
                                              'hrefs a page the site does not serve, or an index '
@@ -145,8 +190,14 @@ def main():
     glued = glued_tables(docs)
     for g in glued:
         print(f'unrendered table: {g} (blank line required before the header row)')
+    raw = raw_imgs(docs)
+    for g in raw:
+        print(f'raw html image tag: {g} (markdown image syntax only)')
+    stale = pin_stale_figures(docs)
+    for s in stale:
+        print(f'stale figure pin: {s}')
     n = sum(1 for p in list(docs.glob('*.md')) + [docs / 'index.html'] if p.is_file())
-    fails = len(bad) + len(phantom) + len(missing) + len(glued)
+    fails = len(bad) + len(phantom) + len(missing) + len(glued) + len(raw) + len(stale)
     print(f'check_docs_assets: {"BROKEN" if fails else "ok"} ({n} pages, {fails} unresolved)')
     return 1 if fails else 0
 

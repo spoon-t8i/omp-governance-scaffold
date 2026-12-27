@@ -21,6 +21,11 @@ Table `AS110.racs_low2_v_v01` fetched over CDS TAP: `221 × 55` rows (`221` x `5
 
 Isolation: `10,262.6"` minimum cross-split separation, `0` tile overlap,
 `0` row-hash overlap, `0` source-id overlap - every row assigned exactly once.
+
+Because the paired Stokes I release (`AS110.racs_low2_v02`, `5,324,477` rows) was recorded but
+never ingested, the train-derived `LEAK_ABS` / `LEAK_FRAC` floors and the bright-Stokes-I-
+neighbour veto (`LEAKAGE_SUSPECT`) act as a **bounded substitute** for the full instrumental
+leakage characterization, not a complete one.
 ## Module 2 - Control-matched cross-arms and the signed-to-absolute amendment
 Two cross-match arms (`gaia_dr3`, `catwise_allwise`) share the sealed ceiling rule
 `k_max = floor(alpha x N_ctrl)` with `alpha = 0.025` on `N_ctrl = 44` controls, radii
@@ -46,14 +51,25 @@ max-shift-to-radius ratio `300.0x` exceeds the preregistered `100` floor.
 `12` null points). All `36` points are `sign_invariant` (re-derived under both sign
 conventions, same marginal). The lead is the sole test-split lead across the grid: `SOLE-TEST-LEAD-STABLE`.
 The CDS/SIMBA novelty query stayed `TAP-UNRESOLVED` (0 live queries resolved), and Module 6 records
-that honestly instead of synthesizing an answer.
+that honestly instead of synthesizing an answer: a failed observation is not a negative
+observation.
 ## Module 5 - Gaia DR3 proper-motion epoch propagation and stellar veto
 Gaia DR3 `778947608243864320` (`pmra = -4339.8496 mas/yr`, `pmdec = 960.6961 mas/yr`,
 parallax `203.8323 mas` => `4.906` pc) is propagated from ref epoch `2016.0`
 to the per-row `scan_start_mjd = 59659.60972` (RACS epoch `2022.21796`). Separation to
 `RACS_1110+43`: `27.834"` static -> `2.292"` propagated (`12.14x`,
-total pm `4.44"/yr`). Propagated separation <= 3.0" fires `PM-MATCHED-STELLAR`; post-veto
-claim-bearing counts fall `0 -> 0` (test) and `0` (val).
+total pm `4.44"/yr`). Propagated separation <= 3.0" fires `PM-MATCHED-STELLAR`.
+`RACS_1110+43` is thereby **retired by a high-confidence proper-motion match to Gaia DR3
+`778947608243864320` (`WX UMa`)** - the claim chronology is `0 -> 1 -> 0`: the signed cut masked
+the row (pre-amendment count `0`), the `|snr_V|` amendment uncovered it (`1`),
+and the per-row proper-motion propagation retired it (post-veto `0` test, `0` val).
+
+**Evidentiary boundaries.** A propagated `2.292"` match to a known nearby radio-active
+M-dwarf (`4.906` pc) is strong supporting evidence for the stellar-veto reading, but
+a positional cone match alone does not formally prove physical emission origin. A full causal
+attribution would additionally incorporate positional error ellipses, local Gaia source density
+and an explicit chance-coincidence probability (`P_cc`); none of those is computed here and no
+`P_cc` value is asserted.
 ![How far the radio tile sits from the Gaia star as the sky moves: far outside the locked match circle at the Gaia reference epoch, inside it at the survey scan moment, and outside again by the survey midpoint and the survey end - the match is a coordinate accident that exists only at one epoch](../assets/askap/wx_uma_epoch_separation.png)
 
 ## Module 6 - Final cross-module review packet
