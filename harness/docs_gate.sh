@@ -162,6 +162,9 @@
 #                                       operating-point test_tp_count it must equal (MARGINAL-CROSS)
 #   --mutant-fact-drift-chime (rc=1)    : a CHIME page quotes a numeral the receipts do not yield
 #   --mutant-prereg-stale-chime (rc=1)  : the vendored rulebook drifted from its sealed digest
+#   --mutant-figure-digest-askap (rc=1): a served ASKAP figure pin was rewritten while
+#                                        the PNG bytes and receipts stayed untouched, so
+#                                        nothing vouches for the pixels the page shows
 #   --mutant-table-glue-askap (rc=1)   : a published ASKAP table lost the blank line that opens
 #                                        its block, so the Pages build renders raw pipes
 #   --mutant-table-glue-chime (rc=1)   : a published CHIME table lost the blank line that opens
@@ -393,6 +396,9 @@ AVTOOL=src/tools/askap_vendor.py
 ADOCGEN=src/tools/askap_docs_gen.py
 AENG="engineering/askap-racs-low2-stokesv-governance.md"
 APLAIN="plain-english/askap-racs-low2-stokesv-governance.md"
+APLOTGEN=src/tools/askap_plots_gen.py
+AFIG1=assets/askap/stokesv_snr_polarization.png
+AFIG2=assets/askap/wx_uma_epoch_separation.png
 CPAGES="$CENG $CPLAIN"
 CSRC="${CHIME_SRC:-$HOME/Projects/chime-frb-cat2-repeater-audit}"
 chime_fact_ok(){ python3 "$CVTOOL" --facts --root "$1"; }
@@ -757,8 +763,35 @@ SYNC_SET=(harness/vendor docs/cfs-gate4.md docs/chemgym-v2.md docs/guppi-gate5.m
  docs/engineering/seti-broadband-far-bakeoff.md docs/plain-english/seti-broadband-far-bakeoff.md
  docs/assets/pilots/fig1_signal_zoo_waterfalls.png
  docs/assets/pilots/fig2_far_locked_bakeoff.png
- docs/assets/pilots/fig3_averaging_cliff.png)
+ docs/assets/pilots/fig3_averaging_cliff.png
+ docs/engineering/askap-racs-low2-stokesv-governance.md
+ docs/plain-english/askap-racs-low2-stokesv-governance.md
+ docs/assets/askap/stokesv_snr_polarization.png
+ docs/assets/askap/wx_uma_epoch_separation.png)
 sync_drift(){ git -C "$1" status --porcelain -- "${SYNC_SET[@]}" 2>/dev/null; }
+# askap_ink_ok: the manifest pin proves the served PNGs are the pinned bytes; this proves those
+# bytes are a plot rather than a blank canvas, inside the pinned pixel box. A figure that was
+# re-rendered empty, or resized out from under the pin, keeps byte parity and fails here.
+askap_ink_ok(){ python3 - <<'PYA'
+import json, pathlib
+import numpy as np
+from PIL import Image
+man = json.loads(pathlib.Path("harness/vendor/askap_racs_low2/fig_manifest.json")
+                   .read_text(encoding="utf-8"))
+bad = 0
+for rel, want in sorted(man["figures"].items()):
+    page = pathlib.Path("docs") / rel
+    if not page.is_file():
+        print(f"INK-MISSING {rel}"); bad += 1; continue
+    with Image.open(page) as im:
+        size, ink = list(im.size), float((np.asarray(im.convert("L")) < 235).mean())
+    if size != man["dims"][rel]:
+        print(f"INK-DIMS {rel}: {size} != pinned {man["dims"][rel]}"); bad += 1
+    if not 0.002 <= ink <= 0.60:
+        print(f"INK-FLAT {rel}: ink fraction {ink:.4f}"); bad += 1
+raise SystemExit(1 if bad else 0)
+PYA
+}
 # exo_fact_ok <docs-dir>: the fitted control gain exponent the vendored GUPPI receipt yields must
 # still be the numeral the engineering page prints. The figure and its pin can both be honest
 # while the prose around them has drifted, so the quote is graded against the data, not the PNG.
@@ -898,6 +931,7 @@ case "${1:-}" in
   --mutant-site-drift-chime)           MODE=cpsite ;;
   --mutant-table-glue-chime)           MODE=cptable ;;
   --mutant-table-glue-askap)           MODE=atable ;;
+  --mutant-figure-digest-askap)        MODE=afig ;;
   *) echo "usage: $0 [--sync-commensal-gen|--mutant-pin-stale-commensal-gen|--mutant-contract-cross-commensal-gen|--mutant-fact-drift-commensal-gen|--mutant-prereg-stale-commensal-gen|--sync-htru2|--mutant-scores-cross-htru2|--mutant-manifest-cross-htru2|--mutant-fact-drift-htru2|--mutant-prereg-stale-htru2|--mutant-mutant-cross-htru2|--mutant-leak-cross-htru2|--mutant-site-drift-htru2|--sync-chime|--mutant-scores-data-cross-chime|--mutant-marginal-cross-chime|--mutant-fact-drift-chime|--mutant-prereg-stale-chime|--mutant-site-drift-chime|--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat|--mutant-partial-sync|--mutant-vendor-drift-six|--mutant-pin-stale-six|--mutant-stale-six-figure|--mutant-stale-six-page|--mutant-six-path-leak|--mutant-unverified-contradiction|--mutant-home-leak-vendor|--mutant-stale-scint|--mutant-fact-drift-scint|--mutant-blind-scint-page|--mutant-stale-scint-region|--mutant-stale-scint-llms|--mutant-stripped-scint-marker|--mutant-vendor-drift-scint|--mutant-pin-stale-scint|--mutant-figure-digest-scint|--sync-scint|--mutant-stale-euclid|--mutant-fact-drift-euclid|--mutant-blind-euclid-page|--mutant-stale-euclid-region|--mutant-stale-euclid-llms|--mutant-stripped-euclid-marker|--mutant-vendor-drift-euclid|--mutant-pin-stale-euclid|--mutant-figure-digest-euclid|--mutant-array-byte-euclid|--sync-euclid|--sync-spherex|--mutant-stale-spherex|--mutant-fact-drift-spherex|--mutant-blind-spherex-page|--mutant-stale-spherex-region|--mutant-stale-spherex-llms|--mutant-stripped-spherex-marker|--mutant-vendor-drift-spherex|--mutant-pin-stale-spherex|--mutant-figure-digest-spherex|--mutant-array-byte-spherex|--mutant-unembedded-spherex-figure|--mutant-live-drift-spherex|--mutant-figure-byte-exoipm|--mutant-figure-data-exoipm|--mutant-pin-stale-exoipm|--mutant-fact-drift-exoipm|--sync-milkyway|--mutant-figure-byte-milkyway|--mutant-figure-data-milkyway|--mutant-pin-stale-milkyway|--mutant-fact-drift-milkyway|--mutant-g4-cross-milkyway|--sync-galaxy|--mutant-figure-byte-galaxy|--mutant-figure-data-galaxy|--mutant-pin-stale-galaxy|--mutant-fact-drift-galaxy||--sync-commensal|--mutant-figure-byte-commensal|--mutant-figure-data-commensal|--mutant-pin-stale-commensal|--mutant-fact-drift-commensal|--mutant-g4-cross-commensal]"
      echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2 ;;
 esac
@@ -1333,7 +1367,8 @@ PY
 --mutant-site-drift-htru2 \
 --mutant-scores-data-cross-chime --mutant-marginal-cross-chime \
 --mutant-fact-drift-chime --mutant-prereg-stale-chime --mutant-site-drift-chime \
---mutant-table-glue-chime --mutant-table-glue-askap; do
+--mutant-table-glue-chime --mutant-table-glue-askap \
+--mutant-figure-digest-askap; do
     out="$TMP/${m#--}.out"; r=0; bash "harness/docs_gate.sh" "$m" >"$out" 2>&1 || r=$?
     # An arm that could not grade a control says so on its own stdout; that note otherwise
     # stays in the per-arm file, and an arm that graded less still exits 1 like a clean one.
@@ -1523,6 +1558,12 @@ yes_ 'askap_vendor re-derives the full fact-pin set both served ASKAP pages quot
      "$(yesrc python3 "$AVTOOL" --facts)"
 yes_ 'askap_docs_gen regenerates both served ASKAP pages byte-for-byte' \
      "$(yesrc python3 "$ADOCGEN" --check)"
+yes_ 'askap_plots_gen re-renders both served ASKAP figures pixel-for-pixel from the pinned receipts' \
+     "$(yesrc python3 "$APLOTGEN" --check)"
+yes_ 'all four ASKAP figure embeds are live: both PNGs on both served pages' \
+     "$(n=0; for g in "$AFIG1" "$AFIG2"; do for p in "$AENG" "$APLAIN"; do grep -q "$g" "$DOCS/$p" && n=$((n + 1)); done; done; [ "$n" -eq 4 ] && printf yes || printf no)"
+yes_ 'both served ASKAP figures carry real ink at their pinned pixel size' \
+     "$(yesrc askap_ink_ok)"
 yes_ 'askap_vendor scans the vendored ASKAP files and both pages for local path leaks' \
      "$(yesrc python3 "$AVTOOL" --leaks)"
 yes_ 'the ASKAP index card, README row and llms.txt entry quote only receipt-derived numerals' \
@@ -4202,6 +4243,38 @@ PYM
 fi
 
 
+if [ "$MODE" = afig ]; then
+  # The false-green this arm exists to kill: the vendored catalog, the pinned receipts and both
+  # served PNGs all stay untouched while one fig_manifest.json digest is rewritten, so a sums
+  # check and a page scan both sail past pixels nothing vouches for any more. The arm rewrites
+  # one digest inside a copy of the vendor tree; the control arm keeps the untouched tree green.
+  AROOT="$TMP/afig"
+  mkdir -p "$AROOT/harness" "$AROOT/docs/assets"
+  cp -a harness/vendor "$AROOT/harness/vendor"
+  cp -a docs/assets/askap "$AROOT/docs/assets/askap"
+  r=0; python3 - "$AROOT/harness/vendor/askap_racs_low2/fig_manifest.json" >"$TMP/afigmut.log" 2>&1 <<'PYM' || r=$?
+import json, pathlib, sys
+f = pathlib.Path(sys.argv[1]); d = json.loads(f.read_text(encoding="utf-8"))
+figs = d.get("figures") or {}
+if not figs:
+    sys.exit("no figure pins to rewrite")
+name = sorted(figs)[0]
+h = figs[name]
+d["figures"][name] = ("0" if h[0] != "0" else "1") + h[1:]
+f.write_text(json.dumps(d, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+print(f"rewrote {name}")
+PYM
+  yes_ 'perturbation rewrote one served ASKAP figure digest' \
+       "$([ "$r" = 0 ] && grep -q '^rewrote ' "$TMP/afigmut.log" && printf yes || printf no)"
+  out="$TMP/afig.out"; r=0; python3 "$APLOTGEN" --check --root "$AROOT" >"$out" 2>&1 || r=$?
+  yes_ 'askap_plots_gen refuses a figure pin that contradicts the bytes it serves' \
+       "$([ "$r" = 1 ] && grep -q 'FIG-DIGEST' "$out" && printf yes || printf no)"
+  yes=no
+  out="$(python3 "$APLOTGEN" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"PLOT-OK"* ]] && yes=yes
+  yes_ 'control: the untouched ASKAP figure pins still grade green' "$yes"
+fi
+
 if [ "$MODE" = atable ]; then
   # Same kramdown boundary law as the CHIME arm, on the ASKAP pair: a header glued to the
   # sentence above it publishes as literal pipes, and fresh-generation parity cannot see the
@@ -4424,7 +4497,7 @@ if [ "$MODE" = numeral ] || [ "$MODE" = bundle ] || [ "$MODE" = asset ] \
    || [ "$MODE" = spregion ] || [ "$MODE" = spllms ] || [ "$MODE" = spmarker ] \
    || [ "$MODE" = spvendor ] || [ "$MODE" = sppin ] || [ "$MODE" = spfig ] \
    || [ "$MODE" = sparr ] || [ "$MODE" = splive ] \
-   || [ "$MODE" = spembed ] \
+   || [ "$MODE" = spembed ] || [ "$MODE" = afig ] \
    || [ "$MODE" = sixvendor ] || [ "$MODE" = sixpin ] \
    || [ "$MODE" = sixfig ] || [ "$MODE" = sixpage ] || [ "$MODE" = sixleak ] \
    || [ "$MODE" = exofigbytes ] || [ "$MODE" = exofigdata ] \

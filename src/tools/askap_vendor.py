@@ -42,7 +42,9 @@ VEND_REL = pathlib.Path("harness") / "vendor" / "askap_racs_low2"
 PIN = "pin.json"
 SUMS = "SHA256SUMS"
 DOCS_TXT = ("PREREGISTRATION.md",)
-EXCLUDE = {PIN, "manifest.json"}
+# fig_manifest.json / fig_points.csv describe the served PNGs this scaffold renders;
+# they are derived here, never vendored, so they stay out of the source-state digest.
+EXCLUDE = {PIN, "manifest.json", "fig_manifest.json", "fig_points.csv"}
 SRC_SUMS = "run/preflight/SHA256SUMS"
 OUTSIDE_SUMS = {SRC_SUMS, "run/receipts/mutant_ledger_module6.json"}
 ARTIFACTS = (

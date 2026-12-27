@@ -31,6 +31,9 @@ TOOL = "src/tools/askap_docs_gen.py"
 ENG_PAGE = av.PAGES[0]
 PLAIN_PAGE = av.PAGES[1]
 PAGES = av.PAGES
+FIG_DIR = "assets/askap"                                  # served under docs/
+FIG_SCATTER = "stokesv_snr_polarization.png"
+FIG_EPOCH = "wx_uma_epoch_separation.png"
 f1, f2, f3, f4 = av.f1, av.f2, av.f3, av.f4
 
 
@@ -141,6 +144,8 @@ def render_plain(man):
     a(f"verdict `{F['verdict']}`: exactly one test-split lead, and it stays put. A live database novelty check")
     a(f"(has anyone published this object before?) came back `{F['novelty']}` - the remote query service was")
     a("unreachable, so the audit refused to guess and simply recorded the gap.")
+    a(f"![Every source the survey detected in circular polarisation: how significant the detection looks under the sign-bearing convention along the bottom, how strongly circularly polarised the source is up the side. The starred lead is a loud left-handed signal: the retired signed cut discarded it, the amended absolute cut keeps it](../{FIG_DIR}/{FIG_SCATTER})")
+    a()
     a("## Act three: the star that walked away")
     a("A pulsar sits billions of light-years away and does not visibly move. A nearby star does: *proper")
     a("motion* is how fast a star drifts across our sky over the years. The Gaia star-mapping satellite")
@@ -151,6 +156,8 @@ def render_plain(man):
     a("The \"pulsar\" was a fast, nearby flare star that had walked into - then out of - the search circle.")
     a("Under the sealed veto rule (`PM-MATCHED-STELLAR`), it was reclassified. Final honest count:")
     a(f"**{F['final count']}**.")
+    a()
+    a(f"![How far the radio tile sits from the Gaia star as the sky moves: far outside the locked match circle at the Gaia reference epoch, inside it at the survey scan moment, and outside again by the survey midpoint and the survey end - the match is a coordinate accident that exists only at one epoch](../{FIG_DIR}/{FIG_EPOCH})")
     a()
     a("## How the safety checks were tested")
     a("A green check is only worth something if it actually turns red on a mistake. The audit broke its own")
@@ -220,6 +227,8 @@ def render_eng(man):
     a(f"`snr_V = {F['lead snr']}`, `abs_fvpi = {F['lead fvpi']}`, row-hash `{m['row_hash']}`) - status")
     a(f"`{F['claim status']}` (`0` pre-amendment, `1` post). No floors were retuned in Module 3; measured")
     a(f"max-shift-to-radius ratio `{f1(m['ratio_meas'])}x` exceeds the preregistered `{m['ratio_min']}` floor.")
+    a(f"![Every source the survey detected in circular polarisation: how significant the detection looks under the sign-bearing convention along the bottom, how strongly circularly polarised the source is up the side. The starred lead is a loud left-handed signal: the retired signed cut discarded it, the amended absolute cut keeps it](../{FIG_DIR}/{FIG_SCATTER})")
+    a()
     a("## Module 4 - Sign-invariant operating-point sweep and novelty vet")
     a(f"`{F['sweep points']}` = `snr` percentiles x frac-floor multipliers `{m['frac_grid']}` x alpha grid")
     a(f"`{m['alpha_grid']}`; the locked point is `{m['locked_point']}` (floor `{f4(m['locked_floor'])}%`,")
@@ -234,6 +243,8 @@ def render_eng(man):
     a(f"`{F['lead tile']}`: `{F['sep static']}` static -> `{F['sep prop']}` propagated (`{F['improvement']}x`,")
     a(f"total pm `{F['pm total']}/yr`). Propagated separation <= 3.0\" fires `PM-MATCHED-STELLAR`; post-veto")
     a(f"claim-bearing counts fall `{m['pre']} -> {m['pveto_te']}` (test) and `{m['pveto_va']}` (val).")
+    a(f"![How far the radio tile sits from the Gaia star as the sky moves: far outside the locked match circle at the Gaia reference epoch, inside it at the survey scan moment, and outside again by the survey midpoint and the survey end - the match is a coordinate accident that exists only at one epoch](../{FIG_DIR}/{FIG_EPOCH})")
+    a()
     a("## Module 6 - Final cross-module review packet")
     a(f"Verdict `{F['final verdict']}`: `{F['headline keys']}` headline keys re-derived with `{m['drift']}`")
     a(f"drift, `{F['gates']}` cross-module checks agree, `{m['leaks']}` path leaks, and the packet issues")

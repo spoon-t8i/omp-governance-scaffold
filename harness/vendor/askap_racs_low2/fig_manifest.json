@@ -1,0 +1,26 @@
+{
+  "data_sha256": "74528235bf8dddd8c60c74ff37ab387fa4ceddc46095f9463209aa0e35d75c83",
+  "dims": {
+    "assets/askap/stokesv_snr_polarization.png": [
+      1140,
+      660
+    ],
+    "assets/askap/wx_uma_epoch_separation.png": [
+      1140,
+      660
+    ]
+  },
+  "dpi": 150,
+  "epoch_curve_max_dev_arcsec": 4.760048000207462e-07,
+  "figures": {
+    "assets/askap/stokesv_snr_polarization.png": "5802462702b15fc7916ba77eade07c68e0ecb4cca0acbcdb8027d15333b8ab17",
+    "assets/askap/wx_uma_epoch_separation.png": "c8fdd6abe8b9ab42fe93a9c5e4803e9578ca32f9221f93b60b1f674d235bab8a"
+  },
+  "g4_binding": {
+    "assets/askap/stokesv_snr_polarization.png": "5802462702b15fc7916ba77eade07c68e0ecb4cca0acbcdb8027d15333b8ab17",
+    "assets/askap/wx_uma_epoch_separation.png": "c8fdd6abe8b9ab42fe93a9c5e4803e9578ca32f9221f93b60b1f674d235bab8a"
+  },
+  "points_sha256": "aa80a1916e317ced9efcfb5b177b466f7be2707faef443fb3858badfca625f7a",
+  "rows": 221,
+  "tool": "src/tools/askap_plots_gen.py"
+}

@@ -38,6 +38,8 @@ every locked floor: `RACS_1110+43` (RA `166.3415`, Dec `43.5270`, polarity `-V`,
 `snr_V = -102.415928`, `abs_fvpi = 48.66%`, row-hash `bed70bef9cf8`) - status
 `N1-CLAIM-BEARING-LEAD` (`0` pre-amendment, `1` post). No floors were retuned in Module 3; measured
 max-shift-to-radius ratio `300.0x` exceeds the preregistered `100` floor.
+![Every source the survey detected in circular polarisation: how significant the detection looks under the sign-bearing convention along the bottom, how strongly circularly polarised the source is up the side. The starred lead is a loud left-handed signal: the retired signed cut discarded it, the amended absolute cut keeps it](../assets/askap/stokesv_snr_polarization.png)
+
 ## Module 4 - Sign-invariant operating-point sweep and novelty vet
 `36 operating points` = `snr` percentiles x frac-floor multipliers `[1.0, 3.0, 5.0]` x alpha grid
 `[0.001, 0.01, 0.025, 0.1]`; the locked point is `snr_p95|frac_x3|a0.025` (floor `37.4610%`,
@@ -52,6 +54,8 @@ to the per-row `scan_start_mjd = 59659.60972` (RACS epoch `2022.21796`). Separat
 `RACS_1110+43`: `27.834"` static -> `2.292"` propagated (`12.14x`,
 total pm `4.44"/yr`). Propagated separation <= 3.0" fires `PM-MATCHED-STELLAR`; post-veto
 claim-bearing counts fall `0 -> 0` (test) and `0` (val).
+![How far the radio tile sits from the Gaia star as the sky moves: far outside the locked match circle at the Gaia reference epoch, inside it at the survey scan moment, and outside again by the survey midpoint and the survey end - the match is a coordinate accident that exists only at one epoch](../assets/askap/wx_uma_epoch_separation.png)
+
 ## Module 6 - Final cross-module review packet
 Verdict `MODULES-1-5-CONSISTENT`: `119/119` headline keys re-derived with `0`
 drift, `16/16` cross-module checks agree, `0` path leaks, and the packet issues

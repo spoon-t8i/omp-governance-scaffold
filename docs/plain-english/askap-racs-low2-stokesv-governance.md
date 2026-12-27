@@ -37,6 +37,8 @@ multipliers, error ceilings) and the lead survived in every one that mattered -
 verdict `SOLE-TEST-LEAD-STABLE`: exactly one test-split lead, and it stays put. A live database novelty check
 (has anyone published this object before?) came back `TAP-UNRESOLVED` - the remote query service was
 unreachable, so the audit refused to guess and simply recorded the gap.
+![Every source the survey detected in circular polarisation: how significant the detection looks under the sign-bearing convention along the bottom, how strongly circularly polarised the source is up the side. The starred lead is a loud left-handed signal: the retired signed cut discarded it, the amended absolute cut keeps it](../assets/askap/stokesv_snr_polarization.png)
+
 ## Act three: the star that walked away
 A pulsar sits billions of light-years away and does not visibly move. A nearby star does: *proper
 motion* is how fast a star drifts across our sky over the years. The Gaia star-mapping satellite
@@ -47,6 +49,8 @@ star to the scan epoch moved it from `27.834"` away to `2.292"` - well inside th
 The "pulsar" was a fast, nearby flare star that had walked into - then out of - the search circle.
 Under the sealed veto rule (`PM-MATCHED-STELLAR`), it was reclassified. Final honest count:
 **0 new pulsars**.
+
+![How far the radio tile sits from the Gaia star as the sky moves: far outside the locked match circle at the Gaia reference epoch, inside it at the survey scan moment, and outside again by the survey midpoint and the survey end - the match is a coordinate accident that exists only at one epoch](../assets/askap/wx_uma_epoch_separation.png)
 
 ## How the safety checks were tested
 A green check is only worth something if it actually turns red on a mistake. The audit broke its own
