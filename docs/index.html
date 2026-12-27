@@ -486,6 +486,42 @@ against stored bytes. Enforced in this repo: <code>prove_gate_harness.py</code> 
     </section>
 
     <section>
+      <h2>ASKAP RACS-low2 Stokes V Pulsar-Governance Audit (Modules 1-6)</h2>
+      <div class="cards">
+        <div class="card pos">
+          <h3>Plain English</h3>
+          <p>A radio survey (ASKAP, Australia) catalogued <code>221</code> circularly polarized
+          (&ldquo;twisting&rdquo;) sources and asked a frozen rulebook whether any is a hidden pulsar.
+          A sign bug in the loudness cutoff had quietly thrown away half the sky&rsquo;s left-twisting
+          signals; the published fix revealed one <code>102.4&sigma;</code> mystery source
+          (<code>RACS_1110+43</code>). Gaia star-tracking then showed the &ldquo;pulsar&rdquo; was a
+          nearby flare star <code>4.9</code> pc (~16 light-years) moving <code>4.44&quot;/yr</code>,
+          which walked out of the telescope&rsquo;s static search circle before the scan ended.
+          Honest final count: <code>0 new pulsars</code>, with 13 sabotage mutants all caught.
+          Source audit repo is local-only (<code>askap-racs-low2-stokesv-audit</code>, 0 git remotes).</p>
+          <p><a href="plain-english/askap-racs-low2-stokesv-governance.html">Read the plain-English version</a></p>
+        </div>
+        <div class="card pos">
+          <h3>Engineering</h3>
+          <p>Vendored receipt set of 12 files pinned by a 775-line <code>SHA256SUMS</code> at source
+          HEAD <code>60a4758</code>: <code>221 &times; 55</code> catalog <code>AS110.racs_low2_v_v01</code>,
+          spatial-tile splits <code>133/44/44</code> with <code>0</code> overlap and
+          <code>10,262.6&quot;</code> min separation, Gaia DR3 + CatWISE/AllWISE arms with
+          <code>sec(&delta;)</code> <code>300&times;</code> coordinate-shift controls
+          (<code>k_max = 1</code>), signed-vs-absolute <code>snr_V</code> amendment
+          (<code>28.389 &rarr; 33.067</code>), a 36-point sign-invariant sweep
+          (<code>SOLE-TEST-LEAD-STABLE</code>; novelty CDS <code>TAP-UNRESOLVED</code>), and Gaia DR3
+          proper-motion epoch propagation at <code>scan_start_mjd 2022.218</code>
+          (<code>27.834&quot; &rarr; 2.292&quot; &le; 3.0&quot;</code>, <code>PM-MATCHED-STELLAR</code>).
+          Module 6 packet verdict <code>MODULES-1-5-CONSISTENT</code>: 16/16 gates, 119/119 headline
+          keys with 0 drift, 13/13 mutants, 0 path leaks. Local-only source repo
+          (<code>askap-racs-low2-stokesv-audit</code>, 0 git remotes).</p>
+          <p><a href="engineering/askap-racs-low2-stokesv-governance.html">Read the engineering report</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section>
       <h2>Why Signal-to-Noise Ratio Beats Giant Context Windows</h2>
       <p>
         Every token in an AI model's <strong>context window</strong> (active working memory) competes for a fixed

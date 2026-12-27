@@ -162,6 +162,8 @@
 #                                       operating-point test_tp_count it must equal (MARGINAL-CROSS)
 #   --mutant-fact-drift-chime (rc=1)    : a CHIME page quotes a numeral the receipts do not yield
 #   --mutant-prereg-stale-chime (rc=1)  : the vendored rulebook drifted from its sealed digest
+#   --mutant-table-glue-askap (rc=1)   : a published ASKAP table lost the blank line that opens
+#                                        its block, so the Pages build renders raw pipes
 #   --mutant-table-glue-chime (rc=1)   : a published CHIME table lost the blank line that opens
 #                                        its block, so the Pages build renders raw pipes
 #   --mutant-site-drift-chime (rc=1)    : index.html, README.md or docs/llms.txt quotes a CHIME
@@ -387,6 +389,10 @@ CVTOOL=src/tools/chime_vendor.py
 CDOCGEN=src/tools/chime_docs_gen.py
 CENG="engineering/chime-frb-cat2-repeater-governance.md"
 CPLAIN="plain-english/chime-frb-cat2-repeater-governance.md"
+AVTOOL=src/tools/askap_vendor.py
+ADOCGEN=src/tools/askap_docs_gen.py
+AENG="engineering/askap-racs-low2-stokesv-governance.md"
+APLAIN="plain-english/askap-racs-low2-stokesv-governance.md"
 CPAGES="$CENG $CPLAIN"
 CSRC="${CHIME_SRC:-$HOME/Projects/chime-frb-cat2-repeater-audit}"
 chime_fact_ok(){ python3 "$CVTOOL" --facts --root "$1"; }
@@ -891,6 +897,7 @@ case "${1:-}" in
   --mutant-prereg-stale-chime)         MODE=cpprereg ;;
   --mutant-site-drift-chime)           MODE=cpsite ;;
   --mutant-table-glue-chime)           MODE=cptable ;;
+  --mutant-table-glue-askap)           MODE=atable ;;
   *) echo "usage: $0 [--sync-commensal-gen|--mutant-pin-stale-commensal-gen|--mutant-contract-cross-commensal-gen|--mutant-fact-drift-commensal-gen|--mutant-prereg-stale-commensal-gen|--sync-htru2|--mutant-scores-cross-htru2|--mutant-manifest-cross-htru2|--mutant-fact-drift-htru2|--mutant-prereg-stale-htru2|--mutant-mutant-cross-htru2|--mutant-leak-cross-htru2|--mutant-site-drift-htru2|--sync-chime|--mutant-scores-data-cross-chime|--mutant-marginal-cross-chime|--mutant-fact-drift-chime|--mutant-prereg-stale-chime|--mutant-site-drift-chime|--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat|--mutant-partial-sync|--mutant-vendor-drift-six|--mutant-pin-stale-six|--mutant-stale-six-figure|--mutant-stale-six-page|--mutant-six-path-leak|--mutant-unverified-contradiction|--mutant-home-leak-vendor|--mutant-stale-scint|--mutant-fact-drift-scint|--mutant-blind-scint-page|--mutant-stale-scint-region|--mutant-stale-scint-llms|--mutant-stripped-scint-marker|--mutant-vendor-drift-scint|--mutant-pin-stale-scint|--mutant-figure-digest-scint|--sync-scint|--mutant-stale-euclid|--mutant-fact-drift-euclid|--mutant-blind-euclid-page|--mutant-stale-euclid-region|--mutant-stale-euclid-llms|--mutant-stripped-euclid-marker|--mutant-vendor-drift-euclid|--mutant-pin-stale-euclid|--mutant-figure-digest-euclid|--mutant-array-byte-euclid|--sync-euclid|--sync-spherex|--mutant-stale-spherex|--mutant-fact-drift-spherex|--mutant-blind-spherex-page|--mutant-stale-spherex-region|--mutant-stale-spherex-llms|--mutant-stripped-spherex-marker|--mutant-vendor-drift-spherex|--mutant-pin-stale-spherex|--mutant-figure-digest-spherex|--mutant-array-byte-spherex|--mutant-unembedded-spherex-figure|--mutant-live-drift-spherex|--mutant-figure-byte-exoipm|--mutant-figure-data-exoipm|--mutant-pin-stale-exoipm|--mutant-fact-drift-exoipm|--sync-milkyway|--mutant-figure-byte-milkyway|--mutant-figure-data-milkyway|--mutant-pin-stale-milkyway|--mutant-fact-drift-milkyway|--mutant-g4-cross-milkyway|--sync-galaxy|--mutant-figure-byte-galaxy|--mutant-figure-data-galaxy|--mutant-pin-stale-galaxy|--mutant-fact-drift-galaxy||--sync-commensal|--mutant-figure-byte-commensal|--mutant-figure-data-commensal|--mutant-pin-stale-commensal|--mutant-fact-drift-commensal|--mutant-g4-cross-commensal]"
      echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2 ;;
 esac
@@ -1326,7 +1333,7 @@ PY
 --mutant-site-drift-htru2 \
 --mutant-scores-data-cross-chime --mutant-marginal-cross-chime \
 --mutant-fact-drift-chime --mutant-prereg-stale-chime --mutant-site-drift-chime \
---mutant-table-glue-chime; do
+--mutant-table-glue-chime --mutant-table-glue-askap; do
     out="$TMP/${m#--}.out"; r=0; bash "harness/docs_gate.sh" "$m" >"$out" 2>&1 || r=$?
     # An arm that could not grade a control says so on its own stdout; that note otherwise
     # stays in the per-arm file, and an arm that graded less still exits 1 like a clean one.
@@ -1509,6 +1516,30 @@ yes_ 'both CHIME pages publish the four consensus candidates and the morphology-
 yes_ 'the index card, README row and llms.txt entry all carry the CHIME/FRB repeater audit' \
      "$(grep -q 'CHIME/FRB Catalog 2' docs/index.html && grep -q 'CHIME/FRB Catalog 2' README.md \
          && [ "$(grep -c 'chime-frb-cat2-repeater-governance.html' docs/llms.txt)" -eq 2 ] \
+       && printf yes || printf no)"
+yes_ 'askap_vendor verifies the vendored ASKAP receipts against the pinned sums and HEAD pin' \
+     "$(yesrc python3 "$AVTOOL" --verify-vendor)"
+yes_ 'askap_vendor re-derives the full fact-pin set both served ASKAP pages quote' \
+     "$(yesrc python3 "$AVTOOL" --facts)"
+yes_ 'askap_docs_gen regenerates both served ASKAP pages byte-for-byte' \
+     "$(yesrc python3 "$ADOCGEN" --check)"
+yes_ 'askap_vendor scans the vendored ASKAP files and both pages for local path leaks' \
+     "$(yesrc python3 "$AVTOOL" --leaks)"
+yes_ 'the ASKAP index card, README row and llms.txt entry quote only receipt-derived numerals' \
+     "$(yesrc python3 "$AVTOOL" --site)"
+yes_ 'both ASKAP pages carry the three-act numerals: the 102.4-sigma lead and the epoch veto' \
+     "$(for tok in '102.4' 'RACS_1110+43' '2.292'; do \
+          grep -qF -- "$tok" "$DOCS/$AENG" && grep -qF -- "$tok" "$DOCS/$APLAIN" || exit 1; done; printf yes || printf no)"
+yes_ 'the ASKAP engineering page publishes the amendment, the sweep law and the packet verdict' \
+     "$(for tok in '28.389' '33.067' 'SOLE-TEST-LEAD-STABLE' 'MODULES-1-5-CONSISTENT'; do \
+          grep -qF -- "$tok" "$DOCS/$AENG" || exit 1; done; printf yes || printf no)"
+yes_ 'the ASKAP plain page sells the honest zero outcome and the sabotage proof' \
+     "$(for tok in '0 new pulsars' '13/13' 'corkscrew'; do \
+          grep -qF -- "$tok" "$DOCS/$APLAIN" || exit 1; done; printf yes || printf no)"
+yes_ 'the index card, README row and llms.txt entry all carry the ASKAP audit' \
+     "$(grep -q 'ASKAP RACS-low2' docs/index.html && grep -q 'ASKAP RACS-low2' README.md \
+         && [ "$(grep -c 'askap-racs-low2-stokesv-governance.html' docs/llms.txt)" -eq 2 ] \
+         && [ "$(grep -c 'askap-racs-low2-stokesv-governance.html' docs/index.html)" -ge 2 ] \
        && printf yes || printf no)"
 yes_ 'printed_form_check accepts the vendored printed-form claim' \
        "$(yesrc python3 "$PDFCHK" --check harness/vendor/seti_plasma_pilot)"
@@ -4170,6 +4201,49 @@ PYM
        "$(yesrc python3 "$ASSET" --docs "$DOCS")"
 fi
 
+
+if [ "$MODE" = atable ]; then
+  # Same kramdown boundary law as the CHIME arm, on the ASKAP pair: a header glued to the
+  # sentence above it publishes as literal pipes, and fresh-generation parity cannot see the
+  # fault because the generator wrote exactly those bytes. The control grades the published
+  # surface (check_docs_assets.py TABLE-GLUE) and stays green on the pinned vendor.
+  cp -a "$DOCS" "$TMP/m"
+  r=0; python3 - "$TMP/m" >"$TMP/gluea.log" 2>&1 <<'PYM' || r=$?
+import pathlib, re, sys
+is_row = lambda s: bool(re.match(r'(?:<!--[\s\S]*?-->)*\s*\|', s))
+for name in ("plain-english/askap-racs-low2-stokesv-governance.md",
+             "engineering/askap-racs-low2-stokesv-governance.md"):
+    f = pathlib.Path(sys.argv[1]) / name
+    lines = f.read_text().splitlines()
+    fence = False
+    for i, ln in enumerate(lines):
+        if ln.startswith('```'):
+            fence = not fence
+        if fence:
+            continue                       # pipes inside a code sample are not rows
+        if not is_row(ln) or not i or lines[i - 1].strip():
+            continue                       # not the first row of a separated block
+        if i < 2 or not lines[i - 2].strip():
+            continue                       # nothing above the blank line to glue onto
+        del lines[i - 1]                   # drop the blank that opens the table block
+        f.write_text('\n'.join(lines) + '\n')
+        print(f"glued {name} line {i}")
+        sys.exit(0)
+sys.exit("no ASKAP table separated from prose")
+PYM
+  yes_ 'perturbation glued an ASKAP table onto the prose above it' \
+       "$([ "$r" = 0 ] && grep -q '^glued ' "$TMP/gluea.log" && printf yes || printf no)"
+  out="$TMP/atable.out"; r=0; python3 "$ASSET" --docs "$TMP/m" >"$out" 2>&1 || r=$?
+  yes_ 'the asset check refuses the unrendered ASKAP table' \
+       "$([ "$r" = 1 ] && grep -q 'TABLE-GLUE' "$out" && printf yes || printf no)"
+  yes_ 'control: the asset check accepts the committed docs' \
+       "$(yesrc python3 "$ASSET" --docs "$DOCS")"
+  yes_ 'control: the vendored ASKAP receipts stay pinned while the page mutates' \
+       "$(yesrc python3 "$AVTOOL" --verify-vendor)"
+  yes_ 'control: the ASKAP site files quote only receipt-derived numerals' \
+       "$(yesrc python3 "$AVTOOL" --site)"
+fi
+
 if [ "$MODE" = sixpage ]; then
   rm -rf "$TMP/dr"; mkdir -p "$TMP/dr"; cp -a docs "$TMP/dr/docs"
   python3 - "$TMP/dr/docs/plain-english/seam-01.md" <<'PY' || { echo "six mutant: no numeral to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
@@ -4372,6 +4446,7 @@ if [ "$MODE" = numeral ] || [ "$MODE" = bundle ] || [ "$MODE" = asset ] \
    || [ "$MODE" = cpsync ] || [ "$MODE" = cpscores ] || [ "$MODE" = cpmarg ] \
    || [ "$MODE" = cpfact ] || [ "$MODE" = cpprereg ] || [ "$MODE" = cpsite ] \
    || [ "$MODE" = cptable ] \
+   || [ "$MODE" = atable ] \
    || [ "$MODE" = homeleak ] \
    || [ "$MODE" = sixclaim ] \
    || [ "$MODE" = partialsync ]; then

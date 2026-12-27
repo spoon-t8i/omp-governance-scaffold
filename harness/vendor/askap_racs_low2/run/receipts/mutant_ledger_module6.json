@@ -1,0 +1,165 @@
+{
+  "caught_count": 13,
+  "clock_free": true,
+  "grading_law": "exact failure token + green control on clean overlay copy",
+  "modules": {
+    "module2": [
+      "m4",
+      "m5",
+      "m6"
+    ],
+    "module3": [
+      "m7"
+    ],
+    "module4": [
+      "m8",
+      "m9",
+      "m10"
+    ],
+    "module5": [
+      "m11",
+      "m12"
+    ],
+    "module6": [
+      "m13"
+    ],
+    "preflight": [
+      "m1",
+      "m2",
+      "m3"
+    ]
+  },
+  "results": [
+    {
+      "caught": 1,
+      "control_green": 1,
+      "control_rc": 0,
+      "expected_token": "PIN-MISMATCH",
+      "gate": "g1",
+      "gates": "src/gates.py",
+      "mutant_rc": 1,
+      "name": "m1"
+    },
+    {
+      "caught": 1,
+      "control_green": 1,
+      "control_rc": 0,
+      "expected_token": "M4-NOVELTY-PIN",
+      "gate": "m4g",
+      "gates": "src/gates_module4.py",
+      "mutant_rc": 1,
+      "name": "m10"
+    },
+    {
+      "caught": 1,
+      "control_green": 1,
+      "control_rc": 0,
+      "expected_token": "PM-ZERO-COLLAPSE",
+      "gate": "m5g",
+      "gates": "src/gates_module5.py",
+      "mutant_rc": 1,
+      "name": "m11"
+    },
+    {
+      "caught": 1,
+      "control_green": 1,
+      "control_rc": 0,
+      "expected_token": "PM-EPOCH-DRIFT",
+      "gate": "m5g",
+      "gates": "src/gates_module5.py",
+      "mutant_rc": 1,
+      "name": "m12"
+    },
+    {
+      "caught": 1,
+      "control_green": 1,
+      "control_rc": 0,
+      "expected_token": "FINAL-PACKET-DRIFT",
+      "gate": "m6g",
+      "gates": "src/gates_module6.py",
+      "mutant_rc": 1,
+      "name": "m13"
+    },
+    {
+      "caught": 1,
+      "control_green": 1,
+      "control_rc": 0,
+      "expected_token": "SPATIAL-LEAKAGE",
+      "gate": "g2",
+      "gates": "src/gates.py",
+      "mutant_rc": 1,
+      "name": "m2"
+    },
+    {
+      "caught": 1,
+      "control_green": 1,
+      "control_rc": 0,
+      "expected_token": "SCHEMA-DRIFT",
+      "gate": "g2",
+      "gates": "src/gates.py",
+      "mutant_rc": 1,
+      "name": "m3"
+    },
+    {
+      "caught": 1,
+      "control_green": 1,
+      "control_rc": 0,
+      "expected_token": "CONTROL-COLLAPSE",
+      "gate": "m2d",
+      "gates": "src/gates_module2.py",
+      "mutant_rc": 1,
+      "name": "m4"
+    },
+    {
+      "caught": 1,
+      "control_green": 1,
+      "control_rc": 0,
+      "expected_token": "THRESHOLD-LEAK",
+      "gate": "m2f",
+      "gates": "src/gates_module2.py",
+      "mutant_rc": 1,
+      "name": "m5"
+    },
+    {
+      "caught": 1,
+      "control_green": 1,
+      "control_rc": 0,
+      "expected_token": "POLARITY-SCRAMBLE",
+      "gate": "m2e",
+      "gates": "src/gates_module2.py",
+      "mutant_rc": 1,
+      "name": "m6"
+    },
+    {
+      "caught": 1,
+      "control_green": 1,
+      "control_rc": 0,
+      "expected_token": "PACKET-LEAKAGE",
+      "gate": "m3g",
+      "gates": "src/gates_module3.py",
+      "mutant_rc": 1,
+      "name": "m7"
+    },
+    {
+      "caught": 1,
+      "control_green": 1,
+      "control_rc": 0,
+      "expected_token": "M4-CEILING-BREACH",
+      "gate": "m4g",
+      "gates": "src/gates_module4.py",
+      "mutant_rc": 1,
+      "name": "m8"
+    },
+    {
+      "caught": 1,
+      "control_green": 1,
+      "control_rc": 0,
+      "expected_token": "M4-THRESHOLD-LEAK",
+      "gate": "m4g",
+      "gates": "src/gates_module4.py",
+      "mutant_rc": 1,
+      "name": "m9"
+    }
+  ],
+  "total": 13
+}

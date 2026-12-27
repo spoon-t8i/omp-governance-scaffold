@@ -1,0 +1,197 @@
+{
+  "artifact": "Module 5 proper-motion epoch-propagation configuration",
+  "bracket_epochs_jy": [
+    2022.2,
+    2023.1,
+    2024.0
+  ],
+  "bracket_secondary_arcsec": 5.0,
+  "clock_free": true,
+  "columns": [
+    "source_id",
+    "ra",
+    "dec",
+    "ref_epoch",
+    "pmra",
+    "pmdec",
+    "parallax",
+    "phot_g_mean_mag",
+    "bp_rp"
+  ],
+  "cone_radius_arcsec": 120.0,
+  "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+  "epoch": {
+    "all_within_documented_bracket": true,
+    "conversion": "t_jy = 2000.0 + (mjd - 51544.5)/365.25",
+    "decision": "per_row_scan_start_mjd",
+    "documented_survey_epoch": {
+      "end_jy": 2024.0,
+      "half_width_jy": 0.9,
+      "midpoint_jy": 2023.1,
+      "note": "documented RACS-low2 Stokes V survey epoch window; fallback and bracket cross-check basis",
+      "start_jy": 2022.2
+    },
+    "per_row_column": "scan_start_mjd",
+    "t_racs_max_jy": 2022.381914,
+    "t_racs_min_jy": 2022.21796
+  },
+  "fail_closed_law": "no per-row epoch column on disk AND no documented bracket => abort EPOCH-UNKNOWN rc=2",
+  "match_radius_arcsec": 3.0,
+  "produced_by": "src/make_pm_gate.py",
+  "sources": [
+    {
+      "dec_radio": -28.579079,
+      "ra_radio": 97.705206,
+      "row_hash": "011681d441fc93b14e578feb8b9c56af9f94fb19a84adf87d15299e52f904874",
+      "scan_start_mjd": 59683.41745,
+      "split": "val",
+      "t_racs_jy": 2022.283142,
+      "tile": "RACS_0635-31"
+    },
+    {
+      "dec_radio": -48.739792,
+      "ra_radio": 170.815644,
+      "row_hash": "07c5e3c53ca9bf8b7c3ad40782b268fb9da3f9c846df9236cdcfc9eee2b8495f",
+      "scan_start_mjd": 59677.6117,
+      "split": "test",
+      "t_racs_jy": 2022.267246,
+      "tile": "RACS_1104-50"
+    },
+    {
+      "dec_radio": -60.635383,
+      "ra_radio": 209.992718,
+      "row_hash": "0ef7abf653f886a5633830e30adb8fa2c5fded339cecf380e820f4af7676883e",
+      "scan_start_mjd": 59679.67163,
+      "split": "val",
+      "t_racs_jy": 2022.272886,
+      "tile": "RACS_1404-62"
+    },
+    {
+      "dec_radio": -6.911449,
+      "ra_radio": 335.921519,
+      "row_hash": "25d7a2a97a283a128a02a631d1910c7dcce68c9de0274ed63ec1b576d42bc2fd",
+      "scan_start_mjd": 59703.98498,
+      "split": "test",
+      "t_racs_jy": 2022.339452,
+      "tile": "RACS_2233-06"
+    },
+    {
+      "dec_radio": -3.299468,
+      "ra_radio": 251.258185,
+      "row_hash": "2f7e0af0612940e17a48c6979b38cf87d534032b507f657d63b6393b97dd524d",
+      "scan_start_mjd": 59672.88074,
+      "split": "val",
+      "t_racs_jy": 2022.254294,
+      "tile": "RACS_1645-06"
+    },
+    {
+      "dec_radio": 10.031183,
+      "ra_radio": 155.741208,
+      "row_hash": "3faeccd570a6439b97c10a17df8df76d5341b836e9a9a4ed0769f25f507a5c3c",
+      "scan_start_mjd": 59666.57393,
+      "split": "val",
+      "t_racs_jy": 2022.237027,
+      "tile": "RACS_1033+06"
+    },
+    {
+      "dec_radio": -44.646369,
+      "ra_radio": 239.922753,
+      "row_hash": "62230f1337b489f971dd2cda87312e575bcc4e1b1c4ed7772f789b78d3196491",
+      "scan_start_mjd": 59680.8278,
+      "split": "test",
+      "t_racs_jy": 2022.276051,
+      "tile": "RACS_1611-43"
+    },
+    {
+      "dec_radio": -62.379222,
+      "ra_radio": 201.823116,
+      "row_hash": "717ec6632ac1acacd02dec307b6170509004bebc1ed53e89febeea6f820a3e23",
+      "scan_start_mjd": 59678.64537,
+      "split": "val",
+      "t_racs_jy": 2022.270076,
+      "tile": "RACS_1314-62"
+    },
+    {
+      "dec_radio": -64.131811,
+      "ra_radio": 186.092786,
+      "row_hash": "7a6a560d48000b54d6e70ac3736bb6b4e5abbb006e9e0d6f2e9536acbb021848",
+      "scan_start_mjd": 59679.6161,
+      "split": "val",
+      "t_racs_jy": 2022.272734,
+      "tile": "RACS_1224-62"
+    },
+    {
+      "dec_radio": -29.621369,
+      "ra_radio": 23.577809,
+      "row_hash": "7d0e9f0342cf58e0f3e9ea53f8e3af23815210fdc9143f9a52b59d712c659681",
+      "scan_start_mjd": 59699.15823,
+      "split": "test",
+      "t_racs_jy": 2022.326237,
+      "tile": "RACS_0124-31"
+    },
+    {
+      "dec_radio": -71.431417,
+      "ra_radio": 80.952293,
+      "row_hash": "8fd185356ff70e53f367d215751df7d0b1cad0bb9afd8ba28bfd461c0e6bc7bf",
+      "scan_start_mjd": 59700.27889,
+      "split": "test",
+      "t_racs_jy": 2022.329306,
+      "tile": "RACS_0514-73"
+    },
+    {
+      "dec_radio": -23.079058,
+      "ra_radio": 270.332439,
+      "row_hash": "99055f8572d7e8fa088669328fe42af049ab59101e0f01eb89acd59ba58119b5",
+      "scan_start_mjd": 59676.85287,
+      "split": "test",
+      "t_racs_jy": 2022.265169,
+      "tile": "RACS_1806-25"
+    },
+    {
+      "dec_radio": -11.370007,
+      "ra_radio": 30.492537,
+      "row_hash": "9ee65b25b57b5ce17eb046d9cd21112950828b363009d816dd25f5007cb52561",
+      "scan_start_mjd": 59684.23473,
+      "split": "val",
+      "t_racs_jy": 2022.285379,
+      "tile": "RACS_0206-12"
+    },
+    {
+      "dec_radio": -48.739622,
+      "ra_radio": 170.815271,
+      "row_hash": "a705a1789aaabff9d938593d1624d96da5118842b3045c0d86a16d13017a101f",
+      "scan_start_mjd": 59719.49416,
+      "split": "test",
+      "t_racs_jy": 2022.381914,
+      "tile": "RACS_1141-50"
+    },
+    {
+      "dec_radio": -57.354031,
+      "ra_radio": 322.344637,
+      "row_hash": "abf930c8ddda6f7cf610bc6a914bfa61879a99221413e51c191a0361ab59db46",
+      "scan_start_mjd": 59671.02275,
+      "split": "test",
+      "t_racs_jy": 2022.249207,
+      "tile": "RACS_2131-56"
+    },
+    {
+      "dec_radio": 43.526952,
+      "ra_radio": 166.341524,
+      "row_hash": "bed70bef9cf8e8b52182a0f1ed0c4d80728b258e100755300b3db917cb232068",
+      "scan_start_mjd": 59659.60972,
+      "split": "test",
+      "t_racs_jy": 2022.21796,
+      "tile": "RACS_1110+43"
+    },
+    {
+      "dec_radio": -42.970526,
+      "ra_radio": 239.25075,
+      "row_hash": "c5061385b767de62a6db6c0e47852b8876b58340dc2b728f8d19c6c1caad363f",
+      "scan_start_mjd": 59680.8278,
+      "split": "test",
+      "t_racs_jy": 2022.276051,
+      "tile": "RACS_1611-43"
+    }
+  ],
+  "table": "gaiadr3.gaia_source"
+}

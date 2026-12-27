@@ -40,6 +40,7 @@ ORDER = ['architecture.md', 'compaction-sieve.md', 'attractors.md', 'workstation
     'plain-english/commensal-pointing-rfi-generalization.md',
     'plain-english/htru2-pulsar-governance.md',
     'plain-english/chime-frb-cat2-repeater-governance.md',
+    'plain-english/askap-racs-low2-stokesv-governance.md',
     'engineering/vg2-pra.md', 'engineering/lotss-dr3.md', 'engineering/seam-01.md',
     'engineering/seam-02.md', 'engineering/seti-plasma.md',
     'engineering/seti-exoipm-opendata.md',
@@ -50,6 +51,7 @@ ORDER = ['architecture.md', 'compaction-sieve.md', 'attractors.md', 'workstation
     'engineering/commensal-pointing-rfi-generalization.md',
     'engineering/htru2-pulsar-governance.md',
     'engineering/chime-frb-cat2-repeater-governance.md',
+    'engineering/askap-racs-low2-stokesv-governance.md',
     'engineering/six-pilots-audit.md']
 SEP = '=' * 80
 HEADER = '# OMP Governance Scaffold \u2014 Complete Documentation Bundle (llms-full.txt)\n\n\n'

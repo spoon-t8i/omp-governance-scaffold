@@ -1,0 +1,1023 @@
+{
+  "artifact": "Module 3 blind-review packet (claim-bearing count + exploratory dark-source diagnostic)",
+  "claim_bearing": {
+    "claim_bearing_count": 1,
+    "eligible_row_hashes": [
+      "bed70bef9cf8e8b52182a0f1ed0c4d80728b258e100755300b3db917cb232068"
+    ],
+    "eligible_test": 1,
+    "eligible_val": 0,
+    "floors_locked": {
+      "LEAK_ABS_tile_floors_mjy_beam": {
+        "RACS_0553+25": 1.04656198,
+        "RACS_0632+18": 0.55971048,
+        "RACS_1752-31": 1.03716146,
+        "RACS_1824-06": 1.0038135,
+        "RACS_1831-12": 3.43386546,
+        "RACS_1914+00": 1.68721181,
+        "RACS_1922+12": 1.10489583
+      },
+      "LEAK_ABS_tiles_with_train_support": 7,
+      "LEAK_ABS_train_global_mjy_beam": 3.55801201,
+      "LEAK_FRAC_absolute_min_pct": 1.0,
+      "LEAK_FRAC_multiplier": 3.0,
+      "LEAK_FRAC_tile_floors_pct": {
+        "RACS_0000-18": 213.71528555999998,
+        "RACS_0000-74": 80.73074736,
+        "RACS_0036-50": 2.83764801,
+        "RACS_0054-25": 183.79291404,
+        "RACS_0102-06": 110.83826300999999,
+        "RACS_0113-80": 209.03700780000003,
+        "RACS_0121-25": 161.76849474,
+        "RACS_0126+06": 62.25070917000001,
+        "RACS_0141-12": 74.95288934999999,
+        "RACS_0144-18": 127.31544555,
+        "RACS_0303+18": 34.81525647,
+        "RACS_0317+31": 29.20091766,
+        "RACS_0318-62": 5.5181409299999995,
+        "RACS_0331+00": 67.86930903000001,
+        "RACS_0352-56": 2.06422239,
+        "RACS_0427-43": 15.33735423,
+        "RACS_0437+12": 216.2804334,
+        "RACS_0442+31": 3.97865028,
+        "RACS_0448-18": 3.91230987,
+        "RACS_0510+31": 3.4759433399999997,
+        "RACS_0526+25": 84.10143887999999,
+        "RACS_0540+18": 273.07473918,
+        "RACS_0553+25": 23.9131113,
+        "RACS_0606+18": 253.64571744,
+        "RACS_0630-68": 21.45818745,
+        "RACS_0632+18": 1.64011983,
+        "RACS_0714-80": 184.55446965,
+        "RACS_0731+31": 139.00768700999998,
+        "RACS_0731-31": 3.1802478,
+        "RACS_0739+06": 186.83442798,
+        "RACS_0739-37": 12.99489741,
+        "RACS_0741-25": 97.63211442,
+        "RACS_0748-43": 15.204166559999999,
+        "RACS_0751+18": 256.62858546,
+        "RACS_0816-62": 3.6004331699999996,
+        "RACS_0822-43": 57.976512629999995,
+        "RACS_0825-12": 32.85268206,
+        "RACS_0828+06": 15.013091280000001,
+        "RACS_0840-37": 37.40973087,
+        "RACS_0843+18": 164.77656918000002,
+        "RACS_0903+25": 3.2353203300000004,
+        "RACS_0909+18": 125.44587009,
+        "RACS_0924-31": 3.4193275499999998,
+        "RACS_0929-43": 3.0646913099999997,
+        "RACS_0930+25": 4.84773897,
+        "RACS_0941+12": 3.3271019699999997,
+        "RACS_0941-12": 44.585295959999996,
+        "RACS_0943+06": 11.77993743,
+        "RACS_0952-31": 170.0582004,
+        "RACS_1012+37": 186.53192013,
+        "RACS_1045-62": 8.44611111,
+        "RACS_1057-06": 186.19375275000002,
+        "RACS_1117+31": 246.94785545999997,
+        "RACS_1122-12": 219.98948706000002,
+        "RACS_1146+18": 23.01415155,
+        "RACS_1147+00": 1.88083296,
+        "RACS_1212-12": 233.89387161,
+        "RACS_1214+31": 163.15785062999998,
+        "RACS_1215-37": 4.1600331,
+        "RACS_1402+25": 2.58146718,
+        "RACS_1417+37": 1.5540157200000002,
+        "RACS_1430-68": 8.88899037,
+        "RACS_1433-69": 7.7885009400000005,
+        "RACS_1453-62": 11.23476009,
+        "RACS_1509-12": 237.16706498999997,
+        "RACS_1523+25": 21.91372071,
+        "RACS_1555-06": 2.2165872899999997,
+        "RACS_1600-50": 66.53604816,
+        "RACS_1618-25": 157.56479136000002,
+        "RACS_1636-50": 50.631768990000005,
+        "RACS_1701-18": 49.74720972,
+        "RACS_1713-50": 16.24144158,
+        "RACS_1721-37": 28.47320757,
+        "RACS_1724-31": 76.23105033,
+        "RACS_1735-06": 189.70930772999998,
+        "RACS_1752-31": 62.15185992000001,
+        "RACS_1800-06": 10.961908829999999,
+        "RACS_1821-31": 18.09380079,
+        "RACS_1824-06": 75.0884193,
+        "RACS_1825-43": 4.81226757,
+        "RACS_1831-12": 105.71522393999999,
+        "RACS_1849+06": 40.52976531,
+        "RACS_1849-06": 37.842737910000004,
+        "RACS_1856-12": 163.2630801,
+        "RACS_1914+00": 30.17881542,
+        "RACS_1914+06": 25.387994279999997,
+        "RACS_1922+12": 35.114472570000004,
+        "RACS_1938+18": 95.97740883,
+        "RACS_1954+37": 33.71255751,
+        "RACS_2004+00": 229.68794867999998,
+        "RACS_2004+06": 119.88619212,
+        "RACS_2014+31": 30.06079209,
+        "RACS_2022+25": 26.82916881,
+        "RACS_2143-06": 16.94339769,
+        "RACS_2157+37": 7.166672940000001,
+        "RACS_2310+43": 9.924450180000001,
+        "RACS_2343+43": 140.87940981
+      },
+      "LEAK_FRAC_train_global_pct": 37.46098023,
+      "SNR_V_upper_tail_cut": 33.06717811,
+      "alpha_arm": 0.025,
+      "arm_radii_arcsec": {
+        "catwise_allwise": 6.0,
+        "gaia_dr3": 3.0
+      },
+      "bright_I_neighbour": {
+        "beam_arcsec": 60.0,
+        "threshold_mJy": 100.0
+      },
+      "k_max_by_arm": {
+        "catwise_allwise": 1,
+        "gaia_dr3": 1
+      },
+      "selected_on": "val",
+      "train_rows_supporting_floors": 133
+    },
+    "floors_retuned_in_module3": false,
+    "floors_source": "run/module2/match_summary.json",
+    "gate_law": [
+      {
+        "gate": "OPTICALLY-DARK",
+        "rule": "0 counterparts inside the locked radius in either optical arm"
+      },
+      {
+        "gate": "LEAK-ABS",
+        "rule": "|peak_flux_v| above the tile (else train-global) p90 of the train `leakage` column"
+      },
+      {
+        "gate": "LEAK-FRAC",
+        "rule": "100|V|/I above max(1.0, 3 x median(train |V|/I)) percent, tile else train-global"
+      },
+      {
+        "gate": "SNR-V-TAIL",
+        "rule": "|snr_V| above the train-derived magnitude upper-tail cut p95(train |snr_V|), amendment 2026-12-26 (signed cut retired)"
+      },
+      {
+        "gate": "POLARITY",
+        "rule": "sign(peak_flux_v) == sign(peak_vi)"
+      },
+      {
+        "gate": "NO-BRIGHT-I-NBR",
+        "rule": "no train row brighter than the bright-I threshold inside the leakage beam"
+      }
+    ],
+    "optically_dark_evaluated": {
+      "test": 10,
+      "val": 7
+    },
+    "sources": [
+      {
+        "abs_fvpi_pct": 48.660872,
+        "classification": "CLAIM-BEARING-LEAD",
+        "dec": 43.526952,
+        "eligibility": "CANDIDATE",
+        "eligible_for_claim_bearing_count": true,
+        "failing_gates": [],
+        "field_id": "RACS_1110+43",
+        "floors_applied": {
+          "bright_I_neighbour_beam_arcsec": 60.0,
+          "bright_I_neighbour_mJy": 100.0,
+          "bright_I_neighbour_nearest_arcsec": 130676.373,
+          "leak_abs_mjy_beam": 3.55801201,
+          "leak_abs_scope": "train_global",
+          "leak_frac_pct": 37.46098023,
+          "leak_frac_scope": "train_global",
+          "snr_V_tail_cut": 33.06717811
+        },
+        "follow_up_prior": "pulsar / long-period-transient follow-up lead; wide-field single-epoch Stokes V cannot separate astrophysical circular polarization from I->V leakage without denser-sampled or polarization-angle-stable follow-up, so this is never a confirmed discovery",
+        "gates": [
+          {
+            "gate": "OPTICALLY-DARK",
+            "measured": "0 counterparts in the pinned real-arm cones",
+            "requirement": "0 counterparts inside gaia_dr3 <= 3.0 arcsec and catwise_allwise <= 6.0 arcsec",
+            "verdict": "PASS"
+          },
+          {
+            "gate": "LEAK-ABS",
+            "measured": "|peak_flux_v| = 13.10923882 mJy/beam",
+            "requirement": "|peak_flux_v| > 3.55801201 mJy/beam (train_global p90 train leakage)",
+            "verdict": "PASS"
+          },
+          {
+            "gate": "LEAK-FRAC",
+            "measured": "100|V|/I = 48.660872 %",
+            "requirement": "100|V|/I > 37.46098023 % (train_global floor)",
+            "verdict": "PASS"
+          },
+          {
+            "gate": "SNR-V-TAIL",
+            "measured": "snr_V = -102.415928",
+            "requirement": "|snr_V| > 33.06717811 (train p95 of train |snr_V|)",
+            "verdict": "PASS"
+          },
+          {
+            "gate": "POLARITY",
+            "measured": "peak_flux_v = -13.10923882, peak_vi = -48.661",
+            "requirement": "sign(peak_flux_v) == sign(peak_vi)",
+            "verdict": "PASS"
+          },
+          {
+            "gate": "NO-BRIGHT-I-NBR",
+            "measured": "nearest bright-I train neighbour = 130676.373 arcsec",
+            "requirement": "no train row with peak_flux > 100.0 mJy inside 60.0 arcsec",
+            "verdict": "PASS"
+          }
+        ],
+        "leakage_column_mjy_beam": 0.4157388627,
+        "noise_v": 0.128,
+        "passing_gates": [
+          "OPTICALLY-DARK",
+          "LEAK-ABS",
+          "LEAK-FRAC",
+          "SNR-V-TAIL",
+          "POLARITY",
+          "NO-BRIGHT-I-NBR"
+        ],
+        "peak_flux_i": 26.94,
+        "peak_flux_v": -13.10923882,
+        "peak_vi": -48.661,
+        "polarity": "-V",
+        "ra": 166.341524,
+        "row_hash": "bed70bef9cf8e8b52182a0f1ed0c4d80728b258e100755300b3db917cb232068",
+        "row_index": 39,
+        "sign_consistent_with_peak_vi": true,
+        "snr_V": -102.415928
+      }
+    ],
+    "statement": "0 val and 1 test optically dark sources clear every locked section-4 gate under the amendment-2026-12-26 magnitude SNR law (|snr_V| > p95(train |snr_V|)); the claim-bearing packet therefore contains 1 sources. A count of 0 is the pre-registered null result and a count of 1 is an n=1 follow-up lead; neither is ever back-filled or zeroed by loosening a floor.",
+    "status": "N1-CLAIM-BEARING-LEAD"
+  },
+  "classification": "CLAIM-BEARING-LEAD",
+  "clock_free": true,
+  "exploratory_diagnostic": {
+    "claim_bearing_sources": 0,
+    "gate_failure_counts": {
+      "LEAK-ABS": 7,
+      "LEAK-FRAC": 8,
+      "SNR-V-TAIL": 9
+    },
+    "label": "EXPLORATORY-DIAGNOSTIC",
+    "n_sources": 9,
+    "scope": "held-out `test` split, optically dark sources that do NOT clear every gate; the claim-bearing lead(s) are listed only under `claim_bearing.sources`; read-only diagnostic for follow-up triage, never a discovery count and never used to select or tune anything",
+    "sources": [
+      {
+        "abs_fvpi_pct": 28.14564,
+        "classification": "EXPLORATORY-DIAGNOSTIC",
+        "dec": -48.739792,
+        "eligibility": "EXCLUDED",
+        "eligible_for_claim_bearing_count": false,
+        "failing_gates": [
+          "LEAK-ABS",
+          "LEAK-FRAC",
+          "SNR-V-TAIL"
+        ],
+        "field_id": "RACS_1104-50",
+        "floors_applied": {
+          "bright_I_neighbour_beam_arcsec": 60.0,
+          "bright_I_neighbour_mJy": 100.0,
+          "bright_I_neighbour_nearest_arcsec": 58398.762,
+          "leak_abs_mjy_beam": 3.55801201,
+          "leak_abs_scope": "train_global",
+          "leak_frac_pct": 37.46098023,
+          "leak_frac_scope": "train_global",
+          "snr_V_tail_cut": 33.06717811
+        },
+        "follow_up_prior": "pulsar / long-period-transient follow-up lead; wide-field single-epoch Stokes V cannot separate astrophysical circular polarization from I->V leakage without denser-sampled or polarization-angle-stable follow-up, so this is never a confirmed discovery",
+        "gates": [
+          {
+            "gate": "OPTICALLY-DARK",
+            "measured": "0 counterparts in the pinned real-arm cones",
+            "requirement": "0 counterparts inside gaia_dr3 <= 3.0 arcsec and catwise_allwise <= 6.0 arcsec",
+            "verdict": "PASS"
+          },
+          {
+            "gate": "LEAK-ABS",
+            "measured": "|peak_flux_v| = 1.14693481 mJy/beam",
+            "requirement": "|peak_flux_v| > 3.55801201 mJy/beam (train_global p90 train leakage)",
+            "verdict": "FAIL"
+          },
+          {
+            "gate": "LEAK-FRAC",
+            "measured": "100|V|/I = 28.14564 %",
+            "requirement": "100|V|/I > 37.46098023 % (train_global floor)",
+            "verdict": "FAIL"
+          },
+          {
+            "gate": "SNR-V-TAIL",
+            "measured": "snr_V = -5.594804",
+            "requirement": "|snr_V| > 33.06717811 (train p95 of train |snr_V|)",
+            "verdict": "FAIL"
+          },
+          {
+            "gate": "POLARITY",
+            "measured": "peak_flux_v = -1.14693481, peak_vi = -28.15",
+            "requirement": "sign(peak_flux_v) == sign(peak_vi)",
+            "verdict": "PASS"
+          },
+          {
+            "gate": "NO-BRIGHT-I-NBR",
+            "measured": "nearest bright-I train neighbour = 58398.762 arcsec",
+            "requirement": "no train row with peak_flux > 100.0 mJy inside 60.0 arcsec",
+            "verdict": "PASS"
+          }
+        ],
+        "leakage_column_mjy_beam": 2.079002516,
+        "noise_v": 0.205,
+        "passing_gates": [
+          "OPTICALLY-DARK",
+          "POLARITY",
+          "NO-BRIGHT-I-NBR"
+        ],
+        "peak_flux_i": 4.075,
+        "peak_flux_v": -1.14693481,
+        "peak_vi": -28.15,
+        "polarity": "-V",
+        "ra": 170.815644,
+        "row_hash": "07c5e3c53ca9bf8b7c3ad40782b268fb9da3f9c846df9236cdcfc9eee2b8495f",
+        "row_index": 98,
+        "sign_consistent_with_peak_vi": true,
+        "snr_V": -5.594804
+      },
+      {
+        "abs_fvpi_pct": 74.482064,
+        "classification": "EXPLORATORY-DIAGNOSTIC",
+        "dec": -6.911449,
+        "eligibility": "EXCLUDED",
+        "eligible_for_claim_bearing_count": false,
+        "failing_gates": [
+          "LEAK-ABS",
+          "SNR-V-TAIL"
+        ],
+        "field_id": "RACS_2233-06",
+        "floors_applied": {
+          "bright_I_neighbour_beam_arcsec": 60.0,
+          "bright_I_neighbour_mJy": 100.0,
+          "bright_I_neighbour_nearest_arcsec": 166543.286,
+          "leak_abs_mjy_beam": 3.55801201,
+          "leak_abs_scope": "train_global",
+          "leak_frac_pct": 37.46098023,
+          "leak_frac_scope": "train_global",
+          "snr_V_tail_cut": 33.06717811
+        },
+        "follow_up_prior": "pulsar / long-period-transient follow-up lead; wide-field single-epoch Stokes V cannot separate astrophysical circular polarization from I->V leakage without denser-sampled or polarization-angle-stable follow-up, so this is never a confirmed discovery",
+        "gates": [
+          {
+            "gate": "OPTICALLY-DARK",
+            "measured": "0 counterparts in the pinned real-arm cones",
+            "requirement": "0 counterparts inside gaia_dr3 <= 3.0 arcsec and catwise_allwise <= 6.0 arcsec",
+            "verdict": "PASS"
+          },
+          {
+            "gate": "LEAK-ABS",
+            "measured": "|peak_flux_v| = 0.83047501 mJy/beam",
+            "requirement": "|peak_flux_v| > 3.55801201 mJy/beam (train_global p90 train leakage)",
+            "verdict": "FAIL"
+          },
+          {
+            "gate": "LEAK-FRAC",
+            "measured": "100|V|/I = 74.482064 %",
+            "requirement": "100|V|/I > 37.46098023 % (train_global floor)",
+            "verdict": "PASS"
+          },
+          {
+            "gate": "SNR-V-TAIL",
+            "measured": "snr_V = 6.291477",
+            "requirement": "|snr_V| > 33.06717811 (train p95 of train |snr_V|)",
+            "verdict": "FAIL"
+          },
+          {
+            "gate": "POLARITY",
+            "measured": "peak_flux_v = 0.8304750081, peak_vi = 74.5",
+            "requirement": "sign(peak_flux_v) == sign(peak_vi)",
+            "verdict": "PASS"
+          },
+          {
+            "gate": "NO-BRIGHT-I-NBR",
+            "measured": "nearest bright-I train neighbour = 166543.286 arcsec",
+            "requirement": "no train row with peak_flux > 100.0 mJy inside 60.0 arcsec",
+            "verdict": "PASS"
+          }
+        ],
+        "leakage_column_mjy_beam": 0.9338784484,
+        "noise_v": 0.132,
+        "passing_gates": [
+          "OPTICALLY-DARK",
+          "LEAK-FRAC",
+          "POLARITY",
+          "NO-BRIGHT-I-NBR"
+        ],
+        "peak_flux_i": 1.115,
+        "peak_flux_v": 0.8304750081,
+        "peak_vi": 74.5,
+        "polarity": "+V",
+        "ra": 335.921519,
+        "row_hash": "25d7a2a97a283a128a02a631d1910c7dcce68c9de0274ed63ec1b576d42bc2fd",
+        "row_index": 172,
+        "sign_consistent_with_peak_vi": true,
+        "snr_V": 6.291477
+      },
+      {
+        "abs_fvpi_pct": 7.452638,
+        "classification": "EXPLORATORY-DIAGNOSTIC",
+        "dec": -44.646369,
+        "eligibility": "EXCLUDED",
+        "eligible_for_claim_bearing_count": false,
+        "failing_gates": [
+          "LEAK-FRAC",
+          "SNR-V-TAIL"
+        ],
+        "field_id": "RACS_1611-43",
+        "floors_applied": {
+          "bright_I_neighbour_beam_arcsec": 60.0,
+          "bright_I_neighbour_mJy": 100.0,
+          "bright_I_neighbour_nearest_arcsec": 91570.521,
+          "leak_abs_mjy_beam": 3.55801201,
+          "leak_abs_scope": "train_global",
+          "leak_frac_pct": 37.46098023,
+          "leak_frac_scope": "train_global",
+          "snr_V_tail_cut": 33.06717811
+        },
+        "follow_up_prior": "pulsar / long-period-transient follow-up lead; wide-field single-epoch Stokes V cannot separate astrophysical circular polarization from I->V leakage without denser-sampled or polarization-angle-stable follow-up, so this is never a confirmed discovery",
+        "gates": [
+          {
+            "gate": "OPTICALLY-DARK",
+            "measured": "0 counterparts in the pinned real-arm cones",
+            "requirement": "0 counterparts inside gaia_dr3 <= 3.0 arcsec and catwise_allwise <= 6.0 arcsec",
+            "verdict": "PASS"
+          },
+          {
+            "gate": "LEAK-ABS",
+            "measured": "|peak_flux_v| = 4.90979804 mJy/beam",
+            "requirement": "|peak_flux_v| > 3.55801201 mJy/beam (train_global p90 train leakage)",
+            "verdict": "PASS"
+          },
+          {
+            "gate": "LEAK-FRAC",
+            "measured": "100|V|/I = 7.452638 %",
+            "requirement": "100|V|/I > 37.46098023 % (train_global floor)",
+            "verdict": "FAIL"
+          },
+          {
+            "gate": "SNR-V-TAIL",
+            "measured": "snr_V = 26.683685",
+            "requirement": "|snr_V| > 33.06717811 (train p95 of train |snr_V|)",
+            "verdict": "FAIL"
+          },
+          {
+            "gate": "POLARITY",
+            "measured": "peak_flux_v = 4.909798037, peak_vi = 7.452",
+            "requirement": "sign(peak_flux_v) == sign(peak_vi)",
+            "verdict": "PASS"
+          },
+          {
+            "gate": "NO-BRIGHT-I-NBR",
+            "measured": "nearest bright-I train neighbour = 91570.521 arcsec",
+            "requirement": "no train row with peak_flux > 100.0 mJy inside 60.0 arcsec",
+            "verdict": "PASS"
+          }
+        ],
+        "leakage_column_mjy_beam": 1.020195637,
+        "noise_v": 0.184,
+        "passing_gates": [
+          "OPTICALLY-DARK",
+          "LEAK-ABS",
+          "POLARITY",
+          "NO-BRIGHT-I-NBR"
+        ],
+        "peak_flux_i": 65.88,
+        "peak_flux_v": 4.909798037,
+        "peak_vi": 7.452,
+        "polarity": "+V",
+        "ra": 239.922753,
+        "row_hash": "62230f1337b489f971dd2cda87312e575bcc4e1b1c4ed7772f789b78d3196491",
+        "row_index": 117,
+        "sign_consistent_with_peak_vi": true,
+        "snr_V": 26.683685
+      },
+      {
+        "abs_fvpi_pct": 16.330893,
+        "classification": "EXPLORATORY-DIAGNOSTIC",
+        "dec": -29.621369,
+        "eligibility": "EXCLUDED",
+        "eligible_for_claim_bearing_count": false,
+        "failing_gates": [
+          "LEAK-ABS",
+          "LEAK-FRAC",
+          "SNR-V-TAIL"
+        ],
+        "field_id": "RACS_0124-31",
+        "floors_applied": {
+          "bright_I_neighbour_beam_arcsec": 60.0,
+          "bright_I_neighbour_mJy": 100.0,
+          "bright_I_neighbour_nearest_arcsec": 141171.176,
+          "leak_abs_mjy_beam": 3.55801201,
+          "leak_abs_scope": "train_global",
+          "leak_frac_pct": 37.46098023,
+          "leak_frac_scope": "train_global",
+          "snr_V_tail_cut": 33.06717811
+        },
+        "follow_up_prior": "pulsar / long-period-transient follow-up lead; wide-field single-epoch Stokes V cannot separate astrophysical circular polarization from I->V leakage without denser-sampled or polarization-angle-stable follow-up, so this is never a confirmed discovery",
+        "gates": [
+          {
+            "gate": "OPTICALLY-DARK",
+            "measured": "0 counterparts in the pinned real-arm cones",
+            "requirement": "0 counterparts inside gaia_dr3 <= 3.0 arcsec and catwise_allwise <= 6.0 arcsec",
+            "verdict": "PASS"
+          },
+          {
+            "gate": "LEAK-ABS",
+            "measured": "|peak_flux_v| = 0.95209107 mJy/beam",
+            "requirement": "|peak_flux_v| > 3.55801201 mJy/beam (train_global p90 train leakage)",
+            "verdict": "FAIL"
+          },
+          {
+            "gate": "LEAK-FRAC",
+            "measured": "100|V|/I = 16.330893 %",
+            "requirement": "100|V|/I > 37.46098023 % (train_global floor)",
+            "verdict": "FAIL"
+          },
+          {
+            "gate": "SNR-V-TAIL",
+            "measured": "snr_V = 6.222817",
+            "requirement": "|snr_V| > 33.06717811 (train p95 of train |snr_V|)",
+            "verdict": "FAIL"
+          },
+          {
+            "gate": "POLARITY",
+            "measured": "peak_flux_v = 0.952091068, peak_vi = 16.33",
+            "requirement": "sign(peak_flux_v) == sign(peak_vi)",
+            "verdict": "PASS"
+          },
+          {
+            "gate": "NO-BRIGHT-I-NBR",
+            "measured": "nearest bright-I train neighbour = 141171.176 arcsec",
+            "requirement": "no train row with peak_flux > 100.0 mJy inside 60.0 arcsec",
+            "verdict": "PASS"
+          }
+        ],
+        "leakage_column_mjy_beam": 0.8672746886,
+        "noise_v": 0.153,
+        "passing_gates": [
+          "OPTICALLY-DARK",
+          "POLARITY",
+          "NO-BRIGHT-I-NBR"
+        ],
+        "peak_flux_i": 5.83,
+        "peak_flux_v": 0.952091068,
+        "peak_vi": 16.33,
+        "polarity": "+V",
+        "ra": 23.577809,
+        "row_hash": "7d0e9f0342cf58e0f3e9ea53f8e3af23815210fdc9143f9a52b59d712c659681",
+        "row_index": 71,
+        "sign_consistent_with_peak_vi": true,
+        "snr_V": 6.222817
+      },
+      {
+        "abs_fvpi_pct": 19.268778,
+        "classification": "EXPLORATORY-DIAGNOSTIC",
+        "dec": -71.431417,
+        "eligibility": "EXCLUDED",
+        "eligible_for_claim_bearing_count": false,
+        "failing_gates": [
+          "LEAK-ABS",
+          "LEAK-FRAC",
+          "SNR-V-TAIL"
+        ],
+        "field_id": "RACS_0514-73",
+        "floors_applied": {
+          "bright_I_neighbour_beam_arcsec": 60.0,
+          "bright_I_neighbour_mJy": 100.0,
+          "bright_I_neighbour_nearest_arcsec": 57786.201,
+          "leak_abs_mjy_beam": 3.55801201,
+          "leak_abs_scope": "train_global",
+          "leak_frac_pct": 37.46098023,
+          "leak_frac_scope": "train_global",
+          "snr_V_tail_cut": 33.06717811
+        },
+        "follow_up_prior": "pulsar / long-period-transient follow-up lead; wide-field single-epoch Stokes V cannot separate astrophysical circular polarization from I->V leakage without denser-sampled or polarization-angle-stable follow-up, so this is never a confirmed discovery",
+        "gates": [
+          {
+            "gate": "OPTICALLY-DARK",
+            "measured": "0 counterparts in the pinned real-arm cones",
+            "requirement": "0 counterparts inside gaia_dr3 <= 3.0 arcsec and catwise_allwise <= 6.0 arcsec",
+            "verdict": "PASS"
+          },
+          {
+            "gate": "LEAK-ABS",
+            "measured": "|peak_flux_v| = 1.44689251 mJy/beam",
+            "requirement": "|peak_flux_v| > 3.55801201 mJy/beam (train_global p90 train leakage)",
+            "verdict": "FAIL"
+          },
+          {
+            "gate": "LEAK-FRAC",
+            "measured": "100|V|/I = 19.268778 %",
+            "requirement": "100|V|/I > 37.46098023 % (train_global floor)",
+            "verdict": "FAIL"
+          },
+          {
+            "gate": "SNR-V-TAIL",
+            "measured": "snr_V = 10.118129",
+            "requirement": "|snr_V| > 33.06717811 (train p95 of train |snr_V|)",
+            "verdict": "FAIL"
+          },
+          {
+            "gate": "POLARITY",
+            "measured": "peak_flux_v = 1.4468925069999998, peak_vi = 19.27",
+            "requirement": "sign(peak_flux_v) == sign(peak_vi)",
+            "verdict": "PASS"
+          },
+          {
+            "gate": "NO-BRIGHT-I-NBR",
+            "measured": "nearest bright-I train neighbour = 57786.201 arcsec",
+            "requirement": "no train row with peak_flux > 100.0 mJy inside 60.0 arcsec",
+            "verdict": "PASS"
+          }
+        ],
+        "leakage_column_mjy_beam": 0.7694729234,
+        "noise_v": 0.143,
+        "passing_gates": [
+          "OPTICALLY-DARK",
+          "POLARITY",
+          "NO-BRIGHT-I-NBR"
+        ],
+        "peak_flux_i": 7.509,
+        "peak_flux_v": 1.4468925069999998,
+        "peak_vi": 19.27,
+        "polarity": "+V",
+        "ra": 80.952293,
+        "row_hash": "8fd185356ff70e53f367d215751df7d0b1cad0bb9afd8ba28bfd461c0e6bc7bf",
+        "row_index": 75,
+        "sign_consistent_with_peak_vi": true,
+        "snr_V": 10.118129
+      },
+      {
+        "abs_fvpi_pct": 10.657407,
+        "classification": "EXPLORATORY-DIAGNOSTIC",
+        "dec": -23.079058,
+        "eligibility": "EXCLUDED",
+        "eligible_for_claim_bearing_count": false,
+        "failing_gates": [
+          "LEAK-FRAC",
+          "SNR-V-TAIL"
+        ],
+        "field_id": "RACS_1806-25",
+        "floors_applied": {
+          "bright_I_neighbour_beam_arcsec": 60.0,
+          "bright_I_neighbour_mJy": 100.0,
+          "bright_I_neighbour_nearest_arcsec": 118435.834,
+          "leak_abs_mjy_beam": 3.55801201,
+          "leak_abs_scope": "train_global",
+          "leak_frac_pct": 37.46098023,
+          "leak_frac_scope": "train_global",
+          "snr_V_tail_cut": 33.06717811
+        },
+        "follow_up_prior": "pulsar / long-period-transient follow-up lead; wide-field single-epoch Stokes V cannot separate astrophysical circular polarization from I->V leakage without denser-sampled or polarization-angle-stable follow-up, so this is never a confirmed discovery",
+        "gates": [
+          {
+            "gate": "OPTICALLY-DARK",
+            "measured": "0 counterparts in the pinned real-arm cones",
+            "requirement": "0 counterparts inside gaia_dr3 <= 3.0 arcsec and catwise_allwise <= 6.0 arcsec",
+            "verdict": "PASS"
+          },
+          {
+            "gate": "LEAK-ABS",
+            "measured": "|peak_flux_v| = 3.9805416 mJy/beam",
+            "requirement": "|peak_flux_v| > 3.55801201 mJy/beam (train_global p90 train leakage)",
+            "verdict": "PASS"
+          },
+          {
+            "gate": "LEAK-FRAC",
+            "measured": "100|V|/I = 10.657407 %",
+            "requirement": "100|V|/I > 37.46098023 % (train_global floor)",
+            "verdict": "FAIL"
+          },
+          {
+            "gate": "SNR-V-TAIL",
+            "measured": "snr_V = -11.77675",
+            "requirement": "|snr_V| > 33.06717811 (train p95 of train |snr_V|)",
+            "verdict": "FAIL"
+          },
+          {
+            "gate": "POLARITY",
+            "measured": "peak_flux_v = -3.980541602, peak_vi = -10.657",
+            "requirement": "sign(peak_flux_v) == sign(peak_vi)",
+            "verdict": "PASS"
+          },
+          {
+            "gate": "NO-BRIGHT-I-NBR",
+            "measured": "nearest bright-I train neighbour = 118435.834 arcsec",
+            "requirement": "no train row with peak_flux > 100.0 mJy inside 60.0 arcsec",
+            "verdict": "PASS"
+          }
+        ],
+        "leakage_column_mjy_beam": 0.9485099713,
+        "noise_v": 0.338,
+        "passing_gates": [
+          "OPTICALLY-DARK",
+          "LEAK-ABS",
+          "POLARITY",
+          "NO-BRIGHT-I-NBR"
+        ],
+        "peak_flux_i": 37.35,
+        "peak_flux_v": -3.980541602,
+        "peak_vi": -10.657,
+        "polarity": "-V",
+        "ra": 270.332439,
+        "row_hash": "99055f8572d7e8fa088669328fe42af049ab59101e0f01eb89acd59ba58119b5",
+        "row_index": 140,
+        "sign_consistent_with_peak_vi": true,
+        "snr_V": -11.77675
+      },
+      {
+        "abs_fvpi_pct": 29.227553,
+        "classification": "EXPLORATORY-DIAGNOSTIC",
+        "dec": -48.739622,
+        "eligibility": "EXCLUDED",
+        "eligible_for_claim_bearing_count": false,
+        "failing_gates": [
+          "LEAK-ABS",
+          "LEAK-FRAC",
+          "SNR-V-TAIL"
+        ],
+        "field_id": "RACS_1141-50",
+        "floors_applied": {
+          "bright_I_neighbour_beam_arcsec": 60.0,
+          "bright_I_neighbour_mJy": 100.0,
+          "bright_I_neighbour_nearest_arcsec": 58398.897,
+          "leak_abs_mjy_beam": 3.55801201,
+          "leak_abs_scope": "train_global",
+          "leak_frac_pct": 37.46098023,
+          "leak_frac_scope": "train_global",
+          "snr_V_tail_cut": 33.06717811
+        },
+        "follow_up_prior": "pulsar / long-period-transient follow-up lead; wide-field single-epoch Stokes V cannot separate astrophysical circular polarization from I->V leakage without denser-sampled or polarization-angle-stable follow-up, so this is never a confirmed discovery",
+        "gates": [
+          {
+            "gate": "OPTICALLY-DARK",
+            "measured": "0 counterparts in the pinned real-arm cones",
+            "requirement": "0 counterparts inside gaia_dr3 <= 3.0 arcsec and catwise_allwise <= 6.0 arcsec",
+            "verdict": "PASS"
+          },
+          {
+            "gate": "LEAK-ABS",
+            "measured": "|peak_flux_v| = 0.99695183 mJy/beam",
+            "requirement": "|peak_flux_v| > 3.55801201 mJy/beam (train_global p90 train leakage)",
+            "verdict": "FAIL"
+          },
+          {
+            "gate": "LEAK-FRAC",
+            "measured": "100|V|/I = 29.227553 %",
+            "requirement": "100|V|/I > 37.46098023 % (train_global floor)",
+            "verdict": "FAIL"
+          },
+          {
+            "gate": "SNR-V-TAIL",
+            "measured": "snr_V = -5.359956",
+            "requirement": "|snr_V| > 33.06717811 (train p95 of train |snr_V|)",
+            "verdict": "FAIL"
+          },
+          {
+            "gate": "POLARITY",
+            "measured": "peak_flux_v = -0.9969518287, peak_vi = -29.23",
+            "requirement": "sign(peak_flux_v) == sign(peak_vi)",
+            "verdict": "PASS"
+          },
+          {
+            "gate": "NO-BRIGHT-I-NBR",
+            "measured": "nearest bright-I train neighbour = 58398.897 arcsec",
+            "requirement": "no train row with peak_flux > 100.0 mJy inside 60.0 arcsec",
+            "verdict": "PASS"
+          }
+        ],
+        "leakage_column_mjy_beam": 1.925062556,
+        "noise_v": 0.186,
+        "passing_gates": [
+          "OPTICALLY-DARK",
+          "POLARITY",
+          "NO-BRIGHT-I-NBR"
+        ],
+        "peak_flux_i": 3.411,
+        "peak_flux_v": -0.9969518287,
+        "peak_vi": -29.23,
+        "polarity": "-V",
+        "ra": 170.815271,
+        "row_hash": "a705a1789aaabff9d938593d1624d96da5118842b3045c0d86a16d13017a101f",
+        "row_index": 97,
+        "sign_consistent_with_peak_vi": true,
+        "snr_V": -5.359956
+      },
+      {
+        "abs_fvpi_pct": 23.378035,
+        "classification": "EXPLORATORY-DIAGNOSTIC",
+        "dec": -57.354031,
+        "eligibility": "EXCLUDED",
+        "eligible_for_claim_bearing_count": false,
+        "failing_gates": [
+          "LEAK-ABS",
+          "LEAK-FRAC",
+          "SNR-V-TAIL"
+        ],
+        "field_id": "RACS_2131-56",
+        "floors_applied": {
+          "bright_I_neighbour_beam_arcsec": 60.0,
+          "bright_I_neighbour_mJy": 100.0,
+          "bright_I_neighbour_nearest_arcsec": 147116.411,
+          "leak_abs_mjy_beam": 3.55801201,
+          "leak_abs_scope": "train_global",
+          "leak_frac_pct": 37.46098023,
+          "leak_frac_scope": "train_global",
+          "snr_V_tail_cut": 33.06717811
+        },
+        "follow_up_prior": "pulsar / long-period-transient follow-up lead; wide-field single-epoch Stokes V cannot separate astrophysical circular polarization from I->V leakage without denser-sampled or polarization-angle-stable follow-up, so this is never a confirmed discovery",
+        "gates": [
+          {
+            "gate": "OPTICALLY-DARK",
+            "measured": "0 counterparts in the pinned real-arm cones",
+            "requirement": "0 counterparts inside gaia_dr3 <= 3.0 arcsec and catwise_allwise <= 6.0 arcsec",
+            "verdict": "PASS"
+          },
+          {
+            "gate": "LEAK-ABS",
+            "measured": "|peak_flux_v| = 2.19052192 mJy/beam",
+            "requirement": "|peak_flux_v| > 3.55801201 mJy/beam (train_global p90 train leakage)",
+            "verdict": "FAIL"
+          },
+          {
+            "gate": "LEAK-FRAC",
+            "measured": "100|V|/I = 23.378035 %",
+            "requirement": "100|V|/I > 37.46098023 % (train_global floor)",
+            "verdict": "FAIL"
+          },
+          {
+            "gate": "SNR-V-TAIL",
+            "measured": "snr_V = 16.850169",
+            "requirement": "|snr_V| > 33.06717811 (train p95 of train |snr_V|)",
+            "verdict": "FAIL"
+          },
+          {
+            "gate": "POLARITY",
+            "measured": "peak_flux_v = 2.1905219180000004, peak_vi = 23.38",
+            "requirement": "sign(peak_flux_v) == sign(peak_vi)",
+            "verdict": "PASS"
+          },
+          {
+            "gate": "NO-BRIGHT-I-NBR",
+            "measured": "nearest bright-I train neighbour = 147116.411 arcsec",
+            "requirement": "no train row with peak_flux > 100.0 mJy inside 60.0 arcsec",
+            "verdict": "PASS"
+          }
+        ],
+        "leakage_column_mjy_beam": 0.4205467114,
+        "noise_v": 0.13,
+        "passing_gates": [
+          "OPTICALLY-DARK",
+          "POLARITY",
+          "NO-BRIGHT-I-NBR"
+        ],
+        "peak_flux_i": 9.37,
+        "peak_flux_v": 2.1905219180000004,
+        "peak_vi": 23.38,
+        "polarity": "+V",
+        "ra": 322.344637,
+        "row_hash": "abf930c8ddda6f7cf610bc6a914bfa61879a99221413e51c191a0361ab59db46",
+        "row_index": 169,
+        "sign_consistent_with_peak_vi": true,
+        "snr_V": 16.850169
+      },
+      {
+        "abs_fvpi_pct": 13.912483,
+        "classification": "EXPLORATORY-DIAGNOSTIC",
+        "dec": -42.970526,
+        "eligibility": "EXCLUDED",
+        "eligible_for_claim_bearing_count": false,
+        "failing_gates": [
+          "LEAK-ABS",
+          "LEAK-FRAC",
+          "SNR-V-TAIL"
+        ],
+        "field_id": "RACS_1611-43",
+        "floors_applied": {
+          "bright_I_neighbour_beam_arcsec": 60.0,
+          "bright_I_neighbour_mJy": 100.0,
+          "bright_I_neighbour_nearest_arcsec": 97068.79,
+          "leak_abs_mjy_beam": 3.55801201,
+          "leak_abs_scope": "train_global",
+          "leak_frac_pct": 37.46098023,
+          "leak_frac_scope": "train_global",
+          "snr_V_tail_cut": 33.06717811
+        },
+        "follow_up_prior": "pulsar / long-period-transient follow-up lead; wide-field single-epoch Stokes V cannot separate astrophysical circular polarization from I->V leakage without denser-sampled or polarization-angle-stable follow-up, so this is never a confirmed discovery",
+        "gates": [
+          {
+            "gate": "OPTICALLY-DARK",
+            "measured": "0 counterparts in the pinned real-arm cones",
+            "requirement": "0 counterparts inside gaia_dr3 <= 3.0 arcsec and catwise_allwise <= 6.0 arcsec",
+            "verdict": "PASS"
+          },
+          {
+            "gate": "LEAK-ABS",
+            "measured": "|peak_flux_v| = 1.33490271 mJy/beam",
+            "requirement": "|peak_flux_v| > 3.55801201 mJy/beam (train_global p90 train leakage)",
+            "verdict": "FAIL"
+          },
+          {
+            "gate": "LEAK-FRAC",
+            "measured": "100|V|/I = 13.912483 %",
+            "requirement": "100|V|/I > 37.46098023 % (train_global floor)",
+            "verdict": "FAIL"
+          },
+          {
+            "gate": "SNR-V-TAIL",
+            "measured": "snr_V = 6.641307",
+            "requirement": "|snr_V| > 33.06717811 (train p95 of train |snr_V|)",
+            "verdict": "FAIL"
+          },
+          {
+            "gate": "POLARITY",
+            "measured": "peak_flux_v = 1.334902714, peak_vi = 13.91",
+            "requirement": "sign(peak_flux_v) == sign(peak_vi)",
+            "verdict": "PASS"
+          },
+          {
+            "gate": "NO-BRIGHT-I-NBR",
+            "measured": "nearest bright-I train neighbour = 97068.79 arcsec",
+            "requirement": "no train row with peak_flux > 100.0 mJy inside 60.0 arcsec",
+            "verdict": "PASS"
+          }
+        ],
+        "leakage_column_mjy_beam": 0.8718188398,
+        "noise_v": 0.201,
+        "passing_gates": [
+          "OPTICALLY-DARK",
+          "POLARITY",
+          "NO-BRIGHT-I-NBR"
+        ],
+        "peak_flux_i": 9.595,
+        "peak_flux_v": 1.334902714,
+        "peak_vi": 13.91,
+        "polarity": "+V",
+        "ra": 239.25075,
+        "row_hash": "c5061385b767de62a6db6c0e47852b8876b58340dc2b728f8d19c6c1caad363f",
+        "row_index": 116,
+        "sign_consistent_with_peak_vi": true,
+        "snr_V": 6.641307
+      }
+    ]
+  },
+  "membership": {
+    "cross_split_leakage": 0,
+    "optically_dark_definition": "a `test` position with 0 counterparts inside the locked radius in every resolved optical arm (gaia_dr3 3 arcsec, catwise_allwise 6 arcsec)",
+    "row_hashes": [
+      "07c5e3c53ca9bf8b7c3ad40782b268fb9da3f9c846df9236cdcfc9eee2b8495f",
+      "25d7a2a97a283a128a02a631d1910c7dcce68c9de0274ed63ec1b576d42bc2fd",
+      "62230f1337b489f971dd2cda87312e575bcc4e1b1c4ed7772f789b78d3196491",
+      "7d0e9f0342cf58e0f3e9ea53f8e3af23815210fdc9143f9a52b59d712c659681",
+      "8fd185356ff70e53f367d215751df7d0b1cad0bb9afd8ba28bfd461c0e6bc7bf",
+      "99055f8572d7e8fa088669328fe42af049ab59101e0f01eb89acd59ba58119b5",
+      "a705a1789aaabff9d938593d1624d96da5118842b3045c0d86a16d13017a101f",
+      "abf930c8ddda6f7cf610bc6a914bfa61879a99221413e51c191a0361ab59db46",
+      "c5061385b767de62a6db6c0e47852b8876b58340dc2b728f8d19c6c1caad363f"
+    ],
+    "test_dark_fraction_pct": 22.7273,
+    "test_optically_dark": 10,
+    "test_positions_total": 44,
+    "train_members": 0,
+    "val_members": 0,
+    "val_optically_dark": 7,
+    "val_sources_included": 0
+  },
+  "provenance": {
+    "module2_receipts_sha256": {
+      "run/module2/candidates.json": "b08caff555660e94747241cf31a701d40957cef20cc93a1c7bc1f7e3fddbf3a4",
+      "run/module2/ceiling_lock.json": "59a828edb185e7b18e921e232d112f462ea5c6696eef0fd3fb9cbbc5a6ce8c14",
+      "run/module2/discovery_receipts.json": "ad2680ec770cc002f8cd4b07a725e6da768faf87f3603f68707333f1ab8159c7",
+      "run/module2/match_summary.json": "bc38bf1420b2906defd2323be5212b8143c5a79971093cb2024473f4d22130de",
+      "run/module2/raw_manifest.json": "cde96c0ddc8dc66269fcde90e4ccf7dd6c603caeca5b5576697175b718920382",
+      "run/preflight/splits.json": "74ce46bb58b6906ce77f06a19607efe54738ae5b0732f6c2bbb4d49b4d870d92",
+      "run/receipts/G2_preflight_data.json": "6bcde4207824c9340e69fa17cd2c7f1a363bda25acfd72ad333ed752d8d1f33d"
+    },
+    "produced_by": "src/make_review_packet.py",
+    "raw_catalogue_csv_sha256": "74528235bf8dddd8c60c74ff37ab387fa4ceddc46095f9463209aa0e35d75c83",
+    "sha256_algorithm": "sha256"
+  },
+  "shift_convention": {
+    "clears_preregistered_factor": true,
+    "delta_arcmin": 30.0,
+    "formula": "delta_alpha_deg = (30.0/60) * sec(delta)",
+    "implementation": "src/common.py:shifted_ra",
+    "largest_locked_radius_arcsec": 6.0,
+    "literal_ra_offset_note": "adding 30.0' to RA without sec(delta) delivers only 30.0' * cos(delta) of true separation, which under this southern cap falls below the pre-registered factor and would contaminate the control",
+    "measured_max_shift_to_radius_ratio": 300.0,
+    "measured_min_separation_arcsec": 1799.911684,
+    "measured_min_shift_to_radius_ratio": 299.985281,
+    "preregistered_min_ratio": 100,
+    "reading": "true-angular-separation (human-ratified); NOT a literal +RA offset",
+    "shift_mode_cones_pinned": 352,
+    "shifted_positions_evaluated": 88
+  }
+}

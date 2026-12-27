@@ -1,0 +1,369 @@
+{
+  "clock_free": true,
+  "cone_radii_arcsec": [
+    10.0,
+    60.0
+  ],
+  "counts": {
+    "http_errors": 0,
+    "matched": 0,
+    "queries": 7,
+    "unresolved": 7
+  },
+  "endpoints": {
+    "atnf_table": "B/psr/psr",
+    "simbad_tap_candidates": [
+      "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync",
+      "https://simbad.idia.ac.za/simbad/sim-tap/sync",
+      "https://simbad.cds.unistra.fr/simbad/sim-tap/sync"
+    ],
+    "simbad_tap_primary": "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync",
+    "vizier_tap": "https://tapvizier.cds.unistra.fr/TAPVizieR/tap/sync"
+  },
+  "extended_cone_radii_arcsec": [
+    120
+  ],
+  "high_pm_check": {
+    "columns_returned": [
+      "main_id",
+      "ra",
+      "dec",
+      "pmra",
+      "pmdec",
+      "otype"
+    ],
+    "epoch_note": "Converting proper motion into a J2000 -> RACS-low2 position shift needs the RACS-low2 observation epoch, which is not pinned in these receipts; `moved_gt_60_by_racs_epoch` is left null for human follow-up. `high_pm` flags pm_total >= 1000 mas/yr, a cataloguing convention, not an epoch displacement.",
+    "matched_count": null,
+    "matches_by_pm_desc": [],
+    "n_high_pm_ge_1000mas_yr": 0,
+    "n_in_60_to_120_annulus": 0,
+    "outcome": "TAP-UNRESOLVED",
+    "radius_arcsec": 120
+  },
+  "interpretation": "A 0-match 60 arcsec cone over SIMBAD, the ATNF pulsar catalogue and ROSAT is consistent with an uncatalogued, high-polarisation, optically-quiet radio transient / pulsar follow-up lead. It is NOT a discovery: a non-detection in these catalogues does not establish a new source, and TAP-UNRESOLVED endpoints prove nothing. The extended 120 arcsec SIMBAD query is a high-proper-motion sanity check only and does not by itself catalogue or clear the source. No floor was loosened to obtain this result.",
+  "mirror_provenance": "SIMBAD is queried through its official mirrors because the CDS Strasbourg host (the historical SIMBAD TAP home) has been offline since its November 2026 incident. Primary: https://simbad.cfa.harvard.edu/simbad/sim-tap/sync (CfA Harvard); fallback: https://simbad.idia.ac.za/simbad/sim-tap/sync (IDIA Cape Town); the CDS URL is retained last for a future recovery. Each mirror serves the CDS SIMBAD data snapshot; the actual answering endpoint and its HTTP Server/Date/Content-Type response headers are recorded per query (queries[*].endpoint, endpoint_candidates[*], mirror_headers), so the snapshot is provenanced by the bytes that answered rather than a quoted release date. VizieR (ATNF/ROSAT) exposes no reachable public TAP mirror from this host and is left fail-closed as TAP-UNRESOLVED.",
+  "queries": {
+    "atnf_psr@10s": {
+      "adql": "SELECT TOP 200 * FROM \"B/psr/psr\"\nWHERE CONTAINS(POINT('ICRS', \"RAJ2000\", \"DEJ2000\"),CIRCLE('ICRS', 166.341524, 43.526952, 0.0027777778)) = 1",
+      "dec": 43.526952,
+      "endpoint": "https://tapvizier.cds.unistra.fr/TAPVizieR/tap/sync",
+      "endpoint_candidates": [
+        {
+          "endpoint": "https://tapvizier.cds.unistra.fr/TAPVizieR/tap/sync",
+          "http_status": null,
+          "latency_s": 12.0,
+          "resolved": false,
+          "response_bytes": 0,
+          "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "transport_error": "HardTimeout: SIGALRM hard cap exceeded (drip-resistant)"
+        }
+      ],
+      "fmt": "csv",
+      "http_status": null,
+      "latency_s": 12.0,
+      "matched_count": null,
+      "matches": [],
+      "mirror_headers": {},
+      "outcome": "TAP-UNRESOLVED",
+      "ra": 166.341524,
+      "radius_arcsec": 10.0,
+      "raw_rel": "run/module4/novelty/raw/atnf_psr_r10.csv",
+      "resolved": false,
+      "response_bytes": 0,
+      "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "table": "B/psr/psr",
+      "transport_error": "HardTimeout: SIGALRM hard cap exceeded (drip-resistant)"
+    },
+    "atnf_psr@60s": {
+      "adql": "SELECT TOP 200 * FROM \"B/psr/psr\"\nWHERE CONTAINS(POINT('ICRS', \"RAJ2000\", \"DEJ2000\"),CIRCLE('ICRS', 166.341524, 43.526952, 0.0166666667)) = 1",
+      "dec": 43.526952,
+      "endpoint": "https://tapvizier.cds.unistra.fr/TAPVizieR/tap/sync",
+      "endpoint_candidates": [
+        {
+          "endpoint": "https://tapvizier.cds.unistra.fr/TAPVizieR/tap/sync",
+          "http_status": null,
+          "latency_s": 12.0,
+          "resolved": false,
+          "response_bytes": 0,
+          "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "transport_error": "HardTimeout: SIGALRM hard cap exceeded (drip-resistant)"
+        }
+      ],
+      "fmt": "csv",
+      "http_status": null,
+      "latency_s": 12.0,
+      "matched_count": null,
+      "matches": [],
+      "mirror_headers": {},
+      "outcome": "TAP-UNRESOLVED",
+      "ra": 166.341524,
+      "radius_arcsec": 60.0,
+      "raw_rel": "run/module4/novelty/raw/atnf_psr_r60.csv",
+      "resolved": false,
+      "response_bytes": 0,
+      "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "table": "B/psr/psr",
+      "transport_error": "HardTimeout: SIGALRM hard cap exceeded (drip-resistant)"
+    },
+    "rosat_1rxs@10s": {
+      "adql": "SELECT TOP 200 * FROM \"B/rosat/one2rxs\"\nWHERE CONTAINS(POINT('ICRS', \"RA\", \"DEC\"),CIRCLE('ICRS', 166.341524, 43.526952, 0.0027777778)) = 1",
+      "dec": 43.526952,
+      "endpoint": "https://tapvizier.cds.unistra.fr/TAPVizieR/tap/sync",
+      "endpoint_candidates": [
+        {
+          "endpoint": "https://tapvizier.cds.unistra.fr/TAPVizieR/tap/sync",
+          "http_status": null,
+          "latency_s": 12.0,
+          "resolved": false,
+          "response_bytes": 0,
+          "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "transport_error": "HardTimeout: SIGALRM hard cap exceeded (drip-resistant)"
+        }
+      ],
+      "fmt": "csv",
+      "http_status": null,
+      "latency_s": 12.0,
+      "matched_count": null,
+      "matches": [],
+      "mirror_headers": {},
+      "outcome": "TAP-UNRESOLVED",
+      "ra": 166.341524,
+      "radius_arcsec": 10.0,
+      "raw_rel": "run/module4/novelty/raw/rosat_1rxs_r10.csv",
+      "resolved": false,
+      "response_bytes": 0,
+      "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "table": "B/rosat/one2rxs",
+      "transport_error": "HardTimeout: SIGALRM hard cap exceeded (drip-resistant)"
+    },
+    "rosat_1rxs@60s": {
+      "adql": "SELECT TOP 200 * FROM \"B/rosat/one2rxs\"\nWHERE CONTAINS(POINT('ICRS', \"RA\", \"DEC\"),CIRCLE('ICRS', 166.341524, 43.526952, 0.0166666667)) = 1",
+      "dec": 43.526952,
+      "endpoint": "https://tapvizier.cds.unistra.fr/TAPVizieR/tap/sync",
+      "endpoint_candidates": [
+        {
+          "endpoint": "https://tapvizier.cds.unistra.fr/TAPVizieR/tap/sync",
+          "http_status": null,
+          "latency_s": 12.0,
+          "resolved": false,
+          "response_bytes": 0,
+          "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "transport_error": "HardTimeout: SIGALRM hard cap exceeded (drip-resistant)"
+        }
+      ],
+      "fmt": "csv",
+      "http_status": null,
+      "latency_s": 12.0,
+      "matched_count": null,
+      "matches": [],
+      "mirror_headers": {},
+      "outcome": "TAP-UNRESOLVED",
+      "ra": 166.341524,
+      "radius_arcsec": 60.0,
+      "raw_rel": "run/module4/novelty/raw/rosat_1rxs_r60.csv",
+      "resolved": false,
+      "response_bytes": 0,
+      "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "table": "B/rosat/one2rxs",
+      "transport_error": "HardTimeout: SIGALRM hard cap exceeded (drip-resistant)"
+    },
+    "simbad_basic@10s": {
+      "adql": "SELECT TOP 200 basic.oidref, basic.main_id, basic.ra, basic.dec, basic.sp_type\nFROM basic\nWHERE CONTAINS(POINT('ICRS', basic.ra, basic.dec),CIRCLE('ICRS', 166.341524, 43.526952, 0.0027777778)) = 1\nORDER BY basic.main_id",
+      "dec": 43.526952,
+      "endpoint": "https://simbad.cds.unistra.fr/simbad/sim-tap/sync",
+      "endpoint_candidates": [
+        {
+          "endpoint": "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync",
+          "http_status": null,
+          "latency_s": 12.0,
+          "resolved": false,
+          "response_bytes": 0,
+          "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "transport_error": "HardTimeout: SIGALRM hard cap exceeded (drip-resistant)"
+        },
+        {
+          "endpoint": "https://simbad.idia.ac.za/simbad/sim-tap/sync",
+          "http_status": null,
+          "latency_s": 12.0,
+          "resolved": false,
+          "response_bytes": 0,
+          "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "transport_error": "HardTimeout: SIGALRM hard cap exceeded (drip-resistant)"
+        },
+        {
+          "endpoint": "https://simbad.cds.unistra.fr/simbad/sim-tap/sync",
+          "http_status": 404,
+          "latency_s": 0.568,
+          "resolved": false,
+          "response_bytes": 4245,
+          "response_sha256": "10b6025426e910d150fa54bee993054e3198ce86a769bc77f7b692d68ce002a1",
+          "transport_error": "HTTPError 404"
+        }
+      ],
+      "fmt": "tsv",
+      "http_status": 404,
+      "latency_s": 0.568,
+      "matched_count": null,
+      "matches": [],
+      "mirror_headers": {
+        "Content-Type": "text/html",
+        "Date": "Sun, 27 Dec 2026 11:30:20 GMT",
+        "Server": "Apache/2.4.72 (Debian)"
+      },
+      "outcome": "TAP-UNRESOLVED",
+      "ra": 166.341524,
+      "radius_arcsec": 10.0,
+      "raw_rel": "run/module4/novelty/raw/simbad_basic_r10.tsv",
+      "resolved": false,
+      "response_bytes": 4245,
+      "response_sha256": "10b6025426e910d150fa54bee993054e3198ce86a769bc77f7b692d68ce002a1",
+      "table": "basic",
+      "transport_error": "HTTPError 404"
+    },
+    "simbad_basic@60s": {
+      "adql": "SELECT TOP 200 basic.oidref, basic.main_id, basic.ra, basic.dec, basic.sp_type\nFROM basic\nWHERE CONTAINS(POINT('ICRS', basic.ra, basic.dec),CIRCLE('ICRS', 166.341524, 43.526952, 0.0166666667)) = 1\nORDER BY basic.main_id",
+      "dec": 43.526952,
+      "endpoint": "https://simbad.cds.unistra.fr/simbad/sim-tap/sync",
+      "endpoint_candidates": [
+        {
+          "endpoint": "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync",
+          "http_status": null,
+          "latency_s": 12.0,
+          "resolved": false,
+          "response_bytes": 0,
+          "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "transport_error": "HardTimeout: SIGALRM hard cap exceeded (drip-resistant)"
+        },
+        {
+          "endpoint": "https://simbad.idia.ac.za/simbad/sim-tap/sync",
+          "http_status": null,
+          "latency_s": 12.0,
+          "resolved": false,
+          "response_bytes": 0,
+          "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "transport_error": "HardTimeout: SIGALRM hard cap exceeded (drip-resistant)"
+        },
+        {
+          "endpoint": "https://simbad.cds.unistra.fr/simbad/sim-tap/sync",
+          "http_status": 404,
+          "latency_s": 0.669,
+          "resolved": false,
+          "response_bytes": 4245,
+          "response_sha256": "10b6025426e910d150fa54bee993054e3198ce86a769bc77f7b692d68ce002a1",
+          "transport_error": "HTTPError 404"
+        }
+      ],
+      "fmt": "tsv",
+      "http_status": 404,
+      "latency_s": 0.669,
+      "matched_count": null,
+      "matches": [],
+      "mirror_headers": {
+        "Content-Type": "text/html",
+        "Date": "Sun, 27 Dec 2026 11:30:45 GMT",
+        "Server": "Apache/2.4.72 (Debian)"
+      },
+      "outcome": "TAP-UNRESOLVED",
+      "ra": 166.341524,
+      "radius_arcsec": 60.0,
+      "raw_rel": "run/module4/novelty/raw/simbad_basic_r60.tsv",
+      "resolved": false,
+      "response_bytes": 4245,
+      "response_sha256": "10b6025426e910d150fa54bee993054e3198ce86a769bc77f7b692d68ce002a1",
+      "table": "basic",
+      "transport_error": "HTTPError 404"
+    },
+    "simbad_pm@120s": {
+      "adql": "SELECT TOP 200 basic.main_id, basic.ra, basic.dec, basic.pmra, basic.pmdec, basic.otype\nFROM basic\nWHERE CONTAINS(POINT('ICRS', basic.ra, basic.dec),CIRCLE('ICRS', 166.341524, 43.526952, 0.0333333333)) = 1\nORDER BY basic.main_id",
+      "dec": 43.526952,
+      "endpoint": "https://simbad.cds.unistra.fr/simbad/sim-tap/sync",
+      "endpoint_candidates": [
+        {
+          "endpoint": "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync",
+          "http_status": null,
+          "latency_s": 12.0,
+          "resolved": false,
+          "response_bytes": 0,
+          "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "transport_error": "HardTimeout: SIGALRM hard cap exceeded (drip-resistant)"
+        },
+        {
+          "endpoint": "https://simbad.idia.ac.za/simbad/sim-tap/sync",
+          "http_status": null,
+          "latency_s": 12.0,
+          "resolved": false,
+          "response_bytes": 0,
+          "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "transport_error": "HardTimeout: SIGALRM hard cap exceeded (drip-resistant)"
+        },
+        {
+          "endpoint": "https://simbad.cds.unistra.fr/simbad/sim-tap/sync",
+          "http_status": 404,
+          "latency_s": 1.038,
+          "resolved": false,
+          "response_bytes": 4245,
+          "response_sha256": "10b6025426e910d150fa54bee993054e3198ce86a769bc77f7b692d68ce002a1",
+          "transport_error": "HTTPError 404"
+        }
+      ],
+      "fmt": "tsv",
+      "http_status": 404,
+      "latency_s": 1.038,
+      "matched_count": null,
+      "matches": [],
+      "mirror_headers": {
+        "Content-Type": "text/html",
+        "Date": "Sun, 27 Dec 2026 11:31:58 GMT",
+        "Server": "Apache/2.4.72 (Debian)"
+      },
+      "outcome": "TAP-UNRESOLVED",
+      "ra": 166.341524,
+      "radius_arcsec": 120.0,
+      "raw_rel": "run/module4/novelty/raw/simbad_pm_r120.tsv",
+      "resolved": false,
+      "response_bytes": 4245,
+      "response_sha256": "10b6025426e910d150fa54bee993054e3198ce86a769bc77f7b692d68ce002a1",
+      "table": "basic",
+      "transport_error": "HTTPError 404"
+    }
+  },
+  "raw_manifest": {
+    "run/module4/novelty/raw/atnf_psr_r10.csv": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/module4/novelty/raw/atnf_psr_r60.csv": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/module4/novelty/raw/rosat_1rxs_r10.csv": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/module4/novelty/raw/rosat_1rxs_r60.csv": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/module4/novelty/raw/simbad_basic_r10.tsv": {
+      "bytes": 4245,
+      "sha256": "10b6025426e910d150fa54bee993054e3198ce86a769bc77f7b692d68ce002a1"
+    },
+    "run/module4/novelty/raw/simbad_basic_r60.tsv": {
+      "bytes": 4245,
+      "sha256": "10b6025426e910d150fa54bee993054e3198ce86a769bc77f7b692d68ce002a1"
+    },
+    "run/module4/novelty/raw/simbad_pm_r120.tsv": {
+      "bytes": 4245,
+      "sha256": "10b6025426e910d150fa54bee993054e3198ce86a769bc77f7b692d68ce002a1"
+    }
+  },
+  "target": {
+    "dec": 43.526952,
+    "fvpi_pct": 48.661,
+    "ra": 166.341524,
+    "snr_V": -102.415928,
+    "tile": "RACS_1110+43"
+  },
+  "verdict": "TAP-UNRESOLVED",
+  "verdict_detail": "6 unresolved locked queries (cannot assert catalogued or uncatalogued)"
+}

@@ -1,0 +1,181 @@
+{
+  "clock_free_except_http_metadata": true,
+  "discovery": {
+    "adql": "SELECT table_name FROM TAP_SCHEMA.tables WHERE lower(table_name) LIKE '%racs%' ORDER BY table_name",
+    "bytes": 823,
+    "http_metadata": {
+      "content_length_header": "823",
+      "content_type": "text/csv;header=present;charset=UTF-8",
+      "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+      "http_status": 200,
+      "request_method": "POST",
+      "response_date": "Sat, 26 Dec 2026 22:05:15 GMT",
+      "server": "cloudflare"
+    },
+    "http_status": 200,
+    "sha256": "32a5f929280e4225182537fd761f2aa5f24618afaacae0773ec62b37ed0d9677",
+    "table_count": 20,
+    "tables": [
+      "AS110.racs_dr1_gaussians_galacticcut_v2021_08_v01",
+      "AS110.racs_dr1_gaussians_galacticcut_v2021_08_v02",
+      "AS110.racs_dr1_gaussians_galacticregion_v2021_08_v01",
+      "AS110.racs_dr1_gaussians_galacticregion_v2021_08_v02",
+      "AS110.racs_dr1_sources_galacticcut_v2021_08_v01",
+      "AS110.racs_dr1_sources_galacticcut_v2021_08_v02",
+      "AS110.racs_dr1_sources_galacticregion_v2021_08_v01",
+      "AS110.racs_dr1_sources_galacticregion_v2021_08_v02",
+      "AS110.racs_dr1_sources_spice_racs_dr1_corrected_cut_v01",
+      "AS110.racs_high_components_v01",
+      "AS110.racs_high_sources_v01",
+      "AS110.racs_low2_v01",
+      "AS110.racs_low2_v02",
+      "AS110.racs_low2_v_v01",
+      "AS110.racs_mid_25arcsec_components_v01",
+      "AS110.racs_mid_25arcsec_sources_v01",
+      "AS110.racs_mid_components_v01",
+      "AS110.racs_mid_sources_v01",
+      "AS110.spice_racs_dr1_corrected_cut_v01",
+      "AS110.spice_racs_dr1_corrected_cut_v02"
+    ]
+  },
+  "download": {
+    "adql": "SELECT * FROM AS110.racs_low2_v_v01 ORDER BY id",
+    "branch": "full_table",
+    "byte_size_matches_content_length": true,
+    "bytes": 91320,
+    "columns_on_disk": 55,
+    "http_metadata": {
+      "content_length_header": null,
+      "content_type": "text/csv;header=present;charset=UTF-8",
+      "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+      "http_status": 200,
+      "request_method": "POST",
+      "response_date": "Sat, 26 Dec 2026 22:05:17 GMT",
+      "server": "cloudflare"
+    },
+    "http_status": 200,
+    "raw_file": "data/racs_low2/racs_low2_v_v01.csv",
+    "rows_on_disk": 221,
+    "server_count_rows": 221,
+    "sha256": "74528235bf8dddd8c60c74ff37ab387fa4ceddc46095f9463209aa0e35d75c83",
+    "table": "AS110.racs_low2_v_v01"
+  },
+  "footprint_locked": {
+    "alt_box_adql_locked": "SELECT * FROM AS110.racs_low2_v_v01 WHERE ra BETWEEN 0 AND 90 AND dec BETWEEN -60 AND -20 ORDER BY id",
+    "executed_adql": "SELECT * FROM AS110.racs_low2_v_v01 ORDER BY id",
+    "note": "full-table branch executed because the released Stokes V table is at or below the row ceiling; footprint ADQLs remain locked for a larger future release",
+    "row_target_range": [
+      5000,
+      30000
+    ],
+    "used_branch": "full_table"
+  },
+  "module2_crossmatch_targets": {
+    "arm_urls": {
+      "casda_racs_stokes_v": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+      "catwise_allwise": "https://irsa.ipac.caltech.edu/TAP/sync",
+      "gaia_dr3": "https://gea.esac.esa.int/tap-server/tap/sync"
+    },
+    "hard_rule": "Module 2 must re-run this discovery and fail closed with TAP-TARGET-UNRESOLVED on any pending label; quoting a table name from memory is prohibited",
+    "note": "discovery-only; Module 1 performs no cross-match and no scoring",
+    "pending_labels": [
+      "gaia_dr3"
+    ],
+    "probes": [
+      {
+        "discovered_tables": [
+          "AS110.racs_low2_v_v01"
+        ],
+        "discovery_adql": "SELECT table_name FROM TAP_SCHEMA.tables WHERE lower(table_name) LIKE '%racs_low2_v_v%' ORDER BY table_name",
+        "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+        "error": null,
+        "http_metadata": {
+          "content_type": "text/csv;header=present;charset=UTF-8",
+          "http_status": 200,
+          "response_date": "Sat, 26 Dec 2026 22:05:18 GMT",
+          "server": "cloudflare"
+        },
+        "http_status": 200,
+        "label": "casda_racs_stokes_v",
+        "selected": {
+          "racs_low2_v_v": "AS110.racs_low2_v_v01"
+        }
+      },
+      {
+        "discovered_tables": [],
+        "discovery_adql": "SELECT TOP 20 table_name FROM TAP_SCHEMA.tables WHERE table_name LIKE 'gaiadr3%'",
+        "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+        "error": "HTTPError 503",
+        "http_metadata": {
+          "http_status": 503
+        },
+        "http_status": 503,
+        "label": "gaia_dr3",
+        "selected": {
+          "gaia_source": null
+        }
+      },
+      {
+        "discovered_tables": [
+          "allwise_p3as_cdd",
+          "allwise_p3as_mep",
+          "allwise_p3as_psd",
+          "allwise_p3as_psr",
+          "catwise_2020",
+          "catwise_2020_reject",
+          "catwise_prelim",
+          "catwise_prelim_reject"
+        ],
+        "discovery_adql": "SELECT table_name FROM TAP_SCHEMA.tables WHERE table_name LIKE '%catwise%' OR table_name LIKE '%allwise_p3as%' ORDER BY table_name",
+        "endpoint": "https://irsa.ipac.caltech.edu/TAP/sync",
+        "error": null,
+        "http_metadata": {
+          "content_type": "text/csv",
+          "http_status": 200,
+          "response_date": "Sat, 26 Dec 2026 22:05:20 GMT",
+          "server": "nginx"
+        },
+        "http_status": 200,
+        "label": "catwise_allwise",
+        "selected": {
+          "allwise": "allwise_p3as_cdd",
+          "allwise_p3as_psd": "allwise_p3as_psd",
+          "catwise": "catwise_2020"
+        }
+      }
+    ]
+  },
+  "paired_stokes_i_ingest": {
+    "count": 5324477,
+    "downloaded": false,
+    "in_table_stokes_i_columns": [
+      "total_flux",
+      "peak_flux",
+      "noise"
+    ],
+    "reason": "paired Stokes I release is a separate, far larger source catalogue; the Stokes V table already carries in-table Stokes I columns (total_flux, peak_flux, noise), so |V|/I is audited in-table",
+    "table": "AS110.racs_low2_v02"
+  },
+  "row_counts": {
+    "full_download_row_ceiling": 50000,
+    "paired_stokes_i_count": 5324477,
+    "paired_stokes_i_count_query": "SELECT COUNT(*) AS n FROM AS110.racs_low2_v02",
+    "stokes_v_count": 221,
+    "stokes_v_count_http_status": 200,
+    "stokes_v_count_query": "SELECT COUNT(*) AS n FROM AS110.racs_low2_v_v01"
+  },
+  "selection": {
+    "i_table_pattern": "^AS110\\.racs_low2_v\\d+$",
+    "paired_stokes_i_candidates": [
+      "AS110.racs_low2_v01",
+      "AS110.racs_low2_v02"
+    ],
+    "paired_stokes_i_table": "AS110.racs_low2_v02",
+    "stokes_v_candidates": [
+      "AS110.racs_low2_v_v01"
+    ],
+    "stokes_v_table": "AS110.racs_low2_v_v01",
+    "v_table_pattern": "^AS110\\.racs_low2_v_v\\d+$"
+  },
+  "tap_endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync"
+}

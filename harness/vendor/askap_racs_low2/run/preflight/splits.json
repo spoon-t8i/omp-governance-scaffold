@@ -1,0 +1,2283 @@
+{
+  "adjacency_rule_arcsec": 300.0,
+  "assignment_rule": "seeded shuffle of canonical components + deficit-greedy fill",
+  "clock_free": true,
+  "component_count": 140,
+  "fractions": {
+    "test": 0.199095,
+    "train": 0.60181,
+    "val": 0.199095
+  },
+  "group_key": "field_id",
+  "group_key_source": "catalog_column",
+  "isolation": {
+    "adjacency_radius_arcsec": 300.0,
+    "adjacency_respected": true,
+    "all_rows_assigned_exactly_once": true,
+    "max_fraction_deviation": 0.00181,
+    "min_cross_split_sep_arcsec": 10262.59019,
+    "row_hash_overlap": 0,
+    "source_id_overlap": 0,
+    "tile_overlap": 0
+  },
+  "members": {
+    "test": [
+      {
+        "dec": -39.565602,
+        "ra": 145.379404,
+        "row_hash": "f7f575ec3f06bdb2c27db2abf611c7bb2c18b9e5911a6821526ba252677cd63d",
+        "row_index": 1,
+        "sbid": "39130",
+        "sign_v": "pos",
+        "source_id": "RACS_0942-37_2701",
+        "tile": "RACS_0942-37"
+      },
+      {
+        "dec": -75.277211,
+        "ra": 74.574643,
+        "row_hash": "617ea4c3831b0a0bcd6ee59cd3132cdde3246b7b0085b09837dae008084a7d22",
+        "row_index": 18,
+        "sbid": "40080",
+        "sign_v": "pos",
+        "source_id": "RACS_0514-73_4364",
+        "tile": "RACS_0514-73"
+      },
+      {
+        "dec": 36.651837,
+        "ra": 165.790029,
+        "row_hash": "d0938432a63ebdbb86fa598a3062088b4d0e2abf2db245a0e22435cce079dbc8",
+        "row_index": 37,
+        "sbid": "38420",
+        "sign_v": "pos",
+        "source_id": "RACS_1043+37_18",
+        "tile": "RACS_1043+37"
+      },
+      {
+        "dec": 36.65223,
+        "ra": 165.790062,
+        "row_hash": "946638463b2c4504e18e86c615b3ec0dee608a18c6c4bec2b8bff21b58975879",
+        "row_index": 38,
+        "sbid": "38480",
+        "sign_v": "pos",
+        "source_id": "RACS_1114+37_4309",
+        "tile": "RACS_1114+37"
+      },
+      {
+        "dec": 43.526952,
+        "ra": 166.341524,
+        "row_hash": "bed70bef9cf8e8b52182a0f1ed0c4d80728b258e100755300b3db917cb232068",
+        "row_index": 39,
+        "sbid": "38421",
+        "sign_v": "neg",
+        "source_id": "RACS_1110+43_3258",
+        "tile": "RACS_1110+43"
+      },
+      {
+        "dec": -49.417685,
+        "ra": 176.158854,
+        "row_hash": "c5d74581a45f05ec03f8e1752108c1c361e7cb0157566e9a3a6cf7046cf6212b",
+        "row_index": 43,
+        "sbid": "40788",
+        "sign_v": "pos",
+        "source_id": "RACS_1141-50_2556",
+        "tile": "RACS_1141-50"
+      },
+      {
+        "dec": -44.864669,
+        "ra": 193.939045,
+        "row_hash": "e7840838a16c76cf2bb98738d527fc96958dbbf4483eca1822be864efc0fbbe7",
+        "row_index": 45,
+        "sbid": "38321",
+        "sign_v": "pos",
+        "source_id": "RACS_1250-43_2246",
+        "tile": "RACS_1250-43"
+      },
+      {
+        "dec": -46.165075,
+        "ra": 196.708561,
+        "row_hash": "ea961b515232a9eff763d39b0c93091f59af6b9dd798c0f08600eb76b75760bf",
+        "row_index": 46,
+        "sbid": "38321",
+        "sign_v": "neg",
+        "source_id": "RACS_1250-43_546",
+        "tile": "RACS_1250-43"
+      },
+      {
+        "dec": 16.413106,
+        "ra": 215.679692,
+        "row_hash": "c0afb7695f9e053195872f1cad1ca46a797b3a23634548a20e07c2fe1a3dc84f",
+        "row_index": 49,
+        "sbid": "38622",
+        "sign_v": "neg",
+        "source_id": "RACS_1424+18_2956",
+        "tile": "RACS_1424+18"
+      },
+      {
+        "dec": 45.741666,
+        "ra": 332.170071,
+        "row_hash": "e29846f95a3c5e430db7a8e10164ac796b8cdd32862b330392d0315e0ba9dea2",
+        "row_index": 64,
+        "sbid": "38367",
+        "sign_v": "pos",
+        "source_id": "RACS_2205+43_1903",
+        "tile": "RACS_2205+43"
+      },
+      {
+        "dec": -8.804852,
+        "ra": 334.326205,
+        "row_hash": "427a53dc134a462a5ae59e92cdd2267bed236a294eb8ebaa3059841ad134d951",
+        "row_index": 65,
+        "sbid": "39803",
+        "sign_v": "pos",
+        "source_id": "RACS_2208-06_994",
+        "tile": "RACS_2208-06"
+      },
+      {
+        "dec": -58.437387,
+        "ra": 336.101506,
+        "row_hash": "67ba36d32bf16be81518083c487b281053f6300592dee25419bee79d5a648355",
+        "row_index": 66,
+        "sbid": "39379",
+        "sign_v": "neg",
+        "source_id": "RACS_2214-56_1928",
+        "tile": "RACS_2214-56"
+      },
+      {
+        "dec": -29.621369,
+        "ra": 23.577809,
+        "row_hash": "7d0e9f0342cf58e0f3e9ea53f8e3af23815210fdc9143f9a52b59d712c659681",
+        "row_index": 71,
+        "sbid": "40025",
+        "sign_v": "pos",
+        "source_id": "RACS_0124-31_1194",
+        "tile": "RACS_0124-31"
+      },
+      {
+        "dec": -71.431417,
+        "ra": 80.952293,
+        "row_hash": "8fd185356ff70e53f367d215751df7d0b1cad0bb9afd8ba28bfd461c0e6bc7bf",
+        "row_index": 75,
+        "sbid": "40080",
+        "sign_v": "pos",
+        "source_id": "RACS_0514-73_2476",
+        "tile": "RACS_0514-73"
+      },
+      {
+        "dec": -75.731812,
+        "ra": 84.128423,
+        "row_hash": "49ccfbb7542d1492612b0fc8ef62db9c5a47c73c1926260045c8e110268207b0",
+        "row_index": 76,
+        "sbid": "40080",
+        "sign_v": "pos",
+        "source_id": "RACS_0514-73_1902",
+        "tile": "RACS_0514-73"
+      },
+      {
+        "dec": 26.622346,
+        "ra": 126.715144,
+        "row_hash": "88dfc337d97c7dd51505b8fd8f0307f7cb1822b11074b8f31d4389d9c8fb29d1",
+        "row_index": 89,
+        "sbid": "38547",
+        "sign_v": "neg",
+        "source_id": "RACS_0836+25_4775",
+        "tile": "RACS_0836+25"
+      },
+      {
+        "dec": -48.739622,
+        "ra": 170.815271,
+        "row_hash": "a705a1789aaabff9d938593d1624d96da5118842b3045c0d86a16d13017a101f",
+        "row_index": 97,
+        "sbid": "40788",
+        "sign_v": "neg",
+        "source_id": "RACS_1141-50_5673",
+        "tile": "RACS_1141-50"
+      },
+      {
+        "dec": -48.739792,
+        "ra": 170.815644,
+        "row_hash": "07c5e3c53ca9bf8b7c3ad40782b268fb9da3f9c846df9236cdcfc9eee2b8495f",
+        "row_index": 98,
+        "sbid": "39133",
+        "sign_v": "neg",
+        "source_id": "RACS_1104-50_373",
+        "tile": "RACS_1104-50"
+      },
+      {
+        "dec": -62.413996,
+        "ra": 179.313504,
+        "row_hash": "f47f96373b27a3faa6cd505ca77d1ee3e2bc770f38af9dd16ed88f16b31d1f68",
+        "row_index": 100,
+        "sbid": "38317",
+        "sign_v": "neg",
+        "source_id": "RACS_1135-62_717",
+        "tile": "RACS_1135-62"
+      },
+      {
+        "dec": -42.970526,
+        "ra": 239.25075,
+        "row_hash": "c5061385b767de62a6db6c0e47852b8876b58340dc2b728f8d19c6c1caad363f",
+        "row_index": 116,
+        "sbid": "39263",
+        "sign_v": "pos",
+        "source_id": "RACS_1611-43_4402",
+        "tile": "RACS_1611-43"
+      },
+      {
+        "dec": -44.646369,
+        "ra": 239.922753,
+        "row_hash": "62230f1337b489f971dd2cda87312e575bcc4e1b1c4ed7772f789b78d3196491",
+        "row_index": 117,
+        "sbid": "39263",
+        "sign_v": "pos",
+        "source_id": "RACS_1611-43_4018",
+        "tile": "RACS_1611-43"
+      },
+      {
+        "dec": -42.769988,
+        "ra": 252.953203,
+        "row_hash": "7303a0b5b932a17c601902b75d7b27e836724c4f5accb2232e343b13378806f0",
+        "row_index": 125,
+        "sbid": "39181",
+        "sign_v": "pos",
+        "source_id": "RACS_1644-43_1434",
+        "tile": "RACS_1644-43"
+      },
+      {
+        "dec": -45.56371,
+        "ra": 255.371768,
+        "row_hash": "88d592145f068ce8f095224b98398992a1d84df7187956952ad13220dbf74ce1",
+        "row_index": 126,
+        "sbid": "39144",
+        "sign_v": "neg",
+        "source_id": "RACS_1718-43_4699",
+        "tile": "RACS_1718-43"
+      },
+      {
+        "dec": -44.485622,
+        "ra": 257.428396,
+        "row_hash": "627e5a81780ee63c322a9ee559ed3f2a0c753f83223e769f20b45ef8f680a92b",
+        "row_index": 128,
+        "sbid": "41100",
+        "sign_v": "pos",
+        "source_id": "RACS_1718-43_4039",
+        "tile": "RACS_1718-43"
+      },
+      {
+        "dec": -23.079058,
+        "ra": 270.332439,
+        "row_hash": "99055f8572d7e8fa088669328fe42af049ab59101e0f01eb89acd59ba58119b5",
+        "row_index": 140,
+        "sbid": "39099",
+        "sign_v": "neg",
+        "source_id": "RACS_1806-25_2980",
+        "tile": "RACS_1806-25"
+      },
+      {
+        "dec": -21.618604,
+        "ra": 270.963922,
+        "row_hash": "9f4ecb2621fba0a16ce92518be705cc309886f8a49d535f534b8acdec6c54036",
+        "row_index": 141,
+        "sbid": "39098",
+        "sign_v": "neg",
+        "source_id": "RACS_1753-18_647",
+        "tile": "RACS_1753-18"
+      },
+      {
+        "dec": -21.618606,
+        "ra": 270.964364,
+        "row_hash": "7f2dde8bf86a31afea1997f4abd4acf756b18a26dc3f5ebecf70e19ef41d0d91",
+        "row_index": 142,
+        "sbid": "39099",
+        "sign_v": "neg",
+        "source_id": "RACS_1806-25_2691",
+        "tile": "RACS_1806-25"
+      },
+      {
+        "dec": -21.618593,
+        "ra": 270.964394,
+        "row_hash": "8f753182485be538bf9bca4895b9bdf5c6beb79e5039882982a5813bf1b8ab49",
+        "row_index": 143,
+        "sbid": "39148",
+        "sign_v": "neg",
+        "source_id": "RACS_1819-18_4151",
+        "tile": "RACS_1819-18"
+      },
+      {
+        "dec": -17.851007,
+        "ra": 277.429862,
+        "row_hash": "1b1c87b34791b537e9123bb232c91d2b4a52fda6bc8c2fdfbbdd348303bbce1e",
+        "row_index": 151,
+        "sbid": "40873",
+        "sign_v": "pos",
+        "source_id": "RACS_1819-18_662",
+        "tile": "RACS_1819-18"
+      },
+      {
+        "dec": -17.851357,
+        "ra": 277.42935,
+        "row_hash": "83cdd3385513d1cff5e157d22fd0c3b065f2f54ef993e9375e2a00a0f91de8ec",
+        "row_index": 152,
+        "sbid": "39148",
+        "sign_v": "pos",
+        "source_id": "RACS_1819-18_690",
+        "tile": "RACS_1819-18"
+      },
+      {
+        "dec": 27.682083,
+        "ra": 310.931208,
+        "row_hash": "9f8438e445ee250bdcf71ba963aa3ec8972bb1cc13898a47a47017a69593c4e2",
+        "row_index": 168,
+        "sbid": "38640",
+        "sign_v": "pos",
+        "source_id": "RACS_2049+25_3914",
+        "tile": "RACS_2049+25"
+      },
+      {
+        "dec": -57.354031,
+        "ra": 322.344637,
+        "row_hash": "abf930c8ddda6f7cf610bc6a914bfa61879a99221413e51c191a0361ab59db46",
+        "row_index": 169,
+        "sbid": "38808",
+        "sign_v": "pos",
+        "source_id": "RACS_2131-56_3712",
+        "tile": "RACS_2131-56"
+      },
+      {
+        "dec": -6.911449,
+        "ra": 335.921519,
+        "row_hash": "25d7a2a97a283a128a02a631d1910c7dcce68c9de0274ed63ec1b576d42bc2fd",
+        "row_index": 172,
+        "sbid": "40227",
+        "sign_v": "pos",
+        "source_id": "RACS_2233-06_5034",
+        "tile": "RACS_2233-06"
+      },
+      {
+        "dec": -0.486773,
+        "ra": 293.706355,
+        "row_hash": "157cb69f0e1b69695d85b9e8edfcf6b544f4d8151e9059ac4dd2676ef38cb531",
+        "row_index": 186,
+        "sbid": "38918",
+        "sign_v": "neg",
+        "source_id": "RACS_1939+00_3424",
+        "tile": "RACS_1939+00"
+      },
+      {
+        "dec": -0.487272,
+        "ra": 293.706198,
+        "row_hash": "e0116c3f987afe4047133431011f612dac05930c9a50bd87ca854d3db07b0d21",
+        "row_index": 187,
+        "sbid": "40360",
+        "sign_v": "neg",
+        "source_id": "RACS_1939+00_3531",
+        "tile": "RACS_1939+00"
+      },
+      {
+        "dec": -69.189018,
+        "ra": 353.258601,
+        "row_hash": "0b1be041adcba23f09f71ad0f124f58e81b0c64311285f763c1e6ef4fd98c7ca",
+        "row_index": 189,
+        "sbid": "40514",
+        "sign_v": "pos",
+        "source_id": "RACS_2330-68_2774",
+        "tile": "RACS_2330-68"
+      },
+      {
+        "dec": 44.047828,
+        "ra": 13.115599,
+        "row_hash": "2a24c919ee83cc659497999284265008557bb7a0bf3c929be8d666ee46df7559",
+        "row_index": 191,
+        "sbid": "38980",
+        "sign_v": "neg",
+        "source_id": "RACS_0049+43_2015",
+        "tile": "RACS_0049+43"
+      },
+      {
+        "dec": 36.821174,
+        "ra": 31.231091,
+        "row_hash": "949b87d5109a1f960813de8fe78714200fe81c74923a09f635e1e7d2480cd58b",
+        "row_index": 193,
+        "sbid": "40236",
+        "sign_v": "neg",
+        "source_id": "RACS_0202+37_2029",
+        "tile": "RACS_0202+37"
+      },
+      {
+        "dec": 36.822072,
+        "ra": 31.23115,
+        "row_hash": "2359993fb64d3bc656654465f8f65991c6ee83226c87d73198c6b308f8a2975c",
+        "row_index": 194,
+        "sbid": "38867",
+        "sign_v": "neg",
+        "source_id": "RACS_0202+37_2346",
+        "tile": "RACS_0202+37"
+      },
+      {
+        "dec": -0.333439,
+        "ra": 44.86847,
+        "row_hash": "ca2bc0639d2de8e04b48d0e10c0e04b70f81d7f2218a8ce123fadfbebd9378de",
+        "row_index": 195,
+        "sbid": "39292",
+        "sign_v": "neg",
+        "source_id": "RACS_0306+00_3642",
+        "tile": "RACS_0306+00"
+      },
+      {
+        "dec": -24.456472,
+        "ra": 82.466609,
+        "row_hash": "5b23857ae9808fe2dd3ce2eb17d37da131fa52f434141d99bda7a1427f7766b7",
+        "row_index": 200,
+        "sbid": "39451",
+        "sign_v": "pos",
+        "source_id": "RACS_0526-25_2342",
+        "tile": "RACS_0526-25"
+      },
+      {
+        "dec": -43.630002,
+        "ra": 93.118671,
+        "row_hash": "e0766c7ecdafe0c2a4eaad2893fed71a0755dd36f66828d7d61e883a4ae347e4",
+        "row_index": 201,
+        "sbid": "39577",
+        "sign_v": "pos",
+        "source_id": "RACS_0608-43_2531",
+        "tile": "RACS_0608-43"
+      },
+      {
+        "dec": 43.380739,
+        "ra": 328.462998,
+        "row_hash": "ee63f358c1b2fcf7b7a77e1bf45c04b994e9ad30392d86544a0795dee62b625b",
+        "row_index": 220,
+        "sbid": "38367",
+        "sign_v": "pos",
+        "source_id": "RACS_2205+43_3738",
+        "tile": "RACS_2205+43"
+      },
+      {
+        "dec": -14.465697,
+        "ra": 357.874256,
+        "row_hash": "2e9eb2719834409519af82eb4be66a4250c1be9968e610398fe49a33c0b6ab11",
+        "row_index": 221,
+        "sbid": "40063",
+        "sign_v": "pos",
+        "source_id": "RACS_0000-12_5172",
+        "tile": "RACS_0000-12"
+      }
+    ],
+    "train": [
+      {
+        "dec": -74.651362,
+        "ra": 13.288807,
+        "row_hash": "f2d340398893ecd92438877d071579ac4d2058c8158ac44bb7389f8c8ba9af88",
+        "row_index": 4,
+        "sbid": "40803",
+        "sign_v": "pos",
+        "source_id": "RACS_0000-74_166",
+        "tile": "RACS_0000-74"
+      },
+      {
+        "dec": -22.856562,
+        "ra": 16.703644,
+        "row_hash": "8ca4fdb9106f6e896c15993cfa84819317a2aa17ff7356ef17f2770cc4a0c93f",
+        "row_index": 5,
+        "sbid": "39437",
+        "sign_v": "pos",
+        "source_id": "RACS_0054-25_519",
+        "tile": "RACS_0054-25"
+      },
+      {
+        "dec": -22.856812,
+        "ra": 16.704028,
+        "row_hash": "1bab9f683be7030e33c7c07ce93c76e130f542eba110bbd6078a8f50fa02080f",
+        "row_index": 6,
+        "sbid": "39438",
+        "sign_v": "pos",
+        "source_id": "RACS_0121-25_6030",
+        "tile": "RACS_0121-25"
+      },
+      {
+        "dec": 7.420247,
+        "ra": 20.736687,
+        "row_hash": "f472e5c5a84f17c3b5756f6df6f33361cd5da530b1fff220c82fad2af4673362",
+        "row_index": 7,
+        "sbid": "40071",
+        "sign_v": "neg",
+        "source_id": "RACS_0126+06_3287",
+        "tile": "RACS_0126+06"
+      },
+      {
+        "dec": -79.692183,
+        "ra": 20.82425,
+        "row_hash": "401139855a0725e5e487c923afdac43e714ba3205a94e5a44ad4c556eb42ff56",
+        "row_index": 8,
+        "sbid": "40582",
+        "sign_v": "neg",
+        "source_id": "RACS_0113-80_2827",
+        "tile": "RACS_0113-80"
+      },
+      {
+        "dec": -17.946614,
+        "ra": 24.777107,
+        "row_hash": "94dd16eec16f746d225b10c6abfad81f641e2d5956ed393d8d962058455da8d6",
+        "row_index": 9,
+        "sbid": "39440",
+        "sign_v": "pos",
+        "source_id": "RACS_0144-18_4659",
+        "tile": "RACS_0144-18"
+      },
+      {
+        "dec": 28.714849,
+        "ra": 51.647112,
+        "row_hash": "5b408be95ed1df0c06bc1ebcbf2242d970a43ba3bded452f525fafe6c36845fe",
+        "row_index": 10,
+        "sbid": "38870",
+        "sign_v": "pos",
+        "source_id": "RACS_0317+31_1253",
+        "tile": "RACS_0317+31"
+      },
+      {
+        "dec": 0.586937,
+        "ra": 54.196682,
+        "row_hash": "7eb6cc6113b054a809722a5ae3e816731381f503d3b1b1d495ae382f319bf910",
+        "row_index": 11,
+        "sbid": "39354",
+        "sign_v": "neg",
+        "source_id": "RACS_0331+00_1590",
+        "tile": "RACS_0331+00"
+      },
+      {
+        "dec": 14.921027,
+        "ra": 65.960004,
+        "row_hash": "9aff854306b266dce230fbc427c99c3afaa42b99993d52d1445a21c25001f354",
+        "row_index": 14,
+        "sbid": "38930",
+        "sign_v": "neg",
+        "source_id": "RACS_0437+12_5853",
+        "tile": "RACS_0437+12"
+      },
+      {
+        "dec": 10.050715,
+        "ra": 72.1963,
+        "row_hash": "02ed289273186f452f921afc1b964f89a0f84efb7c0fc46099c07441bd7b2255",
+        "row_index": 17,
+        "sbid": "38930",
+        "sign_v": "pos",
+        "source_id": "RACS_0437+12_719",
+        "tile": "RACS_0437+12"
+      },
+      {
+        "dec": 16.613632,
+        "ra": 82.118786,
+        "row_hash": "198ca828e884f149da6868a35a31cd0dd30f073006b07b51f96354ee2692fc4e",
+        "row_index": 21,
+        "sbid": "38933",
+        "sign_v": "pos",
+        "source_id": "RACS_0540+18_4035",
+        "tile": "RACS_0540+18"
+      },
+      {
+        "dec": 24.800179,
+        "ra": 85.107039,
+        "row_hash": "57e502c950d795aecd3612972b5cffe09f05cd5f34399899671b9fc037a136a4",
+        "row_index": 22,
+        "sbid": "38877",
+        "sign_v": "neg",
+        "source_id": "RACS_0553+25_5381",
+        "tile": "RACS_0553+25"
+      },
+      {
+        "dec": 16.862192,
+        "ra": 90.893142,
+        "row_hash": "26b26504d618f701046a425dfd711acbff5175a28490cd5cc186dec4bdfa57f3",
+        "row_index": 23,
+        "sbid": "38934",
+        "sign_v": "neg",
+        "source_id": "RACS_0606+18_3290",
+        "tile": "RACS_0606+18"
+      },
+      {
+        "dec": 18.755766,
+        "ra": 96.541995,
+        "row_hash": "153e7175f169d0d0970e7c1f3dcf23c091207e08f9faeb294cefd6507be51d89",
+        "row_index": 24,
+        "sbid": "38879",
+        "sign_v": "neg",
+        "source_id": "RACS_0632+18_4236",
+        "tile": "RACS_0632+18"
+      },
+      {
+        "dec": 31.887928,
+        "ra": 113.649035,
+        "row_hash": "bfaabf3d327cd92d7b1c9b4a2eff1653f252be124cce5cc20f71dc22b2c17dcc",
+        "row_index": 25,
+        "sbid": "38545",
+        "sign_v": "pos",
+        "source_id": "RACS_0731+31_2143",
+        "tile": "RACS_0731+31"
+      },
+      {
+        "dec": 7.076143,
+        "ra": 114.105972,
+        "row_hash": "845058a3a7ddcddb22e4a10e3aa33625a8575a4975bfe2c417839d1f348d2c4e",
+        "row_index": 26,
+        "sbid": "38883",
+        "sign_v": "pos",
+        "source_id": "RACS_0739+06_3689",
+        "tile": "RACS_0739+06"
+      },
+      {
+        "dec": 7.076751,
+        "ra": 114.105988,
+        "row_hash": "30e2848c4c5e1a5a231ed1ba33d003ffb29cdbf15e8dfd6799f25ff5aa3bbd70",
+        "row_index": 27,
+        "sbid": "40164",
+        "sign_v": "pos",
+        "source_id": "RACS_0739+06_3465",
+        "tile": "RACS_0739+06"
+      },
+      {
+        "dec": -26.803883,
+        "ra": 114.70732,
+        "row_hash": "267f4f1745ccc74f93c823e74ecbbd4e9965fb3c9e66e978a1ae9652929685ad",
+        "row_index": 28,
+        "sbid": "39239",
+        "sign_v": "pos",
+        "source_id": "RACS_0741-25_3544",
+        "tile": "RACS_0741-25"
+      },
+      {
+        "dec": -76.702996,
+        "ra": 117.298332,
+        "row_hash": "d5aed9ed674a851d298b15b2d49763f8a4477272bfc7bcf1db5efc174e3a4aed",
+        "row_index": 29,
+        "sbid": "39582",
+        "sign_v": "pos",
+        "source_id": "RACS_0714-80_1278",
+        "tile": "RACS_0714-80"
+      },
+      {
+        "dec": 16.20218,
+        "ra": 118.100509,
+        "row_hash": "1df7d3658a5b61716378a8188e90a39e8a7b770aba1d19c67c2a1e6fa9124ef8",
+        "row_index": 30,
+        "sbid": "40489",
+        "sign_v": "neg",
+        "source_id": "RACS_0751+18_2710",
+        "tile": "RACS_0751+18"
+      },
+      {
+        "dec": 18.398919,
+        "ra": 130.118133,
+        "row_hash": "8cce03cda5b1afa2552ce64b65cd7959bf080ed37410788081688a3997116727",
+        "row_index": 31,
+        "sbid": "38650",
+        "sign_v": "pos",
+        "source_id": "RACS_0843+18_3203",
+        "tile": "RACS_0843+18"
+      },
+      {
+        "dec": 19.762411,
+        "ra": 134.557295,
+        "row_hash": "9b620ec16516e7e24d391310b5b31663daba12d6950dd050d10605116263de86",
+        "row_index": 32,
+        "sbid": "38610",
+        "sign_v": "pos",
+        "source_id": "RACS_0909+18_4667",
+        "tile": "RACS_0909+18"
+      },
+      {
+        "dec": 19.762705,
+        "ra": 134.557372,
+        "row_hash": "c0344ff154831643425d8a058d30a75d5c88ca646612245c2e4cdbb1080363ea",
+        "row_index": 33,
+        "sbid": "38650",
+        "sign_v": "pos",
+        "source_id": "RACS_0843+18_182",
+        "tile": "RACS_0843+18"
+      },
+      {
+        "dec": -32.89063,
+        "ra": 146.491165,
+        "row_hash": "1dd941c7c2dd82af51f33eedd00ae6ef9a432debbbf95bce6a8ec8cfc79c9086",
+        "row_index": 34,
+        "sbid": "38312",
+        "sign_v": "neg",
+        "source_id": "RACS_0952-31_4920",
+        "tile": "RACS_0952-31"
+      },
+      {
+        "dec": -28.241038,
+        "ra": 150.628496,
+        "row_hash": "2d5bac3100c12af45e3088af8e3496de00733251b7a9a4bcca8b6ad9299e5260",
+        "row_index": 35,
+        "sbid": "38312",
+        "sign_v": "neg",
+        "source_id": "RACS_0952-31_1334",
+        "tile": "RACS_0952-31"
+      },
+      {
+        "dec": 34.554019,
+        "ra": 150.757183,
+        "row_hash": "d5f96edc2f9fa288690de8c263a137ff9dae12ef37e2def3b9bfc3f174552eab",
+        "row_index": 36,
+        "sbid": "38418",
+        "sign_v": "neg",
+        "source_id": "RACS_1012+37_3886",
+        "tile": "RACS_1012+37"
+      },
+      {
+        "dec": 33.536992,
+        "ra": 167.963879,
+        "row_hash": "75285c5fc267d8526dc68ade47689eb5fa113714e83362b4957d5eae4b7c381d",
+        "row_index": 41,
+        "sbid": "38481",
+        "sign_v": "neg",
+        "source_id": "RACS_1117+31_3797",
+        "tile": "RACS_1117+31"
+      },
+      {
+        "dec": -13.219439,
+        "ra": 170.452265,
+        "row_hash": "407b3936c4b7e9282e166245ab6e08be0176bc5730419f24e6a6a829b01725e8",
+        "row_index": 42,
+        "sbid": "38738",
+        "sign_v": "neg",
+        "source_id": "RACS_1122-12_3033",
+        "tile": "RACS_1122-12"
+      },
+      {
+        "dec": -13.175169,
+        "ra": 182.619613,
+        "row_hash": "62e0f16f4def81b18cb8eaee4b9540eaefdd0af8cdaad3538a49a9030b556c6a",
+        "row_index": 44,
+        "sbid": "39010",
+        "sign_v": "pos",
+        "source_id": "RACS_1212-12_3332",
+        "tile": "RACS_1212-12"
+      },
+      {
+        "dec": -13.537057,
+        "ra": 227.413108,
+        "row_hash": "7d89406beb8781e1b859cda7a489a745d7befcf7973e8982c9ed46c7b0ae429b",
+        "row_index": 50,
+        "sbid": "39018",
+        "sign_v": "pos",
+        "source_id": "RACS_1509-12_2851",
+        "tile": "RACS_1509-12"
+      },
+      {
+        "dec": -23.405586,
+        "ra": 246.395794,
+        "row_hash": "dbc4b78e4f0637acc989d9b1390d411947c787ab51639b4211e6244562b047f2",
+        "row_index": 53,
+        "sbid": "39258",
+        "sign_v": "pos",
+        "source_id": "RACS_1618-25_1255",
+        "tile": "RACS_1618-25"
+      },
+      {
+        "dec": -23.327228,
+        "ra": 246.469962,
+        "row_hash": "ddb9068a20a78866b5bd245bbff42654242aab1e1dd685d162170ccb43192e85",
+        "row_index": 54,
+        "sbid": "39258",
+        "sign_v": "pos",
+        "source_id": "RACS_1618-25_1202",
+        "tile": "RACS_1618-25"
+      },
+      {
+        "dec": -7.953277,
+        "ra": 260.961166,
+        "row_hash": "abf9490de2b532f6c22038fbe287f6735cc489419f604dfca82fda8f090950d6",
+        "row_index": 57,
+        "sbid": "39026",
+        "sign_v": "neg",
+        "source_id": "RACS_1735-06_4628",
+        "tile": "RACS_1735-06"
+      },
+      {
+        "dec": -14.151385,
+        "ra": 281.253494,
+        "row_hash": "8505ecc4fe228cbecf310a4b84649e4cad5da8b7cd634dd72423a2ef6eb5700e",
+        "row_index": 58,
+        "sbid": "40874",
+        "sign_v": "pos",
+        "source_id": "RACS_1831-12_256",
+        "tile": "RACS_1831-12"
+      },
+      {
+        "dec": -14.151526,
+        "ra": 281.253689,
+        "row_hash": "604f75ea5f720c1be387e8c944a8f4c3dd71d9562af2c6fa2e757f6678996924",
+        "row_index": 59,
+        "sbid": "40875",
+        "sign_v": "pos",
+        "source_id": "RACS_1856-12_5386",
+        "tile": "RACS_1856-12"
+      },
+      {
+        "dec": 16.715978,
+        "ra": 291.706706,
+        "row_hash": "98ea93a9cfb57c18274958e3f102ec6c2442d1a9f56059a94239543e3b2bf4d1",
+        "row_index": 60,
+        "sbid": "38575",
+        "sign_v": "pos",
+        "source_id": "RACS_1938+18_4488",
+        "tile": "RACS_1938+18"
+      },
+      {
+        "dec": 6.407513,
+        "ra": 298.82891,
+        "row_hash": "e71b63da47c4cda477030eb755760511edfe199abccf9fdc03d01b5de8b7a535",
+        "row_index": 61,
+        "sbid": "40224",
+        "sign_v": "pos",
+        "source_id": "RACS_2004+06_4968",
+        "tile": "RACS_2004+06"
+      },
+      {
+        "dec": 6.407946,
+        "ra": 298.828568,
+        "row_hash": "0e91604a17362d9e5d5ffc1ed2d82f9d49e930ed74016932b3ee7e81a3f1c06f",
+        "row_index": 62,
+        "sbid": "38919",
+        "sign_v": "pos",
+        "source_id": "RACS_2004+06_3808",
+        "tile": "RACS_2004+06"
+      },
+      {
+        "dec": 3.35002,
+        "ra": 301.237445,
+        "row_hash": "e2704dad2d9e34c96bdd5346d1a5744ea48ef992979592500610cd8b90a0f63b",
+        "row_index": 63,
+        "sbid": "39032",
+        "sign_v": "pos",
+        "source_id": "RACS_2004+00_2305",
+        "tile": "RACS_2004+00"
+      },
+      {
+        "dec": 41.461726,
+        "ra": 352.346723,
+        "row_hash": "01f6204066349b421749ba518255776d69a41bc856d732f570ff1b1aa8e752ab",
+        "row_index": 67,
+        "sbid": "38977",
+        "sign_v": "neg",
+        "source_id": "RACS_2343+43_4176",
+        "tile": "RACS_2343+43"
+      },
+      {
+        "dec": -17.40909,
+        "ra": 359.558384,
+        "row_hash": "e49abaf9ed4b1a6d16e33ff99726eb16092b5902c26b069f445da90779fcc52f",
+        "row_index": 68,
+        "sbid": "40062",
+        "sign_v": "neg",
+        "source_id": "RACS_0000-18_3580",
+        "tile": "RACS_0000-18"
+      },
+      {
+        "dec": 4.585883,
+        "ra": 285.384981,
+        "row_hash": "69ced7191d88f22b028a49cf34e349ab905ea9b5af80e0e8413edd337978edb2",
+        "row_index": 69,
+        "sbid": "38698",
+        "sign_v": "neg",
+        "source_id": "RACS_1849+06_354",
+        "tile": "RACS_1849+06"
+      },
+      {
+        "dec": 4.586028,
+        "ra": 285.385065,
+        "row_hash": "c53da346e37697c09698c8c02224eba82563938cdc0f1fde68b5bed413907ca1",
+        "row_index": 70,
+        "sbid": "38699",
+        "sign_v": "neg",
+        "source_id": "RACS_1914+06_3925",
+        "tile": "RACS_1914+06"
+      },
+      {
+        "dec": 19.547077,
+        "ra": 46.138199,
+        "row_hash": "bbf863cb7a13f864d3de766faa6fb154b7193df4cc75555b89df700e5bafd87e",
+        "row_index": 72,
+        "sbid": "39053",
+        "sign_v": "neg",
+        "source_id": "RACS_0303+18_2268",
+        "tile": "RACS_0303+18"
+      },
+      {
+        "dec": -47.252462,
+        "ra": 69.316507,
+        "row_hash": "e91609ebfb2c1d0d8eba1b042037e7259885ce2640e8bf37f374d39a545ff298",
+        "row_index": 73,
+        "sbid": "39672",
+        "sign_v": "pos",
+        "source_id": "RACS_0427-43_1653",
+        "tile": "RACS_0427-43"
+      },
+      {
+        "dec": -17.989787,
+        "ra": 73.141848,
+        "row_hash": "c721a7b0113f594ce115354a35150604ae413e7dec9e707694f2cbff56c5520e",
+        "row_index": 74,
+        "sbid": "39573",
+        "sign_v": "pos",
+        "source_id": "RACS_0448-18_2030",
+        "tile": "RACS_0448-18"
+      },
+      {
+        "dec": 23.485213,
+        "ra": 85.789868,
+        "row_hash": "0d219fccc8d5e8c53dc7471a0f20b48bb46307609f4de2c80d5f94dda4c37893",
+        "row_index": 77,
+        "sbid": "38877",
+        "sign_v": "pos",
+        "source_id": "RACS_0553+25_4943",
+        "tile": "RACS_0553+25"
+      },
+      {
+        "dec": 23.48533,
+        "ra": 85.790206,
+        "row_hash": "aa7d917501c74bdce17b5fa1526502149d9f896971e13fb509172e4d0a29f09a",
+        "row_index": 78,
+        "sbid": "38876",
+        "sign_v": "pos",
+        "source_id": "RACS_0526+25_24",
+        "tile": "RACS_0526+25"
+      },
+      {
+        "dec": 23.485559,
+        "ra": 85.790062,
+        "row_hash": "ee74fe7cb2f4d272fb7791350029922f29810d3b44a501f47f3f98cb01041fc6",
+        "row_index": 79,
+        "sbid": "40280",
+        "sign_v": "pos",
+        "source_id": "RACS_0553+25_4776",
+        "tile": "RACS_0553+25"
+      },
+      {
+        "dec": -68.512785,
+        "ra": 107.974783,
+        "row_hash": "a206ddb08ffe4d9b063a6751a8e4ff1b8353ce3d650daf74f01d080607544f94",
+        "row_index": 84,
+        "sbid": "39678",
+        "sign_v": "pos",
+        "source_id": "RACS_0630-68_61",
+        "tile": "RACS_0630-68"
+      },
+      {
+        "dec": -40.711276,
+        "ra": 114.633788,
+        "row_hash": "7f3385dd196a8e7f3de5fbaf52df15abba85cc9b91b47a9639653992cdaa0e24",
+        "row_index": 85,
+        "sbid": "39307",
+        "sign_v": "pos",
+        "source_id": "RACS_0739-37_2812",
+        "tile": "RACS_0739-37"
+      },
+      {
+        "dec": -40.711642,
+        "ra": 114.633935,
+        "row_hash": "c6d55c5c52630ca47ec86c5403a34ab143154d1ccf0800b3ceff9f00d80f3e05",
+        "row_index": 86,
+        "sbid": "39403",
+        "sign_v": "pos",
+        "source_id": "RACS_0748-43_5062",
+        "tile": "RACS_0748-43"
+      },
+      {
+        "dec": -28.379027,
+        "ra": 115.703806,
+        "row_hash": "48391b597adf7c40d84fea7cf30279cadc673bffe7a630448c712af041bd73d4",
+        "row_index": 87,
+        "sbid": "39239",
+        "sign_v": "pos",
+        "source_id": "RACS_0741-25_2751",
+        "tile": "RACS_0741-25"
+      },
+      {
+        "dec": -13.84896,
+        "ra": 125.109743,
+        "row_hash": "c1907c1a1d6b41bdf1b973d0c59fb4c2cbc15479912f045653bec15c28cf8e1e",
+        "row_index": 88,
+        "sbid": "39000",
+        "sign_v": "pos",
+        "source_id": "RACS_0825-12_4143",
+        "tile": "RACS_0825-12"
+      },
+      {
+        "dec": 6.17141,
+        "ra": 129.273341,
+        "row_hash": "f8d2e32889606d8455928892fcc63328df026bee7172721e3f5046d611bea63b",
+        "row_index": 90,
+        "sbid": "40166",
+        "sign_v": "pos",
+        "source_id": "RACS_0828+06_1122",
+        "tile": "RACS_0828+06"
+      },
+      {
+        "dec": -41.587743,
+        "ra": 129.337794,
+        "row_hash": "be4735574b56510528d44f7efd78ed8f1e5b45828f3ef33f0a636d75d1dca41b",
+        "row_index": 91,
+        "sbid": "39309",
+        "sign_v": "neg",
+        "source_id": "RACS_0822-43_420",
+        "tile": "RACS_0822-43"
+      },
+      {
+        "dec": -35.56159,
+        "ra": 131.525063,
+        "row_hash": "a6c634568405193413990ed0cedf7c6aa94984f67c59cab51e41b270dff6076a",
+        "row_index": 92,
+        "sbid": "39243",
+        "sign_v": "pos",
+        "source_id": "RACS_0840-37_1857",
+        "tile": "RACS_0840-37"
+      },
+      {
+        "dec": -13.911626,
+        "ra": 146.120424,
+        "row_hash": "39e9148568dd1330de547f9bbc81c3697184ea320068ad69924e4a7a0e33bc18",
+        "row_index": 93,
+        "sbid": "38946",
+        "sign_v": "neg",
+        "source_id": "RACS_0941-12_2307",
+        "tile": "RACS_0941-12"
+      },
+      {
+        "dec": 7.926408,
+        "ra": 148.288766,
+        "row_hash": "b9f399a88e3e17c2ead39c64a17adcabbecc716f2d5e791186ae5bab27fbfc74",
+        "row_index": 94,
+        "sbid": "38733",
+        "sign_v": "pos",
+        "source_id": "RACS_0943+06_838",
+        "tile": "RACS_0943+06"
+      },
+      {
+        "dec": -62.980376,
+        "ra": 164.106138,
+        "row_hash": "32be8207cd75d0b0e36caaefe416bee6f2148c3d24ede8c75242069a7b294263",
+        "row_index": 96,
+        "sbid": "39247",
+        "sign_v": "pos",
+        "source_id": "RACS_1045-62_1353",
+        "tile": "RACS_1045-62"
+      },
+      {
+        "dec": 15.854991,
+        "ra": 174.012633,
+        "row_hash": "3facf861de0d6052615f23a497975bd71c1f5cdca74dbe85622bff0092c0a851",
+        "row_index": 99,
+        "sbid": "38595",
+        "sign_v": "pos",
+        "source_id": "RACS_1146+18_5067",
+        "tile": "RACS_1146+18"
+      },
+      {
+        "dec": -66.384919,
+        "ra": 217.669824,
+        "row_hash": "da3b592e8bc5724f35e2372d5d0e2c072e48036257c2e52086ec5c5a47278423",
+        "row_index": 112,
+        "sbid": "39319",
+        "sign_v": "neg",
+        "source_id": "RACS_1430-68_2727",
+        "tile": "RACS_1430-68"
+      },
+      {
+        "dec": -64.222164,
+        "ra": 223.386268,
+        "row_hash": "f68d0a2fa17beb8aaf5fb05372b4bdfe69f668ac2eca07ecda20eb2ec7a7067a",
+        "row_index": 113,
+        "sbid": "39468",
+        "sign_v": "neg",
+        "source_id": "RACS_1453-62_2877",
+        "tile": "RACS_1453-62"
+      },
+      {
+        "dec": -68.727648,
+        "ra": 223.999593,
+        "row_hash": "24b9e327216a53a26124a1de8d39489745d8e684196a1dfa629d1f988ce7e70a",
+        "row_index": 114,
+        "sbid": "39319",
+        "sign_v": "neg",
+        "source_id": "RACS_1430-68_847",
+        "tile": "RACS_1430-68"
+      },
+      {
+        "dec": -68.72772,
+        "ra": 223.999484,
+        "row_hash": "22badac51922c1064e8222fd35a986ab672db3895e4a6e879c644f60a300b6a1",
+        "row_index": 115,
+        "sbid": "39320",
+        "sign_v": "neg",
+        "source_id": "RACS_1433-69_1079",
+        "tile": "RACS_1433-69"
+      },
+      {
+        "dec": -50.739198,
+        "ra": 240.220825,
+        "row_hash": "8caf03985e008d33c1a7bb7e392941a2761f13e258f518d90cbfd2aed4e3661c",
+        "row_index": 118,
+        "sbid": "39323",
+        "sign_v": "neg",
+        "source_id": "RACS_1600-50_2017",
+        "tile": "RACS_1600-50"
+      },
+      {
+        "dec": -50.800811,
+        "ra": 243.548237,
+        "row_hash": "251bae6a915be3397aab5251760dc406c73676cb53533707740efbcee6393b01",
+        "row_index": 121,
+        "sbid": "39323",
+        "sign_v": "neg",
+        "source_id": "RACS_1600-50_765",
+        "tile": "RACS_1600-50"
+      },
+      {
+        "dec": -47.551388,
+        "ra": 247.655943,
+        "row_hash": "a67e0e2a06d08d222d3a900f4fd8030ce50c241b8816e44da65b74b7dd0ee8c1",
+        "row_index": 122,
+        "sbid": "39180",
+        "sign_v": "pos",
+        "source_id": "RACS_1636-50_3037",
+        "tile": "RACS_1636-50"
+      },
+      {
+        "dec": -50.252986,
+        "ra": 248.249916,
+        "row_hash": "7f2ea35a6710892f377afb6ae5666a8d4e1cb01f33627baace9816fe12db1dc6",
+        "row_index": 123,
+        "sbid": "39180",
+        "sign_v": "pos",
+        "source_id": "RACS_1636-50_2781",
+        "tile": "RACS_1636-50"
+      },
+      {
+        "dec": -19.110961,
+        "ra": 256.400013,
+        "row_hash": "81a506a16ad002f4eaa13dd7d531af0a693d84c89b278b569037b5d91a7d2451",
+        "row_index": 127,
+        "sbid": "39024",
+        "sign_v": "pos",
+        "source_id": "RACS_1701-18_1925",
+        "tile": "RACS_1701-18"
+      },
+      {
+        "dec": -35.546676,
+        "ra": 260.386502,
+        "row_hash": "a6b75e9a3e55162f30d685a33ebbde76987b39c78b3d7378d73e1cf16889bdf8",
+        "row_index": 129,
+        "sbid": "40989",
+        "sign_v": "pos",
+        "source_id": "RACS_1721-37_2330",
+        "tile": "RACS_1721-37"
+      },
+      {
+        "dec": -37.20176,
+        "ra": 260.746636,
+        "row_hash": "eea7ea536852c485b2083ed133d6f9d7482ebcde00846d9892f3036909566631",
+        "row_index": 130,
+        "sbid": "40989",
+        "sign_v": "neg",
+        "source_id": "RACS_1721-37_2197",
+        "tile": "RACS_1721-37"
+      },
+      {
+        "dec": -47.743907,
+        "ra": 262.92599,
+        "row_hash": "63a09f207039a9e781dabca6ae3bdebc671495850b61a6fd0f8f76dc7ce3d4d7",
+        "row_index": 131,
+        "sbid": "41143",
+        "sign_v": "neg",
+        "source_id": "RACS_1713-50_460",
+        "tile": "RACS_1713-50"
+      },
+      {
+        "dec": -47.744245,
+        "ra": 262.925959,
+        "row_hash": "49352dfed350e15538fabdc388db9a55803f4ecb5cdd73461a00683b1f0492a0",
+        "row_index": 132,
+        "sbid": "39143",
+        "sign_v": "neg",
+        "source_id": "RACS_1713-50_477",
+        "tile": "RACS_1713-50"
+      },
+      {
+        "dec": -30.262048,
+        "ra": 265.140501,
+        "row_hash": "8913d87cbc26c7b2e7e439127163b67739865be4d9716c1443b119add51f8aa4",
+        "row_index": 133,
+        "sbid": "40871",
+        "sign_v": "pos",
+        "source_id": "RACS_1724-31_188",
+        "tile": "RACS_1724-31"
+      },
+      {
+        "dec": -30.262026,
+        "ra": 265.141563,
+        "row_hash": "c1edaed1b7e82505a8915b8ec74314d6987608603797abb03046b23ebd3dda53",
+        "row_index": 134,
+        "sbid": "39147",
+        "sign_v": "pos",
+        "source_id": "RACS_1752-31_4505",
+        "tile": "RACS_1752-31"
+      },
+      {
+        "dec": -30.261972,
+        "ra": 265.140583,
+        "row_hash": "dc1f01197fea98f1aed3cd889172f7f85a8f9d44d4841384c715f2d4a48d9e4a",
+        "row_index": 135,
+        "sbid": "40872",
+        "sign_v": "pos",
+        "source_id": "RACS_1752-31_4419",
+        "tile": "RACS_1752-31"
+      },
+      {
+        "dec": -30.262377,
+        "ra": 265.140328,
+        "row_hash": "33a6767dd1072585a4a3cfc7ed62083a082ee594d14b8f931a4e5acee856f6d5",
+        "row_index": 136,
+        "sbid": "39146",
+        "sign_v": "pos",
+        "source_id": "RACS_1724-31_208",
+        "tile": "RACS_1724-31"
+      },
+      {
+        "dec": -30.672865,
+        "ra": 266.484746,
+        "row_hash": "bd4a76fa89215ae814e94fd6d269a1ed8c5c806636d7951e0ac54ae036b82847",
+        "row_index": 137,
+        "sbid": "40872",
+        "sign_v": "pos",
+        "source_id": "RACS_1752-31_3740",
+        "tile": "RACS_1752-31"
+      },
+      {
+        "dec": -30.043693,
+        "ra": 267.305815,
+        "row_hash": "d6d063768ab6cab88614937ad2945d1d45dbc289e72d942f017409825458e818",
+        "row_index": 138,
+        "sbid": "39147",
+        "sign_v": "neg",
+        "source_id": "RACS_1752-31_3373",
+        "tile": "RACS_1752-31"
+      },
+      {
+        "dec": -8.795457,
+        "ra": 271.90826,
+        "row_hash": "e951eba5d7481e2a7d4a3e2897c6a87e21f702a434e89cacf333e31df99d5b32",
+        "row_index": 144,
+        "sbid": "39027",
+        "sign_v": "neg",
+        "source_id": "RACS_1800-06_1147",
+        "tile": "RACS_1800-06"
+      },
+      {
+        "dec": -14.376979,
+        "ra": 274.59895,
+        "row_hash": "c4d13672199972329c79dcee1cc1d11f188ffd8a9f1ca8d33a034966ba0a53c0",
+        "row_index": 145,
+        "sbid": "40874",
+        "sign_v": "neg",
+        "source_id": "RACS_1831-12_4309",
+        "tile": "RACS_1831-12"
+      },
+      {
+        "dec": -4.460254,
+        "ra": 275.219148,
+        "row_hash": "250a3ee0889ef9ed060a772c6d49e01d10dee36facc0069fde289964421196aa",
+        "row_index": 146,
+        "sbid": "39028",
+        "sign_v": "pos",
+        "source_id": "RACS_1824-06_2761",
+        "tile": "RACS_1824-06"
+      },
+      {
+        "dec": -31.113849,
+        "ra": 275.945009,
+        "row_hash": "a686584f01d1ff6f39486902d67775c13383a38ea80eea6c59d9c0cd3705358c",
+        "row_index": 147,
+        "sbid": "39227",
+        "sign_v": "pos",
+        "source_id": "RACS_1821-31_2227",
+        "tile": "RACS_1821-31"
+      },
+      {
+        "dec": -13.579409,
+        "ra": 276.555,
+        "row_hash": "f19af626ad4c7246da3482974db4d70c9a4bc64ef182c6eed492fe0fc951784c",
+        "row_index": 148,
+        "sbid": "40874",
+        "sign_v": "neg",
+        "source_id": "RACS_1831-12_3376",
+        "tile": "RACS_1831-12"
+      },
+      {
+        "dec": -13.579829,
+        "ra": 276.554549,
+        "row_hash": "09d167d1cbb1014ecbafafed8529168081e590e9deaf46af5de1ed653926f262",
+        "row_index": 149,
+        "sbid": "39149",
+        "sign_v": "neg",
+        "source_id": "RACS_1831-12_3417",
+        "tile": "RACS_1831-12"
+      },
+      {
+        "dec": -7.837997,
+        "ra": 276.761259,
+        "row_hash": "a53baf6486b76c09e0641d595caca245e1f38551143ff04164f79bc0caeef876",
+        "row_index": 150,
+        "sbid": "39028",
+        "sign_v": "pos",
+        "source_id": "RACS_1824-06_1813",
+        "tile": "RACS_1824-06"
+      },
+      {
+        "dec": -6.550453,
+        "ra": 278.622484,
+        "row_hash": "8b6a0251be8fa3e4eb90312312ddb08a51110b19c3f93978a2e9e39d5add3599",
+        "row_index": 153,
+        "sbid": "39028",
+        "sign_v": "neg",
+        "source_id": "RACS_1824-06_640",
+        "tile": "RACS_1824-06"
+      },
+      {
+        "dec": -5.64279,
+        "ra": 281.021187,
+        "row_hash": "75c60ac298d17d75dffd2a925dc9b6f37b1d9a6e38a487e7b1e66041d538c7d3",
+        "row_index": 154,
+        "sbid": "39029",
+        "sign_v": "neg",
+        "source_id": "RACS_1849-06_3735",
+        "tile": "RACS_1849-06"
+      },
+      {
+        "dec": 1.594108,
+        "ra": 285.874916,
+        "row_hash": "dca3c594e6a8647af52debb901847773a6ca0f14eba41370935b9cbeffbf0ae8",
+        "row_index": 155,
+        "sbid": "40359",
+        "sign_v": "neg",
+        "source_id": "RACS_1914+00_4632",
+        "tile": "RACS_1914+00"
+      },
+      {
+        "dec": 1.594007,
+        "ra": 285.875105,
+        "row_hash": "9cff3c8deb26e3b757c2843734f80555dde7389ea3094beb5043a40d8611fef1",
+        "row_index": 156,
+        "sbid": "38917",
+        "sign_v": "neg",
+        "source_id": "RACS_1914+00_3070",
+        "tile": "RACS_1914+00"
+      },
+      {
+        "dec": 0.067849,
+        "ra": 286.052831,
+        "row_hash": "4284062080aa8e5ef0605e36b50ceff85ab3a1876f02169003c95ec6630a0bd0",
+        "row_index": 157,
+        "sbid": "38917",
+        "sign_v": "neg",
+        "source_id": "RACS_1914+00_2992",
+        "tile": "RACS_1914+00"
+      },
+      {
+        "dec": 3.974317,
+        "ra": 287.537955,
+        "row_hash": "defb5d5e7e917756e32adf289c6e9e160c32bd7d8afb9cad021476f0634a9bd5",
+        "row_index": 158,
+        "sbid": "38699",
+        "sign_v": "pos",
+        "source_id": "RACS_1914+06_2811",
+        "tile": "RACS_1914+06"
+      },
+      {
+        "dec": 10.161824,
+        "ra": 288.874678,
+        "row_hash": "6d8c203c9d53ef0ae568f6c6d4d0cee48ebbb4d213dec5af150f430e1f4d3268",
+        "row_index": 159,
+        "sbid": "38636",
+        "sign_v": "neg",
+        "source_id": "RACS_1922+12_3039",
+        "tile": "RACS_1922+12"
+      },
+      {
+        "dec": 13.213774,
+        "ra": 289.244406,
+        "row_hash": "38e5c3b615a8e12bc16f2d5582a6485e5b9abbfe730b92caf80187fefe05be0a",
+        "row_index": 160,
+        "sbid": "38636",
+        "sign_v": "pos",
+        "source_id": "RACS_1922+12_2853",
+        "tile": "RACS_1922+12"
+      },
+      {
+        "dec": 13.899205,
+        "ra": 289.416013,
+        "row_hash": "71533323cdfa6c7e349caf42ccef7c44cd13faef94a2ad1185978b1653c0497d",
+        "row_index": 161,
+        "sbid": "38636",
+        "sign_v": "pos",
+        "source_id": "RACS_1922+12_2766",
+        "tile": "RACS_1922+12"
+      },
+      {
+        "dec": 10.99247,
+        "ra": 293.058677,
+        "row_hash": "6af39860593f22386ed4d30f8942f3d9ccb561e77584b2724d566f8232d92c83",
+        "row_index": 162,
+        "sbid": "38636",
+        "sign_v": "pos",
+        "source_id": "RACS_1922+12_711",
+        "tile": "RACS_1922+12"
+      },
+      {
+        "dec": 18.095072,
+        "ra": 296.721505,
+        "row_hash": "9e0374321f926afc877b7c2aac29d074263d5b44f078df79080588933142ffd9",
+        "row_index": 163,
+        "sbid": "38575",
+        "sign_v": "pos",
+        "source_id": "RACS_1938+18_1000",
+        "tile": "RACS_1938+18"
+      },
+      {
+        "dec": 35.669492,
+        "ra": 297.104174,
+        "row_hash": "e20b23ec5d7f17ea6048863e78d5437c0bf5b969e2e9607bee299c3f2b356375",
+        "row_index": 164,
+        "sbid": "38442",
+        "sign_v": "neg",
+        "source_id": "RACS_1954+37_1306",
+        "tile": "RACS_1954+37"
+      },
+      {
+        "dec": 28.9063,
+        "ra": 305.654674,
+        "row_hash": "c025c3749a98550d2af59230350c8a5f7940fd983557b4044dc854e3c063b914",
+        "row_index": 166,
+        "sbid": "38502",
+        "sign_v": "pos",
+        "source_id": "RACS_2014+31_979",
+        "tile": "RACS_2014+31"
+      },
+      {
+        "dec": 28.906295,
+        "ra": 305.654828,
+        "row_hash": "6968fb215a53c8bb0be6a9efc1fe581588b0567249091e056f19ba7abd059b45",
+        "row_index": 167,
+        "sbid": "38577",
+        "sign_v": "pos",
+        "source_id": "RACS_2022+25_2570",
+        "tile": "RACS_2022+25"
+      },
+      {
+        "dec": -7.838322,
+        "ra": 326.460152,
+        "row_hash": "c283b7568946b32e04bb303fbe240d63ba51eb654eba362bca551120a6f4f7d0",
+        "row_index": 170,
+        "sbid": "39652",
+        "sign_v": "neg",
+        "source_id": "RACS_2143-06_2497",
+        "tile": "RACS_2143-06"
+      },
+      {
+        "dec": 40.295687,
+        "ra": 329.258063,
+        "row_hash": "6037981f1ccc2ef91fa289ea93de0c72aa9261c9f2463d00ab1f1b49dab0beb4",
+        "row_index": 171,
+        "sbid": "39038",
+        "sign_v": "pos",
+        "source_id": "RACS_2157+37_2248",
+        "tile": "RACS_2157+37"
+      },
+      {
+        "dec": 42.8855,
+        "ra": 348.285797,
+        "row_hash": "2a522f5988d962bdc073e692a55578d6e5be0953960d3e09ab84e029d55a819e",
+        "row_index": 173,
+        "sbid": "38976",
+        "sign_v": "pos",
+        "source_id": "RACS_2310+43_2042",
+        "tile": "RACS_2310+43"
+      },
+      {
+        "dec": -10.224818,
+        "ra": 27.834845,
+        "row_hash": "5fef02e2bf95877da5b07128c0f51834991a76d6d464b05203d7860a13dc5348",
+        "row_index": 174,
+        "sbid": "39498",
+        "sign_v": "pos",
+        "source_id": "RACS_0141-12_749",
+        "tile": "RACS_0141-12"
+      },
+      {
+        "dec": -8.683877,
+        "ra": 163.507299,
+        "row_hash": "f1b652e95c850f60226a16af5a7a901a03be87eb0012ebf14bfc877c0cde5bc2",
+        "row_index": 177,
+        "sbid": "40174",
+        "sign_v": "pos",
+        "source_id": "RACS_1057-06_3844",
+        "tile": "RACS_1057-06"
+      },
+      {
+        "dec": -60.124643,
+        "ra": 50.905694,
+        "row_hash": "f176eee54d8f472b2e2e1c298698833b6455de0f39198de6a102e473961abdcf",
+        "row_index": 178,
+        "sbid": "40121",
+        "sign_v": "pos",
+        "source_id": "RACS_0318-62_2765",
+        "tile": "RACS_0318-62"
+      },
+      {
+        "dec": -56.756688,
+        "ra": 60.520534,
+        "row_hash": "0f70820f30b4dac76315619a6a1a4d79005aa95ad227d687dc3247c490959043",
+        "row_index": 179,
+        "sbid": "40076",
+        "sign_v": "pos",
+        "source_id": "RACS_0352-56_2088",
+        "tile": "RACS_0352-56"
+      },
+      {
+        "dec": -30.263878,
+        "ra": 110.153858,
+        "row_hash": "b7f49f2951741980b180bf0657ca6217fc83c3b7e1220c9c4800840e10660d57",
+        "row_index": 180,
+        "sbid": "39306",
+        "sign_v": "neg",
+        "source_id": "RACS_0731-31_4668",
+        "tile": "RACS_0731-31"
+      },
+      {
+        "dec": -32.038148,
+        "ra": 141.578792,
+        "row_hash": "25bac865be46d8aa8948ec148fd18e34e7f49182b4a9450671cd125eaa68c4b8",
+        "row_index": 181,
+        "sbid": "40783",
+        "sign_v": "pos",
+        "source_id": "RACS_0924-31_2414",
+        "tile": "RACS_0924-31"
+      },
+      {
+        "dec": 24.772345,
+        "ra": 142.396916,
+        "row_hash": "ce118258e6c5ea22d32bb050b709c02eb074fe5d7ad047dc4d5a8386e720ab67",
+        "row_index": 182,
+        "sbid": "38549",
+        "sign_v": "neg",
+        "source_id": "RACS_0930+25_3102",
+        "tile": "RACS_0930+25"
+      },
+      {
+        "dec": 28.849501,
+        "ra": 229.8562,
+        "row_hash": "0cc3b281cb7f75d0e395535f726c8183b4f5a5c14f97536cbc63a1a344f4ac09",
+        "row_index": 184,
+        "sbid": "38624",
+        "sign_v": "pos",
+        "source_id": "RACS_1523+25_3726",
+        "tile": "RACS_1523+25"
+      },
+      {
+        "dec": -7.055237,
+        "ra": 237.797034,
+        "row_hash": "d8ffa9cf6d7f6259c8d0213417684d6949783dee3804234f79b6038e834397a8",
+        "row_index": 185,
+        "sbid": "39020",
+        "sign_v": "pos",
+        "source_id": "RACS_1555-06_3878",
+        "tile": "RACS_1555-06"
+      },
+      {
+        "dec": -51.496033,
+        "ra": 7.643318,
+        "row_hash": "7c53c5376fae5f90f847203f982bd8e7c1597854acb1fbdfc40d6fe3bae41642",
+        "row_index": 190,
+        "sbid": "40580",
+        "sign_v": "neg",
+        "source_id": "RACS_0036-50_4293",
+        "tile": "RACS_0036-50"
+      },
+      {
+        "dec": -8.922513,
+        "ra": 15.233167,
+        "row_hash": "5b2d60b76f140b7df7d849919c79b0d21db066164db6c04710178f1993a433a3",
+        "row_index": 192,
+        "sbid": "39546",
+        "sign_v": "pos",
+        "source_id": "RACS_0102-06_798",
+        "tile": "RACS_0102-06"
+      },
+      {
+        "dec": 33.503025,
+        "ra": 72.890391,
+        "row_hash": "3ef81556b7d6a0123043f4d3edb9597656b09803d2fc259320b0919e7302f96e",
+        "row_index": 196,
+        "sbid": "40242",
+        "sign_v": "pos",
+        "source_id": "RACS_0442+31_992",
+        "tile": "RACS_0442+31"
+      },
+      {
+        "dec": 33.50415,
+        "ra": 72.89001,
+        "row_hash": "40f6db1ec1523912e77cc110a96ec537a4a7c8c7029b6a65f79e844b239f8159",
+        "row_index": 197,
+        "sbid": "38873",
+        "sign_v": "pos",
+        "source_id": "RACS_0442+31_1089",
+        "tile": "RACS_0442+31"
+      },
+      {
+        "dec": 31.108336,
+        "ra": 74.886592,
+        "row_hash": "342a0d97ae5fc3f5df90f395e78a341211ff9448467207018b4275b4892786d9",
+        "row_index": 198,
+        "sbid": "38718",
+        "sign_v": "neg",
+        "source_id": "RACS_0510+31_4212",
+        "tile": "RACS_0510+31"
+      },
+      {
+        "dec": -68.989268,
+        "ra": 95.673665,
+        "row_hash": "65d5ae816ed7958297ea4e12537c704eb57f59f3bcbc9cc704d6b9f82fa51804",
+        "row_index": 202,
+        "sbid": "39678",
+        "sign_v": "pos",
+        "source_id": "RACS_0630-68_4134",
+        "tile": "RACS_0630-68"
+      },
+      {
+        "dec": 19.273603,
+        "ra": 98.862688,
+        "row_hash": "3236299f8d0c265ac08fb10013fc9433908cc98fc15abe346a05562233c0b094",
+        "row_index": 203,
+        "sbid": "38879",
+        "sign_v": "pos",
+        "source_id": "RACS_0632+18_2353",
+        "tile": "RACS_0632+18"
+      },
+      {
+        "dec": 19.273851,
+        "ra": 98.862839,
+        "row_hash": "3c642cb12f3cd8d0754a527d23ab2de5ba121e73ddf062c29aa7797eacd292aa",
+        "row_index": 204,
+        "sbid": "40161",
+        "sign_v": "pos",
+        "source_id": "RACS_0632+18_2219",
+        "tile": "RACS_0632+18"
+      },
+      {
+        "dec": -63.821644,
+        "ra": 119.215953,
+        "row_hash": "5f364a3d5a19e82c5dfb00af6fc5d3c2161217736990f22146f630a7a82325a8",
+        "row_index": 205,
+        "sbid": "40829",
+        "sign_v": "pos",
+        "source_id": "RACS_0816-62_5316",
+        "tile": "RACS_0816-62"
+      },
+      {
+        "dec": 23.565111,
+        "ra": 136.185201,
+        "row_hash": "080468991312cbe73c38b2469c246f6db7c2197ede039b661e54fce18cd139cf",
+        "row_index": 206,
+        "sbid": "38548",
+        "sign_v": "neg",
+        "source_id": "RACS_0903+25_2483",
+        "tile": "RACS_0903+25"
+      },
+      {
+        "dec": 12.978642,
+        "ra": 143.592668,
+        "row_hash": "e3a1d987414bd955406195246a6a4bdca1bea0e1a32a34fa3a4fd8d1cd1e886d",
+        "row_index": 207,
+        "sbid": "38611",
+        "sign_v": "pos",
+        "source_id": "RACS_0941+12_3614",
+        "tile": "RACS_0941+12"
+      },
+      {
+        "dec": -45.536236,
+        "ra": 145.013187,
+        "row_hash": "dd41476713b414ee3ca44b47a403549a6d743770220de7b9eb5ec54c2f244955",
+        "row_index": 208,
+        "sbid": "39207",
+        "sign_v": "pos",
+        "source_id": "RACS_0929-43_1244",
+        "tile": "RACS_0929-43"
+      },
+      {
+        "dec": -0.118239,
+        "ra": 177.078104,
+        "row_hash": "bd97366a8160dc324b82c2a19106bb032f45dd51534f091e832341f8dd189072",
+        "row_index": 209,
+        "sbid": "38677",
+        "sign_v": "pos",
+        "source_id": "RACS_1147+00_2494",
+        "tile": "RACS_1147+00"
+      },
+      {
+        "dec": 29.535499,
+        "ra": 180.154436,
+        "row_hash": "3d2280c6a1df8ac4fc727fbc0c855c0cd9597a4c67199796c60e7003c0e4699b",
+        "row_index": 210,
+        "sbid": "38483",
+        "sign_v": "neg",
+        "source_id": "RACS_1214+31_5284",
+        "tile": "RACS_1214+31"
+      },
+      {
+        "dec": -35.776045,
+        "ra": 184.103865,
+        "row_hash": "5dd8c03b7bac72a1bcc7a551183a5a7048a92896cd1b3f4fbaf1a2a7db8aaa46",
+        "row_index": 211,
+        "sbid": "39084",
+        "sign_v": "neg",
+        "source_id": "RACS_1215-37_2686",
+        "tile": "RACS_1215-37"
+      },
+      {
+        "dec": 24.665825,
+        "ra": 211.938611,
+        "row_hash": "099f81d460753565dee04cac698d13751dd7d7e36d6002667f364abc17847f68",
+        "row_index": 212,
+        "sbid": "38600",
+        "sign_v": "pos",
+        "source_id": "RACS_1402+25_1873",
+        "tile": "RACS_1402+25"
+      },
+      {
+        "dec": 37.105761,
+        "ra": 213.868358,
+        "row_hash": "bdf56112274bd2c849f4be72a2302b8fe78cc3fe2fc942de1836e371c31874e1",
+        "row_index": 213,
+        "sbid": "38489",
+        "sign_v": "pos",
+        "source_id": "RACS_1417+37_3174",
+        "tile": "RACS_1417+37"
+      },
+      {
+        "dec": -7.367811,
+        "ra": 240.235431,
+        "row_hash": "a96f7654cd459beeec504914ab7f9a9f538392d52dbc3335bfe4d7f7bb81eefe",
+        "row_index": 215,
+        "sbid": "39020",
+        "sign_v": "pos",
+        "source_id": "RACS_1555-06_1811",
+        "tile": "RACS_1555-06"
+      },
+      {
+        "dec": -43.432034,
+        "ra": 275.319168,
+        "row_hash": "9207c3783fd1f4a296fd91b5f617e6f422fa21bcd84a979de4d3d8971c77b2e0",
+        "row_index": 218,
+        "sbid": "39266",
+        "sign_v": "neg",
+        "source_id": "RACS_1825-43_3396",
+        "tile": "RACS_1825-43"
+      },
+      {
+        "dec": 1.407302,
+        "ra": 288.560512,
+        "row_hash": "545984b87a56c115cefa66dc638f06004a786ed34b41e866ba05a1de8135a118",
+        "row_index": 219,
+        "sbid": "40359",
+        "sign_v": "neg",
+        "source_id": "RACS_1914+00_2592",
+        "tile": "RACS_1914+00"
+      }
+    ],
+    "val": [
+      {
+        "dec": -62.183875,
+        "ra": 6.038608,
+        "row_hash": "178587aa403f89501f7f733a05af110e9d245a1b032b721b3104905891c0996f",
+        "row_index": 2,
+        "sbid": "40581",
+        "sign_v": "pos",
+        "source_id": "RACS_0049-62_6260",
+        "tile": "RACS_0049-62"
+      },
+      {
+        "dec": -63.295945,
+        "ra": 8.265318,
+        "row_hash": "9a3b4540babc135c02376be5c9f0242e858e5539746a26f8ac8406d6687a153e",
+        "row_index": 3,
+        "sbid": "40581",
+        "sign_v": "neg",
+        "source_id": "RACS_0049-62_5210",
+        "tile": "RACS_0049-62"
+      },
+      {
+        "dec": 28.203523,
+        "ra": 63.553897,
+        "row_hash": "5a173a6241c7c421e6bb03ce304f6b2b426bb066b52037e37f50fb676ddd8959",
+        "row_index": 12,
+        "sbid": "40241",
+        "sign_v": "neg",
+        "source_id": "RACS_0414+31_2350",
+        "tile": "RACS_0414+31"
+      },
+      {
+        "dec": 28.335958,
+        "ra": 64.695764,
+        "row_hash": "2f7020f9f223e733d97527da969a1f688e1f42389565e43ff993be58cf2a4538",
+        "row_index": 13,
+        "sbid": "40241",
+        "sign_v": "neg",
+        "source_id": "RACS_0414+31_1694",
+        "tile": "RACS_0414+31"
+      },
+      {
+        "dec": 27.13078,
+        "ra": 69.20231,
+        "row_hash": "b0bc196bd74b9037387b1d0e65e2894ff0b47c27c285575f2fff2c1a21a0ecd9",
+        "row_index": 15,
+        "sbid": "40243",
+        "sign_v": "neg",
+        "source_id": "RACS_0431+25_1752",
+        "tile": "RACS_0431+25"
+      },
+      {
+        "dec": 27.13152,
+        "ra": 69.202138,
+        "row_hash": "89a07f8345dbbd6a1bd037ece3b97e47b6c4a5da6f3ecdfef4cba09cbead5e04",
+        "row_index": 16,
+        "sbid": "38874",
+        "sign_v": "neg",
+        "source_id": "RACS_0431+25_1829",
+        "tile": "RACS_0431+25"
+      },
+      {
+        "dec": 23.061078,
+        "ra": 76.406604,
+        "row_hash": "d8039dcf356c35a9397d111fc1112ef61f59da8400bcecf11fcf620bfa1ad074",
+        "row_index": 19,
+        "sbid": "38875",
+        "sign_v": "pos",
+        "source_id": "RACS_0458+25_1529",
+        "tile": "RACS_0458+25"
+      },
+      {
+        "dec": 27.230333,
+        "ra": 77.581751,
+        "row_hash": "85f5730dcdeada4263bb894b421f5b42a1559d7554c7337ef1fe7fbef12b40eb",
+        "row_index": 20,
+        "sbid": "38875",
+        "sign_v": "pos",
+        "source_id": "RACS_0458+25_752",
+        "tile": "RACS_0458+25"
+      },
+      {
+        "dec": -37.531289,
+        "ra": 167.615006,
+        "row_hash": "f880b79120c0dae65c37ece8f98c077d0bec9264591a40c812279dc65ec3e8a4",
+        "row_index": 40,
+        "sbid": "38316",
+        "sign_v": "neg",
+        "source_id": "RACS_1114-37_4072",
+        "tile": "RACS_1114-37"
+      },
+      {
+        "dec": 37.182147,
+        "ra": 203.699861,
+        "row_hash": "2f8ad9219e9ca864b2e4efa469a25b5acc6f06fbf98efaacc6ed7d8492d93a8a",
+        "row_index": 47,
+        "sbid": "38430",
+        "sign_v": "neg",
+        "source_id": "RACS_1347+37_4731",
+        "tile": "RACS_1347+37"
+      },
+      {
+        "dec": -57.118246,
+        "ra": 207.043372,
+        "row_hash": "72d9fb007523e532366dcb4617a5007d35940b02a22904f92c1528e5b47ac022",
+        "row_index": 48,
+        "sbid": "39173",
+        "sign_v": "pos",
+        "source_id": "RACS_1345-56_2488",
+        "tile": "RACS_1345-56"
+      },
+      {
+        "dec": -23.978483,
+        "ra": 238.482632,
+        "row_hash": "e3dac5d0e4b3bd7b19f30b0fbb39187fc7a9f0e66154a2dd5b25352ccebdc2e4",
+        "row_index": 51,
+        "sbid": "39257",
+        "sign_v": "pos",
+        "source_id": "RACS_1550-25_2253",
+        "tile": "RACS_1550-25"
+      },
+      {
+        "dec": -24.831959,
+        "ra": 239.644935,
+        "row_hash": "9671d67470420a37c666858fbae2abd32cc10387df4db460a888f15386a42a00",
+        "row_index": 52,
+        "sbid": "39257",
+        "sign_v": "pos",
+        "source_id": "RACS_1550-25_1311",
+        "tile": "RACS_1550-25"
+      },
+      {
+        "dec": -29.007693,
+        "ra": 253.145614,
+        "row_hash": "47c7ada82f2dedcb6e3cdda36deb5a5bb9a3f6cf60055ddfb9d65290d65f3608",
+        "row_index": 55,
+        "sbid": "39223",
+        "sign_v": "pos",
+        "source_id": "RACS_1656-31_3368",
+        "tile": "RACS_1656-31"
+      },
+      {
+        "dec": 26.502411,
+        "ra": 259.968752,
+        "row_hash": "92a3b795a62d57a6e8ed6544b24b44715a9409b8d7edb9b969b35df03e42cb4c",
+        "row_index": 56,
+        "sbid": "38629",
+        "sign_v": "pos",
+        "source_id": "RACS_1712+25_1399",
+        "tile": "RACS_1712+25"
+      },
+      {
+        "dec": 22.498983,
+        "ra": 93.570597,
+        "row_hash": "866cb8d67e330665d709d573c280a9710e469a488caec8cce2a9981b01459f08",
+        "row_index": 80,
+        "sbid": "38878",
+        "sign_v": "neg",
+        "source_id": "RACS_0620+25_3908",
+        "tile": "RACS_0620+25"
+      },
+      {
+        "dec": 22.499178,
+        "ra": 93.570509,
+        "row_hash": "9a207e857e1d8b343488f4a9659089b5e657141a6f5cda0af54d6c51d19a43aa",
+        "row_index": 81,
+        "sbid": "40160",
+        "sign_v": "neg",
+        "source_id": "RACS_0620+25_3645",
+        "tile": "RACS_0620+25"
+      },
+      {
+        "dec": 24.2614,
+        "ra": 97.273442,
+        "row_hash": "b421af52d2b6d288ac1174a3ddf5354abe5b7d5b6126aa88b945922d24d56f3f",
+        "row_index": 82,
+        "sbid": "38878",
+        "sign_v": "neg",
+        "source_id": "RACS_0620+25_1271",
+        "tile": "RACS_0620+25"
+      },
+      {
+        "dec": -28.579079,
+        "ra": 97.705206,
+        "row_hash": "011681d441fc93b14e578feb8b9c56af9f94fb19a84adf87d15299e52f904874",
+        "row_index": 83,
+        "sbid": "39400",
+        "sign_v": "pos",
+        "source_id": "RACS_0635-31_4163",
+        "tile": "RACS_0635-31"
+      },
+      {
+        "dec": 10.031183,
+        "ra": 155.741208,
+        "row_hash": "3faeccd570a6439b97c10a17df8df76d5341b836e9a9a4ed0769f25f507a5c3c",
+        "row_index": 95,
+        "sbid": "38652",
+        "sign_v": "pos",
+        "source_id": "RACS_1033+06_4401",
+        "tile": "RACS_1033+06"
+      },
+      {
+        "dec": -64.131811,
+        "ra": 186.092786,
+        "row_hash": "7a6a560d48000b54d6e70ac3736bb6b4e5abbb006e9e0d6f2e9536acbb021848",
+        "row_index": 101,
+        "sbid": "39212",
+        "sign_v": "neg",
+        "source_id": "RACS_1224-62_2708",
+        "tile": "RACS_1224-62"
+      },
+      {
+        "dec": -64.390036,
+        "ra": 190.821311,
+        "row_hash": "eca68b8d13c2529e6a935b5814a31339180c158a90c266ba42f056eb22f01090",
+        "row_index": 102,
+        "sbid": "39212",
+        "sign_v": "neg",
+        "source_id": "RACS_1224-62_1082",
+        "tile": "RACS_1224-62"
+      },
+      {
+        "dec": -64.390159,
+        "ra": 190.822361,
+        "row_hash": "bd8e8650168eb219d2331113c9f393c2e4fcf58012e7d9e28119c9035c88557c",
+        "row_index": 103,
+        "sbid": "39172",
+        "sign_v": "neg",
+        "source_id": "RACS_1314-62_4558",
+        "tile": "RACS_1314-62"
+      },
+      {
+        "dec": -62.537532,
+        "ra": 199.193449,
+        "row_hash": "03a5d3fa7dbb5b0cc0f441fbbffd6cbb4a6282bfaa1d8cc1d713655847d0f000",
+        "row_index": 104,
+        "sbid": "39172",
+        "sign_v": "neg",
+        "source_id": "RACS_1314-62_2066",
+        "tile": "RACS_1314-62"
+      },
+      {
+        "dec": -58.991399,
+        "ra": 201.743421,
+        "row_hash": "b2190636a0f6ce8cd46dc27953b4e26398fef7025eeef97db02dfdc989154862",
+        "row_index": 105,
+        "sbid": "39173",
+        "sign_v": "neg",
+        "source_id": "RACS_1345-56_4818",
+        "tile": "RACS_1345-56"
+      },
+      {
+        "dec": -58.991675,
+        "ra": 201.743171,
+        "row_hash": "3c62a56beed37c7475a847ec8795457fd0671a9be73b5283c5cb39103bdb7dda",
+        "row_index": 106,
+        "sbid": "39172",
+        "sign_v": "neg",
+        "source_id": "RACS_1314-62_1226",
+        "tile": "RACS_1314-62"
+      },
+      {
+        "dec": -62.379222,
+        "ra": 201.823116,
+        "row_hash": "717ec6632ac1acacd02dec307b6170509004bebc1ed53e89febeea6f820a3e23",
+        "row_index": 107,
+        "sbid": "39172",
+        "sign_v": "neg",
+        "source_id": "RACS_1314-62_1291",
+        "tile": "RACS_1314-62"
+      },
+      {
+        "dec": -62.071639,
+        "ra": 204.539237,
+        "row_hash": "282e53621c35337a3387e56b88b8d60729db9aef1ade61d9eff17d7b4e35f70c",
+        "row_index": 108,
+        "sbid": "39216",
+        "sign_v": "neg",
+        "source_id": "RACS_1404-62_4381",
+        "tile": "RACS_1404-62"
+      },
+      {
+        "dec": -62.071885,
+        "ra": 204.540316,
+        "row_hash": "f0adaf5a7344c47ac6ccdd3c43eb22c1d16bfa0a7b52748475f072a31cef48f9",
+        "row_index": 109,
+        "sbid": "39172",
+        "sign_v": "neg",
+        "source_id": "RACS_1314-62_515",
+        "tile": "RACS_1314-62"
+      },
+      {
+        "dec": -62.501928,
+        "ra": 209.230527,
+        "row_hash": "7060a979ab30278a571a356456417d1267a7e08619a55cb6ae20042b59c99ef4",
+        "row_index": 110,
+        "sbid": "39216",
+        "sign_v": "pos",
+        "source_id": "RACS_1404-62_3003",
+        "tile": "RACS_1404-62"
+      },
+      {
+        "dec": -60.635383,
+        "ra": 209.992718,
+        "row_hash": "0ef7abf653f886a5633830e30adb8fa2c5fded339cecf380e820f4af7676883e",
+        "row_index": 111,
+        "sbid": "39216",
+        "sign_v": "neg",
+        "source_id": "RACS_1404-62_2798",
+        "tile": "RACS_1404-62"
+      },
+      {
+        "dec": -72.042685,
+        "ra": 240.898529,
+        "row_hash": "b22b62b900aa9fed22b87aa45f964ed7ee50c61e924321420fbe0699384f2d58",
+        "row_index": 119,
+        "sbid": "39370",
+        "sign_v": "neg",
+        "source_id": "RACS_1554-71_2448",
+        "tile": "RACS_1554-71"
+      },
+      {
+        "dec": -72.044196,
+        "ra": 240.89825,
+        "row_hash": "6b57ca78a8432e4507e85e84a5298f9b0d87bfef320120f109b2cb067a89c405",
+        "row_index": 120,
+        "sbid": "39421",
+        "sign_v": "neg",
+        "source_id": "RACS_1530-68_724",
+        "tile": "RACS_1530-68"
+      },
+      {
+        "dec": -3.299468,
+        "ra": 251.258185,
+        "row_hash": "2f7e0af0612940e17a48c6979b38cf87d534032b507f657d63b6393b97dd524d",
+        "row_index": 124,
+        "sbid": "38861",
+        "sign_v": "pos",
+        "source_id": "RACS_1645-06_2938",
+        "tile": "RACS_1645-06"
+      },
+      {
+        "dec": -46.957397,
+        "ra": 267.925766,
+        "row_hash": "862b2314b8870a8a89caae4e5f00728a90a9bdfad00d6f8b5c1e4e7ad27e8d11",
+        "row_index": 139,
+        "sbid": "38330",
+        "sign_v": "neg",
+        "source_id": "RACS_1750-50_2933",
+        "tile": "RACS_1750-50"
+      },
+      {
+        "dec": 29.38774,
+        "ra": 298.593912,
+        "row_hash": "2e5123197bf628cfed5e70bd0585b4576a4347235b02fc8fd89e2f32ce646643",
+        "row_index": 165,
+        "sbid": "38500",
+        "sign_v": "pos",
+        "source_id": "RACS_1945+31_1071",
+        "tile": "RACS_1945+31"
+      },
+      {
+        "dec": -11.370007,
+        "ra": 30.492537,
+        "row_hash": "9ee65b25b57b5ce17eb046d9cd21112950828b363009d816dd25f5007cb52561",
+        "row_index": 175,
+        "sbid": "39441",
+        "sign_v": "pos",
+        "source_id": "RACS_0206-12_3500",
+        "tile": "RACS_0206-12"
+      },
+      {
+        "dec": -51.510299,
+        "ra": 98.406234,
+        "row_hash": "538139a4132fef86ca17c9c1dfd1f23d52fc9f1d518f71bdac3a2a6cf8639b6a",
+        "row_index": 176,
+        "sbid": "39512",
+        "sign_v": "neg",
+        "source_id": "RACS_0646-50_5196",
+        "tile": "RACS_0646-50"
+      },
+      {
+        "dec": 46.151316,
+        "ra": 157.089286,
+        "row_hash": "5ad4c5b461c538c02d63df1f47390f6971fb12d3b638790a19c4b30cce468a11",
+        "row_index": 183,
+        "sbid": "38417",
+        "sign_v": "neg",
+        "source_id": "RACS_1005+43_9",
+        "tile": "RACS_1005+43"
+      },
+      {
+        "dec": 22.173247,
+        "ra": 321.376521,
+        "row_hash": "4e8e5e950ce557c0382546f31ba5d8e691da4ca67a95c0d7c091a84909a8921f",
+        "row_index": 188,
+        "sbid": "39431",
+        "sign_v": "neg",
+        "source_id": "RACS_2122+18_2212",
+        "tile": "RACS_2122+18"
+      },
+      {
+        "dec": -29.511072,
+        "ra": 76.48254,
+        "row_hash": "f20430eb5689e84c55efbde62e283f842d7d94161f818aa0ebc1aebfadc10dea",
+        "row_index": 199,
+        "sbid": "39507",
+        "sign_v": "neg",
+        "source_id": "RACS_0510-31_4273",
+        "tile": "RACS_0510-31"
+      },
+      {
+        "dec": 33.388558,
+        "ra": 239.730322,
+        "row_hash": "f68acd9c1f1c7bdd8fd3d0d4549c0a337d65ffc19dec156483abe319d291f6b1",
+        "row_index": 214,
+        "sbid": "38564",
+        "sign_v": "neg",
+        "source_id": "RACS_1600+31_2793",
+        "tile": "RACS_1600+31"
+      },
+      {
+        "dec": 35.68293,
+        "ra": 256.621745,
+        "row_hash": "89122db9ec10ac8a05ae2826b9b0eefd13ce62e741165faae150819f80d197af",
+        "row_index": 216,
+        "sbid": "38496",
+        "sign_v": "pos",
+        "source_id": "RACS_1721+37_5226",
+        "tile": "RACS_1721+37"
+      },
+      {
+        "dec": 38.639925,
+        "ra": 262.246542,
+        "row_hash": "698ed48971d9d4a7b9de77b9a1fb5d781d00c38de0c06f2c674b4e0d5ddf0d95",
+        "row_index": 217,
+        "sbid": "38496",
+        "sign_v": "neg",
+        "source_id": "RACS_1721+37_1497",
+        "tile": "RACS_1721+37"
+      }
+    ]
+  },
+  "per_split_tiles": {
+    "test": 32,
+    "train": 97,
+    "val": 28
+  },
+  "polarity_balance": {
+    "test": {
+      "negative_v": 19,
+      "positive_v": 25,
+      "zero_v": 0
+    },
+    "train": {
+      "negative_v": 52,
+      "positive_v": 81,
+      "zero_v": 0
+    },
+    "val": {
+      "negative_v": 29,
+      "positive_v": 15,
+      "zero_v": 0
+    }
+  },
+  "requested_fractions": {
+    "test": 0.2,
+    "train": 0.6,
+    "val": 0.2
+  },
+  "seed": 20261226,
+  "sizes": {
+    "test": 44,
+    "train": 133,
+    "val": 44
+  },
+  "source_file": "data/racs_low2/racs_low2_v_v01.csv",
+  "source_sha256": "74528235bf8dddd8c60c74ff37ab387fa4ceddc46095f9463209aa0e35d75c83",
+  "targets": {
+    "test": 44,
+    "train": 133,
+    "val": 44
+  },
+  "total_rows": 221,
+  "unique_tiles_total": 157
+}

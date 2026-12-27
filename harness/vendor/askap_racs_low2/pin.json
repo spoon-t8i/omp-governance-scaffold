@@ -1,0 +1,20 @@
+{
+ "files": 12,
+ "sha256": {
+  "PREREGISTRATION.md": "dc7af46b7b1ea6592604715a0d4165f71f893114c6c87b518b56d719f735fe67",
+  "run/module2/match_summary.json": "bc38bf1420b2906defd2323be5212b8143c5a79971093cb2024473f4d22130de",
+  "run/module3/review_packet.json": "8817e4d9562abdd9f5f71ee8e606d3ec51e3c700b36875a3a65306ab9c5514f2",
+  "run/module4/novelty/novelty_receipt.json": "654fe14d58b99b1b9af8e0e816b72d571eebcd6432db4e9d5788e0191e332665",
+  "run/module4/sweep_receipt.json": "1787ec266e85a235db281453ebfade71b2f8cbe4db15ff2084bec43edf4c596a",
+  "run/module5/pm_config.json": "68ff6e38ab972e9f0ee2f035e4f3db29ce519109744ba71d51acf789706901b4",
+  "run/module5/pm_receipt.json": "c2512fd893d9a466c8d38380b78ef854a7b7b493ea14ee49ab679ecdc1845e32",
+  "run/module6/final_review_packet.json": "04241569f4fde743618d3c0b7530fa31b1e808e4731a3c16cc31546021f32b37",
+  "run/preflight/SHA256SUMS": "29458f0e3f79ef3b5b4d29589434232bb92bcae695052ad408e9590d7a5fc49b",
+  "run/preflight/download_receipts.json": "aeb6e5a49ef0ca3a5fa616c95e2924c2a2b5ba657c39bcfb6887d31b14505189",
+  "run/preflight/splits.json": "74ce46bb58b6906ce77f06a19607efe54738ae5b0732f6c2bbb4d49b4d870d92",
+  "run/receipts/mutant_ledger_module6.json": "e2a3d3fc960f35d9b15e1a6e19535b246d808793b021f4a62c28216034e616f8"
+ },
+ "source_head": "60a47584b9fe41503844d4b70877ca284868d6f0",
+ "sums_sha256": "29458f0e3f79ef3b5b4d29589434232bb92bcae695052ad408e9590d7a5fc49b",
+ "tree_sha256": "7fe9ba8569aaf72e3b4de48a3518aa0523dcc0c8781947e951593fc9a9146778"
+}

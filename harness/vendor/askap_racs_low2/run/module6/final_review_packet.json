@@ -1,0 +1,340 @@
+{
+  "artifact": "Module 6 final cross-module review packet: every Module 1-5 headline number re-derived from the pinned receipts on disk",
+  "clock_free": true,
+  "controls": {
+    "gate": "M6G",
+    "gate_script": "src/gates_module6.py",
+    "law": "exact failure token + green control on the same untampered overlay copy",
+    "ledger": "run/receipts/mutant_ledger_module6.json",
+    "mutant": "M13",
+    "mutant_name": "FINAL-PACKET-DRIFT",
+    "mutant_token": "FINAL-PACKET-DRIFT",
+    "packet_artifact": "run/module6/final_review_packet.json",
+    "report_artifact": "run/module6/FINAL_REPORT.md"
+  },
+  "cross_module_agree_count": 16,
+  "cross_module_checks": [
+    {
+      "agreement": true,
+      "id": "raw_catalog_vs_g2_receipt",
+      "left": "221x55",
+      "left_label": "raw CSV rows x columns",
+      "right": "221x55",
+      "right_label": "G2 receipt row/column count"
+    },
+    {
+      "agreement": true,
+      "id": "split_sizes_vs_g2_receipt",
+      "left": {
+        "test": 44,
+        "train": 133,
+        "val": 44
+      },
+      "left_label": "splits.json member counts",
+      "right": {
+        "test": 44,
+        "train": 133,
+        "val": 44
+      },
+      "right_label": "G2 receipt split_sizes"
+    },
+    {
+      "agreement": true,
+      "id": "val_query_support_vs_split",
+      "left": 44,
+      "left_label": "Module 1 `val` rows",
+      "right": 44,
+      "right_label": "Module 2 `val` positions queried per arm"
+    },
+    {
+      "agreement": true,
+      "id": "test_query_support_vs_split",
+      "left": 44,
+      "left_label": "Module 1 `test` rows",
+      "right": 44,
+      "right_label": "Module 2 `test` positions queried per arm"
+    },
+    {
+      "agreement": true,
+      "id": "ceiling_alpha_lock_vs_sweep",
+      "left": 0.025,
+      "left_label": "Module 2 locked arm alpha",
+      "right": 0.025,
+      "right_label": "Module 4 sweep locked alpha"
+    },
+    {
+      "agreement": true,
+      "id": "snr_cut_chain_m2_m3_m4",
+      "left": 33.06717811,
+      "left_label": "Module 2 train-only upper tail cut",
+      "right": 33.06717811,
+      "right_label": "Module 3 magnitude p95 / Module 4 locked threshold"
+    },
+    {
+      "agreement": true,
+      "id": "dark_population_test_m3_m4",
+      "left": 10,
+      "left_label": "Module 3 optically dark `test`",
+      "right": 10,
+      "right_label": "Module 4 swept dark population (constant)"
+    },
+    {
+      "agreement": true,
+      "id": "dark_population_val_m3_m4",
+      "left": 7,
+      "left_label": "Module 3 optically dark `val`",
+      "right": 7,
+      "right_label": "Module 4 swept `val` dark population"
+    },
+    {
+      "agreement": true,
+      "id": "shift_control_geometry_m2_m3",
+      "left": 300.0,
+      "left_label": "30' shift over the largest locked radius",
+      "right": 300.0,
+      "right_label": "Module 3 measured shift-to-radius ratio"
+    },
+    {
+      "agreement": true,
+      "id": "marginal_conservation_m2_m4",
+      "left": {
+        "catwise_real": 29,
+        "catwise_shift": 21,
+        "gaia_real": 27,
+        "gaia_shift": 6
+      },
+      "left_label": "Module 2 frozen `test` arm marginals",
+      "right": {
+        "catwise_real": 29,
+        "catwise_shift": 21,
+        "gaia_real": 27,
+        "gaia_shift": 6
+      },
+      "right_label": "Module 4 swept per-arm `test` marginals"
+    },
+    {
+      "agreement": true,
+      "id": "lead_identity_m3_m4",
+      "left": "bed70bef9cf8e8b52182a0f1ed0c4d80728b258e100755300b3db917cb232068",
+      "left_label": "Module 3 lead row hash",
+      "right": "bed70bef9cf8e8b52182a0f1ed0c4d80728b258e100755300b3db917cb232068",
+      "right_label": "Module 4 swept lead row hash"
+    },
+    {
+      "agreement": true,
+      "id": "lead_identity_m3_m5",
+      "left": "bed70bef9cf8e8b52182a0f1ed0c4d80728b258e100755300b3db917cb232068",
+      "left_label": "Module 3 lead row hash",
+      "right": "bed70bef9cf8e8b52182a0f1ed0c4d80728b258e100755300b3db917cb232068",
+      "right_label": "Module 5 PM-vetoed lead row hash"
+    },
+    {
+      "agreement": true,
+      "id": "pm_veto_binds_the_lead_only",
+      "left": 1,
+      "left_label": "Module 3 claim-bearing count",
+      "right": 1,
+      "right_label": "Module 5 PM-vetoed row hashes"
+    },
+    {
+      "agreement": true,
+      "id": "post_veto_claim_bearing_total",
+      "left": 0,
+      "left_label": "claim-bearing minus PM-vetoed",
+      "right": 0,
+      "right_label": "Module 5 post-veto val + test"
+    },
+    {
+      "agreement": true,
+      "id": "pm_epoch_inside_survey_bracket",
+      "left": true,
+      "left_label": "lead epoch inside the documented survey bracket",
+      "right": true,
+      "right_label": "expected"
+    },
+    {
+      "agreement": true,
+      "id": "propagation_dt_vs_epochs",
+      "left": 6.21796,
+      "left_label": "t_RACS - Gaia ref_epoch",
+      "right": 6.21796,
+      "right_label": "receipt dt_years"
+    }
+  ],
+  "headline": {
+    "module1": {
+      "adjacency_rule_arcsec": 300.0,
+      "all_rows_assigned_exactly_once": true,
+      "catalog_columns": 55,
+      "catalog_csv_sha256": "74528235bf8dddd8c60c74ff37ab387fa4ceddc46095f9463209aa0e35d75c83",
+      "catalog_rows": 221,
+      "catalog_shape": "221x55",
+      "cross_split_row_hash_overlap": 0,
+      "cross_split_source_id_overlap": 0,
+      "cross_split_tile_overlap": 0,
+      "g2_column_count": 55,
+      "g2_row_count": 221,
+      "min_cross_split_sep_arcsec": 10262.59019,
+      "split_seed": 20261226,
+      "split_test": 44,
+      "split_train": 133,
+      "split_val": 44
+    },
+    "module2": {
+      "arms_resolved": [
+        "gaia_dr3",
+        "catwise_allwise"
+      ],
+      "catwise_k_max": 1,
+      "catwise_n_ctrl": 44,
+      "catwise_radius_arcsec": 6.0,
+      "ceiling_alpha_arm": 0.025,
+      "gaia_k_max": 1,
+      "gaia_n_ctrl": 44,
+      "gaia_radius_arcsec": 3.0,
+      "shift_delta_arcmin": 30.0,
+      "shift_to_largest_radius_ratio": 300.0,
+      "shift_true_separation_arcsec": 1800.0,
+      "snr_V_upper_tail_cut": 33.06717811,
+      "test_catwise_positions_queried": 44,
+      "test_catwise_real_positions": 29,
+      "test_catwise_real_rate_pct": 65.9091,
+      "test_catwise_reduction_pct": 27.5862,
+      "test_catwise_shift_positions": 21,
+      "test_catwise_shift_rate_pct": 47.7273,
+      "test_gaia_positions_queried": 44,
+      "test_gaia_real_positions": 27,
+      "test_gaia_real_rate_pct": 61.3636,
+      "test_gaia_reduction_pct": 77.7778,
+      "test_gaia_shift_positions": 6,
+      "test_gaia_shift_rate_pct": 13.6364,
+      "val_catwise_positions_queried": 44,
+      "val_catwise_real_positions": 36,
+      "val_catwise_real_rate_pct": 81.8182,
+      "val_catwise_reduction_pct": 63.8889,
+      "val_catwise_shift_positions": 13,
+      "val_catwise_shift_rate_pct": 29.5455,
+      "val_gaia_positions_queried": 44,
+      "val_gaia_real_positions": 24,
+      "val_gaia_real_rate_pct": 54.5455,
+      "val_gaia_reduction_pct": 83.3333,
+      "val_gaia_shift_positions": 4,
+      "val_gaia_shift_rate_pct": 9.0909
+    },
+    "module3": {
+      "claim_bearing_count_post_amendment": 1,
+      "claim_bearing_count_pre_amendment": 0,
+      "eligible_test": 1,
+      "eligible_val": 0,
+      "floors_retuned_in_module3": false,
+      "lead_abs_fvpi_pct": 48.660872,
+      "lead_dec": 43.526952,
+      "lead_polarity": "-V",
+      "lead_ra": 166.341524,
+      "lead_row_hash": "bed70bef9cf8e8b52182a0f1ed0c4d80728b258e100755300b3db917cb232068",
+      "lead_row_index": 39,
+      "lead_snr_V": -102.415928,
+      "lead_tile": "RACS_1110+43",
+      "shift_measured_max_to_radius_ratio": 300.0,
+      "shift_preregistered_min_ratio": 100,
+      "snr_abs_p95_train_locked": 33.06717811,
+      "snr_signed_p95_train_retired": 28.38947022,
+      "test_dark_fraction_pct": 22.7273,
+      "test_optically_dark": 10,
+      "test_positions_total": 44,
+      "val_optically_dark": 7
+    },
+    "module4": {
+      "alpha_grid": [
+        0.001,
+        0.01,
+        0.025,
+        0.1
+      ],
+      "dark_constant_across_grid": true,
+      "frac_multiplier_grid": [
+        1.0,
+        3.0,
+        5.0
+      ],
+      "frozen_catwise_real": 29,
+      "frozen_catwise_shift": 21,
+      "frozen_gaia_real": 27,
+      "frozen_gaia_shift": 6,
+      "lead_row_hash": "bed70bef9cf8e8b52182a0f1ed0c4d80728b258e100755300b3db917cb232068",
+      "lead_tile": "RACS_1110+43",
+      "locked_alpha_arm": 0.025,
+      "locked_frac_floor_pct": 37.46098023,
+      "locked_point": "snr_p95|frac_x3|a0.025",
+      "locked_snr_percentile": 95,
+      "locked_snr_threshold": 33.06717811,
+      "n_operating_points": 36,
+      "novelty_verdict": "TAP-UNRESOLVED",
+      "null_points": 12,
+      "secondary_test_leads_anywhere": [],
+      "sign_invariance_holds": true,
+      "snr_percentile_grid": [
+        90,
+        95,
+        99
+      ],
+      "sole_test_lead_points": 24,
+      "test_optically_dark_swept": 10,
+      "test_positions_total": 44,
+      "val_optically_dark_swept": 7,
+      "verdict": "SOLE-TEST-LEAD-STABLE"
+    },
+    "module5": {
+      "distance_pc": 4.906,
+      "dt_years": 6.21796,
+      "gaia_parallax_mas": 203.83234385738783,
+      "gaia_pmdec_mas_yr": 960.6961306272715,
+      "gaia_pmra_mas_yr": -4339.849578444107,
+      "gaia_ref_epoch_jy": 2016.0,
+      "gaia_source_id": "778947608243864320",
+      "lead_row_hash": "bed70bef9cf8e8b52182a0f1ed0c4d80728b258e100755300b3db917cb232068",
+      "lead_tile": "RACS_1110+43",
+      "nearby_star_resolved": true,
+      "pm_total_arcsec_per_yr": 4.4449,
+      "pm_vetoed_row_hashes": [
+        "bed70bef9cf8e8b52182a0f1ed0c4d80728b258e100755300b3db917cb232068"
+      ],
+      "post_veto_test_claim_bearing": 0,
+      "post_veto_val_claim_bearing": 0,
+      "scan_start_mjd": 59659.60972,
+      "sep_improvement_factor": 12.1435,
+      "sep_prop_arcsec": 2.292055,
+      "sep_static_arcsec": 27.833684,
+      "survey_epoch_end_jy": 2024.0,
+      "survey_epoch_start_jy": 2022.2,
+      "t_racs_epoch_jy": 2022.21796
+    }
+  },
+  "headline_drift_count": 0,
+  "limits": [
+    "Synthesis only: this packet issues 0 TAP queries and makes 0 new measurements; it re-derives numbers that already exist on disk and adds no evidence.",
+    "The claim-bearing lead is a follow-up priority, never a confirmed detection; Module 5 retires it as a nearby high-proper-motion star.",
+    "`train` stays out of every match and gate path, and no leakage floor, radius, ceiling or SNR threshold was retuned in Modules 3-6.",
+    "The novelty vet stays `TAP-UNRESOLVED` because the CDS/SIMBAD endpoint was unreachable; the packet inherits that open item rather than resolving it here.",
+    "`headline_drift_count` and `path_leak_count` are M6G's own measured counters, written back into the packet by `src/gates_module6.py`; a hand-edited packet fails `M6G` before it can be believed."
+  ],
+  "network_queries": 0,
+  "path_leak_count": 0,
+  "provenance": {
+    "produced_by": "src/make_final_packet.py",
+    "sha256_algorithm": "sha256",
+    "sources": {
+      "data/racs_low2/racs_low2_v_v01.csv": "74528235bf8dddd8c60c74ff37ab387fa4ceddc46095f9463209aa0e35d75c83",
+      "run/module2/ceiling_lock.json": "59a828edb185e7b18e921e232d112f462ea5c6696eef0fd3fb9cbbc5a6ce8c14",
+      "run/module2/match_summary.json": "bc38bf1420b2906defd2323be5212b8143c5a79971093cb2024473f4d22130de",
+      "run/module3/review_packet.json": "8817e4d9562abdd9f5f71ee8e606d3ec51e3c700b36875a3a65306ab9c5514f2",
+      "run/module4/novelty/novelty_receipt.json": "654fe14d58b99b1b9af8e0e816b72d571eebcd6432db4e9d5788e0191e332665",
+      "run/module4/sweep_receipt.json": "1787ec266e85a235db281453ebfade71b2f8cbe4db15ff2084bec43edf4c596a",
+      "run/module5/pm_receipt.json": "c2512fd893d9a466c8d38380b78ef854a7b7b493ea14ee49ab679ecdc1845e32",
+      "run/preflight/splits.json": "74ce46bb58b6906ce77f06a19607efe54738ae5b0732f6c2bbb4d49b4d870d92",
+      "run/receipts/G2_preflight_data.json": "6bcde4207824c9340e69fa17cd2c7f1a363bda25acfd72ad333ed752d8d1f33d"
+    }
+  },
+  "statement": "221x55 catalogue, splits 133/44/44 with 0 row-hash overlap and 10262.59019\" minimum cross-split separation; the amended magnitude cut 33.06717811 (retired signed cut 28.38947022) leaves 0 -> 1 claim-bearing lead(s), RACS_1110+43 (snr_V -102.415928, |V|/I 48.660872%); Module 4 keeps it sole over 36 operating points (SOLE-TEST-LEAD-STABLE) with novelty TAP-UNRESOLVED; Module 5 retires it as Gaia DR3 778947608243864320 at 4.4449 arcsec/yr, 4.906 pc, separation 27.833684\" -> 2.292055\" at epoch 2022.21796, leaving post-veto val=0 test=0 claim-bearing sources: no confirmed discovery survives the pinned receipts.",
+  "verdict": "MODULES-1-5-CONSISTENT"
+}
