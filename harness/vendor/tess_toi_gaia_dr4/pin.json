@@ -1,6 +1,7 @@
 {
   "artifact": "TESS-VENDOR-PIN-1",
   "fig_points_sha256": "ec1bdcc80594d22c37c7354307befaf429b5eb73a8b2577c155ff9acac1651a8",
+  "fig_sky_sha256": "cd9db2b5c5ec2ad841a92163e46ba45636670981ebadd8c72a5db0d30b85fde5",
   "files": {
     "run/receipts/final_review_packet.json": "b93063cde3cce1b4fa370113abd9661e29499b0bca6f65cf6efeee9f634d2374",
     "run/receipts/m3_dilution_pool.csv": "25c8ac47f3adb40cc9ce4ae08cc84c53ffd6576c0593be36b9c013b8e9014602",

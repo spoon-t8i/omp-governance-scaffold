@@ -412,6 +412,7 @@ TENG="engineering/tess-toi-gaia-dr4-governance.md"
 TPLAIN="plain-english/tess-toi-gaia-dr4-governance.md"
 TFIG1=assets/tess/dilution_and_nss_separation.png
 TFIG2=assets/tess/audit_pc_tiering_and_fpr_drift.png
+TFIG3=assets/tess/all_sky_contamination_map.png
 CPAGES="$CENG $CPLAIN"
 CSRC="${CHIME_SRC:-$HOME/Projects/chime-frb-cat2-repeater-audit}"
 chime_fact_ok(){ python3 "$CVTOOL" --facts --root "$1"; }
@@ -782,7 +783,8 @@ SYNC_SET=(harness/vendor docs/cfs-gate4.md docs/chemgym-v2.md docs/guppi-gate5.m
  docs/assets/askap/stokesv_snr_polarization.png
  docs/assets/askap/wx_uma_epoch_separation.png
  docs/assets/tess/dilution_and_nss_separation.png
- docs/assets/tess/audit_pc_tiering_and_fpr_drift.png)
+ docs/assets/tess/audit_pc_tiering_and_fpr_drift.png
+ docs/assets/tess/all_sky_contamination_map.png)
 sync_drift(){ git -C "$1" status --porcelain -- "${SYNC_SET[@]}" 2>/dev/null; }
 # askap_ink_ok: the manifest pin proves the served PNGs are the pinned bytes; this proves those
 # bytes are a plot rather than a blank canvas, inside the pinned pixel box. A figure that was
@@ -1616,11 +1618,11 @@ yes_ 'tess_vendor re-derives every fact pin both served TESS pages quote' \
      "$(yesrc python3 "$TTOOL" --facts)"
 yes_ 'tess_docs_gen regenerates both served TESS pages byte-for-byte' \
      "$(yesrc python3 "$TDOCGEN" --check)"
-yes_ 'tess_plots_gen re-renders both served TESS figures pixel-for-pixel from the pinned receipts' \
+yes_ 'tess_plots_gen re-renders all three served TESS figures pixel-for-pixel from the pinned receipts' \
      "$(yesrc python3 "$TPLOTGEN" --check)"
-yes_ 'all four TESS figure embeds are live: both PNGs on both served pages' \
-     "$(n=0; for g in "$TFIG1" "$TFIG2"; do for p in "$TENG" "$TPLAIN"; do grep -q "$g" "$DOCS/$p" && n=$((n + 1)); done; done; [ "$n" -eq 4 ] && printf yes || printf no)"
-yes_ 'both served TESS figures carry real ink at their pinned pixel size' \
+yes_ 'all six TESS figure embeds are live: all three PNGs on both served pages' \
+     "$(n=0; for g in "$TFIG1" "$TFIG2" "$TFIG3"; do for p in "$TENG" "$TPLAIN"; do grep -q "$g" "$DOCS/$p" && n=$((n + 1)); done; done; [ "$n" -eq 6 ] && printf yes || printf no)"
+yes_ 'all three served TESS figures carry real ink at their pinned pixel size' \
      "$(yesrc tess_ink_ok)"
 yes_ 'both served TESS pages embed every figure as markdown image syntax: zero raw <img> tags' \
      "$(if grep -qi '<img' "$DOCS/$TENG" || grep -qi '<img' "$DOCS/$TPLAIN"; then printf no; else printf yes; fi)"

@@ -5766,6 +5766,10 @@ The audit does not decide whether any of these are planets. It sorts them by how
 
 Inside `TIER-1` there are `959` rows whose flag set survives the threshold sweep (`88.31%` of the tier) and `942` rows the discovery pipeline annotated with nothing at all. Those `942` are the interesting ones, and the honest word for them is **follow-up priority, not confirmed false positive**. Nothing here observes them: the dilution proxy is catalogue arithmetic, the binary flag is somebody else's fit, and the audit never runs a veto. A `TIER-1` row is a place where four independent catalogue measurements disagree with the discovery team's optimism, at a cost the audit is willing to pay: `40.97%` of the known false positives are caught by the locked threshold, and `81.15%` of the confirmed planets survive it.
 
+The same `4,653` pending rows, plotted by where they sit on the sky: `942` unannotated `TIER-1` leads in orange, everything else in grey. TESS stares at a fixed strip of sky, so the candidates pile up along the Galactic plane, and the pile is lopsided in the awkward direction: `45.9%` of the unannotated leads lie within 10 degrees of the plane against `28.5%` of the rest of the set, at a median latitude of `11.47` degrees against `20.05`. The pixels closest to the plane are exactly where one TESS pixel most often swallows a neighbour, and exactly where nobody has written a word about the lead.
+
+![All-sky Mollweide map in galactic coordinates of the 4,653 pending candidate rows: the 942 unannotated TIER-1 leads in orange, the other 3,711 in grey, the band within 10 degrees of the Galactic plane shaded, and the Galactic centre starred.](../assets/tess/all_sky_contamination_map.png)
+
 ## The number the audit refused to hide
 
 Error ceilings are fitted on a calibration split and then must hold out of sample. The false-positive rate the tiering rule earns on the calibration split is `2.08%` (`144` confirmed-planet rows); on the held-out split it is `8.51%` (`141` rows) - a `4.09x` drift, still inside the locked `z=3` ceiling of `9.37%`, using `90.85%` of the budget. That is a pass on the letter of the rule and a warning on its spirit: a tier list tuned on `409` rows is much shyer about flagging real planets than the same list looks when nobody re-measures it.
@@ -8534,10 +8538,13 @@ The ledger partitions by provenance, which is what makes the transfer claim fals
 
 ![Left: follow-up priority tiering of the 4,653 audit_pc rows with the FLAG-STABLE and UNANNOTATED-PRIORITY counts inside TIER-1. Right: TIER-1 CP flag rate on cal_val against cal_test next to the locked Wilson z=3 ceiling](../assets/tess/audit_pc_tiering_and_fpr_drift.png)
 
+![All-sky Mollweide map of the 4,653 audit_pc rows in galactic coordinates: the 942 UNANNOTATED-PRIORITY rows in orange against the other 3,711 in grey, with the |b| < 10 deg band shaded](../assets/tess/all_sky_contamination_map.png)
+
 | Figure | Pixels | dpi | sha256 (first 12) | Points referent |
 |---|---|---|---|---|
 | `dilution_and_nss_separation.png` | 1140x660 | 150 | `626d49383547` | `harness/vendor/tess_toi_gaia_dr4/fig_points.csv` @ `031e42e` |
 | `audit_pc_tiering_and_fpr_drift.png` | 1140x660 | 150 | `da78e9d1f6c0` | `harness/vendor/tess_toi_gaia_dr4/fig_points.csv` @ `031e42e` |
+| `all_sky_contamination_map.png` | 1500x780 | 150 | `4b8b2450d278` | `harness/vendor/tess_toi_gaia_dr4/fig_sky.csv` @ `031e42e` |
 
 ## Reproduce
 

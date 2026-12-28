@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""tess_plots_gen.py - the two TESS x Gaia DR4 figures, drawn only from vendored bytes.
+"""tess_plots_gen.py - the three TESS x Gaia DR4 figures, drawn only from vendored bytes.
 
 Usage
   python3 src/tools/tess_plots_gen.py --write                    # re-render + pin digests
@@ -17,6 +17,7 @@ import csv
 import hashlib
 import io
 import json
+import math
 import os
 import pathlib
 import sys
@@ -34,19 +35,27 @@ DPI = 150
 FIG_DIR = "assets/tess"
 FIG1 = "dilution_and_nss_separation.png"
 FIG2 = "audit_pc_tiering_and_fpr_drift.png"
-FIGS = (FIG1, FIG2)
+FIG3 = "all_sky_contamination_map.png"
+FIGS = (FIG1, FIG2, FIG3)
+FIG3_SIZE = (10.0, 5.2)
 TOOL = "src/tools/tess_plots_gen.py"
 INK = "#1a2233"
 GRID = "#c9d0dc"
 SERIES = {"CP": "#1f6f8b", "FP": "#b5462f", "audit_pc": "#5b5f97"}
 TIER_COL = {"TIER-1-MULTI-SIGNAL": "#b5462f", "TIER-2-SINGLE-SIGNAL": "#1f6f8b",
             "TIER-3-LOW-RISK": "#7a8699", "INCOMPLETE-DATA": "#c08a2e"}
+SKY_PRIORITY = "#d1501b"   # the unannotated TIER-1 leads, held hot against a muted field
+SKY_FIELD = "#8d9aab"      # every other audit_pc candidate
 
 
 def points_load(vend: pathlib.Path) -> list:
     with (vend / tv.POINTS_REL).open(newline="", encoding="utf-8") as f:
         return [{**row, "value": float(row["value"]), "n_rows": int(row["n_rows"])}
                 for row in csv.DictReader(f)]
+
+
+def sky_load(vend: pathlib.Path) -> list:
+    return tv.read_sky(vend)
 
 
 def pick(rows: list, figure: str) -> list:
@@ -176,9 +185,62 @@ def draw_tiering_and_fpr(rows: list) -> bytes:
     return save(fig)
 
 
+def draw_all_sky(sky: list) -> bytes:
+    """The audit_pc candidates on an all-sky Mollweide in galactic (l, b), the unannotated
+    TIER-1 leads in hot colour against the muted rest, so plane crowding is the first thing
+    the eye resolves."""
+    st = tv.sky_stats(sky)
+    hot, rest = st[tv.SKY_MARK], st[tv.SKY_REST]
+    fig = plt.figure(figsize=FIG3_SIZE)
+    ax = fig.add_subplot(1, 1, 1, projection="mollweide")
+    fig.subplots_adjust(left=0.02, right=0.98, top=0.88, bottom=0.26)
+    ax.set_facecolor("none")
+    ax.grid(True, color=GRID, linewidth=0.55, alpha=0.75)
+    ax.axhspan(math.radians(-tv.SKY_PLANE_DEG), math.radians(tv.SKY_PLANE_DEG),
+               color=GRID, alpha=0.30, zorder=0)
+
+    def curve(rows):
+        return ([math.radians(r["l_deg"]) for r in rows], [math.radians(r["b_deg"]) for r in rows])
+
+    fl, fb = curve([r for r in sky if r["mark"] != tv.SKY_MARK])
+    hl, hb = curve([r for r in sky if r["mark"] == tv.SKY_MARK])
+    ax.scatter(fl, fb, s=2.4, color=SKY_FIELD, alpha=0.60, linewidths=0.0, zorder=2)
+    ax.scatter(hl, hb, s=5.2, color=SKY_PRIORITY, alpha=0.95, linewidths=0.0, zorder=3)
+    ax.plot([0.0], [0.0], marker="*", markersize=9.5, color=INK, markeredgecolor="white",
+            markeredgewidth=0.6, zorder=4)
+    gl = range(-150, 180, 30)
+    ax.set_xticks([math.radians(d) for d in gl], [f"{d % 360}\u00b0" for d in gl])
+    gb = (-60, -30, 0, 30, 60)
+    ax.set_yticks([math.radians(d) for d in gb], [f"{d}\u00b0" for d in gb])
+    ax.tick_params(labelsize=7.4, colors=INK)
+    ax.set_xlabel("Galactic longitude l, deg (centre of the map is l = 0)",
+                  fontsize=8.8, color=INK, labelpad=2)
+    ax.set_ylabel("Galactic latitude b, deg", fontsize=8.8, color=INK, labelpad=1)
+    ax.set_title(f"All-sky contamination map: {st['all']['n']:,} audit_pc candidates, "
+                 f"galactic coordinates", fontsize=10.5, color=INK, pad=6)
+    ax.legend(handles=[
+        plt.Line2D([], [], marker="o", linestyle="none", markersize=3.4, color=SKY_PRIORITY,
+                   alpha=0.95, label=f"{hot['n']:,} unannotated TIER-1 leads"),
+        plt.Line2D([], [], marker="o", linestyle="none", markersize=3.0, color=SKY_FIELD,
+                   alpha=0.60, label=f"{rest['n']:,} other audit_pc candidates"),
+        plt.Line2D([], [], marker="*", linestyle="none", markersize=7.5, color=INK,
+                   label="Galactic centre (l = 0, b = 0)")],
+        fontsize=7.4, frameon=False, loc="upper right", handlelength=1.2, borderaxespad=0.3)
+    fig.text(0.02, 0.045,
+             f"Shaded strip: |b| < {tv.SKY_PLANE_DEG:g} deg, the band where a 21\" TESS pixel "
+             f"blends neighbours into the target. The leads nobody has annotated hug it harder "
+             f"than the rest of the set: {100 * hot['plane_share']:.1f}% vs "
+             f"{100 * rest['plane_share']:.1f}% of each class inside the strip, median |b| "
+             f"{hot['median_abs_b']:.1f} deg vs {rest['median_abs_b']:.1f} deg. These are "
+             f"follow-up priorities, not confirmed false positives.",
+             fontsize=7.4, color=INK, va="bottom")
+    return save(fig)
+
+
 def render() -> dict:
     return {f"{FIG_DIR}/{FIG1}": draw_dilution_and_nss(_ROWS),
-            f"{FIG_DIR}/{FIG2}": draw_tiering_and_fpr(_ROWS)}
+            f"{FIG_DIR}/{FIG2}": draw_tiering_and_fpr(_ROWS),
+            f"{FIG_DIR}/{FIG3}": draw_all_sky(_SKY)}
 
 
 def dims(png: bytes) -> list:
@@ -190,10 +252,13 @@ def manifest(root: pathlib.Path, pngs: dict) -> dict:
     pkt = tv.jload(vend / tv.PACKET_REL)
     return {"data_sha256": tv.sha256_file(vend / tv.PACKET_REL),
             "points_sha256": tv.sha256_file(vend / tv.POINTS_REL),
+            "sky_sha256": tv.sha256_file(vend / tv.SKY_REL),
             "figures": {rel: hashlib.sha256(b).hexdigest() for rel, b in sorted(pngs.items())},
             "dims": {rel: dims(b) for rel, b in sorted(pngs.items())},
             "g4_binding": {rel: hashlib.sha256(b).hexdigest() for rel, b in sorted(pngs.items())},
-            "dpi": DPI, "figsize": [7.6, 4.4],
+            "dpi": DPI,
+            "figsize": {f"{FIG_DIR}/{FIG1}": [7.6, 4.4], f"{FIG_DIR}/{FIG2}": [7.6, 4.4],
+                        f"{FIG_DIR}/{FIG3}": list(FIG3_SIZE)},
             "source_head": tv.jload(vend / tv.PIN_REL)["source_head"],
             "packet_artifact": pkt["artifact"],
             "tool": TOOL}
@@ -222,12 +287,14 @@ def check(root: pathlib.Path) -> int:
             fails.append(f"PLOT-DIMS {rel}: served {dims(served)} != pinned {man['dims'][rel]}")
     if man["points_sha256"] != tv.sha256_file(tv.vend_of(root) / tv.POINTS_REL):
         fails.append("PLOT-POINTS fig_points.csv drifted from the manifest")
+    if man["sky_sha256"] != tv.sha256_file(tv.vend_of(root) / tv.SKY_REL):
+        fails.append("PLOT-SKY fig_sky.csv drifted from the manifest")
     if fails:
         for line in fails:
             print(line)
         return 1
     print(f"PLOT-OK figures={len(pngs)} dpi={DPI} points_sha={man['points_sha256'][:12]} "
-          f"source_head={man['source_head']}")
+          f"sky_sha={man['sky_sha256'][:12]} source_head={man['source_head']}")
     return 0
 
 
@@ -246,18 +313,21 @@ def write(root: pathlib.Path) -> int:
 
 
 _ROWS = None
+_SKY = None
 
 
 def main() -> int:
-    global _ROWS
+    global _ROWS, _SKY
     ap = argparse.ArgumentParser(description="render the TESS x Gaia DR4 figures from vendored bytes")
     mode = ap.add_mutually_exclusive_group(required=True)
-    mode.add_argument("--write", action="store_true", help="re-render both PNGs and re-pin digests")
+    mode.add_argument("--write", action="store_true", help="re-render every PNG and re-pin digests")
     mode.add_argument("--check", action="store_true", help="refuse pixels the pin does not vouch for")
     ap.add_argument("--root", default=".", help="scaffold repo root (default: cwd)")
     a = ap.parse_args()
     root = pathlib.Path(a.root).resolve()
-    _ROWS = points_load(tv.vend_of(root))
+    vend = tv.vend_of(root)
+    _ROWS = points_load(vend)
+    _SKY = sky_load(vend)
     return write(root) if a.write else check(root)
 
 

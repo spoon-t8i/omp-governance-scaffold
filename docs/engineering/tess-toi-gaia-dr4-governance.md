@@ -151,10 +151,13 @@ The ledger partitions by provenance, which is what makes the transfer claim fals
 
 ![Left: follow-up priority tiering of the 4,653 audit_pc rows with the FLAG-STABLE and UNANNOTATED-PRIORITY counts inside TIER-1. Right: TIER-1 CP flag rate on cal_val against cal_test next to the locked Wilson z=3 ceiling](../assets/tess/audit_pc_tiering_and_fpr_drift.png)
 
+![All-sky Mollweide map of the 4,653 audit_pc rows in galactic coordinates: the 942 UNANNOTATED-PRIORITY rows in orange against the other 3,711 in grey, with the |b| < 10 deg band shaded](../assets/tess/all_sky_contamination_map.png)
+
 | Figure | Pixels | dpi | sha256 (first 12) | Points referent |
 |---|---|---|---|---|
 | `dilution_and_nss_separation.png` | 1140x660 | 150 | `626d49383547` | `harness/vendor/tess_toi_gaia_dr4/fig_points.csv` @ `031e42e` |
 | `audit_pc_tiering_and_fpr_drift.png` | 1140x660 | 150 | `da78e9d1f6c0` | `harness/vendor/tess_toi_gaia_dr4/fig_points.csv` @ `031e42e` |
+| `all_sky_contamination_map.png` | 1500x780 | 150 | `4b8b2450d278` | `harness/vendor/tess_toi_gaia_dr4/fig_sky.csv` @ `031e42e` |
 
 ## Reproduce
 

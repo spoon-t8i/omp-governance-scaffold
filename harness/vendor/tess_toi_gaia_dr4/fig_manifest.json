@@ -1,6 +1,10 @@
 {
   "data_sha256": "b93063cde3cce1b4fa370113abd9661e29499b0bca6f65cf6efeee9f634d2374",
   "dims": {
+    "assets/tess/all_sky_contamination_map.png": [
+      1500,
+      780
+    ],
     "assets/tess/audit_pc_tiering_and_fpr_drift.png": [
       1140,
       660
@@ -11,20 +15,33 @@
     ]
   },
   "dpi": 150,
-  "figsize": [
-    7.6,
-    4.4
-  ],
+  "figsize": {
+    "assets/tess/all_sky_contamination_map.png": [
+      10.0,
+      5.2
+    ],
+    "assets/tess/audit_pc_tiering_and_fpr_drift.png": [
+      7.6,
+      4.4
+    ],
+    "assets/tess/dilution_and_nss_separation.png": [
+      7.6,
+      4.4
+    ]
+  },
   "figures": {
+    "assets/tess/all_sky_contamination_map.png": "4b8b2450d278d4b1aad8f350da25c11d4d0c2768d5c2ebbd0761a4a54772f6c9",
     "assets/tess/audit_pc_tiering_and_fpr_drift.png": "da78e9d1f6c0ebda13a5f01e09d52a2e2095f7fe9c5ded36dcd607abe3023a5b",
     "assets/tess/dilution_and_nss_separation.png": "626d49383547b8e82a4b98b2d6428128bab63248205411b56f8281cdd141ec93"
   },
   "g4_binding": {
+    "assets/tess/all_sky_contamination_map.png": "4b8b2450d278d4b1aad8f350da25c11d4d0c2768d5c2ebbd0761a4a54772f6c9",
     "assets/tess/audit_pc_tiering_and_fpr_drift.png": "da78e9d1f6c0ebda13a5f01e09d52a2e2095f7fe9c5ded36dcd607abe3023a5b",
     "assets/tess/dilution_and_nss_separation.png": "626d49383547b8e82a4b98b2d6428128bab63248205411b56f8281cdd141ec93"
   },
   "packet_artifact": "M6-FINAL-REVIEW-PACKET",
   "points_sha256": "ec1bdcc80594d22c37c7354307befaf429b5eb73a8b2577c155ff9acac1651a8",
+  "sky_sha256": "cd9db2b5c5ec2ad841a92163e46ba45636670981ebadd8c72a5db0d30b85fde5",
   "source_head": "031e42e",
   "tool": "src/tools/tess_plots_gen.py"
 }

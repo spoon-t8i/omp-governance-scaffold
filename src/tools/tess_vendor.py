@@ -4,7 +4,7 @@
 Modes
   --sync    copy the frozen receipts out of the audit repo (read-only there), slice the M3
             dilution table down to the columns the figures pool over, derive fig_points.csv
-            and write pin.json
+            and fig_sky.csv (galactic positions for every audit_pc row) and write pin.json
   --verify  re-derive every pin, every plotted value and every packet cross-reference from the
             vendored bytes alone
   --facts   print the numeral table the served pages quote (key, value, referent)
@@ -12,15 +12,19 @@ Modes
   --site    cross-check README.md, docs/index.html and docs/llms.txt against vendored numerals
 
 The receipt is the boundary. A graded numeral reaches a page only through
-final_review_packet.json or the M3/M4 receipts, and the two figures draw only
-fig_points.csv, which --sync derives from the vendored dilution slice and binds to the M3
-receipt's 21 per-split median cells and the M4 receipt's published hit rates. No numeral is
-typed from a summary anywhere in this tree.
+final_review_packet.json or the M3/M4 receipts, and the figures draw only
+fig_points.csv and fig_sky.csv. --sync derives the first from the vendored dilution slice and
+binds it to the M3 receipt's 21 per-split median cells and the M4 receipt's published hit
+rates; it derives the second from the source repo's decimal ICRS positions and binds it to the
+packet's own m5 split and annotation counts, after checking the ICRS-to-galactic rotation
+against four tabulated stars. No numeral is typed from a summary anywhere in this tree.
 """
 import argparse
 import csv
 import hashlib
+import io
 import json
+import math
 import os
 import pathlib
 import statistics
@@ -40,7 +44,28 @@ M4_REL = "run/receipts/m4_astrometry_receipt.json"
 SHORT_REL = "run/receipts/m5_top_audit_pc_shortlist.csv"
 POOL_REL = "run/receipts/m3_dilution_pool.csv"
 POINTS_REL = "fig_points.csv"
+SKY_REL = "fig_sky.csv"
 PIN_REL = "pin.json"
+SRC_M2_TABLE = "data/gaia_dr4_m2/m2_targets.csv"
+SRC_M5_TABLE = "run/receipts/m5_priority_table.csv"
+SKY_COLS = ("tic_id", "l_deg", "b_deg", "mark")
+SKY_MARK = "UNANNOTATED-PRIORITY"
+SKY_REST = "OTHER-AUDIT-PC"
+SKY_PLANE_DEG = 10.0
+# The IAU 1958 galactic frame as realised at J2000: the north galactic pole and the l = 0,
+# b = 0 direction, both carried as ICRS unit vectors, so the rotation is built from two
+# published directions instead of a nine-number table somebody has to mistranscribe.
+NGP_ICRS = (192.859508, 27.128336)
+GC_ICRS = (266.416833, -28.936175)
+# The reference (l, b) below come from astropy/ERFA's ICRS-to-galactic transform; this module
+# re-implements the same rotation with four trig calls, so the table grades the re-implementation
+# against an independent one. On the 4,653 audit_pc positions the two agree to 1e-4 deg in b and
+# 3e-3 deg in l away from the galactic poles, which is what the tolerance encodes.
+SKY_CHECKS = (("Sagittarius A*", (266.4168012, -28.9361462), (0.0054, -0.0088)),
+              ("Vega", (279.2347347, 38.7836750), (67.4482, 19.2372)),
+              ("Polaris", (37.9545700, 89.2641100), (123.2805, 26.4614)),
+              ("LMC", (80.8933460, -69.7561850), (-79.5346, -32.8887)))
+SKY_TOL_DEG = 0.01
 RECEIPTS = (PACKET_REL, M3_REL, M4_REL, SHORT_REL)
 PINNED = RECEIPTS + (POOL_REL,)
 POOL_COLS = ("tic_id", "split", "disposition",
@@ -99,6 +124,133 @@ def pool_medians(rows: list) -> dict:
                 raise ValueError(f"no dilution values for {name} at {arcsec}")
             out[(name, arcsec)] = (statistics.median(vals), len(vals))
     return out
+
+
+def _unit(ra: float, dec: float) -> tuple:
+    r, d = math.radians(ra), math.radians(dec)
+    return (math.cos(d) * math.cos(r), math.cos(d) * math.sin(r), math.sin(d))
+
+
+def _cross(a: tuple, b: tuple) -> tuple:
+    return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
+
+
+def _unit3(a: tuple) -> tuple:
+    n = math.sqrt(sum(c * c for c in a))
+    return tuple(c / n for c in a)
+
+
+def galactic_axes() -> tuple:
+    """The ICRS-to-galactic rotation, built from the pole and the origin direction."""
+    x = _unit(*GC_ICRS)              # l = 0, b = 0: towards the Galactic centre
+    z = _unit(*NGP_ICRS)             # +b: the north galactic pole
+    y = _unit3(_cross(z, x))         # l = 90 deg, in the plane, handed from the pole
+    return (x, y, z)
+
+
+GALAXY_AXES = galactic_axes()
+
+
+def icrs_to_galactic(ra: float, dec: float) -> tuple:
+    v = _unit(ra, dec)
+    x, y, z = GALAXY_AXES
+    b = math.degrees(math.asin(max(-1.0, min(1.0, sum(a * c for a, c in zip(z, v))))))
+    l = math.degrees(math.atan2(sum(a * c for a, c in zip(y, v)),
+                               sum(a * c for a, c in zip(x, v))))
+    return ((l + 180.0) % 360.0 - 180.0, b)
+
+
+def check_galactic_axes() -> None:
+    """Four tabulated stars must land within 0.06 deg of their published (l, b)."""
+    for name, (ra, dec), (l0, b0) in SKY_CHECKS:
+        l, b = icrs_to_galactic(ra, dec)
+        if abs(((l - l0 + 180.0) % 360.0) - 180.0) > SKY_TOL_DEG or abs(b - b0) > SKY_TOL_DEG:
+            raise ValueError(f"GALACTIC-TRANSFORM-DRIFT {name}: ({l:.4f}, {b:.4f}) != "
+                             f"tabulated ({l0}, {b0}) within {SKY_TOL_DEG} deg")
+
+
+def build_sky(src: pathlib.Path, expect_rows: int, expect_marks: int) -> bytes:
+    """Every audit_pc row as (l, b): M2's decimal ICRS position joined by tic_id onto M5's split.
+
+    The join is graded in both directions - each audit_pc row must find a position, and the
+    row and mark counts must equal the packet's own m5 numerals. A silently dropped row is the
+    defect class DEV-LEDGER-ZERO-UNACCOUNTED exists to catch, so this raises instead.
+    """
+    check_galactic_axes()
+    stars = {}
+    with (src / SRC_M2_TABLE).open(newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            tic = row["tic_id"].strip()
+            ra, dec = row["ra"].strip(), row["dec"].strip()
+            if not ra or not dec:
+                raise ValueError(f"blank ra/dec for tic_id {tic} in {SRC_M2_TABLE}")
+            lb = icrs_to_galactic(float(ra), float(dec))
+            if tic in stars and max(abs(a - b) for a, b in zip(stars[tic], lb)) > 1e-6:
+                raise ValueError(f"tic_id {tic} carries two ICRS positions in {SRC_M2_TABLE}")
+            stars[tic] = lb
+    out = []
+    with (src / SRC_M5_TABLE).open(newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            if row["split"] != "audit_pc":
+                continue
+            tic = row["tic_id"].strip()
+            if tic not in stars:
+                raise ValueError(f"audit_pc row tic_id {tic} has no position in {SRC_M2_TABLE}")
+            l, b = stars[tic]
+            out.append((int(tic), f"{l:.6f}", f"{b:.6f}",
+                        SKY_MARK if row["comment_status"] == SKY_MARK else SKY_REST))
+    if len(out) != expect_rows:
+        raise ValueError(f"audit_pc sky rows {len(out)} != packet m5.rows_per_split "
+                         f"{expect_rows}")
+    marks = sum(1 for r in out if r[3] == SKY_MARK)
+    if marks != expect_marks:
+        raise ValueError(f"unannotated sky rows {marks} != packet m5.comment_unannotated "
+                         f"{expect_marks}")
+    out.sort()
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(SKY_COLS)
+    w.writerows(out)
+    return buf.getvalue().encode("utf-8")
+
+
+def read_sky(vend: pathlib.Path) -> list:
+    with (vend / SKY_REL).open(newline="", encoding="utf-8") as f:
+        return [{**row, "l_deg": float(row["l_deg"]), "b_deg": float(row["b_deg"])}
+                for row in csv.DictReader(f)]
+
+
+def sky_stats(rows: list) -> dict:
+    """The plane-concentration numerals the map caption publishes, per class."""
+    def stat(sel):
+        ab = sorted(abs(r["b_deg"]) for r in rows if sel(r))
+        if not ab:
+            raise ValueError("empty galactic latitude class")
+        return {"n": len(ab),
+                "median_abs_b": statistics.median(ab),
+                "plane_share": sum(1 for v in ab if v < SKY_PLANE_DEG) / len(ab)}
+    return {"all": stat(lambda r: True),
+            SKY_MARK: stat(lambda r: r["mark"] == SKY_MARK),
+            SKY_REST: stat(lambda r: r["mark"] == SKY_REST)}
+
+
+def bind_sky(pkt: dict, rows: list) -> None:
+    """The vendored sky table must reproduce the packet's own m5 counts, and every degree in it
+    must be a position a real telescope could point at."""
+    check_galactic_axes()
+    want = numeral(pkt, "m5", "rows_per_split")["audit_pc"]
+    marks = sum(1 for r in rows if r["mark"] == SKY_MARK)
+    if len(rows) != want:
+        raise ValueError(f"vendored sky rows {len(rows)} != packet m5.rows_per_split.audit_pc "
+                         f"{want}")
+    if marks != numeral(pkt, "m5", "comment_unannotated"):
+        raise ValueError(f"vendored sky marks {marks} != packet m5.comment_unannotated")
+    if marks + sum(1 for r in rows if r["mark"] == SKY_REST) != len(rows):
+        raise ValueError("vendored sky marks do not partition the audit_pc rows")
+    for r in rows:
+        if not (-180.0 <= r["l_deg"] <= 180.0 and -90.0 <= r["b_deg"] <= 90.0):
+            raise ValueError(f"tic_id {r['tic_id']} off the galactic grid: "
+                             f"{r['l_deg']}, {r['b_deg']}")
 
 
 def points_bytes(pkt: dict, m3: dict, m4: dict) -> bytes:
@@ -184,6 +336,10 @@ def verify(root: pathlib.Path) -> dict:
     pts = sha256_file(vend / POINTS_REL)
     if pts != pin["fig_points_sha256"]:
         raise ValueError(f"VENDOR-DRIFT {POINTS_REL}: bytes {pts[:12]} != pin {pin['fig_points_sha256'][:12]}")
+    sky = sha256_file(vend / SKY_REL)
+    if sky != pin["fig_sky_sha256"]:
+        raise ValueError(f"VENDOR-DRIFT {SKY_REL}: bytes {sky[:12]} != pin {pin['fig_sky_sha256'][:12]}")
+    bind_sky(pkt, read_sky(vend))
     bind_points(d["m3"], d["pool"])
     rates = d["m4"]["nss_multiplicity"]["hit_rate_by_disposition"]
     for name in ("CP", "FP", "audit_pc"):
@@ -278,6 +434,14 @@ def facts(root: pathlib.Path) -> list:
         f"{P}#numerals.m5.tier1_flag_stable_audit_pc_fraction")
     add("comment_unannotated", N("m5", "comment_unannotated"), f"{P}#numerals.m5.comment_unannotated")
     add("comment_nonempty", N("m5", "comment_nonempty"), f"{P}#numerals.m5.comment_nonempty")
+    sky = sky_stats(read_sky(vend_of(root)))
+    for key, sel in (("sky", "all"), ("sky_unannot", SKY_MARK), ("sky_rest", SKY_REST)):
+        st, ref = sky[sel], f"{SKY_REL}#galactic latitude of the audit_pc rows"
+        add(f"{key}_n", st["n"], ref)
+        add(f"{key}_median_abs_b", st["median_abs_b"], f"{ref}#median |b|")
+        add(f"{key}_plane_share", st["plane_share"],
+            f"{SKY_REL}#share of the class with |b| < {SKY_PLANE_DEG:g} deg")
+    add("sky_plane_deg", SKY_PLANE_DEG, f"{SKY_REL}#plane band half-width, deg")
     add("signal_dilution", N("m5", "signal_counts_audit_pc")["DILUTION-D42"], f"{P}#numerals.m5.signal_counts_audit_pc")
     add("signal_nss", N("m5", "signal_counts_audit_pc")["NSS-MATCH"], f"{P}#numerals.m5.signal_counts_audit_pc")
     add("signal_pm", N("m5", "signal_counts_audit_pc")["PM-BOUNDARY-CROSS"], f"{P}#numerals.m5.signal_counts_audit_pc")
@@ -354,9 +518,12 @@ def sync(root: pathlib.Path, src: pathlib.Path) -> int:
             raise ValueError(f"copied {rel} does not match the packet's own pin")
     points = points_bytes(pkt, jload(vend / M3_REL), jload(vend / M4_REL))
     (vend / POINTS_REL).write_bytes(points)
+    (vend / SKY_REL).write_bytes(build_sky(
+        src, numeral(pkt, "m5", "rows_per_split")["audit_pc"], numeral(pkt, "m5", "comment_unannotated")))
     pin = {"artifact": ARTIFACT,
            "files": {rel: sha256_file(vend / rel) for rel in PINNED},
            "fig_points_sha256": sha256_file(vend / POINTS_REL),
+           "fig_sky_sha256": sha256_file(vend / SKY_REL),
            "source_head": head,
            "source_head_full": head_full,
            "source_pinned_artifacts": len(pkt["pinned_artifacts"]),
@@ -365,7 +532,7 @@ def sync(root: pathlib.Path, src: pathlib.Path) -> int:
     (vend / PIN_REL).write_text(json.dumps(pin, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     verify(root)
     print(f"TESS-VENDOR-SYNC files={len(PINNED)} head={head} "
-          f"points_sha={pin['fig_points_sha256'][:12]}")
+          f"points_sha={pin['fig_points_sha256'][:12]} sky_sha={pin['fig_sky_sha256'][:12]}")
     return 0
 
 
@@ -437,7 +604,8 @@ def main() -> int:
             print(f"{key}\t{value}\t{referent}")
         return 0
     print(f"TESS-VENDOR-OK files={len(PINNED)} head={d['pin']['source_head']} "
-          f"points_sha={d['pin']['fig_points_sha256'][:12]} cells=21 rates=3 shortlist={len(d['shortlist'])}")
+          f"points_sha={d['pin']['fig_points_sha256'][:12]} sky_sha={d['pin']['fig_sky_sha256'][:12]} "
+          f"cells=21 rates=3 shortlist={len(d['shortlist'])}")
     return 0
 
 

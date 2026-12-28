@@ -4,7 +4,7 @@
 Both tracks read the same pinned referents, so a page can never drift from the receipts it
 quotes: every numeral in either page is looked up in the fact table `tess_vendor.facts()`
 derives from `harness/vendor/tess_toi_gaia_dr4/` (final packet, dilution receipt, astrometry
-receipt, priority receipt, shortlist CSV) plus the two figure pins in `fig_manifest.json`.
+receipt, priority receipt, shortlist CSV) plus the three figure pins in `fig_manifest.json`.
 
 What this kills:
   - a page numeral edited by hand while the receipts stay pinned (fresh-generation parity
@@ -32,6 +32,7 @@ PAGES = (ENG_PAGE, PLAIN_PAGE)
 FIG_DIR = "assets/tess"
 FIG_DIL = "dilution_and_nss_separation.png"
 FIG_TIER = "audit_pc_tiering_and_fpr_drift.png"
+FIG_SKY = "all_sky_contamination_map.png"
 DISP = ("CP", "FP", "PC")
 RADII = (21.0, 31.5, 42.0)
 TIERS = ("TIER-1-MULTI-SIGNAL", "TIER-2-SINGLE-SIGNAL", "TIER-3-LOW-RISK", "INCOMPLETE-DATA")
@@ -294,6 +295,25 @@ def render_plain(d):
       f"cost the audit is willing to pay: `{pc(n('locked_fpr_r42'))}` of the known false "
       f"positives are caught by the locked threshold, and `{pc(n('locked_tpr_r42'))}` of the "
       f"confirmed planets survive it.")
+    a("")
+    a(f"The same `{num(n('sky_n'))}` pending rows, plotted by where they sit on the sky: "
+      f"`{num(n('sky_unannot_n'))}` unannotated `TIER-1` leads in orange, everything else in "
+      f"grey. TESS stares at a fixed strip of sky, so the candidates pile up along the Galactic "
+      f"plane, and the pile is lopsided in the awkward direction: "
+      f"`{pc(n('sky_unannot_plane_share'), 1)}` of the unannotated leads lie within "
+      f"{num(n('sky_plane_deg'))} degrees of the plane against "
+      f"`{pc(n('sky_rest_plane_share'), 1)}` of the rest of the set, at a median latitude of "
+      f"`{f2(n('sky_unannot_median_abs_b'))}` degrees against "
+      f"`{f2(n('sky_rest_median_abs_b'))}`. The pixels closest to the plane are exactly where "
+      f"one TESS pixel most often swallows a neighbour, and exactly where nobody has written a "
+      f"word about the lead.")
+    a("")
+    a(d.img(FIG_SKY, f"All-sky Mollweide map in galactic coordinates of the "
+                     f"{num(n('sky_n'))} pending candidate rows: the "
+                     f"{num(n('sky_unannot_n'))} unannotated TIER-1 leads in orange, the other "
+                     f"{num(n('sky_rest_n'))} in grey, the band within "
+                     f"{num(n('sky_plane_deg'))} degrees of the Galactic plane shaded, and the "
+                     f"Galactic centre starred."))
     a("")
     a("## The number the audit refused to hide")
     a("")
@@ -585,15 +605,21 @@ def render_eng(d):
                                  f"{num(n('audit_pc_rows'))} `audit_pc` rows with the "
                                  f"`FLAG-STABLE` and `UNANNOTATED-PRIORITY` counts inside "
                                  f"`TIER-1`. Right: `TIER-1` CP flag rate on `cal_val` against "
-                                 f"`cal_test` next to the locked Wilson `z=3` ceiling")):
+                                 f"`cal_test` next to the locked Wilson `z=3` ceiling"),
+                      (FIG_SKY, f"All-sky Mollweide map of the {num(n('sky_n'))} `audit_pc` "
+                                f"rows in galactic coordinates: the {num(n('sky_unannot_n'))} "
+                                f"`UNANNOTATED-PRIORITY` rows in orange against the other "
+                                f"{num(n('sky_rest_n'))} in grey, with the "
+                                f"|b| < {num(n('sky_plane_deg'))} deg band shaded")):
         a("")
         a(d.img(name, alt))
     a("")
     L += tbl(["Figure", "Pixels", "dpi", "sha256 (first 12)", "Points referent"],
              [[f"`{name}`", f"{d.fig(name)[2][0]}x{d.fig(name)[2][1]}", num(d.man["dpi"]),
                f"`{d.fig(name)[1][:12]}`",
-               f"`{tv.VEND_REL}/{tv.POINTS_REL}` @ `{n('source_head')}`"]
-              for name in (FIG_DIL, FIG_TIER)])
+               f"`{tv.VEND_REL}/{pts}` @ `{n('source_head')}`"]
+              for name, pts in ((FIG_DIL, tv.POINTS_REL), (FIG_TIER, tv.POINTS_REL),
+                                (FIG_SKY, tv.SKY_REL))])
     a("")
     a("## Reproduce")
     a("")
