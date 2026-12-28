@@ -24,9 +24,13 @@ import tempfile
 from pathlib import Path
 
 SCAFFOLD = Path(__file__).resolve().parents[2]
+
+sys.path.insert(0, str(SCAFFOLD / "src"))  # omp_core sits beside the tools
+from omp_core import atomic_mutant
 ASKAP = SCAFFOLD.parent / "askap-racs-low2-stokesv-audit"
 TESS = SCAFFOLD.parent / "tess-toi-gaia-dr4-audit"
 GUARD_REL = "src/tools/receipt_immutability_guard.py"
+PKG_REL = "src/omp_core"
 GATE_REL = "harness/docs_gate.sh"
 VERDICT_REL = "harness/vendor/transfer_synthesis/s3g_verdict.json"
 ROOTS = ["harness/vendor"]
@@ -81,9 +85,12 @@ def digests(root, rels):
 
 
 def build_copy(dst, rels):
-    """An isolated repo fragment: the guard plus the authoritative receipts, copied not linked."""
+    """An isolated repo fragment: the guard, the omp_core package it delegates to, and the
+    authoritative receipts - copied, never linked."""
     (dst / "src" / "tools").mkdir(parents=True, exist_ok=True)
     shutil.copy2(SCAFFOLD / GUARD_REL, dst / GUARD_REL)
+    shutil.copytree(SCAFFOLD / PKG_REL, dst / PKG_REL, dirs_exist_ok=True,
+                    ignore=shutil.ignore_patterns("__pycache__"))
     for rel in rels:
         d = dst / rel
         d.parent.mkdir(parents=True, exist_ok=True)
@@ -123,12 +130,10 @@ def refuse_shared_inode(path, rel, want_nlink):
     Module 5 defect was a fixture built from HARD LINKS: truncating what looked like a copy
     truncated the live receipt too - the 2,584,179 -> 0 transition. A mutant arm may damage only
     a PRIVATE inode (its own copy, or exactly one alias it just made), so a planted truncation
-    stays at its planted size and an intact receipt can never reach 0 bytes."""
-    st = os.stat(path)
-    twin = SCAFFOLD / rel
-    if st.st_nlink != want_nlink or \
-            (st.st_dev, st.st_ino) == (os.stat(twin).st_dev, os.stat(twin).st_ino):
-        raise RuntimeError(f"F1G-INODE-SHARED {rel}: refusing to truncate a shared inode")
+    stays at its planted size and an intact receipt can never reach 0 bytes.
+    The refusal itself is omp_core.atomic_mutant.refuse_shared_inode, so the arm this gate grades
+    and the primitive a future audit imports cannot drift apart."""
+    atomic_mutant.refuse_shared_inode(path, twin=SCAFFOLD / rel, want_nlink=want_nlink, label=rel)
 
 
 def link_and_truncate(victim, alias, rel):

@@ -1,0 +1,394 @@
+{
+  "artifact": "transfer_synthesis/f2g_omp_core_verdict.json",
+  "checks": [
+    {
+      "check": "add_json_out_registers_both_flags",
+      "detail": "flags parse",
+      "ok": true
+    },
+    {
+      "check": "atomic_replace_preserves_hardlinked_twin",
+      "detail": "twin=15 want=15",
+      "ok": true
+    },
+    {
+      "check": "atomic_write_creates_missing_parents",
+      "detail": "x.json",
+      "ok": true
+    },
+    {
+      "check": "atomic_write_leaves_no_temp",
+      "detail": "strays=0",
+      "ok": true
+    },
+    {
+      "check": "atomic_write_refuses_non_bytes",
+      "detail": "TypeError",
+      "ok": true
+    },
+    {
+      "check": "auth_lists_only_json_csv_sorted",
+      "detail": "harness/vendor/a.json;harness/vendor/deep/b.csv",
+      "ok": true
+    },
+    {
+      "check": "check_verdict_passes_on_matching_bytes",
+      "detail": "VERDICT-CHECK-OK v.json bytes=440",
+      "ok": true
+    },
+    {
+      "check": "check_verdict_refuses_absent_file",
+      "detail": "rc=1",
+      "ok": true
+    },
+    {
+      "check": "check_verdict_refuses_formatting_drift",
+      "detail": "rc=1",
+      "ok": true
+    },
+    {
+      "check": "check_verdict_refuses_semantic_drift",
+      "detail": "VERDICT-DRIFT v.json present=440 want=441",
+      "ok": true
+    },
+    {
+      "check": "external_json_out_leaves_vendor_untouched",
+      "detail": "vendor byte-identical, nothing written in tree",
+      "ok": true
+    },
+    {
+      "check": "inplace_truncate_reaches_twin_control",
+      "detail": "twin=0",
+      "ok": true
+    },
+    {
+      "check": "leak_count_matches_pair_sum",
+      "detail": "total=6",
+      "ok": true
+    },
+    {
+      "check": "leak_scanner_clean_rendered_verdict_zero",
+      "detail": "leaks=0",
+      "ok": true
+    },
+    {
+      "check": "leak_scanner_finds_each_marker",
+      "detail": "home,omp,tmp",
+      "ok": true
+    },
+    {
+      "check": "leak_scanner_finds_leaks_in_temp_tree",
+      "detail": "raw=1",
+      "ok": true
+    },
+    {
+      "check": "pin_context_passes_when_inputs_hold",
+      "detail": "no drift",
+      "ok": true
+    },
+    {
+      "check": "pin_context_refuses_identical_bytes_new_inode",
+      "detail": "PIN-DRIFT <TMP>/pin/harness/vendor/small.json INODE-SWAPPED 8 -> 8 bytes",
+      "ok": true
+    },
+    {
+      "check": "pin_context_refuses_in_block_truncation",
+      "detail": "PIN-DRIFT <TMP>/pin/harness/vendor/small.json MODIFIED 8 -> 1 bytes",
+      "ok": true
+    },
+    {
+      "check": "pin_context_refuses_same_size_new_bytes",
+      "detail": "PIN-DRIFT <TMP>/pin/harness/vendor/small.json MODIFIED 8 -> 8 bytes",
+      "ok": true
+    },
+    {
+      "check": "pin_context_refuses_vanished_input",
+      "detail": "PIN-DRIFT <TMP>/pin/harness/vendor/small.json MISSING (was 8 bytes)",
+      "ok": true
+    },
+    {
+      "check": "pin_diff_empty_when_nothing_moves",
+      "detail": "no rows",
+      "ok": true
+    },
+    {
+      "check": "private_copy_is_not_a_link",
+      "detail": "nlink=1",
+      "ok": true
+    },
+    {
+      "check": "refuse_never_permits_an_unstatable_path",
+      "detail": "FileNotFoundError",
+      "ok": true
+    },
+    {
+      "check": "refuse_permits_private_inode",
+      "detail": "stat_result",
+      "ok": true
+    },
+    {
+      "check": "refuse_refuses_extra_link",
+      "detail": "nlink=2 want=1",
+      "ok": true
+    },
+    {
+      "check": "refuse_refuses_live_twin_inode",
+      "detail": "same inode as the twin",
+      "ok": true
+    },
+    {
+      "check": "render_verdict_key_order_independent",
+      "detail": "same bytes",
+      "ok": true
+    },
+    {
+      "check": "render_verdict_sorted_indent_newline",
+      "detail": "indent=2 bytes=440",
+      "ok": true
+    },
+    {
+      "check": "resolve_allows_sibling_named_vendor",
+      "detail": "not a protected prefix",
+      "ok": true
+    },
+    {
+      "check": "resolve_default_lands_at_shipped_artifact",
+      "detail": "f2g_omp_core_verdict.json",
+      "ok": true
+    },
+    {
+      "check": "resolve_passes_absolute_outside_tree",
+      "detail": "external_verdict.json",
+      "ok": true
+    },
+    {
+      "check": "resolve_refuses_dotted_path_into_vendor",
+      "detail": "GATEIO-SELF-MUTATION harness/vendor/x.json: the verdict must not live inside the graded subtree harness/vendor",
+      "ok": true
+    },
+    {
+      "check": "resolve_refuses_in_tree_json_out",
+      "detail": "GATEIO-SELF-MUTATION harness/vendor/transfer_synthesis/x.json: the verdict must not live inside the graded sub",
+      "ok": true
+    },
+    {
+      "check": "resolve_relative_value_against_cwd",
+      "detail": "<TMP>/verdicts/v.json",
+      "ok": true
+    },
+    {
+      "check": "s3g_delegation_refusal_touches_no_bytes",
+      "detail": "bytes=5168359 nlink=1",
+      "ok": true
+    },
+    {
+      "check": "s3g_guard_delegates_to_omp_core",
+      "detail": "omp_core.atomic_mutant.InodeSharedError private_ok=True",
+      "ok": true
+    },
+    {
+      "check": "self_vendor_files_have_one_link",
+      "detail": "shared=0:",
+      "ok": true
+    },
+    {
+      "check": "self_vendor_tree_unchanged",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "sha256_is_chunk_invariant",
+      "detail": "sizes=64,4096,1048576,67108864",
+      "ok": true
+    },
+    {
+      "check": "sha256_known_vectors",
+      "detail": "abc + empty",
+      "ok": true
+    },
+    {
+      "check": "sha256_matches_sha256sum_on_41mib",
+      "detail": "big=42991619 chunk=1048576",
+      "ok": true
+    },
+    {
+      "check": "shim_clean_snapshot_reports_pinned_count",
+      "detail": "IMMUTABILITY-OK pinned=3 bytes=46 roots=harness/vendor",
+      "ok": true
+    },
+    {
+      "check": "shim_clean_verify_ok",
+      "detail": "IMMUTABILITY-OK checked=3 bytes=46 roots=harness/vendor",
+      "ok": true
+    },
+    {
+      "check": "shim_help_lists_every_flag",
+      "detail": "rc=0",
+      "ok": true
+    },
+    {
+      "check": "shim_refuses_absent_root",
+      "detail": "rc=2",
+      "ok": true
+    },
+    {
+      "check": "shim_refuses_both_modes",
+      "detail": "rc=2",
+      "ok": true
+    },
+    {
+      "check": "shim_refuses_traversal_snapshot",
+      "detail": "SNAPSHOT-UNSAFE 1 pinned path(s) escape the repo",
+      "ok": true
+    },
+    {
+      "check": "shim_refuses_truncation_with_write_through_token",
+      "detail": "RECEIPT-WRITE-THROUGH pinned=3 offending=1 roots=harness/vendor",
+      "ok": true
+    },
+    {
+      "check": "shim_requires_a_mode",
+      "detail": "rc=2",
+      "ok": true
+    },
+    {
+      "check": "shim_roots_flag_scans_only_those_roots",
+      "detail": "IMMUTABILITY-OK pinned=1 bytes=11 roots=harness/vendor/sub",
+      "ok": true
+    },
+    {
+      "check": "shim_snapshot_paths_are_repo_relative",
+      "detail": "count=3",
+      "ok": true
+    },
+    {
+      "check": "snapshot_and_verify_clean_control",
+      "detail": "rc=0/0",
+      "ok": true
+    },
+    {
+      "check": "snapshot_document_pins_path_size_digest",
+      "detail": "count=2 bytes=16",
+      "ok": true
+    },
+    {
+      "check": "snapshot_refuses_absent_root",
+      "detail": "rc=2",
+      "ok": true
+    },
+    {
+      "check": "snapshot_refuses_empty_pin_list",
+      "detail": "SNAPSHOT-EMPTY no .csv/.json file under ['harness/vendor'] in <TMP>/impl-empty",
+      "ok": true
+    },
+    {
+      "check": "verdict_document_failure_forces_rc1",
+      "detail": "rc=1",
+      "ok": true
+    },
+    {
+      "check": "verdict_document_leaks_force_fail",
+      "detail": "leaks=2",
+      "ok": true
+    },
+    {
+      "check": "verdict_document_pass_shape",
+      "detail": "rc=0",
+      "ok": true
+    },
+    {
+      "check": "verdict_document_rows_sorted_by_name",
+      "detail": "alpha,mid,zeta",
+      "ok": true
+    },
+    {
+      "check": "verdict_zero_path_leaks",
+      "detail": "leaks=0",
+      "ok": true
+    },
+    {
+      "check": "verify_refuses_absolute_pinned_path",
+      "detail": "rc=2",
+      "ok": true
+    },
+    {
+      "check": "verify_refuses_added",
+      "detail": "RECEIPT-WRITE-THROUGH pinned=2 offending=1 roots=harness/vendor",
+      "ok": true
+    },
+    {
+      "check": "verify_refuses_empty_pin_list",
+      "detail": "rc=2",
+      "ok": true
+    },
+    {
+      "check": "verify_refuses_foreign_artifact",
+      "detail": "rc=2",
+      "ok": true
+    },
+    {
+      "check": "verify_refuses_grown",
+      "detail": "RECEIPT-WRITE-THROUGH pinned=2 offending=1 roots=harness/vendor",
+      "ok": true
+    },
+    {
+      "check": "verify_refuses_modified_same_size",
+      "detail": "RECEIPT-WRITE-THROUGH pinned=2 offending=1 roots=harness/vendor",
+      "ok": true
+    },
+    {
+      "check": "verify_refuses_traversal_pinned_path",
+      "detail": "rc=2",
+      "ok": true
+    },
+    {
+      "check": "verify_refuses_truncated",
+      "detail": "RECEIPT-WRITE-THROUGH pinned=2 offending=1 roots=harness/vendor",
+      "ok": true
+    },
+    {
+      "check": "verify_refuses_unreadable_snapshot",
+      "detail": "rc=2",
+      "ok": true
+    },
+    {
+      "check": "verify_refuses_vanished",
+      "detail": "RECEIPT-WRITE-THROUGH pinned=2 offending=1 roots=harness/vendor",
+      "ok": true
+    },
+    {
+      "check": "verify_refuses_wrong_schema",
+      "detail": "rc=2",
+      "ok": true
+    },
+    {
+      "check": "write_verdict_creates_parents_no_temp",
+      "detail": "strays=0",
+      "ok": true
+    }
+  ],
+  "checks_by_module": {
+    "atomic_mutant.py": 10,
+    "f2g_verdict": 3,
+    "gate_io.py": 19,
+    "gates_synthesis_m3.py": 2,
+    "immutability.py": 16,
+    "pinning.py": 13,
+    "receipt_immutability_guard.py": 10
+  },
+  "checks_failed": [],
+  "checks_run": 73,
+  "gate": "F2G",
+  "gate_loc": 629,
+  "modules": {
+    "__init__.py": 46,
+    "atomic_mutant.py": 85,
+    "gate_io.py": 117,
+    "immutability.py": 150,
+    "pinning.py": 97
+  },
+  "path_leaks": 0,
+  "rc": 0,
+  "schema_version": 1,
+  "verdict": "PASS"
+}

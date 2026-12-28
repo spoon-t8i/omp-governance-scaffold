@@ -36,7 +36,12 @@ GUARD_REL = "src/tools/receipt_immutability_guard.py"
 S3G_REL = "src/tools/gates_synthesis_m3.py"
 GATE_REL = "harness/docs_gate.sh"
 VERDICT_REL = "harness/vendor/transfer_synthesis/f1g_forensic_verdict.json"
-OVERLAY = (S3G_REL,)
+# The omp_core package (Sprint M2) is not in HEAD while M2 is under review, and S3G now imports
+# it, so a clone that carried only S3G would die on the import instead of grading the fix.
+OMP_CORE_REL = tuple(f"src/omp_core/{m}" for m in
+                     ("__init__.py", "atomic_mutant.py", "gate_io.py", "immutability.py",
+                      "pinning.py"))
+OVERLAY = (S3G_REL,) + OMP_CORE_REL
 TOKEN_OK = "IMMUTABILITY-OK"
 TOKEN_BAD = "RECEIPT-WRITE-THROUGH"
 LEAKS = ("/home/", ".omp", "/tmp/")
@@ -125,7 +130,9 @@ def main(argv=None):
                 add(f"{tag}_clone", False, out)
                 return finish(args, checks, 1)
             for rel in OVERLAY:               # the patch is not yet in HEAD when F1G grades it
-                shutil.copy2(SCAFFOLD / rel, tmp / tag / rel)
+                dst = tmp / tag / rel
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(SCAFFOLD / rel, dst)
             clones[tag] = tmp / tag
 
         # B1/B2: clean control. Guard pins and re-verifies, then the full pos gate passes.

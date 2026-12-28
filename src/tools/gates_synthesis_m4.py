@@ -31,6 +31,7 @@ SCAFFOLD = Path(__file__).resolve().parents[2]
 VEND_REL = "harness/vendor/transfer_synthesis"
 FIGMAN = VEND_REL + "/fig_manifest.json"
 GUARD_REL = "src/tools/receipt_immutability_guard.py"
+PKG_REL = "src/omp_core"
 PLOTS_REL = "src/tools/synthesis_plots_gen.py"
 DOCS_REL = "src/tools/synthesis_docs_gen.py"
 ASSETS_REL = "src/tools/check_docs_assets.py"
@@ -109,6 +110,8 @@ def build_clone(dst, rels):
         d = dst / rel
         d.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(SCAFFOLD / rel, d)
+    shutil.copytree(SCAFFOLD / PKG_REL, dst / PKG_REL, dirs_exist_ok=True,
+                    ignore=shutil.ignore_patterns("__pycache__"))
     for rel in rels:
         d = dst / rel
         d.parent.mkdir(parents=True, exist_ok=True)
