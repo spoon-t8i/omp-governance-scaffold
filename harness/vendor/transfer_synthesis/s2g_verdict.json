@@ -1,0 +1,159 @@
+{
+ "artifact": "S2G-VERDICT",
+ "checks": [
+  {
+   "check": "artifact_present",
+   "detail": "harness/vendor/transfer_synthesis/transfer_metrics.json",
+   "ok": true
+  },
+  {
+   "check": "registry_is_29",
+   "detail": "inventory=29 artifact=29",
+   "ok": true
+  },
+  {
+   "check": "registry_names_match",
+   "detail": "[]",
+   "ok": true
+  },
+  {
+   "check": "registry_all_pending_m1",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "tiers_recomputed_match",
+   "detail": "[]",
+   "ok": true
+  },
+  {
+   "check": "evidence_paths_exist",
+   "detail": "[]",
+   "ok": true
+  },
+  {
+   "check": "tier3_backed_by_passing_mutant",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "classification_invariants",
+   "detail": "[]",
+   "ok": true
+  },
+  {
+   "check": "grade_counts_recomputed",
+   "detail": "gate={'ABSENT': 0, 'IMPLEMENTED': 6, 'INVOKED': 5, 'VERIFIED': 15, 'TRANSFERRED-UNCHANGED': 3} artifact={'ABSENT': 0, 'IMPLEMENTED': 6, 'INVOKED': 5, 'TRANSFERRED-UNCHANGED': 3, 'VERIFIED': 15}",
+   "ok": true
+  },
+  {
+   "check": "classification_counts_recomputed",
+   "detail": "{'TRANSFERRED-MODIFIED': 16, 'TRANSFERRED-UNCHANGED': 3, 'OPTICAL-SPECIFIC': 8, 'CONFLICT-UNRESOLVED': 2}",
+   "ok": true
+  },
+  {
+   "check": "downgrade_list_recomputed",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "label_conflict_list_recomputed",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "distinct_mechanisms_recomputed",
+   "detail": "29-2",
+   "ok": true
+  },
+  {
+   "check": "loc_recomputed_ASKAP_radio",
+   "detail": "gate sci=3062 gov=4099 vs artifact 3062/4099",
+   "ok": true
+  },
+  {
+   "check": "cost_scalars_ASKAP_radio",
+   "detail": "commits=13 pinned=775 verified_families=13 ledger_rows=51 seconds=0.0/0 fields",
+   "ok": true
+  },
+  {
+   "check": "loc_recomputed_TESS_optical",
+   "detail": "gate sci=4125 gov=7146 vs artifact 4125/7146",
+   "ok": true
+  },
+  {
+   "check": "cost_scalars_TESS_optical",
+   "detail": "commits=6 pinned=179 verified_families=22 ledger_rows=22 seconds=1880.748/108 fields",
+   "ok": true
+  },
+  {
+   "check": "fpr_counts_recomputed",
+   "detail": "{'cal_train': (44, 425), 'cal_val': (3, 144), 'cal_test': (12, 141)}",
+   "ok": true
+  },
+  {
+   "check": "wilson_cis_recomputed",
+   "detail": "[]",
+   "ok": true
+  },
+  {
+   "check": "ceiling_inside_cal_test_ci",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "ceiling_outside_cal_val_ci",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "two_proportion_z_recomputed",
+   "detail": "gate=2.4295 artifact=2.4295",
+   "ok": true
+  },
+  {
+   "check": "headline_ratio_recomputed",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "matched_cp_fp_recomputed",
+   "detail": "[]",
+   "ok": true
+  },
+  {
+   "check": "input_immutability",
+   "detail": "[]",
+   "ok": true
+  },
+  {
+   "check": "recorded_digests_current",
+   "detail": "[]",
+   "ok": true
+  },
+  {
+   "check": "input_count_matches_artifact",
+   "detail": "86 vs 86",
+   "ok": true
+  },
+  {
+   "check": "path_leaks_zero",
+   "detail": "[]",
+   "ok": true
+  },
+  {
+   "check": "frozen_repos_clean",
+   "detail": "{}",
+   "ok": true
+  }
+ ],
+ "checks_failed": 0,
+ "checks_run": 29,
+ "failed_checks": [],
+ "gate": "S2G",
+ "inputs_hashed": 86,
+ "path_leaks": 0,
+ "rc": 0,
+ "schema_version": "1.0",
+ "verdict": "PASS"
+}

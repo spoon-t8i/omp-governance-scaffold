@@ -1,0 +1,1512 @@
+{
+ "artifact": "TRANSFER-METRICS-M2",
+ "input_digests": {
+  "askap-racs-low2-stokesv-audit:run/preflight/SHA256SUMS": "29458f0e3f79ef3b5b4d29589434232bb92bcae695052ad408e9590d7a5fc49b",
+  "askap-racs-low2-stokesv-audit:run/receipts/G0_env.json": "e1861f20edae3203892479ec12ad6f1024ee2ad36bfddb4f94bc8eb92146bf9f",
+  "askap-racs-low2-stokesv-audit:run/receipts/G2_preflight_data.json": "6bcde4207824c9340e69fa17cd2c7f1a363bda25acfd72ad333ed752d8d1f33d",
+  "askap-racs-low2-stokesv-audit:run/receipts/LC_path_leaks.json": "c1c0d881549fe29a7bbe6d92314aad8c2b312488df7f4d47c800eac1081d17ae",
+  "askap-racs-low2-stokesv-audit:run/receipts/mutant_ledger.json": "ec506702cceb210f45f83ebdf6d434ecdc03ae613130cd52594a2ed169a12c35",
+  "askap-racs-low2-stokesv-audit:run/receipts/mutant_ledger_module2.json": "7b7e78c7e5f9cdec638355b97301f9671fa064724103792bfb7e0a3a777ce438",
+  "askap-racs-low2-stokesv-audit:run/receipts/mutant_ledger_module3.json": "2565b585105b32a30a4da3b6161d71d8bce9ef8982bf2d959cb1555cc1e850ec",
+  "askap-racs-low2-stokesv-audit:run/receipts/mutant_ledger_module4.json": "7f7a1e979f62531eaa43102bfd1975af1979da9dd5d117ec64f593ad422d00cb",
+  "askap-racs-low2-stokesv-audit:run/receipts/mutant_ledger_module5.json": "fad746318441e375a41160996983d338036f0675399623ba61833935522ea24c",
+  "askap-racs-low2-stokesv-audit:run/receipts/mutant_ledger_module6.json": "e2a3d3fc960f35d9b15e1a6e19535b246d808793b021f4a62c28216034e616f8",
+  "askap-racs-low2-stokesv-audit:src/common.py": "47ed44967bb65971b03bce9c50e281a46b178cc77348eb7174d3cd1aeb5ae3e0",
+  "askap-racs-low2-stokesv-audit:src/fetch_data.py": "a3372be29c3400f703c9502920a954f8daead1e893e5c99e7428ace9a9408f81",
+  "askap-racs-low2-stokesv-audit:src/gates.py": "e2b3c93503cfe2585f80a954d52f5e08ca22cc9d90b2db5c1a51a98f80b8b746",
+  "askap-racs-low2-stokesv-audit:src/gates_module2.py": "53235b537caf7ccb5af7d4dc745a7fa9a78c46cbf48c168ca712cb3c00053379",
+  "askap-racs-low2-stokesv-audit:src/gates_module3.py": "f9a3d65c77ad4d0cc5cac39dbff3d2af1945101ba876593a1e822baece118fbb",
+  "askap-racs-low2-stokesv-audit:src/gates_module4.py": "8c27763f0c1a1a5298ea8df69ad79e042cd8fc503fc3387a2c39c7a38476dba7",
+  "askap-racs-low2-stokesv-audit:src/gates_module5.py": "a0fe31f3c963352139fbbb4441d21e7929304738ddd83ce3a04f3542c6741e2b",
+  "askap-racs-low2-stokesv-audit:src/gates_module6.py": "19c085a4f93037da286ce76dceedd0ccbb59c2b47bfcca148ec804acc70de33e",
+  "askap-racs-low2-stokesv-audit:src/make_crossmatch.py": "4c7a856296479d426224acf6c3407b9269e34d109d9d594b7f53cde71718873c",
+  "askap-racs-low2-stokesv-audit:src/make_final_packet.py": "d5b283df63de71c67e760dcaeb1f1f5d89fcecb1cde1fb18e8cecdaffaaa208d",
+  "askap-racs-low2-stokesv-audit:src/make_mutants.py": "8d9684955ed622de8033b94960eeff8e3312089ce401b78decd39f188bff9998",
+  "askap-racs-low2-stokesv-audit:src/make_pm_gate.py": "37ced2be39d0cbcac7921f73e55fb28c341e0bcc1e43afe8d4e6e4921fed128d",
+  "askap-racs-low2-stokesv-audit:src/make_prereg.py": "1a086b58971b91e1790d80328db5c5006cadca311cb7bc7f474545be2e252dcd",
+  "askap-racs-low2-stokesv-audit:src/make_review_packet.py": "de9999f3f431ea4a36d628f433ffa47521822dd6ef474c159b13a498af6a5d19",
+  "askap-racs-low2-stokesv-audit:src/make_splits.py": "e20030342463bda6d18df5d7929fbcab1affd6ca7091695550dd5782f12ef884",
+  "askap-racs-low2-stokesv-audit:src/make_sweep.py": "de731c9f1b0af7773fa1520545094994de6c512466cc53b4cecdb9822b34fc3d",
+  "askap-racs-low2-stokesv-audit:src/novelty_vet.py": "c5e5aa6e28df375d1514bf525f859bceada4848f02de72796e33af3573cea7fa",
+  "askap-racs-low2-stokesv-audit:src/run_gates.sh": "4bfe531a58a81187c351c937ff37136f717ea78ace2e675d0ea4a5f22381fbed",
+  "askap-racs-low2-stokesv-audit:src/run_module2.sh": "792e0c1a8f7f81834778bce3b48fb0253c1633eba76ae51994b860050166dab7",
+  "askap-racs-low2-stokesv-audit:src/run_module3.sh": "9413085e6d53ad48c0c6dbe4519ce880341c3f18a871f6a0cc4d508c0636d35f",
+  "askap-racs-low2-stokesv-audit:src/run_module4.sh": "8499611f1f1c0349863a31e9028a5d90b55b3ccdf180c18e58c56a73742ea6e7",
+  "askap-racs-low2-stokesv-audit:src/run_module5.sh": "a9e9b1efea3a6bbf19cf6f9b9ea8ad74108f80769a07d5224d604ab1926b6503",
+  "askap-racs-low2-stokesv-audit:src/run_module6.sh": "50d57237e6567dc5e4b32f798828999e0e08289591e292690051346e6bfe9c28",
+  "omp-governance-scaffold:harness/vendor/transfer_synthesis/transfer_inventory.json": "4967a40aaf1f5129f118fd2e36a5c27f1d7bed02d6fc7dc12b430f0cffe93602",
+  "tess-toi-gaia-dr4-audit:run/preflight/SHA256SUMS": "2bd9e78162de1cef250e3a99b6ee2d4eeea372bb7fd9f44c6dd13beac7f05e91",
+  "tess-toi-gaia-dr4-audit:run/receipts/final_review_packet.json": "b93063cde3cce1b4fa370113abd9661e29499b0bca6f65cf6efeee9f634d2374",
+  "tess-toi-gaia-dr4-audit:run/receipts/m1_identity_contract.json": "bb6139a8fd20256a681cc49621e69b4b6639370fdd96d46b1b9dbb26030fb400",
+  "tess-toi-gaia-dr4-audit:run/receipts/m1g_verdict.json": "3e997fe25eb844e0afc550cd53feb30b68aa2716e69216f2472f632d6ab35618",
+  "tess-toi-gaia-dr4-audit:run/receipts/m2g_verdict.json": "853995af5a65c306a1313838dc10381ea5a6b21cce63b812e2e47f86bce210f2",
+  "tess-toi-gaia-dr4-audit:run/receipts/m3g_verdict.json": "1228d1baf72c3818af1916dde778ce3679db1c22260e2e466ec6c0715aebf08d",
+  "tess-toi-gaia-dr4-audit:run/receipts/m4_astrometry_receipt.json": "1a9245a78dd53e7351ddab8613d575502ea846e165e26c2d1cb489cddc424ef1",
+  "tess-toi-gaia-dr4-audit:run/receipts/m4g_verdict.json": "7037e30292968c35e117e0b4abc819dad080799e405b5243ac4d97f9b6d3d5dd",
+  "tess-toi-gaia-dr4-audit:run/receipts/m5_priority_table.csv": "0c75dd14e5df5b4ffe7cb31a23a1fa9eeec20d01972900709817da175fdeaf39",
+  "tess-toi-gaia-dr4-audit:run/receipts/m5g_verdict.json": "e3c2889161f3fa7c9dbead77b393d3314da3d23934c26b0a7a2496d6dd6789fb",
+  "tess-toi-gaia-dr4-audit:run/receipts/m6g_verdict.json": "af1f941194934711042824ec8c6ac6d4dc793e3fdb8699c7df5ec21c46be76ef",
+  "tess-toi-gaia-dr4-audit:run/receipts/mutant_ledger_module1.json": "70d1e14471b1ba7bebe92d91b8c0c3dafd13f45e756df19a34a6a5270fcb9f6a",
+  "tess-toi-gaia-dr4-audit:run/receipts/mutant_ledger_module2.json": "1e0850168152002bac3681fb0a3191c0acd67408a6a4bb572675fdc8ea8b9f94",
+  "tess-toi-gaia-dr4-audit:run/receipts/mutant_ledger_module3.json": "5ee23c587b4db24aa39afdfbc1cdd540a3cacc10149571611d091f8e82d05248",
+  "tess-toi-gaia-dr4-audit:run/receipts/mutant_ledger_module4.json": "e7bf54e45f2aa65fd19ab6ee3338b4b3226b65f1cfdd6b69dfc57e4ac2b68c66",
+  "tess-toi-gaia-dr4-audit:run/receipts/mutant_ledger_module5.json": "f397d181e350719dd3b4fa29473a47ee81cf17df8ce45dee30b56d0bd2e66de0",
+  "tess-toi-gaia-dr4-audit:run/receipts/mutant_ledger_module6.json": "04301e893501d5c0e54c19bc9be86b8cd75196dad591a828219ea7f1f58ce6df",
+  "tess-toi-gaia-dr4-audit:src/build_final_packet_m6.py": "618e15abbdbc1d9c218f700d1810dafd4b210329edeb8cb0a16f63416cb133c8",
+  "tess-toi-gaia-dr4-audit:src/build_m2_targets.py": "9f3dc314a8b3106583d0da44594583aeef58629aaadada6a94b9acd7ab8f2417",
+  "tess-toi-gaia-dr4-audit:src/common.py": "07a181a34bffb67fdd8fd96e90e99180b20afabafc82174934bb66ff54712974",
+  "tess-toi-gaia-dr4-audit:src/compute_astrometry_m4.py": "f97065ec51fdbcc0b821ea3157535205dfe8d91e1667d96127844839aa76d7d8",
+  "tess-toi-gaia-dr4-audit:src/compute_dilution_m3.py": "6615dc4fd4007b4d4ad636b25381b2b452b1007bd7fe76fce5d75999b57ff128",
+  "tess-toi-gaia-dr4-audit:src/compute_sensitivity_m5.py": "638e9145de3ba20c586a150b8f07fb7e248b4b533adb3d0957d712eff39f4e66",
+  "tess-toi-gaia-dr4-audit:src/dr4_columns.py": "803c7c9fdccda3b6a49366dd036f7587626427409409a578a3d702e8d932eaed",
+  "tess-toi-gaia-dr4-audit:src/fetch_toi.py": "abb4a0ea4cee82774d99fafa670e65dcae5b213b952c45afa710aeeadb9b6f73",
+  "tess-toi-gaia-dr4-audit:src/gates_module1.py": "d9be01ab5377137adbf7ca9bd70c06567fdced2c8bc3ce6635dbe2956e060f4d",
+  "tess-toi-gaia-dr4-audit:src/gates_module2.py": "8bebc044b0ded0bc4d6d81e8cbfa5a5c7cf737cdce54acea20b4249e7ed17ca2",
+  "tess-toi-gaia-dr4-audit:src/gates_module3.py": "c7829d10013dc11928e1a29a28cd3e8f5d3392ffed8fd11c7eb2a998b38f7706",
+  "tess-toi-gaia-dr4-audit:src/gates_module4.py": "e04b78f9c052e27cbadf9e71a3b119081adc230b2bf0bb3d5344a8c8e7c87273",
+  "tess-toi-gaia-dr4-audit:src/gates_module5.py": "2722f2d1d12cfe93135b9f52bf8391fa94a7d17c87860bd54951fa2bc426ee67",
+  "tess-toi-gaia-dr4-audit:src/gates_module6.py": "d1bd0a93ad42b44b63cbf37ffb18171027466f7b41abf863eae93d2fdc017bdf",
+  "tess-toi-gaia-dr4-audit:src/geo.py": "d69d2889cd9879557c787fa0b827721520a9d58be96009a320bd223134ed4ea7",
+  "tess-toi-gaia-dr4-audit:src/m2_metrics.py": "35547b83e32f5ecaa45a29d6e3c48301a56103669799c29727846d1f2bd550e9",
+  "tess-toi-gaia-dr4-audit:src/m2_resolve.py": "1744eef3020da85f0cc0724f6269e53538eb8c809f46f3b96877b0c50fa6668f",
+  "tess-toi-gaia-dr4-audit:src/make_g0.py": "8e16b2b2398167855c965ac6b09242dd5529a101ee2300dc6bb1afbd1661798b",
+  "tess-toi-gaia-dr4-audit:src/make_mutants.py": "55923e9a3fa9168e370a7927eeae0aae01f5ef9b402cf4a371d5d88a1d730fe9",
+  "tess-toi-gaia-dr4-audit:src/make_mutants_m2.py": "20a4b536799e8707ab637b953154f765f535628bb8b511e7815c1cdcb5752ef7",
+  "tess-toi-gaia-dr4-audit:src/make_mutants_m3.py": "6016249d10f39045d3e2d75a849fd1832968b76d7703fd61264a1a6b60a90cd3",
+  "tess-toi-gaia-dr4-audit:src/make_mutants_m4.py": "51c29d5c088762661c9a0b69697795427d18c51736a6a4de3e7684244908ce3e",
+  "tess-toi-gaia-dr4-audit:src/make_mutants_m5.py": "d745714fda255918946c111574b228010d03aada17b820b99a08068f2231b07e",
+  "tess-toi-gaia-dr4-audit:src/make_mutants_m6.py": "0daeecd0764dfb0f175afde16fcbdc47c4fbd2fb936bd8bd5a701bb031f58805",
+  "tess-toi-gaia-dr4-audit:src/make_splits.py": "99aa8683ba4fec3e4fe9385b585b7d73f8147d3d2a280671e08310c063f9eb08",
+  "tess-toi-gaia-dr4-audit:src/pin_gaia_dr4_schema.py": "5c4bfdf296060f36feed43830254428c8d97ff99e3831657a15c8c90f411e0cb",
+  "tess-toi-gaia-dr4-audit:src/query_gaia_dr4_m2.py": "8127cea6df211adda3c08a748b3b623a1a2a507259a0ce550455b5c58f1ad042",
+  "tess-toi-gaia-dr4-audit:src/query_gaia_dr4_nss_m4.py": "4554c7f65b0b4e174e04bba5efd6b55cf5815e3005464acded31e0ea47fb092f",
+  "tess-toi-gaia-dr4-audit:src/run_module1.sh": "822848d793f39c893836a32dcabd98efa3bdd9bef3467ed5899faa7348060745",
+  "tess-toi-gaia-dr4-audit:src/run_module2.sh": "0704b9cae0558d1ca22d709811caa480ac6ab0fef1c91a88284f8b27794426f9",
+  "tess-toi-gaia-dr4-audit:src/run_module3.sh": "e1c98ca48c83391c784f63a2933b37d68fd5c05cd6c6ca0aab7dae8dda294b23",
+  "tess-toi-gaia-dr4-audit:src/run_module4.sh": "70f1ed38b664bfc3bbc030dcf2b617bd69060d7ba24347c3129c18b15e190198",
+  "tess-toi-gaia-dr4-audit:src/run_module5.sh": "79d284847f36ff2c173b88e7cb825b043e137bd1610becd00fb64946bf790ade",
+  "tess-toi-gaia-dr4-audit:src/run_module6.sh": "7ba51098ab9bd0ee184caed67f4956957e3d9f14883fe238910c50ec7ba3fba2",
+  "tess-toi-gaia-dr4-audit:src/schema.py": "702afabf3f82c1705c09c18b6a6a606cf04f8f24ad20fbe36b2a5b19b4cf5920"
+ },
+ "repos": {
+  "ASKAP": "askap-racs-low2-stokesv-audit",
+  "TESS": "tess-toi-gaia-dr4-audit"
+ },
+ "schema_version": "1.0",
+ "scope": "Module 2: 29-hypothesis transfer grading (4-tier), operational cost accounting, 4.09x validation-to-test FPR drift diagnostic, matched CP/FP selection-bias check",
+ "section_a_transfer_grading": {
+  "grading_law": {
+   "IMPLEMENTED": "mechanism token or pinned referent present in that repo's src/",
+   "INVOKED": "an execution receipt/ledger under run/ names the mechanism in that repo",
+   "TRANSFERRED-UNCHANGED": "VERIFIED on both legs AND identical enforcement predicate (naming/module-prefix differences ignored)",
+   "VERIFIED": "a paired-mutant ledger row for that family exists and passes (control rc=0, mutant rc=1, own token fires)",
+   "joint_grade": "min(askap_tier, tess_tier) when both legs carry a referent; promoted to TRANSFERRED-UNCHANGED only under the rule above",
+   "single_leg": "one leg carries no referent at all (tier 0): the joint grade is the surviving leg's tier and the row is flagged single_leg; classification is OPTICAL-SPECIFIC, or CONFLICT-UNRESOLVED where the M1 registry also duplicates a graded mechanism"
+  },
+  "hypotheses": [
+   {
+    "askap_tier": 2,
+    "askap_tier_name": "INVOKED",
+    "claim_class_m1": "transferred_from_radio",
+    "classification": "TRANSFERRED-MODIFIED",
+    "downgraded_from_unchanged_claim": true,
+    "evidence": {
+     "askap_code": [
+      "src/common.py",
+      "src/fetch_data.py",
+      "src/gates.py",
+      "src/gates_module2.py",
+      "src/gates_module3.py",
+      "src/gates_module4.py",
+      "src/gates_module5.py",
+      "src/gates_module6.py",
+      "src/make_crossmatch.py",
+      "src/make_final_packet.py",
+      "src/make_mutants.py",
+      "src/make_pm_gate.py",
+      "src/make_prereg.py",
+      "src/make_review_packet.py",
+      "src/make_splits.py",
+      "src/make_sweep.py",
+      "src/novelty_vet.py",
+      "src/run_gates.sh",
+      "src/run_module2.sh",
+      "src/run_module3.sh",
+      "src/run_module4.sh",
+      "src/run_module5.sh",
+      "src/run_module6.sh"
+     ],
+     "askap_mutant": null,
+     "askap_receipts": [
+      "askap-racs-low2-stokesv-audit:run/receipts/G2_preflight_data.json"
+     ],
+     "tess_code": [
+      "src/build_final_packet_m6.py",
+      "src/gates_module2.py",
+      "src/make_mutants_m2.py",
+      "src/schema.py"
+     ],
+     "tess_mutant": "tess-toi-gaia-dr4-audit:run/receipts/mutant_ledger_module2.json#CHUNK-HASH-DRIFT",
+     "tess_receipts": []
+    },
+    "grade": "INVOKED",
+    "grade_tier": 2,
+    "name": "CHUNK-HASH-DRIFT",
+    "note": "radio pins per-chunk TAP body SHA-256 (src/common.py) inside the split gate; optical promotes it to a dedicated tokenised mutant (M6). Predicate scope differs: radio hash-of-record vs optical row-set referent.",
+    "optical_label_contradiction": false,
+    "single_leg": false,
+    "tess_tier": 3,
+    "tess_tier_name": "VERIFIED"
+   },
+   {
+    "askap_tier": 3,
+    "askap_tier_name": "VERIFIED",
+    "claim_class_m1": "transferred_from_radio",
+    "classification": "TRANSFERRED-MODIFIED",
+    "downgraded_from_unchanged_claim": true,
+    "evidence": {
+     "askap_code": [
+      "src/gates_module2.py"
+     ],
+     "askap_mutant": "askap-racs-low2-stokesv-audit:run/receipts/mutant_ledger_module6.json#SPATIAL-LEAKAGE",
+     "askap_receipts": [],
+     "tess_code": [
+      "src/build_final_packet_m6.py",
+      "src/gates_module1.py",
+      "src/make_mutants.py",
+      "src/schema.py"
+     ],
+     "tess_mutant": "tess-toi-gaia-dr4-audit:run/receipts/mutant_ledger_module1.json#LABEL-LEAK",
+     "tess_receipts": []
+    },
+    "grade": "VERIFIED",
+    "grade_tier": 3,
+    "name": "LABEL-LEAK",
+    "note": "radio invariant is spatial-tile / group disjointness (SPATIAL-LEAKAGE mutant, SPLIT-LEAK token); optical LABEL-LEAK is calibration-role leakage into features. Same family name space, different predicate -> not unchanged.",
+    "optical_label_contradiction": false,
+    "single_leg": false,
+    "tess_tier": 3,
+    "tess_tier_name": "VERIFIED"
+   },
+   {
+    "askap_tier": 3,
+    "askap_tier_name": "VERIFIED",
+    "claim_class_m1": "transferred_from_radio",
+    "classification": "TRANSFERRED-UNCHANGED",
+    "downgraded_from_unchanged_claim": false,
+    "evidence": {
+     "askap_code": [
+      "src/gates_module6.py",
+      "src/make_final_packet.py",
+      "src/make_mutants.py",
+      "src/run_module6.sh"
+     ],
+     "askap_mutant": "askap-racs-low2-stokesv-audit:run/receipts/mutant_ledger_module6.json#FINAL-PACKET-DRIFT",
+     "askap_receipts": [],
+     "tess_code": [
+      "src/build_final_packet_m6.py",
+      "src/gates_module6.py",
+      "src/make_mutants_m6.py",
+      "src/schema.py"
+     ],
+     "tess_mutant": "tess-toi-gaia-dr4-audit:run/receipts/mutant_ledger_module6.json#M6-FINAL-PACKET-DRIFT",
+     "tess_receipts": []
+    },
+    "grade": "TRANSFERRED-UNCHANGED",
+    "grade_tier": 4,
+    "name": "M6-FINAL-PACKET-DRIFT",
+    "note": "identical predicate on both legs: delivered final packet must equal the independently recomputed referent. Only the module prefix differs (radio FINAL-PACKET-DRIFT, optical M6-FINAL-PACKET-DRIFT).",
+    "optical_label_contradiction": false,
+    "single_leg": false,
+    "tess_tier": 3,
+    "tess_tier_name": "VERIFIED"
+   },
+   {
+    "askap_tier": 1,
+    "askap_tier_name": "IMPLEMENTED",
+    "claim_class_m1": "transferred_from_radio",
+    "classification": "TRANSFERRED-MODIFIED",
+    "downgraded_from_unchanged_claim": true,
+    "evidence": {
+     "askap_code": [
+      "src/fetch_data.py",
+      "src/gates_module2.py",
+      "src/gates_module3.py",
+      "src/make_crossmatch.py",
+      "src/make_mutants.py",
+      "src/make_pm_gate.py",
+      "src/make_prereg.py",
+      "src/make_review_packet.py"
+     ],
+     "askap_mutant": null,
+     "askap_receipts": [],
+     "tess_code": [
+      "src/build_final_packet_m6.py",
+      "src/gates_module2.py",
+      "src/m2_resolve.py",
+      "src/make_mutants_m2.py",
+      "src/schema.py"
+     ],
+     "tess_mutant": "tess-toi-gaia-dr4-audit:run/receipts/mutant_ledger_module2.json#MERGE-DRIFT",
+     "tess_receipts": []
+    },
+    "grade": "IMPLEMENTED",
+    "grade_tier": 1,
+    "name": "MERGE-DRIFT",
+    "note": "radio checks crossmatch cell counts against the pinned producer counts in m2b but never emits a MERGE-DRIFT token and never mutates it; optical has a paired mutant (M8).",
+    "optical_label_contradiction": false,
+    "single_leg": false,
+    "tess_tier": 3,
+    "tess_tier_name": "VERIFIED"
+   },
+   {
+    "askap_tier": 0,
+    "askap_tier_name": "ABSENT",
+    "claim_class_m1": "transferred_from_radio",
+    "classification": "TRANSFERRED-MODIFIED",
+    "downgraded_from_unchanged_claim": true,
+    "evidence": {
+     "askap_code": [],
+     "askap_mutant": null,
+     "askap_receipts": [],
+     "tess_code": [
+      "src/build_final_packet_m6.py",
+      "src/gates_module2.py",
+      "src/gates_module3.py",
+      "src/gates_module4.py",
+      "src/gates_module5.py",
+      "src/make_mutants_m2.py",
+      "src/schema.py"
+     ],
+     "tess_mutant": "tess-toi-gaia-dr4-audit:run/receipts/mutant_ledger_module2.json#METRIC-DRIFT",
+     "tess_receipts": []
+    },
+    "grade": "VERIFIED",
+    "grade_tier": 3,
+    "name": "METRIC-DRIFT",
+    "note": "radio recomputes gate metrics independently inside gates_module4/5 but records no drift token; optical mutates the metric column (M11).",
+    "optical_label_contradiction": false,
+    "single_leg": true,
+    "tess_tier": 3,
+    "tess_tier_name": "VERIFIED"
+   },
+   {
+    "askap_tier": 3,
+    "askap_tier_name": "VERIFIED",
+    "claim_class_m1": "transferred_from_radio",
+    "classification": "TRANSFERRED-MODIFIED",
+    "downgraded_from_unchanged_claim": true,
+    "evidence": {
+     "askap_code": [
+      "src/gates.py",
+      "src/gates_module2.py",
+      "src/gates_module5.py",
+      "src/make_crossmatch.py",
+      "src/make_mutants.py",
+      "src/make_prereg.py",
+      "src/run_gates.sh",
+      "src/run_module2.sh",
+      "src/run_module3.sh",
+      "src/run_module4.sh",
+      "src/run_module5.sh",
+      "src/run_module6.sh"
+     ],
+     "askap_mutant": "askap-racs-low2-stokesv-audit:run/receipts/mutant_ledger_module6.json#PIN-MISMATCH",
+     "askap_receipts": [],
+     "tess_code": [
+      "src/build_final_packet_m6.py",
+      "src/gates_module2.py",
+      "src/make_mutants_m2.py",
+      "src/schema.py"
+     ],
+     "tess_mutant": "tess-toi-gaia-dr4-audit:run/receipts/mutant_ledger_module2.json#SHIFT-COLLAPSE",
+     "tess_receipts": []
+    },
+    "grade": "VERIFIED",
+    "grade_tier": 3,
+    "name": "SHIFT-COLLAPSE",
+    "note": "radio coordinate integrity is enforced by pinning the TAP geometry text (PIN-MISMATCH mutant); optical mutates the ra/dec shift geometry itself (M4). Different failure class, same intent.",
+    "optical_label_contradiction": false,
+    "single_leg": false,
+    "tess_tier": 3,
+    "tess_tier_name": "VERIFIED"
+   },
+   {
+    "askap_tier": 3,
+    "askap_tier_name": "VERIFIED",
+    "claim_class_m1": "transferred_from_radio",
+    "classification": "TRANSFERRED-UNCHANGED",
+    "downgraded_from_unchanged_claim": false,
+    "evidence": {
+     "askap_code": [
+      "src/gates_module2.py"
+     ],
+     "askap_mutant": "askap-racs-low2-stokesv-audit:run/receipts/mutant_ledger_module6.json#SPATIAL-LEAKAGE",
+     "askap_receipts": [],
+     "tess_code": [
+      "src/build_final_packet_m6.py",
+      "src/gates_module1.py",
+      "src/gates_module3.py",
+      "src/m2_metrics.py",
+      "src/make_mutants.py",
+      "src/make_splits.py",
+      "src/schema.py"
+     ],
+     "tess_mutant": "tess-toi-gaia-dr4-audit:run/receipts/mutant_ledger_module1.json#SPLIT-LEAK",
+     "tess_receipts": []
+    },
+    "grade": "TRANSFERRED-UNCHANGED",
+    "grade_tier": 4,
+    "name": "SPLIT-LEAK",
+    "note": "same enforcement semantics on both legs: no group (radio sky tile / optical sky group) may appear in two splits; mutant-verified on both (radio SPATIAL-LEAKAGE, optical SPLIT-LEAK).",
+    "optical_label_contradiction": false,
+    "single_leg": false,
+    "tess_tier": 3,
+    "tess_tier_name": "VERIFIED"
+   },
+   {
+    "askap_tier": 1,
+    "askap_tier_name": "IMPLEMENTED",
+    "claim_class_m1": "transferred_from_radio",
+    "classification": "TRANSFERRED-MODIFIED",
+    "downgraded_from_unchanged_claim": true,
+    "evidence": {
+     "askap_code": [
+      "src/fetch_data.py",
+      "src/gates_module2.py",
+      "src/make_crossmatch.py",
+      "src/make_prereg.py"
+     ],
+     "askap_mutant": null,
+     "askap_receipts": [],
+     "tess_code": [
+      "src/build_final_packet_m6.py",
+      "src/gates_module2.py",
+      "src/make_mutants_m2.py",
+      "src/schema.py"
+     ],
+     "tess_mutant": "tess-toi-gaia-dr4-audit:run/receipts/mutant_ledger_module2.json#TAP-SILENT-ZERO",
+     "tess_receipts": []
+    },
+    "grade": "IMPLEMENTED",
+    "grade_tier": 1,
+    "name": "TAP-SILENT-ZERO",
+    "note": "radio has no zero-row policy token or receipt; unresolved-target handling exists in fetch_data.py only. The radio-origin claim is only partially supported.",
+    "optical_label_contradiction": false,
+    "single_leg": false,
+    "tess_tier": 3,
+    "tess_tier_name": "VERIFIED"
+   },
+   {
+    "askap_tier": 1,
+    "askap_tier_name": "IMPLEMENTED",
+    "claim_class_m1": "transferred_from_radio",
+    "classification": "TRANSFERRED-MODIFIED",
+    "downgraded_from_unchanged_claim": true,
+    "evidence": {
+     "askap_code": [
+      "src/fetch_data.py",
+      "src/gates_module2.py",
+      "src/make_crossmatch.py",
+      "src/make_prereg.py"
+     ],
+     "askap_mutant": null,
+     "askap_receipts": [],
+     "tess_code": [
+      "src/build_final_packet_m6.py",
+      "src/gates_module2.py",
+      "src/make_mutants_m2.py",
+      "src/query_gaia_dr4_m2.py",
+      "src/schema.py"
+     ],
+     "tess_mutant": "tess-toi-gaia-dr4-audit:run/receipts/mutant_ledger_module2.json#TARGET-COVERAGE-MISS",
+     "tess_receipts": []
+    },
+    "grade": "IMPLEMENTED",
+    "grade_tier": 1,
+    "name": "TARGET-COVERAGE-MISS",
+    "note": "radio coverage is asserted as target-resolution counts inside gates_module2 (no token, no mutant); optical mutates a dropped target (M10).",
+    "optical_label_contradiction": false,
+    "single_leg": false,
+    "tess_tier": 3,
+    "tess_tier_name": "VERIFIED"
+   },
+   {
+    "askap_tier": 0,
+    "askap_tier_name": "ABSENT",
+    "claim_class_m1": "optical_specific_added",
+    "classification": "OPTICAL-SPECIFIC",
+    "downgraded_from_unchanged_claim": false,
+    "evidence": {
+     "askap_code": [],
+     "askap_mutant": null,
+     "askap_receipts": [],
+     "tess_code": [
+      "src/build_final_packet_m6.py",
+      "src/gates_module3.py",
+      "src/make_mutants_m3.py",
+      "src/make_splits.py",
+      "src/schema.py"
+     ],
+     "tess_mutant": "tess-toi-gaia-dr4-audit:run/receipts/mutant_ledger_module3.json#DILUTION-DOUBLE-APPLY",
+     "tess_receipts": []
+    },
+    "grade": "VERIFIED",
+    "grade_tier": 3,
+    "name": "DILUTION-DOUBLE-APPLY",
+    "note": "no radio referent: dilution correction of blended photometry has no Stokes-V analogue.",
+    "optical_label_contradiction": false,
+    "single_leg": true,
+    "tess_tier": 3,
+    "tess_tier_name": "VERIFIED"
+   },
+   {
+    "askap_tier": 0,
+    "askap_tier_name": "ABSENT",
+    "claim_class_m1": "optical_specific_added",
+    "classification": "OPTICAL-SPECIFIC",
+    "downgraded_from_unchanged_claim": false,
+    "evidence": {
+     "askap_code": [],
+     "askap_mutant": null,
+     "askap_receipts": [],
+     "tess_code": [
+      "src/build_final_packet_m6.py",
+      "src/gates_module3.py",
+      "src/make_mutants_m3.py",
+      "src/schema.py"
+     ],
+     "tess_mutant": "tess-toi-gaia-dr4-audit:run/receipts/mutant_ledger_module3.json#DILUTION-ZERO",
+     "tess_receipts": []
+    },
+    "grade": "VERIFIED",
+    "grade_tier": 3,
+    "name": "DILUTION-ZERO",
+    "note": "no radio referent (optical blend dilution only).",
+    "optical_label_contradiction": false,
+    "single_leg": true,
+    "tess_tier": 3,
+    "tess_tier_name": "VERIFIED"
+   },
+   {
+    "askap_tier": 3,
+    "askap_tier_name": "VERIFIED",
+    "claim_class_m1": "optical_specific_added",
+    "classification": "TRANSFERRED-MODIFIED",
+    "downgraded_from_unchanged_claim": false,
+    "evidence": {
+     "askap_code": [
+      "src/gates_module5.py",
+      "src/make_mutants.py",
+      "src/run_module5.sh",
+      "src/run_module6.sh"
+     ],
+     "askap_mutant": "askap-racs-low2-stokesv-audit:run/receipts/mutant_ledger_module6.json#PM-EPOCH-DRIFT",
+     "askap_receipts": [],
+     "tess_code": [
+      "src/build_final_packet_m6.py",
+      "src/gates_module2.py",
+      "src/make_mutants_m2.py",
+      "src/schema.py"
+     ],
+     "tess_mutant": "tess-toi-gaia-dr4-audit:run/receipts/mutant_ledger_module2.json#EPOCH-DRIFT",
+     "tess_receipts": []
+    },
+    "grade": "VERIFIED",
+    "grade_tier": 3,
+    "name": "EPOCH-DRIFT",
+    "note": "labelled optical-specific but the radio leg carries the same invariant as PM-EPOCH-DRIFT (mutant-verified, ledger module5). Radio pins a PM-config epoch; optical propagates per-row ref_epoch -> MODIFIED, and the optical_specific label is a contradiction.",
+    "optical_label_contradiction": true,
+    "single_leg": false,
+    "tess_tier": 3,
+    "tess_tier_name": "VERIFIED"
+   },
+   {
+    "askap_tier": 0,
+    "askap_tier_name": "ABSENT",
+    "claim_class_m1": "optical_specific_added",
+    "classification": "OPTICAL-SPECIFIC",
+    "downgraded_from_unchanged_claim": false,
+    "evidence": {
+     "askap_code": [],
+     "askap_mutant": null,
+     "askap_receipts": [],
+     "tess_code": [
+      "src/build_final_packet_m6.py",
+      "src/gates_module3.py",
+      "src/make_mutants_m3.py",
+      "src/make_splits.py",
+      "src/schema.py"
+     ],
+     "tess_mutant": "tess-toi-gaia-dr4-audit:run/receipts/mutant_ledger_module3.json#HOST-SWAP",
+     "tess_receipts": []
+    },
+    "grade": "VERIFIED",
+    "grade_tier": 3,
+    "name": "HOST-SWAP",
+    "note": "no radio referent (Gaia host-identification swap).",
+    "optical_label_contradiction": false,
+    "single_leg": true,
+    "tess_tier": 3,
+    "tess_tier_name": "VERIFIED"
+   },
+   {
+    "askap_tier": 0,
+    "askap_tier_name": "ABSENT",
+    "claim_class_m1": "optical_specific_added",
+    "classification": "OPTICAL-SPECIFIC",
+    "downgraded_from_unchanged_claim": false,
+    "evidence": {
+     "askap_code": [],
+     "askap_mutant": null,
+     "askap_receipts": [],
+     "tess_code": [
+      "src/build_final_packet_m6.py",
+      "src/schema.py"
+     ],
+     "tess_mutant": "tess-toi-gaia-dr4-audit:run/receipts/mutant_ledger_module4.json#M4-NSS-DROP",
+     "tess_receipts": []
+    },
+    "grade": "VERIFIED",
+    "grade_tier": 3,
+    "name": "M4-NSS-DROP",
+    "note": "no radio referent (Gaia nss_* companion join).",
+    "optical_label_contradiction": false,
+    "single_leg": true,
+    "tess_tier": 3,
+    "tess_tier_name": "VERIFIED"
+   },
+   {
+    "askap_tier": 3,
+    "askap_tier_name": "VERIFIED",
+    "claim_class_m1": "optical_specific_added",
+    "classification": "TRANSFERRED-MODIFIED",
+    "downgraded_from_unchanged_claim": false,
+    "evidence": {
+     "askap_code": [
+      "src/gates_module5.py",
+      "src/make_mutants.py",
+      "src/run_module5.sh",
+      "src/run_module6.sh"
+     ],
+     "askap_mutant": "askap-racs-low2-stokesv-audit:run/receipts/mutant_ledger_module6.json#PM-ZERO-COLLAPSE",
+     "askap_receipts": [],
+     "tess_code": [
+      "src/build_final_packet_m6.py",
+      "src/schema.py"
+     ],
+     "tess_mutant": "tess-toi-gaia-dr4-audit:run/receipts/mutant_ledger_module4.json#M4-PM-ZERO-COLLAPSE",
+     "tess_receipts": []
+    },
+    "grade": "VERIFIED",
+    "grade_tier": 3,
+    "name": "M4-PM-ZERO-COLLAPSE",
+    "note": "both legs mutant-verify 'proper motion may not be silently zeroed', but optical applies it to per-row propagated astrometry with a tri-state provenance sentinel while radio gates a module-level PM receipt -> MODIFIED.",
+    "optical_label_contradiction": true,
+    "single_leg": false,
+    "tess_tier": 3,
+    "tess_tier_name": "VERIFIED"
+   },
+   {
+    "askap_tier": 0,
+    "askap_tier_name": "ABSENT",
+    "claim_class_m1": "optical_specific_added",
+    "classification": "OPTICAL-SPECIFIC",
+    "downgraded_from_unchanged_claim": false,
+    "evidence": {
+     "askap_code": [],
+     "askap_mutant": null,
+     "askap_receipts": [],
+     "tess_code": [
+      "src/build_final_packet_m6.py",
+      "src/schema.py"
+     ],
+     "tess_mutant": "tess-toi-gaia-dr4-audit:run/receipts/mutant_ledger_module4.json#M4-RUWE-BLIND",
+     "tess_receipts": []
+    },
+    "grade": "VERIFIED",
+    "grade_tier": 3,
+    "name": "M4-RUWE-BLIND",
+    "note": "no radio referent (Gaia RUWE astrometric-quality lock).",
+    "optical_label_contradiction": false,
+    "single_leg": true,
+    "tess_tier": 3,
+    "tess_tier_name": "VERIFIED"
+   },
+   {
+    "askap_tier": 3,
+    "askap_tier_name": "VERIFIED",
+    "claim_class_m1": "optical_specific_added",
+    "classification": "TRANSFERRED-MODIFIED",
+    "downgraded_from_unchanged_claim": false,
+    "evidence": {
+     "askap_code": [
+      "src/gates_module4.py",
+      "src/make_mutants.py",
+      "src/run_module4.sh",
+      "src/run_module5.sh",
+      "src/run_module6.sh"
+     ],
+     "askap_mutant": "askap-racs-low2-stokesv-audit:run/receipts/mutant_ledger_module6.json#M4-CEILING-BREACH",
+     "askap_receipts": [],
+     "tess_code": [
+      "src/build_final_packet_m6.py",
+      "src/compute_sensitivity_m5.py",
+      "src/gates_module5.py",
+      "src/make_mutants_m5.py",
+      "src/schema.py"
+     ],
+     "tess_mutant": "tess-toi-gaia-dr4-audit:run/receipts/mutant_ledger_module5.json#M5-CEILING-BREACH",
+     "tess_receipts": []
+    },
+    "grade": "VERIFIED",
+    "grade_tier": 3,
+    "name": "M5-CEILING-BREACH",
+    "note": "both legs mutant-verify a ceiling breach, but the radio ceiling is a pre-registered sensitivity-threshold sweep and the optical ceiling is a Wilson-derived false-positive-rate bound -> MODIFIED; optical_specific label is a contradiction.",
+    "optical_label_contradiction": true,
+    "single_leg": false,
+    "tess_tier": 3,
+    "tess_tier_name": "VERIFIED"
+   },
+   {
+    "askap_tier": 1,
+    "askap_tier_name": "IMPLEMENTED",
+    "claim_class_m1": "optical_specific_added",
+    "classification": "TRANSFERRED-MODIFIED",
+    "downgraded_from_unchanged_claim": false,
+    "evidence": {
+     "askap_code": [
+      "src/gates_module4.py"
+     ],
+     "askap_mutant": null,
+     "askap_receipts": [],
+     "tess_code": [
+      "src/build_final_packet_m6.py",
+      "src/make_mutants_m5.py",
+      "src/schema.py"
+     ],
+     "tess_mutant": "tess-toi-gaia-dr4-audit:run/receipts/mutant_ledger_module5.json#M5-SWEEP-DRIFT",
+     "tess_receipts": []
+    },
+    "grade": "IMPLEMENTED",
+    "grade_tier": 1,
+    "name": "M5-SWEEP-DRIFT",
+    "note": "radio pins the sweep table hash inside gates_module4 (SWEEP-HASH) with no mutant; optical mutates sweep rows (M20).",
+    "optical_label_contradiction": true,
+    "single_leg": false,
+    "tess_tier": 3,
+    "tess_tier_name": "VERIFIED"
+   },
+   {
+    "askap_tier": 3,
+    "askap_tier_name": "VERIFIED",
+    "claim_class_m1": "optical_specific_added",
+    "classification": "TRANSFERRED-MODIFIED",
+    "downgraded_from_unchanged_claim": false,
+    "evidence": {
+     "askap_code": [
+      "src/gates_module2.py",
+      "src/make_prereg.py",
+      "src/run_module2.sh",
+      "src/run_module3.sh",
+      "src/run_module4.sh",
+      "src/run_module5.sh",
+      "src/run_module6.sh"
+     ],
+     "askap_mutant": "askap-racs-low2-stokesv-audit:run/receipts/mutant_ledger_module6.json#CONTROL-COLLAPSE",
+     "askap_receipts": [],
+     "tess_code": [
+      "src/build_final_packet_m6.py",
+      "src/gates_module2.py",
+      "src/make_mutants_m2.py",
+      "src/schema.py"
+     ],
+     "tess_mutant": "tess-toi-gaia-dr4-audit:run/receipts/mutant_ledger_module2.json#NEG-CONTROL-INVERTED",
+     "tess_receipts": []
+    },
+    "grade": "VERIFIED",
+    "grade_tier": 3,
+    "name": "NEG-CONTROL-INVERTED",
+    "note": "shared invariant 'the control arm must stay inert'; radio collapses the control, optical inverts it (a control that fires). Both mutant-verified, predicates dual rather than identical -> MODIFIED.",
+    "optical_label_contradiction": true,
+    "single_leg": false,
+    "tess_tier": 3,
+    "tess_tier_name": "VERIFIED"
+   },
+   {
+    "askap_tier": 0,
+    "askap_tier_name": "ABSENT",
+    "claim_class_m1": "optical_specific_added",
+    "classification": "OPTICAL-SPECIFIC",
+    "downgraded_from_unchanged_claim": false,
+    "evidence": {
+     "askap_code": [],
+     "askap_mutant": null,
+     "askap_receipts": [],
+     "tess_code": [
+      "src/build_final_packet_m6.py",
+      "src/gates_module2.py",
+      "src/make_mutants_m2.py",
+      "src/query_gaia_dr4_m2.py",
+      "src/schema.py"
+     ],
+     "tess_mutant": "tess-toi-gaia-dr4-audit:run/receipts/mutant_ledger_module2.json#OUT-OF-CONE",
+     "tess_receipts": []
+    },
+    "grade": "VERIFIED",
+    "grade_tier": 3,
+    "name": "OUT-OF-CONE",
+    "note": "no radio referent at row level: radio cone geometry is pinned at query-text level (PIN-MISMATCH), never per source row.",
+    "optical_label_contradiction": false,
+    "single_leg": true,
+    "tess_tier": 3,
+    "tess_tier_name": "VERIFIED"
+   },
+   {
+    "askap_tier": 1,
+    "askap_tier_name": "IMPLEMENTED",
+    "claim_class_m1": "optical_specific_added",
+    "classification": "TRANSFERRED-MODIFIED",
+    "downgraded_from_unchanged_claim": false,
+    "evidence": {
+     "askap_code": [
+      "src/gates_module2.py"
+     ],
+     "askap_mutant": null,
+     "askap_receipts": [],
+     "tess_code": [
+      "src/build_final_packet_m6.py",
+      "src/gates_module3.py",
+      "src/make_mutants_m3.py",
+      "src/schema.py"
+     ],
+     "tess_mutant": "tess-toi-gaia-dr4-audit:run/receipts/mutant_ledger_module3.json#RADIUS-UNSCALED",
+     "tess_receipts": []
+    },
+    "grade": "IMPLEMENTED",
+    "grade_tier": 1,
+    "name": "RADIUS-UNSCALED",
+    "note": "radio has a RADIUS-DRIFT check on the pinned search radius (gates_module2) but no paired mutant; optical mutates unscaled radii (M14).",
+    "optical_label_contradiction": true,
+    "single_leg": false,
+    "tess_tier": 3,
+    "tess_tier_name": "VERIFIED"
+   },
+   {
+    "askap_tier": 3,
+    "askap_tier_name": "VERIFIED",
+    "claim_class_m1": "optical_specific_added",
+    "classification": "TRANSFERRED-UNCHANGED",
+    "downgraded_from_unchanged_claim": false,
+    "evidence": {
+     "askap_code": [
+      "src/gates.py",
+      "src/make_prereg.py",
+      "src/run_gates.sh",
+      "src/run_module2.sh",
+      "src/run_module3.sh",
+      "src/run_module4.sh",
+      "src/run_module5.sh",
+      "src/run_module6.sh"
+     ],
+     "askap_mutant": "askap-racs-low2-stokesv-audit:run/receipts/mutant_ledger_module6.json#SCHEMA-DRIFT",
+     "askap_receipts": [],
+     "tess_code": [
+      "src/build_final_packet_m6.py",
+      "src/fetch_toi.py",
+      "src/gates_module1.py",
+      "src/gates_module6.py",
+      "src/make_mutants.py",
+      "src/pin_gaia_dr4_schema.py",
+      "src/schema.py"
+     ],
+     "tess_mutant": "tess-toi-gaia-dr4-audit:run/receipts/mutant_ledger_module1.json#SCHEMA-DRIFT",
+     "tess_receipts": []
+    },
+    "grade": "TRANSFERRED-UNCHANGED",
+    "grade_tier": 4,
+    "name": "SCHEMA-DRIFT",
+    "note": "identical predicate and identical token on both legs: delivered columns must equal the pinned schema referent; mutant-verified in both ledgers.",
+    "optical_label_contradiction": true,
+    "single_leg": false,
+    "tess_tier": 3,
+    "tess_tier_name": "VERIFIED"
+   },
+   {
+    "askap_tier": 1,
+    "askap_tier_name": "IMPLEMENTED",
+    "claim_class_m1": "transferred_supporting_controls",
+    "classification": "TRANSFERRED-MODIFIED",
+    "downgraded_from_unchanged_claim": true,
+    "evidence": {
+     "askap_code": [
+      "src/fetch_data.py",
+      "src/gates_module2.py",
+      "src/make_crossmatch.py",
+      "src/make_prereg.py"
+     ],
+     "askap_mutant": null,
+     "askap_receipts": [],
+     "tess_code": [],
+     "tess_mutant": null,
+     "tess_receipts": [
+      "tess-toi-gaia-dr4-audit:run/receipts/m2g_verdict.json"
+     ]
+    },
+    "grade": "IMPLEMENTED",
+    "grade_tier": 1,
+    "name": "TAP-UNRESOLVED",
+    "note": "supporting control, never mutated on either leg; radio evidence is source-level only (fetch_data.py), optical evidence is the module-2 gate verdict.",
+    "optical_label_contradiction": false,
+    "single_leg": false,
+    "tess_tier": 2,
+    "tess_tier_name": "INVOKED"
+   },
+   {
+    "askap_tier": 2,
+    "askap_tier_name": "INVOKED",
+    "claim_class_m1": "transferred_supporting_controls",
+    "classification": "TRANSFERRED-MODIFIED",
+    "downgraded_from_unchanged_claim": true,
+    "evidence": {
+     "askap_code": [
+      "src/gates.py",
+      "src/gates_module2.py",
+      "src/gates_module5.py",
+      "src/make_crossmatch.py",
+      "src/make_mutants.py",
+      "src/make_prereg.py",
+      "src/run_gates.sh",
+      "src/run_module2.sh",
+      "src/run_module3.sh",
+      "src/run_module4.sh",
+      "src/run_module5.sh",
+      "src/run_module6.sh"
+     ],
+     "askap_mutant": null,
+     "askap_receipts": [
+      "askap-racs-low2-stokesv-audit:run/preflight/SHA256SUMS"
+     ],
+     "tess_code": [],
+     "tess_mutant": null,
+     "tess_receipts": [
+      "tess-toi-gaia-dr4-audit:run/preflight/SHA256SUMS"
+     ]
+    },
+    "grade": "INVOKED",
+    "grade_tier": 2,
+    "name": "SHA256SUMS-BOUNDED",
+    "note": "bounded pinned-set manifest (the manifest excludes itself) exists on both legs as an execution artefact, but no paired mutant proves it -> cannot claim unchanged enforcement.",
+    "optical_label_contradiction": false,
+    "single_leg": false,
+    "tess_tier": 2,
+    "tess_tier_name": "INVOKED"
+   },
+   {
+    "askap_tier": 2,
+    "askap_tier_name": "INVOKED",
+    "claim_class_m1": "transferred_supporting_controls",
+    "classification": "TRANSFERRED-MODIFIED",
+    "downgraded_from_unchanged_claim": true,
+    "evidence": {
+     "askap_code": [
+      "src/gates.py"
+     ],
+     "askap_mutant": null,
+     "askap_receipts": [
+      "askap-racs-low2-stokesv-audit:run/receipts/LC_path_leaks.json"
+     ],
+     "tess_code": [],
+     "tess_mutant": null,
+     "tess_receipts": []
+    },
+    "grade": "INVOKED",
+    "grade_tier": 2,
+    "name": "LEAK-ZERO",
+    "note": "same intent (no machine-local absolute path in receipts); radio has an executed LC receipt, optical only a G0 self-scan; neither is mutant-proven.",
+    "optical_label_contradiction": false,
+    "single_leg": true,
+    "tess_tier": 0,
+    "tess_tier_name": "ABSENT"
+   },
+   {
+    "askap_tier": 3,
+    "askap_tier_name": "VERIFIED",
+    "claim_class_m1": "transferred_supporting_controls",
+    "classification": "CONFLICT-UNRESOLVED",
+    "downgraded_from_unchanged_claim": true,
+    "evidence": {
+     "askap_code": [
+      "src/gates_module5.py",
+      "src/make_mutants.py",
+      "src/run_module5.sh",
+      "src/run_module6.sh"
+     ],
+     "askap_mutant": "askap-racs-low2-stokesv-audit:run/receipts/mutant_ledger_module6.json#PM-ZERO-COLLAPSE",
+     "askap_receipts": [],
+     "tess_code": [
+      "src/build_final_packet_m6.py",
+      "src/schema.py"
+     ],
+     "tess_mutant": "tess-toi-gaia-dr4-audit:run/receipts/mutant_ledger_module4.json#M4-PM-ZERO-COLLAPSE",
+     "tess_receipts": []
+    },
+    "grade": "VERIFIED",
+    "grade_tier": 3,
+    "name": "PM-ZERO-COLLAPSE",
+    "note": "registry double-count: this transferred_supporting_control entry is the same mechanism as optical_specific M4-PM-ZERO-COLLAPSE, so the 29-hypothesis partition contains a duplicate mechanism (27 distinct).",
+    "optical_label_contradiction": false,
+    "single_leg": false,
+    "tess_tier": 3,
+    "tess_tier_name": "VERIFIED"
+   },
+   {
+    "askap_tier": 3,
+    "askap_tier_name": "VERIFIED",
+    "claim_class_m1": "transferred_supporting_controls",
+    "classification": "CONFLICT-UNRESOLVED",
+    "downgraded_from_unchanged_claim": true,
+    "evidence": {
+     "askap_code": [
+      "src/gates_module6.py",
+      "src/make_final_packet.py",
+      "src/make_mutants.py",
+      "src/run_module6.sh"
+     ],
+     "askap_mutant": "askap-racs-low2-stokesv-audit:run/receipts/mutant_ledger_module6.json#FINAL-PACKET-DRIFT",
+     "askap_receipts": [],
+     "tess_code": [
+      "src/build_final_packet_m6.py",
+      "src/gates_module6.py",
+      "src/make_mutants_m6.py",
+      "src/schema.py"
+     ],
+     "tess_mutant": "tess-toi-gaia-dr4-audit:run/receipts/mutant_ledger_module6.json#M6-FINAL-PACKET-DRIFT",
+     "tess_receipts": []
+    },
+    "grade": "VERIFIED",
+    "grade_tier": 3,
+    "name": "FINAL-PACKET-DRIFT",
+    "note": "registry double-count: duplicate of M6-FINAL-PACKET-DRIFT under the radio token name; both refer to one mechanism.",
+    "optical_label_contradiction": false,
+    "single_leg": false,
+    "tess_tier": 3,
+    "tess_tier_name": "VERIFIED"
+   },
+   {
+    "askap_tier": 0,
+    "askap_tier_name": "ABSENT",
+    "claim_class_m1": "optical_specific_supporting_controls",
+    "classification": "OPTICAL-SPECIFIC",
+    "downgraded_from_unchanged_claim": false,
+    "evidence": {
+     "askap_code": [],
+     "askap_mutant": null,
+     "askap_receipts": [],
+     "tess_code": [],
+     "tess_mutant": null,
+     "tess_receipts": [
+      "tess-toi-gaia-dr4-audit:run/receipts/m1_identity_contract.json"
+     ]
+    },
+    "grade": "INVOKED",
+    "grade_tier": 2,
+    "name": "IDENTITY-CONTRACT-14",
+    "note": "optical-only 14-field module-ownership contract (Module 1 identity ledger).",
+    "optical_label_contradiction": false,
+    "single_leg": true,
+    "tess_tier": 2,
+    "tess_tier_name": "INVOKED"
+   },
+   {
+    "askap_tier": 0,
+    "askap_tier_name": "ABSENT",
+    "claim_class_m1": "optical_specific_supporting_controls",
+    "classification": "OPTICAL-SPECIFIC",
+    "downgraded_from_unchanged_claim": false,
+    "evidence": {
+     "askap_code": [],
+     "askap_mutant": null,
+     "askap_receipts": [],
+     "tess_code": [],
+     "tess_mutant": null,
+     "tess_receipts": [
+      "tess-toi-gaia-dr4-audit:run/receipts/m4_astrometry_receipt.json",
+      "tess-toi-gaia-dr4-audit:run/receipts/m5_priority_table.csv"
+     ]
+    },
+    "grade": "INVOKED",
+    "grade_tier": 2,
+    "name": "REF-EPOCH-OBSERVED",
+    "note": "optical-only: gaia_ref_epoch vs observation epoch propagation column.",
+    "optical_label_contradiction": false,
+    "single_leg": true,
+    "tess_tier": 2,
+    "tess_tier_name": "INVOKED"
+   }
+  ],
+  "summary": {
+   "askap_verified_families": 13,
+   "classification_counts": {
+    "CONFLICT-UNRESOLVED": 2,
+    "OPTICAL-SPECIFIC": 8,
+    "TRANSFERRED-MODIFIED": 16,
+    "TRANSFERRED-UNCHANGED": 3
+   },
+   "distinct_mechanisms": 27,
+   "downgraded": [
+    "CHUNK-HASH-DRIFT",
+    "FINAL-PACKET-DRIFT",
+    "LABEL-LEAK",
+    "LEAK-ZERO",
+    "MERGE-DRIFT",
+    "METRIC-DRIFT",
+    "PM-ZERO-COLLAPSE",
+    "SHA256SUMS-BOUNDED",
+    "SHIFT-COLLAPSE",
+    "TAP-SILENT-ZERO",
+    "TAP-UNRESOLVED",
+    "TARGET-COVERAGE-MISS"
+   ],
+   "grade_counts": {
+    "ABSENT": 0,
+    "IMPLEMENTED": 6,
+    "INVOKED": 5,
+    "TRANSFERRED-UNCHANGED": 3,
+    "VERIFIED": 15
+   },
+   "hypothesis_count": 29,
+   "m1_claim_counts": {
+    "optical_specific_added": 13,
+    "optical_specific_supporting_controls": 2,
+    "transferred_from_radio": 9,
+    "transferred_supporting_controls": 5
+   },
+   "optical_label_contradictions": [
+    "EPOCH-DRIFT",
+    "M4-PM-ZERO-COLLAPSE",
+    "M5-CEILING-BREACH",
+    "M5-SWEEP-DRIFT",
+    "NEG-CONTROL-INVERTED",
+    "RADIUS-UNSCALED",
+    "SCHEMA-DRIFT"
+   ],
+   "tess_verified_families": 22
+  }
+ },
+ "section_b_operational_cost": {
+  "ASKAP_radio": {
+   "gates": {
+    "distinct_gate_labels": 15,
+    "gate_source_files": 6,
+    "labels": [
+     "G0",
+     "G1",
+     "G2",
+     "LC",
+     "M2D",
+     "M2E",
+     "M2F",
+     "M2G",
+     "M2H",
+     "M3G",
+     "M3P",
+     "m2a",
+     "m2b",
+     "m2c",
+     "m4g"
+    ],
+    "verdict_receipts": 0
+   },
+   "git_commits": 13,
+   "loc": {
+    "governance_files": 11,
+    "governance_loc": 4099,
+    "governance_to_science_ratio": 1.3387,
+    "science_files": 12,
+    "science_loc": 3062,
+    "total_loc": 7161
+   },
+   "mutant_distinct_families": 13,
+   "mutant_families_verified": 13,
+   "mutant_ledger_files": 6,
+   "mutant_ledger_rows_sum": 51,
+   "pinned_files_sha256sums": 775,
+   "wall_clock": {
+    "ledgers_flagging_clock_free": 6,
+    "note": "NOT-RECORDED means the field is absent from every receipt, not zero",
+    "receipt_files_with_timing": 0,
+    "recorded_seconds_total": "NOT-RECORDED",
+    "timing_fields": 0
+   }
+  },
+  "TESS_optical": {
+   "gates": {
+    "distinct_gate_labels": 5,
+    "gate_source_files": 6,
+    "labels": [
+     "M1G",
+     "M2G",
+     "M3G",
+     "M4G",
+     "None"
+    ],
+    "verdict_receipts": 6
+   },
+   "git_commits": 6,
+   "loc": {
+    "governance_files": 17,
+    "governance_loc": 7146,
+    "governance_to_science_ratio": 1.7324,
+    "science_files": 18,
+    "science_loc": 4125,
+    "total_loc": 11271
+   },
+   "mutant_distinct_families": 22,
+   "mutant_families_verified": 22,
+   "mutant_ledger_files": 6,
+   "mutant_ledger_rows_sum": 22,
+   "pinned_files_sha256sums": 179,
+   "wall_clock": {
+    "ledgers_flagging_clock_free": 0,
+    "note": "NOT-RECORDED means the field is absent from every receipt, not zero",
+    "receipt_files_with_timing": 3,
+    "recorded_seconds_total": 1880.748,
+    "timing_fields": 108
+   }
+  },
+  "comparison": {
+   "askap_gov_share": 57.24,
+   "askap_ratio": 1.3387,
+   "classification_rule": "file stem matches ^(gates?[_.].*|check_gate.*|make_(mutants|g0|prereg|splits).*|pin_.*|mutants.*|sums.*|printed_form.*|novelty_vet.*|schema|.*_gate|.*_check)$ or the basename contains final_packet/final_review -> governance/gate/mutant/verification; else science/pipeline",
+   "tess_gov_share": 63.4,
+   "tess_ratio": 1.7324
+  }
+ },
+ "section_c_fpr_drift": {
+  "ceiling": 0.0936786,
+  "ceiling_source": "tess-toi-gaia-dr4-audit:run/receipts/final_review_packet.json#tier1_fp_ceiling (cal_val z=3 upper bound)",
+  "denominator_rule": "disposition==CP and all of ['ruwe', 'radial_velocity_error', 'nss_match_flag', 'D_gaia_g_proxy_r42', 'tess_mag'] non-empty; flagged tier==TIER-1-MULTI-SIGNAL",
+  "drift": {
+   "cal_test_ci_excludes_ceiling": false,
+   "cal_train_rate": 0.103529,
+   "cal_val_ci_excludes_ceiling": true,
+   "headline_4_09x_check": 4.0851,
+   "ratio_test_over_val": 4.0851,
+   "two_proportion_p_two_sided": 0.0151,
+   "two_proportion_z": 2.4295
+  },
+  "interpretation": [
+   "the 9.37%% ceiling lies INSIDE the cal_test Wilson CI, so the test half is consistent with the ceiling",
+   "the ceiling lies OUTSIDE the cal_val CI because the ceiling was derived FROM cal_val (z=3 upper bound of 3/144)",
+   "cal_train FPR (0.1035) already exceeds the ceiling, so val-vs-test is within the observed train spread; the '4.09x drift' framing is a small-denominator artefact"
+  ],
+  "referent": "tess-toi-gaia-dr4-audit:run/receipts/m5_priority_table.csv",
+  "splits": {
+   "cal_test": {
+    "flagged": {
+     "D_gaia_g_proxy_r42": {
+      "mean": 0.6671,
+      "mean_abs_dev": 0.7415,
+      "median": 0.1576,
+      "n": 12
+     },
+     "abs_galactic_latitude": {
+      "mean": 22.3298,
+      "mean_abs_dev": 14.2272,
+      "median": 18.1434,
+      "n": 12
+     },
+     "host_phot_g_mean_mag": {
+      "mean": 11.9677,
+      "mean_abs_dev": 1.8413,
+      "median": 11.5414,
+      "n": 12
+     },
+     "n": 12,
+     "nss_match_share": 0.9167,
+     "ruwe": {
+      "mean": 1.042,
+      "mean_abs_dev": 0.0523,
+      "median": 1.0406,
+      "n": 12
+     }
+    },
+    "fpr": {
+     "ceiling_inside_ci": true,
+     "denominator": 141,
+     "flagged": 12,
+     "rate": 0.085106,
+     "wilson95": [
+      0.049354,
+      0.142866
+     ]
+    },
+    "population": {
+     "abs_galactic_latitude": {
+      "mean": 33.8809,
+      "mean_abs_dev": 16.1005,
+      "median": 31.8585,
+      "n": 141
+     },
+     "host_phot_g_mean_mag": {
+      "mean": 11.2452,
+      "mean_abs_dev": 1.4494,
+      "median": 11.2821,
+      "n": 141
+     },
+     "n": 141,
+     "nss_match_share": 0.1277,
+     "ruwe": {
+      "mean": 1.017,
+      "mean_abs_dev": 0.0343,
+      "median": 1.0104,
+      "n": 141
+     },
+     "sky_groups": {
+      "distinct": 119,
+      "max_group_rows": 4,
+      "top3_group_row_share": 0.0709
+     }
+    }
+   },
+   "cal_train": {
+    "flagged": {
+     "D_gaia_g_proxy_r42": {
+      "mean": 0.2396,
+      "mean_abs_dev": 0.2648,
+      "median": 0.0608,
+      "n": 44
+     },
+     "abs_galactic_latitude": {
+      "mean": 22.8918,
+      "mean_abs_dev": 12.7477,
+      "median": 20.2485,
+      "n": 44
+     },
+     "host_phot_g_mean_mag": {
+      "mean": 11.5548,
+      "mean_abs_dev": 1.2081,
+      "median": 11.3581,
+      "n": 44
+     },
+     "n": 44,
+     "nss_match_share": 0.9091,
+     "ruwe": {
+      "mean": 1.1751,
+      "mean_abs_dev": 0.2283,
+      "median": 1.0319,
+      "n": 44
+     }
+    },
+    "fpr": {
+     "ceiling_inside_ci": true,
+     "denominator": 425,
+     "flagged": 44,
+     "rate": 0.103529,
+     "wilson95": [
+      0.078029,
+      0.136132
+     ]
+    },
+    "population": {
+     "abs_galactic_latitude": {
+      "mean": 33.7819,
+      "mean_abs_dev": 15.5843,
+      "median": 32.8115,
+      "n": 425
+     },
+     "host_phot_g_mean_mag": {
+      "mean": 11.19,
+      "mean_abs_dev": 1.5111,
+      "median": 11.1311,
+      "n": 425
+     },
+     "n": 425,
+     "nss_match_share": 0.1412,
+     "ruwe": {
+      "mean": 1.037,
+      "mean_abs_dev": 0.0629,
+      "median": 1.0073,
+      "n": 425
+     },
+     "sky_groups": {
+      "distinct": 369,
+      "max_group_rows": 5,
+      "top3_group_row_share": 0.0306
+     }
+    }
+   },
+   "cal_val": {
+    "flagged": {
+     "D_gaia_g_proxy_r42": {
+      "mean": 0.3275,
+      "mean_abs_dev": 0.368,
+      "median": 0.0725,
+      "n": 3
+     },
+     "abs_galactic_latitude": {
+      "mean": 11.9635,
+      "mean_abs_dev": 4.165,
+      "median": 11.5292,
+      "n": 3
+     },
+     "host_phot_g_mean_mag": {
+      "mean": 11.3013,
+      "mean_abs_dev": 1.2614,
+      "median": 11.9761,
+      "n": 3
+     },
+     "n": 3,
+     "nss_match_share": 1.0,
+     "ruwe": {
+      "mean": 1.0459,
+      "mean_abs_dev": 0.0934,
+      "median": 0.9912,
+      "n": 3
+     }
+    },
+    "fpr": {
+     "ceiling_inside_ci": false,
+     "denominator": 144,
+     "flagged": 3,
+     "rate": 0.020833,
+     "wilson95": [
+      0.00711,
+      0.059458
+     ]
+    },
+    "population": {
+     "abs_galactic_latitude": {
+      "mean": 31.3928,
+      "mean_abs_dev": 17.7126,
+      "median": 26.8811,
+      "n": 144
+     },
+     "host_phot_g_mean_mag": {
+      "mean": 10.9414,
+      "mean_abs_dev": 1.4815,
+      "median": 11.1308,
+      "n": 144
+     },
+     "n": 144,
+     "nss_match_share": 0.0625,
+     "ruwe": {
+      "mean": 1.0097,
+      "mean_abs_dev": 0.0385,
+      "median": 1.0011,
+      "n": 144
+     },
+     "sky_groups": {
+      "distinct": 119,
+      "max_group_rows": 4,
+      "top3_group_row_share": 0.0833
+     }
+    }
+   }
+  },
+  "z95": 1.959963984540054
+ },
+ "section_d_matched_cp_fp": {
+  "caliper_std_units": 0.2,
+  "labeled": {
+   "cp": 768,
+   "fp": 1268,
+   "n": 2036
+  },
+  "matched": {
+   "candidate_pairs_within_caliper": 9008,
+   "mean_pair_distance": 0.0656,
+   "n_pairs": 528
+  },
+  "matched_subset": {
+   "balance": {
+    "abs_galactic_latitude": {
+     "cp_mean": 26.2044,
+     "fp_mean": 26.1285,
+     "smd": 0.0044
+    },
+    "host_phot_g_mean_mag": {
+     "cp_mean": 11.3585,
+     "fp_mean": 11.3647,
+     "smd": -0.0037
+    }
+   },
+   "cp_nss_coverage_rate": 1.0,
+   "cp_nss_match_rate": 0.1856,
+   "fp_nss_coverage_rate": 1.0,
+   "fp_nss_match_rate": 0.5473,
+   "median_dilution_r21.0": {
+    "cp": 0.002108,
+    "fp": 0.011998,
+    "fp_over_cp": 5.692
+   },
+   "median_dilution_r31.5": {
+    "cp": 0.00721,
+    "fp": 0.031306,
+    "fp_over_cp": 4.342
+   },
+   "median_dilution_r42.0": {
+    "cp": 0.016683,
+    "fp": 0.052853,
+    "fp_over_cp": 3.168
+   }
+  },
+  "method": "deterministic global-optimal greedy 1:1 nearest-neighbour on standardised (host_phot_g_mean_mag, |galactic b|); candidate pairs sorted by (distance, cp index, fp index); accept if both unused and distance <= caliper",
+  "pooled_standardisation": {
+   "mean": [
+    11.4539,
+    23.2326
+   ],
+   "sd": [
+    1.8695,
+    19.843
+   ]
+  },
+  "reading": "photometric dilution separation largely disappears under mag/|b| matching (selection effect); the nss_* binary-match gap is untouched by matching (genuine population difference)",
+  "referent": "tess-toi-gaia-dr4-audit:run/receipts/m5_priority_table.csv",
+  "survival": {
+   "dilution_ratio_retained": {
+    "r21.0": 0.212,
+    "r31.5": 0.319,
+    "r42.0": 0.285
+   },
+   "nss_gap_percentage_points_full": 34.55,
+   "nss_gap_percentage_points_matched": 36.17,
+   "nss_gap_retained_share": 1.047
+  },
+  "unmatched_full_labeled": {
+   "balance": {
+    "abs_galactic_latitude": {
+     "cp_mean": 33.2668,
+     "fp_mean": 17.1552,
+     "smd": 0.8669
+    },
+    "host_phot_g_mean_mag": {
+     "cp_mean": 11.2245,
+     "fp_mean": 11.5929,
+     "smd": -0.1955
+    }
+   },
+   "cp_nss_coverage_rate": 1.0,
+   "cp_nss_match_rate": 0.1719,
+   "fp_nss_coverage_rate": 1.0,
+   "fp_nss_match_rate": 0.5174,
+   "median_dilution_r21.0": {
+    "cp": 0.001008,
+    "fp": 0.027088,
+    "fp_over_cp": 26.886
+   },
+   "median_dilution_r31.5": {
+    "cp": 0.004497,
+    "fp": 0.061252,
+    "fp_over_cp": 13.62
+   },
+   "median_dilution_r42.0": {
+    "cp": 0.009836,
+    "fp": 0.109214,
+    "fp_over_cp": 11.103
+   }
+  }
+ }
+}
