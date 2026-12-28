@@ -225,6 +225,11 @@
 #       repos and re-pin each SHA256SUMS file. The only arm that writes under harness/, and the
 #       legitimate repair path when the campaign re-runs.
 # F9: the final line always carries "checks: N" on every arm.
+# Authoritative-receipt immutability is graded on every run but a --sync-* one: every vendored
+# .json/.csv under harness/vendor/ is hashed BEFORE any arm perturbs a byte and re-hashed AFTER
+# all of them finish, so an arm that writes through a hard link or a fixture copy fails closed
+# with RECEIPT-WRITE-THROUGH (src/tools/receipt_immutability_guard.py) instead of leaving every
+# later digest, pin and sums row to grade bytes nothing vouches for any more.
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit 2
 REPO="$(pwd)"
@@ -978,6 +983,20 @@ case "${1:-}" in
 esac
 
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
+
+RIGUARD=src/tools/receipt_immutability_guard.py
+RCSNAP="$TMP/receipt_immutability_snapshot.json"
+case "${1:-}" in
+  # A --sync-* arm re-vendors the snapshot and re-pins its digests, so writing vendored bytes
+  # is its job; it is the one path that must not be graded for doing it.
+  --sync-*) printf 'INFO --sync arm: re-vendoring is expected, immutability guard exempt\n' ;;
+  *) if ! python3 "$RIGUARD" --snapshot "$RCSNAP" --roots harness/vendor \
+        >"$TMP/rcguard_before.log" 2>&1; then
+       printf 'RECEIPT-WRITE-THROUGH the authoritative receipts could not be pinned before the arms\n'
+       cat "$TMP/rcguard_before.log"
+       echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2
+     fi ;;
+esac
 
 # ---------------------------------------------------------------- positive arm
 if [ "$MODE" = pos ]; then
@@ -4630,6 +4649,21 @@ PY
   python3 "$PDFCHK" --check "$TMP/six/vg2_pra_pilot" >/dev/null 2>&1; rc=$?
   [ $rc -eq 0 ] && yes=yes
   yes_ 'control: a JSON-only pilot without a printed_form block passes vacuously' "$yes"
+fi
+
+# The other half of the guard: re-hash the exact paths pinned above. A write-through is a hard
+# defect in every mode, mutant arms included - an arm that damaged the authoritative tree proves
+# nothing - so it fails closed here rather than riding the arm's own exit convention below.
+if [ -f "$RCSNAP" ]; then
+  python3 "$RIGUARD" --verify "$RCSNAP" >"$TMP/rcguard_after.log" 2>&1; rcrc=$?
+  chk 'vendored receipts survived every arm byte-identical (immutability guard)' \
+      "$([ "$rcrc" = 0 ] && printf yes || printf no)" yes
+  if [ "$rcrc" -ne 0 ]; then
+    cat "$TMP/rcguard_after.log"
+    echo "passed: $PASS failed: $FAIL"
+    echo "checks: $N"
+    exit 1
+  fi
 fi
 
 echo "passed: $PASS failed: $FAIL"

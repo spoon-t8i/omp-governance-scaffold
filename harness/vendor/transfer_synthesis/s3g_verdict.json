@@ -1,0 +1,158 @@
+{
+ "artifact": "S3G-VERDICT",
+ "checks": [
+  {
+   "check": "real_tree_pinnable",
+   "detail": "rc=0",
+   "ok": true
+  },
+  {
+   "check": "control_leg_ok",
+   "detail": "pin_rc=0 verify_rc=0",
+   "ok": true
+  },
+  {
+   "check": "control_leg_read_every_receipt",
+   "detail": "read=231 pinned=231",
+   "ok": true
+  },
+  {
+   "check": "isolated_copy_is_faithful",
+   "detail": "rels_equal=True digests_equal=True",
+   "ok": true
+  },
+  {
+   "check": "mutant_write_through_truncation_mutation_is_real",
+   "detail": "digest_moved=True pin_rc=0/0",
+   "ok": true
+  },
+  {
+   "check": "mutant_write_through_truncation_refused",
+   "detail": "rc=1",
+   "ok": true
+  },
+  {
+   "check": "mutant_write_through_truncation_names_offending_receipt",
+   "detail": "harness/vendor/askap_racs_low2/run/module5/pm_receipt.json",
+   "ok": true
+  },
+  {
+   "check": "mutant_write_through_truncation_paired_control_still_ok",
+   "detail": "rc=0",
+   "ok": true
+  },
+  {
+   "check": "mutant_hardlink_truncation_mutation_is_real",
+   "detail": "digest_moved=True pin_rc=0/0",
+   "ok": true
+  },
+  {
+   "check": "mutant_hardlink_truncation_refused",
+   "detail": "rc=1",
+   "ok": true
+  },
+  {
+   "check": "mutant_hardlink_truncation_names_offending_receipt",
+   "detail": "harness/vendor/spherex_ice_pilot/detector_run.json",
+   "ok": true
+  },
+  {
+   "check": "mutant_hardlink_truncation_paired_control_still_ok",
+   "detail": "rc=0",
+   "ok": true
+  },
+  {
+   "check": "guard_refuses_both_modes_at_once",
+   "detail": "rc=2",
+   "ok": true
+  },
+  {
+   "check": "guard_refuses_a_foreign_snapshot",
+   "detail": "rc=2",
+   "ok": true
+  },
+  {
+   "check": "real_vendor_unchanged_by_the_guard",
+   "detail": "rc=0",
+   "ok": true
+  },
+  {
+   "check": "real_vendor_digests_identical_pre_post",
+   "detail": "[]",
+   "ok": true
+  },
+  {
+   "check": "real_vendor_worktree_clean",
+   "detail": "[]",
+   "ok": true
+  },
+  {
+   "check": "docs_gate_invokes_guard_both_ends",
+   "detail": "snapshot=[992] verify=[4657]",
+   "ok": true
+  },
+  {
+   "check": "guard_snapshot_precedes_every_arm_body",
+   "detail": "snapshot=[992] first_arm=1001",
+   "ok": true
+  },
+  {
+   "check": "guard_verify_follows_the_last_arm_body",
+   "detail": "verify=[4657] last_arm=4585",
+   "ok": true
+  },
+  {
+   "check": "guard_verify_precedes_the_tally",
+   "detail": "verify=[4657] tally=[4662]",
+   "ok": true
+  },
+  {
+   "check": "write_through_fails_closed_in_every_mode",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sync_arms_are_the_only_exempt_path",
+   "detail": "exempt=[991]",
+   "ok": true
+  },
+  {
+   "check": "frozen_repos_clean",
+   "detail": "{}",
+   "ok": true
+  },
+  {
+   "check": "path_leaks_zero",
+   "detail": "[]",
+   "ok": true
+  }
+ ],
+ "checks_failed": 0,
+ "checks_run": 25,
+ "control_rc": 0,
+ "docs_gate_wired": true,
+ "failed_checks": [],
+ "gate": "S3G",
+ "mutant_arms": [
+  {
+   "arm": "mutant_write_through_truncation",
+   "control_rc": 0,
+   "rc": 1,
+   "token": "RECEIPT-WRITE-THROUGH",
+   "victim": "harness/vendor/askap_racs_low2/run/module5/pm_receipt.json"
+  },
+  {
+   "arm": "mutant_hardlink_truncation",
+   "control_rc": 0,
+   "rc": 1,
+   "token": "RECEIPT-WRITE-THROUGH",
+   "victim": "harness/vendor/spherex_ice_pilot/detector_run.json"
+  }
+ ],
+ "mutant_token": "RECEIPT-WRITE-THROUGH",
+ "path_leaks": 0,
+ "rc": 0,
+ "receipts_protected": 231,
+ "schema_version": "1.0",
+ "verdict": "PASS"
+}
