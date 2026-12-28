@@ -1,0 +1,756 @@
+{
+  "artifact": "TRANSFER-INVENTORY-M1",
+  "askap_evidence": {
+    "files": [
+      {
+        "path": "harness/vendor/askap_racs_low2/PREREGISTRATION.md",
+        "pin_status": "VERIFIED",
+        "sha256": "dc7af46b7b1ea6592604715a0d4165f71f893114c6c87b518b56d719f735fe67",
+        "size_bytes": 15098
+      },
+      {
+        "path": "harness/vendor/askap_racs_low2/fig_manifest.json",
+        "pin_status": "NOT-IN-PIN",
+        "sha256": "da8fd012e5b7e8296b8193d60d07cffad194e7f8c7c2f75ffb9bd51360c5a548",
+        "size_bytes": 983
+      },
+      {
+        "path": "harness/vendor/askap_racs_low2/fig_points.csv",
+        "pin_status": "NOT-IN-PIN",
+        "sha256": "aa80a1916e317ced9efcfb5b177b466f7be2707faef443fb3858badfca625f7a",
+        "size_bytes": 8265
+      },
+      {
+        "path": "harness/vendor/askap_racs_low2/pin.json",
+        "pin_status": "NOT-IN-PIN",
+        "sha256": "2694c9644bffe170b633482be30686a1549d7b50c5e623be76970b46e59b203b",
+        "size_bytes": 1510
+      },
+      {
+        "path": "harness/vendor/askap_racs_low2/run/module2/match_summary.json",
+        "pin_status": "VERIFIED",
+        "sha256": "bc38bf1420b2906defd2323be5212b8143c5a79971093cb2024473f4d22130de",
+        "size_bytes": 136345
+      },
+      {
+        "path": "harness/vendor/askap_racs_low2/run/module3/review_packet.json",
+        "pin_status": "VERIFIED",
+        "sha256": "8817e4d9562abdd9f5f71ee8e606d3ec51e3c700b36875a3a65306ab9c5514f2",
+        "size_bytes": 40520
+      },
+      {
+        "path": "harness/vendor/askap_racs_low2/run/module4/novelty/novelty_receipt.json",
+        "pin_status": "VERIFIED",
+        "sha256": "654fe14d58b99b1b9af8e0e816b72d571eebcd6432db4e9d5788e0191e332665",
+        "size_bytes": 15884
+      },
+      {
+        "path": "harness/vendor/askap_racs_low2/run/module4/sweep_receipt.json",
+        "pin_status": "VERIFIED",
+        "sha256": "1787ec266e85a235db281453ebfade71b2f8cbe4db15ff2084bec43edf4c596a",
+        "size_bytes": 57711
+      },
+      {
+        "path": "harness/vendor/askap_racs_low2/run/module5/pm_config.json",
+        "pin_status": "VERIFIED",
+        "sha256": "68ff6e38ab972e9f0ee2f035e4f3db29ce519109744ba71d51acf789706901b4",
+        "size_bytes": 5952
+      },
+      {
+        "path": "harness/vendor/askap_racs_low2/run/module5/pm_receipt.json",
+        "pin_status": "VERIFIED",
+        "sha256": "c2512fd893d9a466c8d38380b78ef854a7b7b493ea14ee49ab679ecdc1845e32",
+        "size_bytes": 5168359
+      },
+      {
+        "path": "harness/vendor/askap_racs_low2/run/module6/final_review_packet.json",
+        "pin_status": "VERIFIED",
+        "sha256": "04241569f4fde743618d3c0b7530fa31b1e808e4731a3c16cc31546021f32b37",
+        "size_bytes": 12659
+      },
+      {
+        "path": "harness/vendor/askap_racs_low2/run/preflight/SHA256SUMS",
+        "pin_status": "VERIFIED",
+        "sha256": "29458f0e3f79ef3b5b4d29589434232bb92bcae695052ad408e9590d7a5fc49b",
+        "size_bytes": 108627
+      },
+      {
+        "path": "harness/vendor/askap_racs_low2/run/preflight/download_receipts.json",
+        "pin_status": "VERIFIED",
+        "sha256": "aeb6e5a49ef0ca3a5fa616c95e2924c2a2b5ba657c39bcfb6887d31b14505189",
+        "size_bytes": 6862
+      },
+      {
+        "path": "harness/vendor/askap_racs_low2/run/preflight/splits.json",
+        "pin_status": "VERIFIED",
+        "sha256": "74ce46bb58b6906ce77f06a19607efe54738ae5b0732f6c2bbb4d49b4d870d92",
+        "size_bytes": 68967
+      },
+      {
+        "path": "harness/vendor/askap_racs_low2/run/receipts/mutant_ledger_module6.json",
+        "pin_status": "VERIFIED",
+        "sha256": "e2a3d3fc960f35d9b15e1a6e19535b246d808793b021f4a62c28216034e616f8",
+        "size_bytes": 3381
+      }
+    ],
+    "pin_file": "harness/vendor/askap_racs_low2/pin.json",
+    "pinned_files_claimed": 12,
+    "source_commit_pin": "60a47584b9fe41503844d4b70877ca284868d6f0",
+    "source_repo": "askap-racs-low2-stokesv-audit"
+  },
+  "condition1_independent_intersection": {
+    "incomplete_data_audit_pc": {
+      "claim_agreement": "VERIFIED",
+      "claim_referent": "m5_sensitivity_receipt.json#completeness.audit_pc (n_rows - n_complete)",
+      "size_claimed_derived": 718,
+      "size_computed": 718
+    },
+    "intersection": {
+      "assumed_zero": false,
+      "count": 0,
+      "discovered": true,
+      "toi_ids_verbatim": []
+    },
+    "method": "set A: raw rows split==audit_pc AND tier==TIER-1-MULTI-SIGNAL AND comment_keywords empty; set B: raw rows split==audit_pc AND missing_inputs non-empty; intersection on stable key toi_id",
+    "source_rows": [
+      "run/receipts/m5_priority_table.csv",
+      "run/receipts/m5_sensitivity_receipt.json"
+    ],
+    "unannotated_tier1": {
+      "claim_agreement": "VERIFIED",
+      "claim_referent": "m5_sensitivity_receipt.json#comment_crosscheck.unannotated_priority",
+      "size_claimed_in_receipt": 942,
+      "size_computed": 942
+    }
+  },
+  "condition2_full_byte_large_files": {
+    "files": [
+      {
+        "calculated_sha256": "8f3943294977ad6a63bf285ba9ee89ce86cd45bcc60584ae5f4392b47f78d648",
+        "expected_sha256": "8f3943294977ad6a63bf285ba9ee89ce86cd45bcc60584ae5f4392b47f78d648",
+        "hash_method": "python hashlib.sha256, 1 MiB chunk stream over the full file",
+        "path": "data/gaia_dr4_m2/gaia_dr4_real_42arcsec.csv",
+        "size_bytes": 42974708,
+        "status": "VERIFIED"
+      },
+      {
+        "calculated_sha256": "8f3943294977ad6a63bf285ba9ee89ce86cd45bcc60584ae5f4392b47f78d648",
+        "expected_sha256": "NOT-IN-MANIFEST",
+        "hash_method": "python hashlib.sha256, 1 MiB chunk stream over the full file",
+        "path": "scratch/mutants_m2/M10/files/gaia_dr4_real_42arcsec.csv",
+        "size_bytes": 42974708,
+        "status": "UNRESOLVED"
+      },
+      {
+        "calculated_sha256": "8f3943294977ad6a63bf285ba9ee89ce86cd45bcc60584ae5f4392b47f78d648",
+        "expected_sha256": "NOT-IN-MANIFEST",
+        "hash_method": "python hashlib.sha256, 1 MiB chunk stream over the full file",
+        "path": "scratch/mutants_m2/M11/files/gaia_dr4_real_42arcsec.csv",
+        "size_bytes": 42974708,
+        "status": "UNRESOLVED"
+      },
+      {
+        "calculated_sha256": "ee906fbf63dc12d7bec02cadca82b8e40f9d727957311b1bb794eceab253db7f",
+        "expected_sha256": "NOT-IN-MANIFEST",
+        "hash_method": "python hashlib.sha256, 1 MiB chunk stream over the full file",
+        "path": "scratch/mutants_m2/M12/files/gaia_dr4_real_42arcsec.csv",
+        "size_bytes": 43871538,
+        "status": "UNRESOLVED"
+      },
+      {
+        "calculated_sha256": "4adbc0d510a1711c2103892dc71df28041d6c734814947a4388de9d30ee3b4ba",
+        "expected_sha256": "NOT-IN-MANIFEST",
+        "hash_method": "python hashlib.sha256, 1 MiB chunk stream over the full file",
+        "path": "scratch/mutants_m2/M12/files/gaia_dr4_shifted_42arcsec.csv",
+        "size_bytes": 42052321,
+        "status": "UNRESOLVED"
+      },
+      {
+        "calculated_sha256": "8f3943294977ad6a63bf285ba9ee89ce86cd45bcc60584ae5f4392b47f78d648",
+        "expected_sha256": "NOT-IN-MANIFEST",
+        "hash_method": "python hashlib.sha256, 1 MiB chunk stream over the full file",
+        "path": "scratch/mutants_m2/M4/files/gaia_dr4_real_42arcsec.csv",
+        "size_bytes": 42974708,
+        "status": "UNRESOLVED"
+      },
+      {
+        "calculated_sha256": "8f3943294977ad6a63bf285ba9ee89ce86cd45bcc60584ae5f4392b47f78d648",
+        "expected_sha256": "NOT-IN-MANIFEST",
+        "hash_method": "python hashlib.sha256, 1 MiB chunk stream over the full file",
+        "path": "scratch/mutants_m2/M6/files/gaia_dr4_real_42arcsec.csv",
+        "size_bytes": 42974708,
+        "status": "UNRESOLVED"
+      },
+      {
+        "calculated_sha256": "8f3943294977ad6a63bf285ba9ee89ce86cd45bcc60584ae5f4392b47f78d648",
+        "expected_sha256": "NOT-IN-MANIFEST",
+        "hash_method": "python hashlib.sha256, 1 MiB chunk stream over the full file",
+        "path": "scratch/mutants_m2/M7/files/gaia_dr4_real_42arcsec.csv",
+        "size_bytes": 42974708,
+        "status": "UNRESOLVED"
+      },
+      {
+        "calculated_sha256": "0ed9ef6d60a335534e4478c0ad26c51543d3a8b5ef2826da0d9b0c4559fd8d67",
+        "expected_sha256": "NOT-IN-MANIFEST",
+        "hash_method": "python hashlib.sha256, 1 MiB chunk stream over the full file",
+        "path": "scratch/mutants_m2/M8/files/gaia_dr4_real_42arcsec.csv",
+        "size_bytes": 42974965,
+        "status": "UNRESOLVED"
+      },
+      {
+        "calculated_sha256": "8f3943294977ad6a63bf285ba9ee89ce86cd45bcc60584ae5f4392b47f78d648",
+        "expected_sha256": "NOT-IN-MANIFEST",
+        "hash_method": "python hashlib.sha256, 1 MiB chunk stream over the full file",
+        "path": "scratch/mutants_m2/M9/files/gaia_dr4_real_42arcsec.csv",
+        "size_bytes": 42974708,
+        "status": "UNRESOLVED"
+      },
+      {
+        "calculated_sha256": "8f3943294977ad6a63bf285ba9ee89ce86cd45bcc60584ae5f4392b47f78d648",
+        "expected_sha256": "NOT-IN-MANIFEST",
+        "hash_method": "python hashlib.sha256, 1 MiB chunk stream over the full file",
+        "path": "scratch/mutants_m2/control/files/gaia_dr4_real_42arcsec.csv",
+        "size_bytes": 42974708,
+        "status": "UNRESOLVED"
+      },
+      {
+        "calculated_sha256": "8f3943294977ad6a63bf285ba9ee89ce86cd45bcc60584ae5f4392b47f78d648",
+        "expected_sha256": "NOT-IN-MANIFEST",
+        "hash_method": "python hashlib.sha256, 1 MiB chunk stream over the full file",
+        "path": "scratch/mutants_m2/diag_m4/files/gaia_dr4_real_42arcsec.csv",
+        "size_bytes": 42974708,
+        "status": "UNRESOLVED"
+      },
+      {
+        "calculated_sha256": "8f3943294977ad6a63bf285ba9ee89ce86cd45bcc60584ae5f4392b47f78d648",
+        "expected_sha256": "NOT-IN-MANIFEST",
+        "hash_method": "python hashlib.sha256, 1 MiB chunk stream over the full file",
+        "path": "scratch/mutants_m3/M13/files/gaia_dr4_real_42arcsec.csv",
+        "size_bytes": 42974708,
+        "status": "UNRESOLVED"
+      },
+      {
+        "calculated_sha256": "8f3943294977ad6a63bf285ba9ee89ce86cd45bcc60584ae5f4392b47f78d648",
+        "expected_sha256": "NOT-IN-MANIFEST",
+        "hash_method": "python hashlib.sha256, 1 MiB chunk stream over the full file",
+        "path": "scratch/mutants_m3/M14/files/gaia_dr4_real_42arcsec.csv",
+        "size_bytes": 42974708,
+        "status": "UNRESOLVED"
+      },
+      {
+        "calculated_sha256": "8f3943294977ad6a63bf285ba9ee89ce86cd45bcc60584ae5f4392b47f78d648",
+        "expected_sha256": "NOT-IN-MANIFEST",
+        "hash_method": "python hashlib.sha256, 1 MiB chunk stream over the full file",
+        "path": "scratch/mutants_m3/M15/files/gaia_dr4_real_42arcsec.csv",
+        "size_bytes": 42974708,
+        "status": "UNRESOLVED"
+      },
+      {
+        "calculated_sha256": "8f3943294977ad6a63bf285ba9ee89ce86cd45bcc60584ae5f4392b47f78d648",
+        "expected_sha256": "NOT-IN-MANIFEST",
+        "hash_method": "python hashlib.sha256, 1 MiB chunk stream over the full file",
+        "path": "scratch/mutants_m3/M16/files/gaia_dr4_real_42arcsec.csv",
+        "size_bytes": 42974708,
+        "status": "UNRESOLVED"
+      },
+      {
+        "calculated_sha256": "8f3943294977ad6a63bf285ba9ee89ce86cd45bcc60584ae5f4392b47f78d648",
+        "expected_sha256": "NOT-IN-MANIFEST",
+        "hash_method": "python hashlib.sha256, 1 MiB chunk stream over the full file",
+        "path": "scratch/mutants_m3/control/files/gaia_dr4_real_42arcsec.csv",
+        "size_bytes": 42974708,
+        "status": "UNRESOLVED"
+      }
+    ],
+    "manifest": "run/preflight/SHA256SUMS",
+    "root": "tess-toi-gaia-dr4-audit (.git excluded)",
+    "threshold_bytes": 41943040
+  },
+  "condition3_discrepancy_register": {
+    "counts": {
+      "CONFLICT": 0,
+      "UNRESOLVED": 4,
+      "VERIFIED": 5
+    },
+    "entries": [
+      {
+        "note": "no file at this path in the source repo at 031e42e; vendored-vs-pin digest check VERIFIED (derived vendored artifact, see src/tools/tess_vendor.py --sync)",
+        "pin_expected_sha256": null,
+        "size_bytes": 1673,
+        "source_path": null,
+        "source_sha256": null,
+        "status": "UNRESOLVED",
+        "vendored_path": "harness/vendor/tess_toi_gaia_dr4/fig_manifest.json",
+        "vendored_sha256": "de793ec90fe9d9ab55223e0eb6461de0d6edd80b68feda1b052b3ff228ca9244"
+      },
+      {
+        "note": "no file at this path in the source repo at 031e42e; vendored-vs-pin digest check VERIFIED (derived vendored artifact, see src/tools/tess_vendor.py --sync)",
+        "pin_expected_sha256": "ec1bdcc80594d22c37c7354307befaf429b5eb73a8b2577c155ff9acac1651a8",
+        "size_bytes": 1138,
+        "source_path": null,
+        "source_sha256": null,
+        "status": "UNRESOLVED",
+        "vendored_path": "harness/vendor/tess_toi_gaia_dr4/fig_points.csv",
+        "vendored_sha256": "ec1bdcc80594d22c37c7354307befaf429b5eb73a8b2577c155ff9acac1651a8"
+      },
+      {
+        "note": "no file at this path in the source repo at 031e42e; vendored-vs-pin digest check VERIFIED (derived vendored artifact, see src/tools/tess_vendor.py --sync)",
+        "pin_expected_sha256": "cd9db2b5c5ec2ad841a92163e46ba45636670981ebadd8c72a5db0d30b85fde5",
+        "size_bytes": 219591,
+        "source_path": null,
+        "source_sha256": null,
+        "status": "UNRESOLVED",
+        "vendored_path": "harness/vendor/tess_toi_gaia_dr4/fig_sky.csv",
+        "vendored_sha256": "cd9db2b5c5ec2ad841a92163e46ba45636670981ebadd8c72a5db0d30b85fde5"
+      },
+      {
+        "note": "the pin itself: source_head_short==031e42e and source_head_full==031e42e1edcae562fbf2f4aec3f76dbb9f102466 match the observed source HEAD",
+        "pin_expected_sha256": null,
+        "size_bytes": 996,
+        "source_path": null,
+        "source_sha256": null,
+        "status": "VERIFIED",
+        "vendored_path": "harness/vendor/tess_toi_gaia_dr4/pin.json",
+        "vendored_sha256": "a3d701edcb07bb3a40d80358352b8972bdcaeb58eb28ddb4e216417c377df327"
+      },
+      {
+        "pin_expected_sha256": "b93063cde3cce1b4fa370113abd9661e29499b0bca6f65cf6efeee9f634d2374",
+        "size_bytes": 57619,
+        "source_path": "run/receipts/final_review_packet.json",
+        "source_sha256": "b93063cde3cce1b4fa370113abd9661e29499b0bca6f65cf6efeee9f634d2374",
+        "status": "VERIFIED",
+        "vendored_path": "harness/vendor/tess_toi_gaia_dr4/run/receipts/final_review_packet.json",
+        "vendored_sha256": "b93063cde3cce1b4fa370113abd9661e29499b0bca6f65cf6efeee9f634d2374"
+      },
+      {
+        "note": "no file at this path in the source repo at 031e42e; vendored-vs-pin digest check VERIFIED (derived vendored artifact, see src/tools/tess_vendor.py --sync)",
+        "pin_expected_sha256": "25c8ac47f3adb40cc9ce4ae08cc84c53ffd6576c0593be36b9c013b8e9014602",
+        "size_bytes": 381576,
+        "source_path": "run/receipts/m3_dilution_pool.csv",
+        "source_sha256": null,
+        "status": "UNRESOLVED",
+        "vendored_path": "harness/vendor/tess_toi_gaia_dr4/run/receipts/m3_dilution_pool.csv",
+        "vendored_sha256": "25c8ac47f3adb40cc9ce4ae08cc84c53ffd6576c0593be36b9c013b8e9014602"
+      },
+      {
+        "pin_expected_sha256": "0d00356aa57d2cdefaa2b0cc5693e94bfdc6ba7194cdedbf91820410ca37b8af",
+        "size_bytes": 21215,
+        "source_path": "run/receipts/m3_dilution_receipt.json",
+        "source_sha256": "0d00356aa57d2cdefaa2b0cc5693e94bfdc6ba7194cdedbf91820410ca37b8af",
+        "status": "VERIFIED",
+        "vendored_path": "harness/vendor/tess_toi_gaia_dr4/run/receipts/m3_dilution_receipt.json",
+        "vendored_sha256": "0d00356aa57d2cdefaa2b0cc5693e94bfdc6ba7194cdedbf91820410ca37b8af"
+      },
+      {
+        "pin_expected_sha256": "1a9245a78dd53e7351ddab8613d575502ea846e165e26c2d1cb489cddc424ef1",
+        "size_bytes": 17559,
+        "source_path": "run/receipts/m4_astrometry_receipt.json",
+        "source_sha256": "1a9245a78dd53e7351ddab8613d575502ea846e165e26c2d1cb489cddc424ef1",
+        "status": "VERIFIED",
+        "vendored_path": "harness/vendor/tess_toi_gaia_dr4/run/receipts/m4_astrometry_receipt.json",
+        "vendored_sha256": "1a9245a78dd53e7351ddab8613d575502ea846e165e26c2d1cb489cddc424ef1"
+      },
+      {
+        "pin_expected_sha256": "b3fb9132117c494665e7512be47cc28ec9730d5a38b22b89d8ec0ac4783a329a",
+        "size_bytes": 12786,
+        "source_path": "run/receipts/m5_top_audit_pc_shortlist.csv",
+        "source_sha256": "b3fb9132117c494665e7512be47cc28ec9730d5a38b22b89d8ec0ac4783a329a",
+        "status": "VERIFIED",
+        "vendored_path": "harness/vendor/tess_toi_gaia_dr4/run/receipts/m5_top_audit_pc_shortlist.csv",
+        "vendored_sha256": "b3fb9132117c494665e7512be47cc28ec9730d5a38b22b89d8ec0ac4783a329a"
+      }
+    ],
+    "reference": "tess-toi-gaia-dr4-audit @ 031e42e1edcae562fbf2f4aec3f76dbb9f102466"
+  },
+  "condition4_hypothesis_registry": {
+    "claimed_partition": {
+      "optical_specific_added": 13,
+      "referent": "harness/vendor/tess_toi_gaia_dr4/run/receipts/final_review_packet.json#omp_transfer",
+      "total": 22,
+      "transferred_from_radio": 9,
+      "unclassified": 0
+    },
+    "evidence_hierarchy_tiers": [
+      "IMPLEMENTED",
+      "INVOKED",
+      "VERIFIED",
+      "TRANSFERRED-UNCHANGED"
+    ],
+    "hypothesis_count": 29,
+    "initialization": "PENDING-M2-CLASSIFICATION",
+    "mechanisms": [
+      {
+        "claim_class": "transferred_from_radio",
+        "evidence_tier": "PENDING-M2-CLASSIFICATION",
+        "name": "CHUNK-HASH-DRIFT",
+        "referents": [
+          "harness/vendor/tess_toi_gaia_dr4/run/receipts/final_review_packet.json#omp_transfer.transferred_from_radio",
+          "docs/engineering/tess-toi-gaia-dr4-governance.md#L89"
+        ]
+      },
+      {
+        "claim_class": "transferred_from_radio",
+        "evidence_tier": "PENDING-M2-CLASSIFICATION",
+        "name": "LABEL-LEAK",
+        "referents": [
+          "harness/vendor/tess_toi_gaia_dr4/run/receipts/final_review_packet.json#omp_transfer.transferred_from_radio",
+          "docs/engineering/tess-toi-gaia-dr4-governance.md#L89"
+        ]
+      },
+      {
+        "claim_class": "transferred_from_radio",
+        "evidence_tier": "PENDING-M2-CLASSIFICATION",
+        "name": "M6-FINAL-PACKET-DRIFT",
+        "referents": [
+          "harness/vendor/tess_toi_gaia_dr4/run/receipts/final_review_packet.json#omp_transfer.transferred_from_radio",
+          "docs/engineering/tess-toi-gaia-dr4-governance.md#L89"
+        ]
+      },
+      {
+        "claim_class": "transferred_from_radio",
+        "evidence_tier": "PENDING-M2-CLASSIFICATION",
+        "name": "MERGE-DRIFT",
+        "referents": [
+          "harness/vendor/tess_toi_gaia_dr4/run/receipts/final_review_packet.json#omp_transfer.transferred_from_radio",
+          "docs/engineering/tess-toi-gaia-dr4-governance.md#L89"
+        ]
+      },
+      {
+        "claim_class": "transferred_from_radio",
+        "evidence_tier": "PENDING-M2-CLASSIFICATION",
+        "name": "METRIC-DRIFT",
+        "referents": [
+          "harness/vendor/tess_toi_gaia_dr4/run/receipts/final_review_packet.json#omp_transfer.transferred_from_radio",
+          "docs/engineering/tess-toi-gaia-dr4-governance.md#L89"
+        ]
+      },
+      {
+        "claim_class": "transferred_from_radio",
+        "evidence_tier": "PENDING-M2-CLASSIFICATION",
+        "name": "SHIFT-COLLAPSE",
+        "referents": [
+          "harness/vendor/tess_toi_gaia_dr4/run/receipts/final_review_packet.json#omp_transfer.transferred_from_radio",
+          "docs/engineering/tess-toi-gaia-dr4-governance.md#L89"
+        ]
+      },
+      {
+        "claim_class": "transferred_from_radio",
+        "evidence_tier": "PENDING-M2-CLASSIFICATION",
+        "name": "SPLIT-LEAK",
+        "referents": [
+          "harness/vendor/tess_toi_gaia_dr4/run/receipts/final_review_packet.json#omp_transfer.transferred_from_radio",
+          "docs/engineering/tess-toi-gaia-dr4-governance.md#L89"
+        ]
+      },
+      {
+        "claim_class": "transferred_from_radio",
+        "evidence_tier": "PENDING-M2-CLASSIFICATION",
+        "name": "TAP-SILENT-ZERO",
+        "referents": [
+          "harness/vendor/tess_toi_gaia_dr4/run/receipts/final_review_packet.json#omp_transfer.transferred_from_radio",
+          "docs/engineering/tess-toi-gaia-dr4-governance.md#L89"
+        ]
+      },
+      {
+        "claim_class": "transferred_from_radio",
+        "evidence_tier": "PENDING-M2-CLASSIFICATION",
+        "name": "TARGET-COVERAGE-MISS",
+        "referents": [
+          "harness/vendor/tess_toi_gaia_dr4/run/receipts/final_review_packet.json#omp_transfer.transferred_from_radio",
+          "docs/engineering/tess-toi-gaia-dr4-governance.md#L89"
+        ]
+      },
+      {
+        "claim_class": "optical_specific_added",
+        "evidence_tier": "PENDING-M2-CLASSIFICATION",
+        "name": "DILUTION-DOUBLE-APPLY",
+        "referents": [
+          "harness/vendor/tess_toi_gaia_dr4/run/receipts/final_review_packet.json#omp_transfer.optical_specific_added",
+          "docs/engineering/tess-toi-gaia-dr4-governance.md#L89"
+        ]
+      },
+      {
+        "claim_class": "optical_specific_added",
+        "evidence_tier": "PENDING-M2-CLASSIFICATION",
+        "name": "DILUTION-ZERO",
+        "referents": [
+          "harness/vendor/tess_toi_gaia_dr4/run/receipts/final_review_packet.json#omp_transfer.optical_specific_added",
+          "docs/engineering/tess-toi-gaia-dr4-governance.md#L89"
+        ]
+      },
+      {
+        "claim_class": "optical_specific_added",
+        "evidence_tier": "PENDING-M2-CLASSIFICATION",
+        "name": "EPOCH-DRIFT",
+        "referents": [
+          "harness/vendor/tess_toi_gaia_dr4/run/receipts/final_review_packet.json#omp_transfer.optical_specific_added",
+          "docs/engineering/tess-toi-gaia-dr4-governance.md#L89"
+        ]
+      },
+      {
+        "claim_class": "optical_specific_added",
+        "evidence_tier": "PENDING-M2-CLASSIFICATION",
+        "name": "HOST-SWAP",
+        "referents": [
+          "harness/vendor/tess_toi_gaia_dr4/run/receipts/final_review_packet.json#omp_transfer.optical_specific_added",
+          "docs/engineering/tess-toi-gaia-dr4-governance.md#L89"
+        ]
+      },
+      {
+        "claim_class": "optical_specific_added",
+        "evidence_tier": "PENDING-M2-CLASSIFICATION",
+        "name": "M4-NSS-DROP",
+        "referents": [
+          "harness/vendor/tess_toi_gaia_dr4/run/receipts/final_review_packet.json#omp_transfer.optical_specific_added",
+          "docs/engineering/tess-toi-gaia-dr4-governance.md#L89"
+        ]
+      },
+      {
+        "claim_class": "optical_specific_added",
+        "evidence_tier": "PENDING-M2-CLASSIFICATION",
+        "name": "M4-PM-ZERO-COLLAPSE",
+        "referents": [
+          "harness/vendor/tess_toi_gaia_dr4/run/receipts/final_review_packet.json#omp_transfer.optical_specific_added",
+          "docs/engineering/tess-toi-gaia-dr4-governance.md#L89"
+        ]
+      },
+      {
+        "claim_class": "optical_specific_added",
+        "evidence_tier": "PENDING-M2-CLASSIFICATION",
+        "name": "M4-RUWE-BLIND",
+        "referents": [
+          "harness/vendor/tess_toi_gaia_dr4/run/receipts/final_review_packet.json#omp_transfer.optical_specific_added",
+          "docs/engineering/tess-toi-gaia-dr4-governance.md#L89"
+        ]
+      },
+      {
+        "claim_class": "optical_specific_added",
+        "evidence_tier": "PENDING-M2-CLASSIFICATION",
+        "name": "M5-CEILING-BREACH",
+        "referents": [
+          "harness/vendor/tess_toi_gaia_dr4/run/receipts/final_review_packet.json#omp_transfer.optical_specific_added",
+          "docs/engineering/tess-toi-gaia-dr4-governance.md#L89"
+        ]
+      },
+      {
+        "claim_class": "optical_specific_added",
+        "evidence_tier": "PENDING-M2-CLASSIFICATION",
+        "name": "M5-SWEEP-DRIFT",
+        "referents": [
+          "harness/vendor/tess_toi_gaia_dr4/run/receipts/final_review_packet.json#omp_transfer.optical_specific_added",
+          "docs/engineering/tess-toi-gaia-dr4-governance.md#L89"
+        ]
+      },
+      {
+        "claim_class": "optical_specific_added",
+        "evidence_tier": "PENDING-M2-CLASSIFICATION",
+        "name": "NEG-CONTROL-INVERTED",
+        "referents": [
+          "harness/vendor/tess_toi_gaia_dr4/run/receipts/final_review_packet.json#omp_transfer.optical_specific_added",
+          "docs/engineering/tess-toi-gaia-dr4-governance.md#L89"
+        ]
+      },
+      {
+        "claim_class": "optical_specific_added",
+        "evidence_tier": "PENDING-M2-CLASSIFICATION",
+        "name": "OUT-OF-CONE",
+        "referents": [
+          "harness/vendor/tess_toi_gaia_dr4/run/receipts/final_review_packet.json#omp_transfer.optical_specific_added",
+          "docs/engineering/tess-toi-gaia-dr4-governance.md#L89"
+        ]
+      },
+      {
+        "claim_class": "optical_specific_added",
+        "evidence_tier": "PENDING-M2-CLASSIFICATION",
+        "name": "RADIUS-UNSCALED",
+        "referents": [
+          "harness/vendor/tess_toi_gaia_dr4/run/receipts/final_review_packet.json#omp_transfer.optical_specific_added",
+          "docs/engineering/tess-toi-gaia-dr4-governance.md#L89"
+        ]
+      },
+      {
+        "claim_class": "optical_specific_added",
+        "evidence_tier": "PENDING-M2-CLASSIFICATION",
+        "name": "SCHEMA-DRIFT",
+        "referents": [
+          "harness/vendor/tess_toi_gaia_dr4/run/receipts/final_review_packet.json#omp_transfer.optical_specific_added",
+          "docs/engineering/tess-toi-gaia-dr4-governance.md#L89"
+        ]
+      },
+      {
+        "claim_class": "transferred_supporting_controls",
+        "claim_text": "an unresolved TAP chunk is reported as unresolved, never as zero rows; completeness is a reported state, not a default",
+        "evidence_tier": "PENDING-M2-CLASSIFICATION",
+        "name": "TAP-UNRESOLVED",
+        "referents": [
+          "harness/vendor/tess_toi_gaia_dr4/run/receipts/final_review_packet.json#omp_transfer.transferred_supporting_controls",
+          "m2_tap_ledger.json#chunks",
+          "docs/engineering/tess-toi-gaia-dr4-governance.md#L89"
+        ]
+      },
+      {
+        "claim_class": "transferred_supporting_controls",
+        "claim_text": "the manifest covers a declared, bounded pinned set and excludes its own hash file and the mutant scratch tree",
+        "evidence_tier": "PENDING-M2-CLASSIFICATION",
+        "name": "SHA256SUMS-BOUNDED",
+        "referents": [
+          "harness/vendor/tess_toi_gaia_dr4/run/receipts/final_review_packet.json#omp_transfer.transferred_supporting_controls",
+          "run/preflight/SHA256SUMS",
+          "docs/engineering/tess-toi-gaia-dr4-governance.md#L89"
+        ]
+      },
+      {
+        "claim_class": "transferred_supporting_controls",
+        "claim_text": "no machine path, agent directory or temp scratch path appears in any published artifact",
+        "evidence_tier": "PENDING-M2-CLASSIFICATION",
+        "name": "LEAK-ZERO",
+        "referents": [
+          "harness/vendor/tess_toi_gaia_dr4/run/receipts/final_review_packet.json#omp_transfer.transferred_supporting_controls",
+          "run/preflight/G0_env.json",
+          "docs/engineering/tess-toi-gaia-dr4-governance.md#L89"
+        ]
+      },
+      {
+        "claim_class": "transferred_supporting_controls",
+        "claim_text": "the radio leg treated an empty proper-motion column as zero motion; the optical leg carries the same control as an explicit tri-state, proved by M4-PM-ZERO-COLLAPSE",
+        "evidence_tier": "PENDING-M2-CLASSIFICATION",
+        "name": "PM-ZERO-COLLAPSE",
+        "referents": [
+          "harness/vendor/tess_toi_gaia_dr4/run/receipts/final_review_packet.json#omp_transfer.transferred_supporting_controls",
+          "run/receipts/mutant_ledger_module4.json",
+          "docs/engineering/tess-toi-gaia-dr4-governance.md#L89"
+        ]
+      },
+      {
+        "claim_class": "transferred_supporting_controls",
+        "claim_text": "the final review packet is regenerated from pinned artifacts and byte-checked, the same closed-referent discipline the radio audit used for its closing packet, proved by M22",
+        "evidence_tier": "PENDING-M2-CLASSIFICATION",
+        "name": "FINAL-PACKET-DRIFT",
+        "referents": [
+          "harness/vendor/tess_toi_gaia_dr4/run/receipts/final_review_packet.json#omp_transfer.transferred_supporting_controls",
+          "run/receipts/mutant_ledger_module6.json",
+          "docs/engineering/tess-toi-gaia-dr4-governance.md#L89"
+        ]
+      },
+      {
+        "claim_class": "optical_specific_supporting_controls",
+        "claim_text": "the Observation-to-Catalog Identity Contract: fourteen required per-candidate fields owned by specific modules, with an explicit unresolved sentinel instead of a silent null",
+        "evidence_tier": "PENDING-M2-CLASSIFICATION",
+        "name": "IDENTITY-CONTRACT-14",
+        "referents": [
+          "harness/vendor/tess_toi_gaia_dr4/run/receipts/final_review_packet.json#omp_transfer.optical_specific_supporting_controls",
+          "m1_identity_contract.json#module_ownership",
+          "docs/engineering/tess-toi-gaia-dr4-governance.md#L89"
+        ]
+      },
+      {
+        "claim_class": "optical_specific_supporting_controls",
+        "claim_text": "Gaia DR4 ref_epoch is pinned from observed rows because the column metadata is epoch-silent",
+        "evidence_tier": "PENDING-M2-CLASSIFICATION",
+        "name": "REF-EPOCH-OBSERVED",
+        "referents": [
+          "harness/vendor/tess_toi_gaia_dr4/run/receipts/final_review_packet.json#omp_transfer.optical_specific_supporting_controls",
+          "m4_astrometry_receipt.json",
+          "docs/engineering/tess-toi-gaia-dr4-governance.md#L89"
+        ]
+      }
+    ],
+    "status_note": "the reported 9 unchanged transferred families and 13 optical-specific controls are retained as unverified hypotheses for Module 2, NOT as established findings"
+  },
+  "repos": {
+    "askap_source": {
+      "commit_pin": "60a47584b9fe41503844d4b70877ca284868d6f0",
+      "head_observed": "60a47584b9fe41503844d4b70877ca284868d6f0",
+      "name": "askap-racs-low2-stokesv-audit",
+      "pin_agreement": "VERIFIED"
+    },
+    "scaffold": "omp-governance-scaffold",
+    "tess_source": {
+      "commit_pin": "031e42e",
+      "commit_pin_full": "031e42e1edcae562fbf2f4aec3f76dbb9f102466",
+      "head_observed": "031e42e1edcae562fbf2f4aec3f76dbb9f102466",
+      "name": "tess-toi-gaia-dr4-audit"
+    }
+  },
+  "schema_version": "1.0",
+  "scope": "Module 1 cross-domain evidence inventory: frozen ASKAP radio receipts vendored in omp-governance-scaffold x frozen TESS optical receipts in tess-toi-gaia-dr4-audit; Module 2 grades the mechanism hypotheses",
+  "tess_evidence": {
+    "source_authoritative_files": [
+      {
+        "path": "run/receipts/final_review_packet.json",
+        "sha256": "b93063cde3cce1b4fa370113abd9661e29499b0bca6f65cf6efeee9f634d2374",
+        "size_bytes": 57619
+      },
+      {
+        "path": "run/receipts/m5_priority_table.csv",
+        "sha256": "0c75dd14e5df5b4ffe7cb31a23a1fa9eeec20d01972900709817da175fdeaf39",
+        "size_bytes": 4886278
+      },
+      {
+        "path": "run/receipts/m5_sensitivity_receipt.json",
+        "sha256": "92a61b856552fb77412b1d481679807ecda404835e805d592ca351b977b8c80d",
+        "size_bytes": 26929
+      },
+      {
+        "path": "run/preflight/SHA256SUMS",
+        "sha256": "2bd9e78162de1cef250e3a99b6ee2d4eeea372bb7fd9f44c6dd13beac7f05e91",
+        "size_bytes": 19126
+      },
+      {
+        "path": "data/gaia_dr4_m2/gaia_dr4_real_42arcsec.csv",
+        "sha256": "8f3943294977ad6a63bf285ba9ee89ce86cd45bcc60584ae5f4392b47f78d648",
+        "size_bytes": 42974708
+      }
+    ],
+    "source_commit_pin": "031e42e",
+    "source_commit_pin_full": "031e42e1edcae562fbf2f4aec3f76dbb9f102466",
+    "source_repo": "tess-toi-gaia-dr4-audit",
+    "vendored_files": [
+      {
+        "path": "harness/vendor/tess_toi_gaia_dr4/fig_manifest.json",
+        "sha256": "de793ec90fe9d9ab55223e0eb6461de0d6edd80b68feda1b052b3ff228ca9244",
+        "size_bytes": 1673
+      },
+      {
+        "path": "harness/vendor/tess_toi_gaia_dr4/fig_points.csv",
+        "sha256": "ec1bdcc80594d22c37c7354307befaf429b5eb73a8b2577c155ff9acac1651a8",
+        "size_bytes": 1138
+      },
+      {
+        "path": "harness/vendor/tess_toi_gaia_dr4/fig_sky.csv",
+        "sha256": "cd9db2b5c5ec2ad841a92163e46ba45636670981ebadd8c72a5db0d30b85fde5",
+        "size_bytes": 219591
+      },
+      {
+        "path": "harness/vendor/tess_toi_gaia_dr4/pin.json",
+        "sha256": "a3d701edcb07bb3a40d80358352b8972bdcaeb58eb28ddb4e216417c377df327",
+        "size_bytes": 996
+      },
+      {
+        "path": "harness/vendor/tess_toi_gaia_dr4/run/receipts/final_review_packet.json",
+        "sha256": "b93063cde3cce1b4fa370113abd9661e29499b0bca6f65cf6efeee9f634d2374",
+        "size_bytes": 57619
+      },
+      {
+        "path": "harness/vendor/tess_toi_gaia_dr4/run/receipts/m3_dilution_pool.csv",
+        "sha256": "25c8ac47f3adb40cc9ce4ae08cc84c53ffd6576c0593be36b9c013b8e9014602",
+        "size_bytes": 381576
+      },
+      {
+        "path": "harness/vendor/tess_toi_gaia_dr4/run/receipts/m3_dilution_receipt.json",
+        "sha256": "0d00356aa57d2cdefaa2b0cc5693e94bfdc6ba7194cdedbf91820410ca37b8af",
+        "size_bytes": 21215
+      },
+      {
+        "path": "harness/vendor/tess_toi_gaia_dr4/run/receipts/m4_astrometry_receipt.json",
+        "sha256": "1a9245a78dd53e7351ddab8613d575502ea846e165e26c2d1cb489cddc424ef1",
+        "size_bytes": 17559
+      },
+      {
+        "path": "harness/vendor/tess_toi_gaia_dr4/run/receipts/m5_top_audit_pc_shortlist.csv",
+        "sha256": "b3fb9132117c494665e7512be47cc28ec9730d5a38b22b89d8ec0ac4783a329a",
+        "size_bytes": 12786
+      }
+    ]
+  }
+}

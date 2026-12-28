@@ -1,0 +1,34 @@
+{
+  "artifact": "S1G-VERDICT",
+  "checks": {
+    "discrepancy_counts_consistent": true,
+    "hypotheses_pending_m2": true,
+    "inputs_immutable_pre_post": true,
+    "intersection_recomputed_match": true,
+    "large_files_full_byte_match": true,
+    "recorded_digests_fresh_match": true,
+    "zero_path_leaks": true
+  },
+  "details": {
+    "digest_mismatches": [],
+    "discrepancy_counts": {
+      "CONFLICT": 0,
+      "UNRESOLVED": 4,
+      "VERIFIED": 5
+    },
+    "hypothesis_count": 29,
+    "large_file_count": 17,
+    "recomputed": {
+      "incomplete_data_audit_pc": 718,
+      "intersection_count": 0,
+      "intersection_toi_ids": [],
+      "unannotated_tier1": 942
+    }
+  },
+  "gate": "S1G",
+  "inventory": "harness/vendor/transfer_synthesis/transfer_inventory.json",
+  "leak_count": 0,
+  "leaks": {},
+  "rc": 0,
+  "verdict": "PASS"
+}
