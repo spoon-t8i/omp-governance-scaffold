@@ -522,6 +522,48 @@ against stored bytes. Enforced in this repo: <code>prove_gate_harness.py</code> 
     </section>
 
     <section>
+      <h2>TESS TOI &times; Gaia DR4 Dual-Outcome Governance Audit (Modules 1-6)</h2>
+      <div class="cards">
+        <div class="card pos">
+          <h3>Plain English</h3>
+          <p>NASA&rsquo;s TESS telescope finds planets by the dimming of a star, but one of its
+          pixels is <code>21&quot;</code> wide &mdash; wide enough for a faint neighbour star to
+          soak up the light and impersonate a planet. A frozen rulebook re-checked
+          <code>6,698</code> candidate signals against Gaia DR4 star catalogues: signals already
+          labelled false positives are <code>26.89x</code> more diluted than confirmed planets, and
+          <code>51.4%</code> of them sit beside a Gaia-flagged binary orbit versus
+          <code>17.1%</code> of the real planets. The honest output is <code>942 unannotated</code>
+          high-priority leads for the follow-up community &mdash; leads to check, not proven false
+          alarms &mdash; plus a disclosed <code>4.0851x</code> accuracy drift that still sits inside
+          the pre-registered ceiling, and <code>22/22</code> sabotage mutants caught. Source audit
+          repo is local-only (<code>tess-toi-gaia-dr4-audit</code>, 0 git remotes).</p>
+          <p><a href="plain-english/tess-toi-gaia-dr4-governance.html">Read the plain-English version</a></p>
+        </div>
+        <div class="card pos">
+          <h3>Engineering</h3>
+          <p>Five vendored receipts (<code>final_review_packet.json</code>, the M3 dilution receipt
+          and pool, the M4 astrometry receipt, the M5 shortlist) pinned at source HEAD
+          <code>031e42e</code>: <code>1,227/409/409</code> calibration splits plus
+          <code>4,653</code> held-out <code>audit_pc</code> rows, disjoint by TIC
+          (<code>301.703&quot;</code> min cross-split separation); Gaia DR4 TAP cross-match
+          <code>179,366</code> real vs <code>172,441</code> coordinate-shifted rows
+          (<code>99.54%</code> vs <code>10.37%</code> at <code>3&quot;</code>); Gaia-G proxy
+          dilution band <code>26.89x &rarr; 11.10x</code> over <code>21&quot; &rarr; 42&quot;</code>
+          with locked-threshold <code>FPR=40.97%</code> / <code>TPR=81.15%</code>; binary-orbit
+          flag rates <code>17.1%</code> / <code>51.4%</code> / <code>33.1%</code>;
+          <code>1,086</code> TIER-1 leads (<code>959</code> flag-stable,
+          <code>942 unannotated</code>); FPR <code>0.0208 &rarr; 0.0851</code>
+          (<code>4.0851x</code>) disclosed inside the locked Wilson <code>z=3</code> ceiling
+          <code>0.0937</code>; <code>92</code> numerals re-derived with <code>0</code> drift and
+          <code>22/22</code> mutants caught over <code>13</code> optical-specific plus
+          <code>9</code> radio-transferred ledger families. Local-only source repo
+          (<code>tess-toi-gaia-dr4-audit</code>, 0 git remotes).</p>
+          <p><a href="engineering/tess-toi-gaia-dr4-governance.html">Read the engineering report</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section>
       <h2>Why Signal-to-Noise Ratio Beats Giant Context Windows</h2>
       <p>
         Every token in an AI model's <strong>context window</strong> (active working memory) competes for a fixed

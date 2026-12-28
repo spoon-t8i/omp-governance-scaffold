@@ -1,0 +1,1726 @@
+{
+  "arithmetic": [
+    {
+      "detail": "sum(disposition counts) equals the raw row count",
+      "id": "disposition-sum",
+      "lhs": 8198,
+      "ok": true,
+      "rhs": 8198
+    },
+    {
+      "detail": "sum(split row counts) equals the raw row count",
+      "id": "split-closure",
+      "lhs": 8198,
+      "ok": true,
+      "rhs": 8198
+    },
+    {
+      "detail": "rows in multi-row sky components plus singletons equal the raw row count",
+      "id": "component-arithmetic",
+      "lhs": 8198,
+      "ok": true,
+      "rhs": 8198
+    },
+    {
+      "detail": "tier rule counts sum to scored audit rows",
+      "id": "tier-rules-sum",
+      "lhs": 6698,
+      "ok": true,
+      "rhs": 6698
+    },
+    {
+      "detail": "independent stability-flag consistency equals the pinned flag_stable column",
+      "id": "flag-stable-agreement",
+      "lhs": 959,
+      "ok": true,
+      "rhs": 959
+    },
+    {
+      "detail": "Wilson upper bound recomputed from the pinned cal_val CP counts and z equals the FPR ceiling",
+      "id": "wilson-recompute",
+      "lhs": 0.09367859597619754,
+      "ok": true,
+      "rhs": 0.09367859597619754
+    },
+    {
+      "detail": "distinct cross-matched TICs never exceed raw rows",
+      "id": "unique-tics-bounded",
+      "lhs": 6463,
+      "ok": true,
+      "rhs": 8198
+    },
+    {
+      "detail": "shortlist rows are all flag-stable and no larger than audit_pc TIER-1 flag-stable count",
+      "id": "shortlist-is-t1-stable",
+      "lhs": 25,
+      "ok": true,
+      "rhs": 959
+    }
+  ],
+  "artifact": "M6-FINAL-REVIEW-PACKET",
+  "evidentiary_boundaries": [
+    {
+      "id": "SEARCH-RADII-EXPLORATORY",
+      "text": "the 21, 31.5 and 42 arcsec search radii are exploratory Gaia cone widths of about 1x, 1.5x and 2x the TESS pixel scale; they are not TESS photometric apertures and no aperture correction is applied at them",
+      "value": null
+    },
+    {
+      "id": "GAIA-G-PROXY",
+      "text": "the dilution statistic D is a Gaia-G flux ratio taken from catalog fluxes as a proxy for TESS-band aperture dilution; TESS-band dilution needs a colour transform and a real aperture, so D ranks candidates (613 rows flagged at the widest radius) and is not a photometric correction with a bandpass error",
+      "value": 613
+    },
+    {
+      "id": "CATALOG-SOURCE-ONLY-UNVERIFIED",
+      "text": "lightcurve_crowding_provenance is carried as CATALOG-SOURCE-ONLY-UNVERIFIED for every row: the catalog Source column is not a crowding-correction reference and nothing in this audit upgrades it",
+      "value": 6697
+    },
+    {
+      "id": "TIER-1-FOLLOWUP-NOT-CONFIRMED",
+      "text": "TIER-1 is a follow-up priority, not a confirmed false positive: 959 audit_pc rows are proposed for high-resolution imaging and only the ExOFOp Comments cross-check speaks to existing annotations",
+      "value": 959
+    },
+    {
+      "id": "LOW-RUWE-NO-CLOSE-COMPANION",
+      "text": "a low RUWE says no astrometric excess noise was detected in the cross-match window; it does not exclude a tight or high-contrast companion, so a low-RUWE candidate is demoted rather than cleared",
+      "value": null
+    },
+    {
+      "id": "CEILING-DRIFT-DISCLOSED",
+      "text": "the locked FPR ceiling is derived on cal_val (0.093679 Wilson upper bound) and the held-out cal_test rate is 0.085106, a 4.09x drift that stays under the ceiling (0.9085 of it used); the drift is reported, not smoothed",
+      "value": 4.085106382978724
+    },
+    {
+      "id": "REF-EPOCH-OBSERVED",
+      "text": "Gaia DR4 ref_epoch is taken from observed rows (modal 2017.5), the column metadata is epoch-silent; recorded as OBSERVED-AUTHORITATIVE-METADATA-SILENT",
+      "value": "2017.5"
+    },
+    {
+      "id": "NO-END-TO-END-LABELS",
+      "text": "no candidate is labelled with an independent follow-up result; the audit measures catalog-level transferability of controls, not a verified companion census, and completeness is reported as TAP-unresolved where a chunk did not return",
+      "value": 0
+    }
+  ],
+  "followup_shortlist_rows": 25,
+  "followup_shortlist_top10": [
+    {
+      "D_gaia_g_proxy_r42": "3.83270718",
+      "comment_status": "UNANNOTATED-PRIORITY",
+      "disposition": null,
+      "flag_stable": "1",
+      "rank": "1",
+      "signal_count": "5",
+      "tic_id": "332314607",
+      "tier_rule": "T1-MULTI-DR4-ANCHORED",
+      "toi_id": "3312.01"
+    },
+    {
+      "D_gaia_g_proxy_r42": "0.280502874",
+      "comment_status": "UNANNOTATED-PRIORITY",
+      "disposition": null,
+      "flag_stable": "1",
+      "rank": "2",
+      "signal_count": "5",
+      "tic_id": "191496430",
+      "tier_rule": "T1-MULTI-DR4-ANCHORED",
+      "toi_id": "2909.01"
+    },
+    {
+      "D_gaia_g_proxy_r42": "2.31098999",
+      "comment_status": "UNANNOTATED-PRIORITY",
+      "disposition": null,
+      "flag_stable": "1",
+      "rank": "3",
+      "signal_count": "5",
+      "tic_id": "421056636",
+      "tier_rule": "T1-MULTI-DR4-ANCHORED",
+      "toi_id": "6748.01"
+    },
+    {
+      "D_gaia_g_proxy_r42": "0.886365282",
+      "comment_status": "UNANNOTATED-PRIORITY",
+      "disposition": null,
+      "flag_stable": "1",
+      "rank": "4",
+      "signal_count": "5",
+      "tic_id": "274911400",
+      "tier_rule": "T1-MULTI-DR4-ANCHORED",
+      "toi_id": "4887.01"
+    },
+    {
+      "D_gaia_g_proxy_r42": "0.975227583",
+      "comment_status": "COMMENT-NOTED",
+      "disposition": null,
+      "flag_stable": "1",
+      "rank": "5",
+      "signal_count": "5",
+      "tic_id": "23912656",
+      "tier_rule": "T1-MULTI-DR4-ANCHORED",
+      "toi_id": "7215.01"
+    },
+    {
+      "D_gaia_g_proxy_r42": "0.776467372",
+      "comment_status": "COMMENT-NOTED",
+      "disposition": null,
+      "flag_stable": "1",
+      "rank": "6",
+      "signal_count": "5",
+      "tic_id": "239585909",
+      "tier_rule": "T1-MULTI-DR4-ANCHORED",
+      "toi_id": "3554.01"
+    },
+    {
+      "D_gaia_g_proxy_r42": "0.0973798725",
+      "comment_status": "UNANNOTATED-PRIORITY",
+      "disposition": null,
+      "flag_stable": "1",
+      "rank": "7",
+      "signal_count": "5",
+      "tic_id": "73433128",
+      "tier_rule": "T1-MULTI-DR4-ANCHORED",
+      "toi_id": "2990.01"
+    },
+    {
+      "D_gaia_g_proxy_r42": "0.737261709",
+      "comment_status": "UNANNOTATED-PRIORITY",
+      "disposition": null,
+      "flag_stable": "1",
+      "rank": "8",
+      "signal_count": "5",
+      "tic_id": "52928939",
+      "tier_rule": "T1-MULTI-DR4-ANCHORED",
+      "toi_id": "4245.01"
+    },
+    {
+      "D_gaia_g_proxy_r42": "0.0476761187",
+      "comment_status": "UNANNOTATED-PRIORITY",
+      "disposition": null,
+      "flag_stable": "1",
+      "rank": "9",
+      "signal_count": "4",
+      "tic_id": "88865512",
+      "tier_rule": "T1-MULTI-DR4-ANCHORED",
+      "toi_id": "7661.01"
+    },
+    {
+      "D_gaia_g_proxy_r42": "0.250907831",
+      "comment_status": "COMMENT-NOTED",
+      "disposition": null,
+      "flag_stable": "1",
+      "rank": "10",
+      "signal_count": "4",
+      "tic_id": "296850254",
+      "tier_rule": "T1-MULTI-DR4-ANCHORED",
+      "toi_id": "4931.01"
+    }
+  ],
+  "generated_at": "2026-12-27T21:49:39Z",
+  "governance_deviations": [
+    {
+      "id": "SET-LEVEL-IDENTIFIABILITY",
+      "text": "per-token uniqueness is impossible when the sabotage is a state change (a dropped chunk and an inverted negative control both look like a normal table); identifiability is therefore enforced at set level: every mutant family must fail at least one gate with its own token, and every token must appear in exactly one family's expectation set"
+    },
+    {
+      "id": "OBSERVED-AUTHORITATIVE-METADATA-SILENT",
+      "text": "where pinned metadata is silent, the observed value is authoritative and the deviation is named instead of the gate being relaxed; the ref_epoch case is the worked example"
+    }
+  ],
+  "module": "M6",
+  "mutant_ledgers": [
+    {
+      "all_pass": true,
+      "failures": 0,
+      "families": [
+        "SPLIT-LEAK",
+        "LABEL-LEAK",
+        "SCHEMA-DRIFT"
+      ],
+      "file": "run/receipts/mutant_ledger_module1.json",
+      "ids": [
+        "M1",
+        "M2",
+        "M3"
+      ],
+      "ledger_control_rc": null,
+      "module": "M1",
+      "mutants": 3,
+      "schema_version": null,
+      "specificity_rule": "a mutant passes only on its own token plus rc=1; unexpected extra tokens are recorded",
+      "unexpected": 0
+    },
+    {
+      "all_pass": true,
+      "failures": 0,
+      "families": [
+        "SHIFT-COLLAPSE",
+        "TAP-SILENT-ZERO",
+        "CHUNK-HASH-DRIFT",
+        "OUT-OF-CONE",
+        "MERGE-DRIFT",
+        "NEG-CONTROL-INVERTED",
+        "TARGET-COVERAGE-MISS",
+        "METRIC-DRIFT",
+        "EPOCH-DRIFT"
+      ],
+      "file": "run/receipts/mutant_ledger_module2.json",
+      "ids": [
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8",
+        "M9",
+        "M10",
+        "M11",
+        "M12"
+      ],
+      "ledger_control_rc": 0,
+      "module": "M2",
+      "mutants": 9,
+      "schema_version": "m2-mutant-ledger-1",
+      "specificity_rule": "a mutant passes only if the un-sabotored control exits 0, the gate exits 1 on the mutant, the mutant's own token fires on it, and no other mutant produces the same set of tokens; co-fires are true consequences of state sabotage and are recorded per row in co_fire_tokens rather than treated as failures",
+      "unexpected": 0
+    },
+    {
+      "all_pass": true,
+      "failures": 0,
+      "families": [
+        "DILUTION-ZERO",
+        "RADIUS-UNSCALED",
+        "DILUTION-DOUBLE-APPLY",
+        "HOST-SWAP"
+      ],
+      "file": "run/receipts/mutant_ledger_module3.json",
+      "ids": [
+        "M13",
+        "M14",
+        "M15",
+        "M16"
+      ],
+      "ledger_control_rc": 0,
+      "module": "M3",
+      "mutants": 4,
+      "schema_version": "m3-mutant-ledger-1",
+      "specificity_rule": "a mutant passes only if the un-sabotored control exits 0, the gate exits 1 on the mutant, the mutant's own token fires on it, and no other mutant produces the same set of tokens; the raw catalog, census and split table are never sabotaged, so the gate's independent recomputation is the untouched referent",
+      "unexpected": 0
+    },
+    {
+      "all_pass": true,
+      "failures": 0,
+      "families": [
+        "M4-RUWE-BLIND",
+        "M4-NSS-DROP",
+        "M4-PM-ZERO-COLLAPSE"
+      ],
+      "file": "run/receipts/mutant_ledger_module4.json",
+      "ids": [
+        "M17",
+        "M18",
+        "M19"
+      ],
+      "ledger_control_rc": 0,
+      "module": "M4",
+      "mutants": 3,
+      "schema_version": "m4-mutant-ledger-1",
+      "specificity_rule": "a mutant passes only if the un-sabotored control exits 0, the gate exits 1 on the mutant, the mutant's own token fires on it, and no other mutant produces the same set of tokens; ExoFOP, the Gaia DR4 census, the Module 3 dilution table, the nss_* raw chunk CSVs and the TAP ledger are never sabotaged, so the gate's independent epoch propagation and nss_* re-join are the untouched referent",
+      "unexpected": 0
+    },
+    {
+      "all_pass": true,
+      "failures": 0,
+      "families": [
+        "M5-SWEEP-DRIFT",
+        "M5-CEILING-BREACH"
+      ],
+      "file": "run/receipts/mutant_ledger_module5.json",
+      "ids": [
+        "M20",
+        "M21"
+      ],
+      "ledger_control_rc": 0,
+      "module": "M5",
+      "mutants": 2,
+      "schema_version": "m5-mutant-ledger-1",
+      "specificity_rule": "a mutant passes only if the un-sabotored control exits 0, the gate exits 1 on the mutant, the mutant's own token fires on it, and no other mutant produces the same set of tokens; the pinned ExoFOP CSV, the Module 3 dilution table/receipt and the Module 4 astrometry table/receipt are never sabotaged, so M5G's independent 3x3 grid re-derivation and cal_val -> cal_test ceiling recomputation are the untouched referent",
+      "unexpected": 0
+    },
+    {
+      "all_pass": true,
+      "failures": 0,
+      "families": [
+        "M6-FINAL-PACKET-DRIFT"
+      ],
+      "file": "run/receipts/mutant_ledger_module6.json",
+      "ids": [
+        "M22"
+      ],
+      "ledger_control_rc": 0,
+      "module": "M6",
+      "mutants": 1,
+      "schema_version": "m6-mutant-ledger-1",
+      "specificity_rule": "the control exits 0 with no token; the sabotaged packet exits 1 and names M6-FINAL-PACKET-DRIFT as the only surviving token (secondary diagnostics are suppressed by that root)",
+      "unexpected": 0
+    }
+  ],
+  "numerals": {
+    "m1": [
+      {
+        "id": "raw_rows",
+        "label": "ExOFOP TOI rows ingested",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m1_ingest_receipt.json#row_count",
+        "receipt_value": 8198,
+        "referent": "exofop-csv",
+        "tolerance": null,
+        "value": 8198
+      },
+      {
+        "id": "raw_columns",
+        "label": "ExOFOP CSV columns",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m1_ingest_receipt.json#column_count",
+        "receipt_value": 63,
+        "referent": "exofop-csv",
+        "tolerance": null,
+        "value": 63
+      },
+      {
+        "id": "raw_bytes",
+        "label": "raw ExOFOP snapshot bytes",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m1_ingest_receipt.json#raw_byte_size",
+        "receipt_value": 3849689,
+        "referent": "exofop-csv",
+        "tolerance": null,
+        "value": 3849689
+      },
+      {
+        "id": "raw_sha256",
+        "label": "raw ExOFOP snapshot SHA-256",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m1_ingest_receipt.json#sha256_raw_snapshot",
+        "receipt_value": "2f5ded32919209a69125a1b4d5602cf922211127c8837c22bd7312d81dbf3712",
+        "referent": "exofop-csv",
+        "tolerance": null,
+        "value": "2f5ded32919209a69125a1b4d5602cf922211127c8837c22bd7312d81dbf3712"
+      },
+      {
+        "id": "disposition_counts",
+        "label": "disposition counts (exact, no interpolation)",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m1_ingest_receipt.json#disposition_counts_exact",
+        "receipt_value": {
+          "APC": 499,
+          "BLANK": 25,
+          "CP": 829,
+          "FA": 98,
+          "FP": 1355,
+          "KP": 609,
+          "OTHER": 0,
+          "PC": 4783
+        },
+        "referent": "exofop-csv",
+        "tolerance": null,
+        "value": {
+          "APC": 499,
+          "BLANK": 25,
+          "CP": 829,
+          "FA": 98,
+          "FP": 1355,
+          "KP": 609,
+          "OTHER": 0,
+          "PC": 4783
+        }
+      },
+      {
+        "id": "disposition_sum",
+        "label": "disposition counts sum",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m1_ingest_receipt.json#disposition_counts_sum",
+        "receipt_value": 8198,
+        "referent": "exofop-csv",
+        "tolerance": null,
+        "value": 8198
+      },
+      {
+        "id": "comment_nonempty_rows",
+        "label": "ExOFOP rows carrying a comment",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": null,
+        "receipt_value": null,
+        "referent": "exofop-csv",
+        "tolerance": null,
+        "value": 7863
+      },
+      {
+        "id": "split_rows_total",
+        "label": "rows in the frozen split assignment",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m1_split_receipt.json#row_count",
+        "receipt_value": 8198,
+        "referent": "splits-csv",
+        "tolerance": null,
+        "value": 8198
+      },
+      {
+        "id": "split_rows_per_split",
+        "label": "rows per split",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m1_split_receipt.json#rows_per_split",
+        "receipt_value": {
+          "audit_pc": 4653,
+          "cal_test": 409,
+          "cal_train": 1227,
+          "cal_val": 409,
+          "excluded_other": 1174,
+          "mixed_quarantine": 326
+        },
+        "referent": "splits-csv",
+        "tolerance": null,
+        "value": {
+          "audit_pc": 4653,
+          "cal_test": 409,
+          "cal_train": 1227,
+          "cal_val": 409,
+          "excluded_other": 1174,
+          "mixed_quarantine": 326
+        }
+      },
+      {
+        "id": "component_count",
+        "label": "sky-groups (adjacency components)",
+        "note": "verified by arithmetic: components>1 histogram x sizes + singletons == row_count",
+        "proof_verdict": null,
+        "receipt_ref": "m1_split_receipt.json#component_count",
+        "receipt_value": 7730,
+        "referent": "receipt-arithmetic",
+        "tolerance": null,
+        "value": 7730
+      },
+      {
+        "id": "min_cross_split_sep_arcsec",
+        "label": "minimum cross-split sky-group separation (arcsec)",
+        "note": null,
+        "proof_verdict": {
+          "family": "SPLIT-LEAK",
+          "ledger": "module1"
+        },
+        "receipt_ref": "m1_split_receipt.json#min_cross_split_separation_arcsec.value_arcsec",
+        "receipt_value": 301.702963,
+        "referent": "upstream-verdict",
+        "tolerance": 5e-07,
+        "value": 301.702963
+      },
+      {
+        "id": "schema_tables_gaiadr4",
+        "label": "gaiadr4 TAP tables pinned",
+        "note": null,
+        "proof_verdict": {
+          "family": "SCHEMA-DRIFT",
+          "ledger": "module1"
+        },
+        "receipt_ref": "m1_gaia_dr4_schema_receipt.json#gaiadr4_table_count",
+        "receipt_value": 120,
+        "referent": "upstream-verdict",
+        "tolerance": null,
+        "value": 120
+      },
+      {
+        "id": "schema_tables_nss",
+        "label": "Gaia NSS tables pinned",
+        "note": null,
+        "proof_verdict": {
+          "family": "SCHEMA-DRIFT",
+          "ledger": "module1"
+        },
+        "receipt_ref": "m1_gaia_dr4_schema_receipt.json#nss_table_count",
+        "receipt_value": 16,
+        "referent": "upstream-verdict",
+        "tolerance": null,
+        "value": 16
+      },
+      {
+        "id": "schema_gaia_source_columns",
+        "label": "gaiadr4.gaia_source columns pinned",
+        "note": null,
+        "proof_verdict": {
+          "family": "SCHEMA-DRIFT",
+          "ledger": "module1"
+        },
+        "receipt_ref": "m1_gaia_dr4_schema_receipt.json#gaia_source_column_count",
+        "receipt_value": 123,
+        "referent": "upstream-verdict",
+        "tolerance": null,
+        "value": 123
+      },
+      {
+        "id": "contract_fields",
+        "label": "Identity Contract required fields",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": null,
+        "receipt_value": null,
+        "referent": "contract-json",
+        "tolerance": null,
+        "value": 14
+      },
+      {
+        "id": "contract_invariants",
+        "label": "Identity Contract invariants",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": null,
+        "receipt_value": null,
+        "referent": "contract-json",
+        "tolerance": null,
+        "value": 5
+      },
+      {
+        "id": "contract_transferred_gates",
+        "label": "Identity Contract gates transferred from radio",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": null,
+        "receipt_value": null,
+        "referent": "contract-json",
+        "tolerance": null,
+        "value": 5
+      },
+      {
+        "id": "contract_optical_specific_gates",
+        "label": "Identity Contract optical-specific gates",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": null,
+        "receipt_value": null,
+        "referent": "contract-json",
+        "tolerance": null,
+        "value": 3
+      }
+    ],
+    "m2": [
+      {
+        "id": "unique_tics",
+        "label": "unique TICs queried",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m2_xmatch_receipt.json#unique_tics.in_target_list",
+        "receipt_value": 6463,
+        "referent": "m2-targets-csv",
+        "tolerance": null,
+        "value": 6463
+      },
+      {
+        "id": "tap_chunks_total",
+        "label": "TAP chunk queries executed across both arms",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": null,
+        "receipt_value": null,
+        "referent": "m2-ledger-json",
+        "tolerance": null,
+        "value": 26
+      },
+      {
+        "id": "tap_chunks_planned_per_arm",
+        "label": "chunks planned per arm",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m2_xmatch_receipt.json#chunking.n_chunks_planned",
+        "receipt_value": 13,
+        "referent": "m2-ledger-json",
+        "tolerance": null,
+        "value": 13
+      },
+      {
+        "id": "tap_chunks_ok",
+        "label": "TAP chunks returning TAP-OK",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m2_xmatch_receipt.json#chunking.chunks.TAP-OK",
+        "receipt_value": 26,
+        "referent": "m2-ledger-json",
+        "tolerance": null,
+        "value": 26
+      },
+      {
+        "id": "tap_unresolved_chunks",
+        "label": "TAP chunks left unresolved",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m2_xmatch_receipt.json#chunking.chunks.TAP-UNRESOLVED",
+        "receipt_value": 0,
+        "referent": "m2-ledger-json",
+        "tolerance": null,
+        "value": 0
+      },
+      {
+        "id": "tap_raw_rows_real",
+        "label": "raw TAP rows returned (positive)",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": null,
+        "receipt_value": null,
+        "referent": "m2-ledger-json",
+        "tolerance": null,
+        "value": 179115
+      },
+      {
+        "id": "tap_raw_rows_shifted",
+        "label": "raw TAP rows returned (shifted control)",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": null,
+        "receipt_value": null,
+        "referent": "m2-ledger-json",
+        "tolerance": null,
+        "value": 172250
+      },
+      {
+        "id": "tap_pairs_real",
+        "label": "joined TIC-source pairs from the ledger (positive)",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m2_xmatch_receipt.json#metrics.real.tic_source_pairs",
+        "receipt_value": 179366,
+        "referent": "m2-ledger-json",
+        "tolerance": null,
+        "value": 179366
+      },
+      {
+        "id": "tap_pairs_shifted",
+        "label": "joined TIC-source pairs from the ledger (shifted)",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m2_xmatch_receipt.json#metrics.shifted.tic_source_pairs",
+        "receipt_value": 172441,
+        "referent": "m2-ledger-json",
+        "tolerance": null,
+        "value": 172441
+      },
+      {
+        "id": "tap_out_of_cone_sources_real",
+        "label": "sources outside the requested cone (positive)",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": null,
+        "receipt_value": null,
+        "referent": "m2-ledger-json",
+        "tolerance": null,
+        "value": 0
+      },
+      {
+        "id": "tap_out_of_cone_sources_shifted",
+        "label": "sources outside the requested cone (shifted)",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": null,
+        "receipt_value": null,
+        "referent": "m2-ledger-json",
+        "tolerance": null,
+        "value": 0
+      },
+      {
+        "id": "real_rows",
+        "label": "positive cross-match rows",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m2_xmatch_receipt.json#metrics.real.tic_source_pairs",
+        "receipt_value": 179366,
+        "referent": "m2-merged-csv",
+        "tolerance": null,
+        "value": 179366
+      },
+      {
+        "id": "real_distinct_sources",
+        "label": "distinct Gaia sources (positive)",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m2_xmatch_receipt.json#metrics.real.gaia_rows",
+        "receipt_value": 179040,
+        "referent": "m2-merged-csv",
+        "tolerance": null,
+        "value": 179040
+      },
+      {
+        "id": "real_tics_with_rows",
+        "label": "TICs with at least one row (positive)",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m2_xmatch_receipt.json#metrics.real.unique_tics_with_rows",
+        "receipt_value": 6460,
+        "referent": "m2-merged-csv",
+        "tolerance": null,
+        "value": 6460
+      },
+      {
+        "id": "real_max_pairs_single_tic",
+        "label": "max pairs on a single TIC (positive)",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m2_xmatch_receipt.json#metrics.real.max_pairs_single_tic",
+        "receipt_value": 732,
+        "referent": "m2-merged-csv",
+        "tolerance": null,
+        "value": 732
+      },
+      {
+        "id": "real_pairs_by_radius",
+        "label": "cumulative pairs by search radius (positive)",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m2_xmatch_receipt.json#metrics.real.cumulative_pairs_by_radius",
+        "receipt_value": {
+          "21\"": 51540,
+          "3\"": 8285,
+          "42\"": 179366
+        },
+        "referent": "m2-merged-csv",
+        "tolerance": null,
+        "value": {
+          "21\"": 51540,
+          "3\"": 8285,
+          "42\"": 179366
+        }
+      },
+      {
+        "id": "shifted_rows",
+        "label": "shifted negative-control rows",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m2_xmatch_receipt.json#metrics.shifted.tic_source_pairs",
+        "receipt_value": 172441,
+        "referent": "m2-merged-csv",
+        "tolerance": null,
+        "value": 172441
+      },
+      {
+        "id": "shifted_distinct_sources",
+        "label": "distinct Gaia sources (shifted)",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m2_xmatch_receipt.json#metrics.shifted.gaia_rows",
+        "receipt_value": 172190,
+        "referent": "m2-merged-csv",
+        "tolerance": null,
+        "value": 172190
+      },
+      {
+        "id": "shifted_tics_with_rows",
+        "label": "TICs with at least one row (shifted)",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m2_xmatch_receipt.json#metrics.shifted.unique_tics_with_rows",
+        "receipt_value": 6187,
+        "referent": "m2-merged-csv",
+        "tolerance": null,
+        "value": 6187
+      },
+      {
+        "id": "shifted_max_pairs_single_tic",
+        "label": "max pairs on a single TIC (shifted)",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m2_xmatch_receipt.json#metrics.shifted.max_pairs_single_tic",
+        "receipt_value": 1236,
+        "referent": "m2-merged-csv",
+        "tolerance": null,
+        "value": 1236
+      },
+      {
+        "id": "shifted_pairs_by_radius",
+        "label": "cumulative pairs by search radius (shifted)",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m2_xmatch_receipt.json#metrics.shifted.cumulative_pairs_by_radius",
+        "receipt_value": {
+          "21\"": 43142,
+          "3\"": 855,
+          "42\"": 172441
+        },
+        "referent": "m2-merged-csv",
+        "tolerance": null,
+        "value": {
+          "21\"": 43142,
+          "3\"": 855,
+          "42\"": 172441
+        }
+      },
+      {
+        "id": "real_audit_pc_match_rate_3arcsec",
+        "label": "audit_pc match rate within 3 arcsec (positive)",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m2_xmatch_receipt.json#metrics.real.per_split.audit_pc.3\".match_rate",
+        "receipt_value": 0.995365,
+        "referent": "m2-merged-csv",
+        "tolerance": 5e-07,
+        "value": 0.9953652615316707
+      },
+      {
+        "id": "shifted_audit_pc_match_rate_3arcsec",
+        "label": "audit_pc match rate within 3 arcsec (shifted negative control)",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m2_xmatch_receipt.json#metrics.shifted.per_split.audit_pc.3\".match_rate",
+        "receipt_value": 0.10373,
+        "referent": "m2-merged-csv",
+        "tolerance": 5e-07,
+        "value": 0.10372986095784595
+      }
+    ],
+    "m3": [
+      {
+        "id": "rows",
+        "label": "dilution rows",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m3_dilution_receipt.json#toi_rows_scored",
+        "receipt_value": 6698,
+        "referent": "m3-csv",
+        "tolerance": null,
+        "value": 6698
+      },
+      {
+        "id": "unique_tics",
+        "label": "unique TICs scored",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m3_dilution_receipt.json#unique_tics_scored",
+        "receipt_value": 6463,
+        "referent": "m3-csv",
+        "tolerance": null,
+        "value": 6463
+      },
+      {
+        "id": "host_hypothesis_counts",
+        "label": "host-hypothesis counts",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m3_dilution_receipt.json#aggregate.host_hypothesis_counts_total",
+        "receipt_value": {
+          "diluted_blended": 94,
+          "identity_unresolved": 36,
+          "neighbor_candidate": 5535,
+          "original_host": 1033
+        },
+        "referent": "m3-csv",
+        "tolerance": null,
+        "value": {
+          "diluted_blended": 94,
+          "identity_unresolved": 36,
+          "neighbor_candidate": 5535,
+          "original_host": 1033
+        }
+      },
+      {
+        "id": "provenance_counts",
+        "label": "provenance counts (unverified catalog string)",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m3_dilution_receipt.json#aggregate.provenance_counts_total",
+        "receipt_value": {
+          "CATALOG-SOURCE-ONLY-UNVERIFIED": 6697,
+          "PROVENANCE-UNKNOWN": 1
+        },
+        "referent": "m3-csv",
+        "tolerance": null,
+        "value": {
+          "CATALOG-SOURCE-ONLY-UNVERIFIED": 6697,
+          "PROVENANCE-UNKNOWN": 1
+        }
+      },
+      {
+        "id": "no_gaia_host_rows",
+        "label": "rows with no Gaia host",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m3_dilution_receipt.json#aggregate.no_gaia_host_rows_total",
+        "receipt_value": 31,
+        "referent": "m3-csv",
+        "tolerance": null,
+        "value": 31
+      },
+      {
+        "id": "no_gaia_host_tics",
+        "label": "TICs with no Gaia host",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m3_dilution_receipt.json#aggregate.no_gaia_host_tics_total",
+        "receipt_value": 30,
+        "referent": "m3-csv",
+        "tolerance": null,
+        "value": 30
+      },
+      {
+        "id": "double_applied_rows_total",
+        "label": "rows with dilution double-applied",
+        "note": null,
+        "proof_verdict": {
+          "family": "DILUTION-DOUBLE-APPLY",
+          "ledger": "module3"
+        },
+        "receipt_ref": "m3_dilution_receipt.json#aggregate.double_applied_rows_total",
+        "receipt_value": 0,
+        "referent": "upstream-verdict",
+        "tolerance": null,
+        "value": 0
+      },
+      {
+        "id": "locked_threshold_r42",
+        "label": "locked dilution threshold at 42 arcsec",
+        "note": null,
+        "proof_verdict": {
+          "family": "RADIUS-UNSCALED",
+          "ledger": "module3"
+        },
+        "receipt_ref": "m3_dilution_receipt.json#threshold_calibration.locked_by_radius.r42.threshold",
+        "receipt_value": 0.014350755402311361,
+        "referent": "upstream-verdict",
+        "tolerance": 5e-07,
+        "value": 0.014350755402311361
+      },
+      {
+        "id": "locked_fpr_r42",
+        "label": "locked-threshold FPR on calibration splits (42 arcsec)",
+        "note": null,
+        "proof_verdict": {
+          "family": "RADIUS-UNSCALED",
+          "ledger": "module3"
+        },
+        "receipt_ref": "m3_dilution_receipt.json#threshold_calibration.locked_by_radius.r42.fpr",
+        "receipt_value": 0.40966921119592875,
+        "referent": "upstream-verdict",
+        "tolerance": 5e-07,
+        "value": 0.40966921119592875
+      },
+      {
+        "id": "locked_tpr_r42",
+        "label": "locked-threshold TPR on calibration splits (42 arcsec)",
+        "note": null,
+        "proof_verdict": {
+          "family": "RADIUS-UNSCALED",
+          "ledger": "module3"
+        },
+        "receipt_ref": "m3_dilution_receipt.json#threshold_calibration.locked_by_radius.r42.tpr",
+        "receipt_value": 0.8114901256732495,
+        "referent": "upstream-verdict",
+        "tolerance": 5e-07,
+        "value": 0.8114901256732495
+      },
+      {
+        "id": "locked_n_flagged_r42",
+        "label": "rows flagged at the locked threshold (42 arcsec)",
+        "note": null,
+        "proof_verdict": {
+          "family": "RADIUS-UNSCALED",
+          "ledger": "module3"
+        },
+        "receipt_ref": "m3_dilution_receipt.json#threshold_calibration.locked_by_radius.r42.n_flagged",
+        "receipt_value": 613,
+        "referent": "upstream-verdict",
+        "tolerance": null,
+        "value": 613
+      }
+    ],
+    "m4": [
+      {
+        "id": "rows",
+        "label": "astrometry rows",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m4_astrometry_receipt.json#output_table.n_rows",
+        "receipt_value": 6698,
+        "referent": "m4-csv",
+        "tolerance": null,
+        "value": 6698
+      },
+      {
+        "id": "rows_by_disposition",
+        "label": "rows by disposition",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m4_astrometry_receipt.json#population.rows_by_disposition",
+        "receipt_value": {
+          "CP": 770,
+          "FP": 1275,
+          "PC": 4653
+        },
+        "referent": "m4-csv",
+        "tolerance": null,
+        "value": {
+          "CP": 770,
+          "FP": 1275,
+          "PC": 4653
+        }
+      },
+      {
+        "id": "rows_without_host",
+        "label": "rows without an adopted host",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m4_astrometry_receipt.json#population.rows_without_adopted_host",
+        "receipt_value": 31,
+        "referent": "m4-csv",
+        "tolerance": null,
+        "value": 31
+      },
+      {
+        "id": "unique_host_source_ids",
+        "label": "distinct adopted host source ids",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m4_astrometry_receipt.json#population.unique_host_source_ids",
+        "receipt_value": 6429,
+        "referent": "m4-csv",
+        "tolerance": null,
+        "value": 6429
+      },
+      {
+        "id": "pm_cross_any_rows",
+        "label": "rows crossing a search boundary by propagated PM",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m4_astrometry_receipt.json#epoch_propagation.n_rows_pm_boundary_cross_any",
+        "receipt_value": 185,
+        "referent": "m4-csv",
+        "tolerance": null,
+        "value": 185
+      },
+      {
+        "id": "ruwe_flagged_rows",
+        "label": "rows with high RUWE",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": null,
+        "receipt_value": null,
+        "referent": "m4-csv",
+        "tolerance": null,
+        "value": 807
+      },
+      {
+        "id": "rv_flagged_rows",
+        "label": "rows with high RV error",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": null,
+        "receipt_value": null,
+        "referent": "m4-csv",
+        "tolerance": null,
+        "value": 4103
+      },
+      {
+        "id": "nss_match_rows",
+        "label": "rows with an NSS multiplicity match",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": null,
+        "receipt_value": null,
+        "referent": "m4-csv",
+        "tolerance": null,
+        "value": 2328
+      },
+      {
+        "id": "nss_hit_source_ids",
+        "label": "distinct host source ids with an NSS match",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": null,
+        "receipt_value": null,
+        "referent": "m4-csv",
+        "tolerance": null,
+        "value": 2289
+      },
+      {
+        "id": "audit_pc_rows",
+        "label": "audit_pc rows",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m4_astrometry_receipt.json#audit_pc_followup_priority.n_rows",
+        "receipt_value": 4653,
+        "referent": "m4-csv",
+        "tolerance": null,
+        "value": 4653
+      },
+      {
+        "id": "audit_pc_priority_rows",
+        "label": "audit_pc multiplicity-priority rows",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m4_astrometry_receipt.json#audit_pc_followup_priority.n_priority",
+        "receipt_value": 3655,
+        "referent": "m4-csv",
+        "tolerance": null,
+        "value": 3655
+      },
+      {
+        "id": "audit_pc_multi_signal",
+        "label": "audit_pc priority rows with 2+ signals",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m4_astrometry_receipt.json#audit_pc_followup_priority.n_multi_signal",
+        "receipt_value": 1467,
+        "referent": "m4-csv",
+        "tolerance": null,
+        "value": 1467
+      },
+      {
+        "id": "audit_pc_nss_only",
+        "label": "audit_pc priority rows flagged by NSS only",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m4_astrometry_receipt.json#audit_pc_followup_priority.n_nss_only",
+        "receipt_value": 302,
+        "referent": "m4-csv",
+        "tolerance": null,
+        "value": 302
+      },
+      {
+        "id": "audit_pc_ruwe_only",
+        "label": "audit_pc priority rows flagged by RUWE only",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m4_astrometry_receipt.json#audit_pc_followup_priority.n_ruwe_only",
+        "receipt_value": 85,
+        "referent": "m4-csv",
+        "tolerance": null,
+        "value": 85
+      },
+      {
+        "id": "audit_pc_rv_only",
+        "label": "audit_pc priority rows flagged by RV error only",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m4_astrometry_receipt.json#audit_pc_followup_priority.n_rv_only",
+        "receipt_value": 1801,
+        "referent": "m4-csv",
+        "tolerance": null,
+        "value": 1801
+      },
+      {
+        "id": "nss_chunks_total",
+        "label": "NSS TAP chunks attempted",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m4_astrometry_receipt.json#nss_multiplicity.chunk_slice_parity.n_chunks_total",
+        "receipt_value": 80,
+        "referent": "m4-nss-ledger-json",
+        "tolerance": null,
+        "value": 80
+      },
+      {
+        "id": "nss_chunks_ok",
+        "label": "NSS TAP chunks returning TAP-OK",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m4_astrometry_receipt.json#nss_multiplicity.tap_ledger_summary.status_counts.TAP-OK",
+        "receipt_value": 80,
+        "referent": "m4-nss-ledger-json",
+        "tolerance": null,
+        "value": 80
+      },
+      {
+        "id": "nss_unresolved_chunks",
+        "label": "NSS TAP chunks left unresolved",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m4_astrometry_receipt.json#nss_multiplicity.chunk_slice_parity.n_unresolved_chunks",
+        "receipt_value": 0,
+        "referent": "m4-nss-ledger-json",
+        "tolerance": null,
+        "value": 0
+      },
+      {
+        "id": "nss_raw_rows_total",
+        "label": "raw NSS rows across the NSS tables",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": null,
+        "receipt_value": null,
+        "referent": "m4-nss-ledger-json",
+        "tolerance": null,
+        "value": 4397
+      },
+      {
+        "id": "ref_epoch_values",
+        "label": "distinct Gaia ref_epoch values observed (count by value)",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m4_astrometry_receipt.json#epoch_propagation.ref_epoch_values_seen",
+        "receipt_value": {
+          "2017.5": 6667
+        },
+        "referent": "m4-csv",
+        "tolerance": null,
+        "value": {
+          "2017.5": 6667
+        }
+      }
+    ],
+    "m5": [
+      {
+        "id": "rows",
+        "label": "sensitivity rows",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m5_sensitivity_receipt.json#row_counts.scored_rows",
+        "receipt_value": 6698,
+        "referent": "m5-csv",
+        "tolerance": null,
+        "value": 6698
+      },
+      {
+        "id": "rows_per_split",
+        "label": "rows per split",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m5_sensitivity_receipt.json#row_counts.by_split",
+        "receipt_value": {
+          "audit_pc": 4653,
+          "cal_test": 409,
+          "cal_train": 1227,
+          "cal_val": 409
+        },
+        "referent": "m5-csv",
+        "tolerance": null,
+        "value": {
+          "audit_pc": 4653,
+          "cal_test": 409,
+          "cal_train": 1227,
+          "cal_val": 409
+        }
+      },
+      {
+        "id": "tier_counts_audit_pc",
+        "label": "follow-up tiers in audit_pc",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m5_sensitivity_receipt.json#tier_counts_by_split.audit_pc",
+        "receipt_value": {
+          "INCOMPLETE-DATA": 718,
+          "TIER-1-MULTI-SIGNAL": 1086,
+          "TIER-2-SINGLE-SIGNAL": 2340,
+          "TIER-3-LOW-RISK": 509
+        },
+        "referent": "m5-csv",
+        "tolerance": null,
+        "value": {
+          "INCOMPLETE-DATA": 718,
+          "TIER-1-MULTI-SIGNAL": 1086,
+          "TIER-2-SINGLE-SIGNAL": 2340,
+          "TIER-3-LOW-RISK": 509
+        }
+      },
+      {
+        "id": "tier_rule_counts",
+        "label": "tier rule counts (all splits)",
+        "note": "verified by arithmetic: rule counts sum to scored_rows",
+        "proof_verdict": null,
+        "receipt_ref": "m5_sensitivity_receipt.json#tier_rule_counts",
+        "receipt_value": {
+          "T0-MISSING-INPUTS": 1137,
+          "T1-MULTI-DR4-ANCHORED": 1507,
+          "T2-NO-DR4-MULTIPLICITY-ANCHOR": 1944,
+          "T2-SINGLE-FLAG": 1269,
+          "T3-NO-FLAGS": 841
+        },
+        "referent": "receipt-arithmetic",
+        "tolerance": null,
+        "value": {
+          "T0-MISSING-INPUTS": 1137,
+          "T1-MULTI-DR4-ANCHORED": 1507,
+          "T2-NO-DR4-MULTIPLICITY-ANCHOR": 1944,
+          "T2-SINGLE-FLAG": 1269,
+          "T3-NO-FLAGS": 841
+        }
+      },
+      {
+        "id": "signal_counts_audit_pc",
+        "label": "signal multiplicity in audit_pc",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m5_sensitivity_receipt.json#signal_counts_by_split.audit_pc",
+        "receipt_value": {
+          "DILUTION-D42": 3534,
+          "NSS-MATCH": 1540,
+          "PM-BOUNDARY-CROSS": 110,
+          "RUWE-HIGH": 597,
+          "RV-ERR-HIGH": 3216
+        },
+        "referent": "m5-csv",
+        "tolerance": null,
+        "value": {
+          "DILUTION-D42": 3534,
+          "NSS-MATCH": 1540,
+          "PM-BOUNDARY-CROSS": 110,
+          "RUWE-HIGH": 597,
+          "RV-ERR-HIGH": 3216
+        }
+      },
+      {
+        "id": "tier1_audit_pc",
+        "label": "audit_pc TIER-1 rows",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": null,
+        "receipt_value": null,
+        "referent": "m5-csv",
+        "tolerance": null,
+        "value": 1086
+      },
+      {
+        "id": "tier1_flag_stable_audit_pc",
+        "label": "audit_pc TIER-1 rows stable across all radii",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m5_sensitivity_receipt.json#shortlist.n_candidates",
+        "receipt_value": 959,
+        "referent": "m5-csv",
+        "tolerance": null,
+        "value": 959
+      },
+      {
+        "id": "tier1_flag_stable_audit_pc_fraction",
+        "label": "flag-stable share of audit_pc TIER-1",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": null,
+        "receipt_value": null,
+        "referent": "m5-csv",
+        "tolerance": 5e-07,
+        "value": 0.8830570902394107
+      },
+      {
+        "id": "cal_val_cp_rows",
+        "label": "cal_val CP rows with complete inputs",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m5_sensitivity_receipt.json#fpr_ceiling_check.cal_val.n_cp_rows",
+        "receipt_value": 144,
+        "referent": "wilson-arithmetic",
+        "tolerance": null,
+        "value": 144
+      },
+      {
+        "id": "cal_test_cp_rows",
+        "label": "cal_test CP rows with complete inputs",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m5_sensitivity_receipt.json#fpr_ceiling_check.cal_test.n_cp_rows",
+        "receipt_value": 141,
+        "referent": "wilson-arithmetic",
+        "tolerance": null,
+        "value": 141
+      },
+      {
+        "id": "cal_val_fpr",
+        "label": "cal_val CP-flagged rate (ceiling derivation)",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m5_sensitivity_receipt.json#fpr_ceiling_check.cal_val.fpr_cp_flagged",
+        "receipt_value": 0.020833333333333332,
+        "referent": "wilson-arithmetic",
+        "tolerance": null,
+        "value": 0.020833333333333332
+      },
+      {
+        "id": "cal_test_fpr",
+        "label": "cal_test CP-flagged rate (held out)",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m5_sensitivity_receipt.json#fpr_ceiling_check.cal_test.fpr_cp_flagged",
+        "receipt_value": 0.0851063829787234,
+        "referent": "wilson-arithmetic",
+        "tolerance": null,
+        "value": 0.0851063829787234
+      },
+      {
+        "id": "fpr_ceiling",
+        "label": "locked FPR ceiling (Wilson upper bound, cal_val only)",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m5_sensitivity_receipt.json#fpr_ceiling_check.ceiling.value",
+        "receipt_value": 0.09367859597619754,
+        "referent": "wilson-arithmetic",
+        "tolerance": null,
+        "value": 0.09367859597619754
+      },
+      {
+        "id": "ceiling_drift_relative_x",
+        "label": "cal_val to cal_test FPR drift (x)",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m5_sensitivity_receipt.json#fpr_ceiling_check.drift.relative_x",
+        "receipt_value": 4.085106382978724,
+        "referent": "wilson-arithmetic",
+        "tolerance": null,
+        "value": 4.085106382978724
+      },
+      {
+        "id": "ceiling_fraction_used",
+        "label": "share of the locked ceiling used on cal_test",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m5_sensitivity_receipt.json#fpr_ceiling_check.fraction_of_ceiling_used",
+        "receipt_value": 0.9084933659802905,
+        "referent": "wilson-arithmetic",
+        "tolerance": null,
+        "value": 0.9084933659802905
+      },
+      {
+        "id": "within_ceiling",
+        "label": "cal_test FPR within the locked ceiling",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m5_sensitivity_receipt.json#fpr_ceiling_check.cal_test_within_ceiling",
+        "receipt_value": true,
+        "referent": "wilson-arithmetic",
+        "tolerance": null,
+        "value": true
+      },
+      {
+        "id": "comment_noted",
+        "label": "audit_pc TIER-1 rows already annotated on ExOFOp",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m5_sensitivity_receipt.json#comment_crosscheck.comment_noted",
+        "receipt_value": 144,
+        "referent": "m5-csv",
+        "tolerance": null,
+        "value": 144
+      },
+      {
+        "id": "comment_unannotated",
+        "label": "audit_pc TIER-1 rows with no ExOFOp annotation",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m5_sensitivity_receipt.json#comment_crosscheck.unannotated_priority",
+        "receipt_value": 942,
+        "referent": "m5-csv",
+        "tolerance": null,
+        "value": 942
+      },
+      {
+        "id": "comment_nonempty",
+        "label": "ExOFOp comment rows in the audit scope",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m5_sensitivity_receipt.json#comment_crosscheck.comment_nonempty_rows",
+        "receipt_value": 1071,
+        "referent": "m5-csv",
+        "tolerance": null,
+        "value": 1071
+      },
+      {
+        "id": "shortlist_rows",
+        "label": "rows in the follow-up shortlist CSV",
+        "note": null,
+        "proof_verdict": null,
+        "receipt_ref": "m5_sensitivity_receipt.json#shortlist.n_rows",
+        "receipt_value": 25,
+        "referent": "shortlist-csv",
+        "tolerance": null,
+        "value": 25
+      }
+    ]
+  },
+  "omp_transfer": {
+    "ledger_families_on_optical_leg": 13,
+    "ledger_families_on_transferred_leg": 9,
+    "ledger_families_total": 22,
+    "ledger_families_unclassified": 0,
+    "mutants_total": 22,
+    "optical_specific_added": [
+      "DILUTION-DOUBLE-APPLY",
+      "DILUTION-ZERO",
+      "EPOCH-DRIFT",
+      "HOST-SWAP",
+      "M4-NSS-DROP",
+      "M4-PM-ZERO-COLLAPSE",
+      "M4-RUWE-BLIND",
+      "M5-CEILING-BREACH",
+      "M5-SWEEP-DRIFT",
+      "NEG-CONTROL-INVERTED",
+      "OUT-OF-CONE",
+      "RADIUS-UNSCALED",
+      "SCHEMA-DRIFT"
+    ],
+    "optical_specific_supporting_controls": [
+      {
+        "id": "IDENTITY-CONTRACT-14",
+        "referent": "m1_identity_contract.json#module_ownership",
+        "text": "the Observation-to-Catalog Identity Contract: fourteen required per-candidate fields owned by specific modules, with an explicit unresolved sentinel instead of a silent null"
+      },
+      {
+        "id": "REF-EPOCH-OBSERVED",
+        "referent": "m4_astrometry_receipt.json",
+        "text": "Gaia DR4 ref_epoch is pinned from observed rows because the column metadata is epoch-silent"
+      }
+    ],
+    "scorecard_partitions_the_ledger": true,
+    "transferred_from_radio": [
+      "CHUNK-HASH-DRIFT",
+      "LABEL-LEAK",
+      "M6-FINAL-PACKET-DRIFT",
+      "MERGE-DRIFT",
+      "METRIC-DRIFT",
+      "SHIFT-COLLAPSE",
+      "SPLIT-LEAK",
+      "TAP-SILENT-ZERO",
+      "TARGET-COVERAGE-MISS"
+    ],
+    "transferred_supporting_controls": [
+      {
+        "id": "TAP-UNRESOLVED",
+        "referent": "m2_tap_ledger.json#chunks",
+        "text": "an unresolved TAP chunk is reported as unresolved, never as zero rows; completeness is a reported state, not a default"
+      },
+      {
+        "id": "SHA256SUMS-BOUNDED",
+        "referent": "run/preflight/SHA256SUMS",
+        "text": "the manifest covers a declared, bounded pinned set and excludes its own hash file and the mutant scratch tree"
+      },
+      {
+        "id": "LEAK-ZERO",
+        "referent": "run/preflight/G0_env.json",
+        "text": "no machine path, agent directory or temp scratch path appears in any published artifact"
+      },
+      {
+        "id": "PM-ZERO-COLLAPSE",
+        "referent": "run/receipts/mutant_ledger_module4.json",
+        "text": "the radio leg treated an empty proper-motion column as zero motion; the optical leg carries the same control as an explicit tri-state, proved by M4-PM-ZERO-COLLAPSE"
+      },
+      {
+        "id": "FINAL-PACKET-DRIFT",
+        "referent": "run/receipts/mutant_ledger_module6.json",
+        "text": "the final review packet is regenerated from pinned artifacts and byte-checked, the same closed-referent discipline the radio audit used for its closing packet, proved by M22"
+      }
+    ],
+    "unclassified_names": []
+  },
+  "pinned_artifacts": {
+    "data/exofop/exofop_tess_toi.csv": "2f5ded32919209a69125a1b4d5602cf922211127c8837c22bd7312d81dbf3712",
+    "data/gaia_dr4_m2/gaia_dr4_real_42arcsec.csv": "8f3943294977ad6a63bf285ba9ee89ce86cd45bcc60584ae5f4392b47f78d648",
+    "data/gaia_dr4_m2/gaia_dr4_shifted_42arcsec.csv": "241bc79a1c0d27c777ca35dec1f663d4feea593fca4c3dc77f84121696c86859",
+    "data/gaia_dr4_m2/m2_targets.csv": "1790c340bc62202f2bfb0880ee0fc7db85defcb2c68418a89e6b74b5d17a9be4",
+    "run/receipts/m1_gaia_dr4_schema_receipt.json": "8d86298955c1da734bfbcb0e856231a8dcf7b4e7bf4bc41b29b61bc2ece15e8c",
+    "run/receipts/m1_identity_contract.json": "bb6139a8fd20256a681cc49621e69b4b6639370fdd96d46b1b9dbb26030fb400",
+    "run/receipts/m1_ingest_receipt.json": "42244a1192b9d0f3995a14aa53bd786b7d16a398467ccd6785bbcee20b1afe1b",
+    "run/receipts/m1_split_receipt.json": "834855554a40d643b79b5261f0b3334805f98e2d3db668461ec353f960a7b9d5",
+    "run/receipts/m1_splits.csv": "11a0b0e32bee7e2af51faa2e22ea4be345313a8af80fb1aae6f74c6f7d317e9c",
+    "run/receipts/m1g_verdict.json": "3e997fe25eb844e0afc550cd53feb30b68aa2716e69216f2472f632d6ab35618",
+    "run/receipts/m2_tap_ledger.json": "ee8673466f0f06def23e21d0b772dbaa1c1f04fa9257dbb3659ea20f7898bf5e",
+    "run/receipts/m2_xmatch_receipt.json": "30b9faaae46e68ccde5c751733b07688fc96ee444e01e3107cbeda61be4e6653",
+    "run/receipts/m2g_verdict.json": "853995af5a65c306a1313838dc10381ea5a6b21cce63b812e2e47f86bce210f2",
+    "run/receipts/m3_dilution_receipt.json": "0d00356aa57d2cdefaa2b0cc5693e94bfdc6ba7194cdedbf91820410ca37b8af",
+    "run/receipts/m3_dilution_table.csv": "b9e53f19200b791e422789b8342b314b89daf25c29cfc12fd03d447e810a6540",
+    "run/receipts/m3g_verdict.json": "1228d1baf72c3818af1916dde778ce3679db1c22260e2e466ec6c0715aebf08d",
+    "run/receipts/m4_astrometry_receipt.json": "1a9245a78dd53e7351ddab8613d575502ea846e165e26c2d1cb489cddc424ef1",
+    "run/receipts/m4_astrometry_table.csv": "0a662b4ae96c932e86ab008d99c57cb75a8c18a56cbdd230cd464f6bd6c5a435",
+    "run/receipts/m4_nss_tap_ledger.json": "faaf871d2b1b4b837acebf6825e825609614760e9673c0a8f54964896b26ee1f",
+    "run/receipts/m4g_verdict.json": "7037e30292968c35e117e0b4abc819dad080799e405b5243ac4d97f9b6d3d5dd",
+    "run/receipts/m5_sensitivity_receipt.json": "92a61b856552fb77412b1d481679807ecda404835e805d592ca351b977b8c80d",
+    "run/receipts/m5_top_audit_pc_shortlist.csv": "b3fb9132117c494665e7512be47cc28ec9730d5a38b22b89d8ec0ac4783a329a",
+    "run/receipts/m5g_verdict.json": "e3c2889161f3fa7c9dbead77b393d3314da3d23934c26b0a7a2496d6dd6789fb",
+    "run/receipts/mutant_ledger_module1.json": "70d1e14471b1ba7bebe92d91b8c0c3dafd13f45e756df19a34a6a5270fcb9f6a",
+    "run/receipts/mutant_ledger_module2.json": "1e0850168152002bac3681fb0a3191c0acd67408a6a4bb572675fdc8ea8b9f94",
+    "run/receipts/mutant_ledger_module3.json": "5ee23c587b4db24aa39afdfbc1cdd540a3cacc10149571611d091f8e82d05248",
+    "run/receipts/mutant_ledger_module4.json": "e7bf54e45f2aa65fd19ab6ee3338b4b3226b65f1cfdd6b69dfc57e4ac2b68c66",
+    "run/receipts/mutant_ledger_module5.json": "f397d181e350719dd3b4fa29473a47ee81cf17df8ce45dee30b56d0bd2e66de0"
+  },
+  "pipeline_defects_caught": [
+    {
+      "id": "M1-SEXAGESIMAL-NONE",
+      "referent": "m1_ingest_receipt.json#parser_notes",
+      "text": "sexagesimal RA/Dec parse returned None silently; fixed to an explicit parse-or-raise path so a bad coordinate cannot become a silent miss"
+    },
+    {
+      "id": "M2-MERGE-INDEX",
+      "referent": "m2_tap_ledger.json#chunks",
+      "text": "chunk merge drifted on column index and chunk_rows signature; caught by the TAP ledger's raw-row re-count"
+    },
+    {
+      "id": "M5-PM-TRI-STATE",
+      "referent": "m5_priority_table.csv#flag_pm_boundary_cross",
+      "text": "PM tri-state parsed NOT-EVALUABLE as a value; the boundary population is now counted separately (185 audit_pc rows carry a boundary-cross flag) instead of being folded into the numeric comparison"
+    },
+    {
+      "id": "M5-FLAG-ONLY-CEILING",
+      "referent": "m5g_verdict.json#tokens",
+      "text": "the ceiling gate was flag-only and ignored the measured rate; it now gates on the computed FPR and its Wilson upper bound"
+    },
+    {
+      "id": "M5-SANDBOX-TRUNCATION",
+      "referent": "make_mutants_m5.py",
+      "text": "mutant sandboxes truncated pinned inputs through hard links; every mutant now writes via temp file plus os.replace"
+    }
+  ],
+  "schema_version": "m6-packet-1",
+  "scope": "Module 1-5 audit closeout: every headline numeral re-derived from pinned disk artifacts only, no network, no hand-typed value",
+  "upstream_verdicts": [
+    {
+      "checks": 9,
+      "file": "m1g_verdict.json",
+      "status": "PASS",
+      "tokens": []
+    },
+    {
+      "checks": 2,
+      "file": "m2g_verdict.json",
+      "status": "PASS",
+      "tokens": []
+    },
+    {
+      "checks": 0,
+      "file": "m3g_verdict.json",
+      "status": "PASS",
+      "tokens": [
+        "CAL-PC-LEAK",
+        "DILUTION-DOUBLE-APPLY",
+        "DILUTION-DRIFT",
+        "DILUTION-ZERO",
+        "HOST-HYPOTHESIS-INVALID",
+        "HOST-SWAP",
+        "INPUT-HASH-DRIFT",
+        "METRIC-DRIFT",
+        "NO-GAIA-HOST-D-COERCED",
+        "PROVENANCE-MISCLASSIFIED",
+        "PROVENANCE-UNVERIFIED-CLAIM",
+        "RADIUS-UNSCALED",
+        "SPLIT-LEAK"
+      ]
+    },
+    {
+      "checks": 0,
+      "file": "m4g_verdict.json",
+      "status": "OK",
+      "tokens": []
+    },
+    {
+      "checks": 0,
+      "file": "m5g_verdict.json",
+      "status": "PASS",
+      "tokens": []
+    }
+  ],
+  "verification": {
+    "arithmetic_invariants": 8,
+    "drift": [],
+    "drift_count": 0,
+    "mutant_failures": 0,
+    "mutant_families": 22,
+    "mutant_passes": 22,
+    "mutants_total": 22,
+    "numerals_cross_checked_against_receipts": 75,
+    "numerals_raw_referent_only": 17,
+    "numerals_total": 92
+  }
+}

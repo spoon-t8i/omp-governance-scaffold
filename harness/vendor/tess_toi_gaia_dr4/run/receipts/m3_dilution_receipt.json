@@ -1,0 +1,609 @@
+{
+  "aggregate": {
+    "double_applied_rows_total": 0,
+    "host_hypothesis_counts_total": {
+      "diluted_blended": 94,
+      "identity_unresolved": 36,
+      "neighbor_candidate": 5535,
+      "original_host": 1033
+    },
+    "no_gaia_host_by_reason": {
+      "NO-MATCH-WITHIN-3ARCSEC": 28,
+      "NO-ROWS-IN-CENSUS": 3
+    },
+    "no_gaia_host_rows_total": 31,
+    "no_gaia_host_tics_total": 30,
+    "provenance_counts_total": {
+      "CATALOG-SOURCE-ONLY-UNVERIFIED": 6697,
+      "PROVENANCE-UNKNOWN": 1
+    },
+    "rows_with_radius_correction": 6217
+  },
+  "disclosures": {
+    "dilution_proxy": "D = sum(F_G,neighbour) / F_G,target is a Gaia-G-band flux-dilution proxy from catalog G fluxes, not an exact TESS-band aperture flux ratio; TESS-band dilution needs a colour transform and a real aperture, so D is a ranking statistic here, not a photometric correction with a stated bandpass error",
+    "followup_priority": "flagged cal_test / audit_pc rows are contamination-risk follow-up priorities, not confirmed false positives",
+    "host_identity": "the adopted host is the nearest Gaia source inside the 3.0arcsec host-adoption radius (nearest-gaia-source-within-3arcsec-ADOPTED-PROXY); with more than one candidate insidethat radius host_identity_confidence = MULTI-CANDIDATE-LE3,dilution is still reported for the row but the row neverenters a threshold fit",
+    "hypothesis_b_count": "hypB_n_hostable_neighbors counts neighbours whose share of the total flux inside the search radius is >= delta_obs, i.e. a neighbour that could produce the observed depth as its own eclipse; it is a feasibility count, not a probability",
+    "missing_neighbour_flux": "neighbours with a blank phot_g_mean_flux are counted in n_neighbors_flux_missing and excluded from the numerator, so D for those rows is a lower bound",
+    "no_gaia_host": "TICs with no Gaia DR4 row inside 3.0 arcsec carry D = NULL and the sentinel IDENTITY-UNRESOLVED; they are excluded from every dilution median and threshold denominator and never silently get D = 0.0",
+    "provenance": "CROWDSAP-APPLIED requires a fetched light-curve FITS header referent; the ExoFOP catalog Source label alone only earns CATALOG-SOURCE-ONLY-UNVERIFIED, whose reported radius is assumed uncorrected and therefore receives exactly one upper-bound sqrt(1+D) factor"
+  },
+  "exploratory_search_radii_arcsec": [
+    21.0,
+    31.5,
+    42.0
+  ],
+  "generated_at": "2026-12-27T19:58:45+00:00",
+  "host_adoption_radius_arcsec": 3.0,
+  "inputs": {
+    "exofop_csv": {
+      "path": "data/exofop/exofop_tess_toi.csv",
+      "sha256": "2f5ded32919209a69125a1b4d5602cf922211127c8837c22bd7312d81dbf3712"
+    },
+    "gaia_census": {
+      "path": "data/gaia_dr4_m2/gaia_dr4_real_42arcsec.csv",
+      "sha256": "8f3943294977ad6a63bf285ba9ee89ce86cd45bcc60584ae5f4392b47f78d648"
+    },
+    "identity_contract": {
+      "path": "run/receipts/m1_identity_contract.json",
+      "sha256": "bb6139a8fd20256a681cc49621e69b4b6639370fdd96d46b1b9dbb26030fb400"
+    },
+    "splits": {
+      "path": "run/receipts/m1_splits.csv",
+      "sha256": "11a0b0e32bee7e2af51faa2e22ea4be345313a8af80fb1aae6f74c6f7d317e9c"
+    }
+  },
+  "module": "module-3-flux-dilution-crowding-provenance",
+  "per_split": {
+    "audit_pc": {
+      "by_disposition": {
+        "PC": {
+          "r21": {
+            "max_D": 97.52735153703648,
+            "median_D": 0.022057576816424555,
+            "median_inflation_factor": 1.010968632953775,
+            "rows": 4653,
+            "rows_D_gt_0": 3863,
+            "rows_with_dilution": 4627,
+            "rows_with_hostable_neighbour": 2882,
+            "rows_without_dilution": 26
+          },
+          "r31p5": {
+            "max_D": 356.52771263543605,
+            "median_D": 0.06875037577636228,
+            "median_inflation_factor": 1.0338038381513015,
+            "rows": 4653,
+            "rows_D_gt_0": 4273,
+            "rows_with_dilution": 4627,
+            "rows_with_hostable_neighbour": 3506,
+            "rows_without_dilution": 26
+          },
+          "r42": {
+            "max_D": 451.3734211926783,
+            "median_D": 0.14864818667076388,
+            "median_inflation_factor": 1.0717500579289763,
+            "rows": 4653,
+            "rows_D_gt_0": 4483,
+            "rows_with_dilution": 4627,
+            "rows_with_hostable_neighbour": 3910,
+            "rows_without_dilution": 26
+          }
+        }
+      },
+      "double_applied_rows": 0,
+      "followup_priorities": {
+        "both_priority_rows": 3473,
+        "hypA_dilution_priority_rows": 3534,
+        "hypB_hostable_neighbour_rows": 3910,
+        "meaning": "contamination-risk follow-up priorities (high-resolution imaging / spectroscopy targets), NOT confirmed false positives",
+        "scored_rows": 4627,
+        "unscored_rows_no_gaia_host": 26
+      },
+      "host_ambiguous_rows": 1169,
+      "host_flux_missing_rows": 4,
+      "host_hypothesis_counts": {
+        "diluted_blended": 61,
+        "identity_unresolved": 26,
+        "neighbor_candidate": 3910,
+        "original_host": 656
+      },
+      "no_gaia_host_rows": 22,
+      "no_gaia_host_unique_tics": 21,
+      "provenance_counts": {
+        "CATALOG-SOURCE-ONLY-UNVERIFIED": 4652,
+        "PROVENANCE-UNKNOWN": 1
+      },
+      "rows_by_radius": {
+        "r21": {
+          "max_D": 97.52735153703648,
+          "median_D": 0.022057576816424555,
+          "median_inflation_factor": 1.010968632953775,
+          "rows": 4653,
+          "rows_D_gt_0": 3863,
+          "rows_with_dilution": 4627,
+          "rows_with_hostable_neighbour": 2882,
+          "rows_without_dilution": 26
+        },
+        "r31p5": {
+          "max_D": 356.52771263543605,
+          "median_D": 0.06875037577636228,
+          "median_inflation_factor": 1.0338038381513015,
+          "rows": 4653,
+          "rows_D_gt_0": 4273,
+          "rows_with_dilution": 4627,
+          "rows_with_hostable_neighbour": 3506,
+          "rows_without_dilution": 26
+        },
+        "r42": {
+          "max_D": 451.3734211926783,
+          "median_D": 0.14864818667076388,
+          "median_inflation_factor": 1.0717500579289763,
+          "rows": 4653,
+          "rows_D_gt_0": 4483,
+          "rows_with_dilution": 4627,
+          "rows_with_hostable_neighbour": 3910,
+          "rows_without_dilution": 26
+        }
+      },
+      "toi_rows": 4653,
+      "unique_tics": 4531
+    },
+    "cal_test": {
+      "by_disposition": {
+        "CP": {
+          "r21": {
+            "max_D": 284.11051815388277,
+            "median_D": 0.002274861421025351,
+            "median_inflation_factor": 1.0011367845709322,
+            "rows": 154,
+            "rows_D_gt_0": 113,
+            "rows_with_dilution": 153,
+            "rows_with_hostable_neighbour": 67,
+            "rows_without_dilution": 1
+          },
+          "r31p5": {
+            "max_D": 333.75060798583024,
+            "median_D": 0.0057295209195684605,
+            "median_inflation_factor": 1.0028606687469444,
+            "rows": 154,
+            "rows_D_gt_0": 128,
+            "rows_with_dilution": 153,
+            "rows_with_hostable_neighbour": 85,
+            "rows_without_dilution": 1
+          },
+          "r42": {
+            "max_D": 411.1490434947506,
+            "median_D": 0.02178297174733712,
+            "median_inflation_factor": 1.0108328109768387,
+            "rows": 154,
+            "rows_D_gt_0": 142,
+            "rows_with_dilution": 153,
+            "rows_with_hostable_neighbour": 107,
+            "rows_without_dilution": 1
+          }
+        },
+        "FP": {
+          "r21": {
+            "max_D": 38.66860912070353,
+            "median_D": 0.03734516068780093,
+            "median_inflation_factor": 1.0185013679934958,
+            "rows": 255,
+            "rows_D_gt_0": 244,
+            "rows_with_dilution": 254,
+            "rows_with_hostable_neighbour": 202,
+            "rows_without_dilution": 1
+          },
+          "r31p5": {
+            "max_D": 144.4415714070936,
+            "median_D": 0.0887871323848537,
+            "median_inflation_factor": 1.043449456568884,
+            "rows": 255,
+            "rows_D_gt_0": 250,
+            "rows_with_dilution": 254,
+            "rows_with_hostable_neighbour": 223,
+            "rows_without_dilution": 1
+          },
+          "r42": {
+            "max_D": 358.5870157069982,
+            "median_D": 0.13282831890876168,
+            "median_inflation_factor": 1.0643439131877717,
+            "rows": 255,
+            "rows_D_gt_0": 252,
+            "rows_with_dilution": 254,
+            "rows_with_hostable_neighbour": 236,
+            "rows_without_dilution": 1
+          }
+        }
+      },
+      "double_applied_rows": 0,
+      "host_ambiguous_rows": 83,
+      "host_flux_missing_rows": 0,
+      "host_hypothesis_counts": {
+        "diluted_blended": 4,
+        "identity_unresolved": 2,
+        "neighbor_candidate": 343,
+        "original_host": 60
+      },
+      "hypA_threshold_scoring": {
+        "flag_rate": 0.7346437346437347,
+        "retention_rate": 0.26535626535626533,
+        "rows_excluded_no_gaia_host": 2,
+        "rows_flagged": 299,
+        "rows_retained": 108,
+        "rows_scored": 407,
+        "threshold": 0.014350755402311361
+      },
+      "no_gaia_host_rows": 2,
+      "no_gaia_host_unique_tics": 2,
+      "provenance_counts": {
+        "CATALOG-SOURCE-ONLY-UNVERIFIED": 409
+      },
+      "rows_by_radius": {
+        "r21": {
+          "max_D": 284.11051815388277,
+          "median_D": 0.01674382315469575,
+          "median_inflation_factor": 1.0083371574799254,
+          "rows": 409,
+          "rows_D_gt_0": 357,
+          "rows_with_dilution": 407,
+          "rows_with_hostable_neighbour": 269,
+          "rows_without_dilution": 2
+        },
+        "r31p5": {
+          "max_D": 333.75060798583024,
+          "median_D": 0.04062278943432958,
+          "median_inflation_factor": 1.0201092046611135,
+          "rows": 409,
+          "rows_D_gt_0": 378,
+          "rows_with_dilution": 407,
+          "rows_with_hostable_neighbour": 308,
+          "rows_without_dilution": 2
+        },
+        "r42": {
+          "max_D": 411.1490434947506,
+          "median_D": 0.0714682671906635,
+          "median_inflation_factor": 1.0351175137107205,
+          "rows": 409,
+          "rows_D_gt_0": 394,
+          "rows_with_dilution": 407,
+          "rows_with_hostable_neighbour": 343,
+          "rows_without_dilution": 2
+        }
+      },
+      "toi_rows": 409,
+      "unique_tics": 386
+    },
+    "cal_train": {
+      "by_disposition": {
+        "CP": {
+          "r21": {
+            "max_D": 3.725114918301242,
+            "median_D": 0.0008776150831123163,
+            "median_inflation_factor": 1.0004387113077504,
+            "rows": 462,
+            "rows_D_gt_0": 334,
+            "rows_with_dilution": 461,
+            "rows_with_hostable_neighbour": 161,
+            "rows_without_dilution": 1
+          },
+          "r31p5": {
+            "max_D": 10.996576984004468,
+            "median_D": 0.002910787425265633,
+            "median_inflation_factor": 1.0014543361657913,
+            "rows": 462,
+            "rows_D_gt_0": 392,
+            "rows_with_dilution": 461,
+            "rows_with_hostable_neighbour": 230,
+            "rows_without_dilution": 1
+          },
+          "r42": {
+            "max_D": 89.07132555288872,
+            "median_D": 0.008609929775058707,
+            "median_inflation_factor": 1.00429573820417,
+            "rows": 462,
+            "rows_D_gt_0": 431,
+            "rows_with_dilution": 461,
+            "rows_with_hostable_neighbour": 278,
+            "rows_without_dilution": 1
+          }
+        },
+        "FP": {
+          "r21": {
+            "max_D": 108.70508158134453,
+            "median_D": 0.029959123156895903,
+            "median_inflation_factor": 1.0148690175897843,
+            "rows": 765,
+            "rows_D_gt_0": 703,
+            "rows_with_dilution": 760,
+            "rows_with_hostable_neighbour": 584,
+            "rows_without_dilution": 5
+          },
+          "r31p5": {
+            "max_D": 114.89109031344972,
+            "median_D": 0.06536396525476532,
+            "median_inflation_factor": 1.0321646889168008,
+            "rows": 765,
+            "rows_D_gt_0": 741,
+            "rows_with_dilution": 760,
+            "rows_with_hostable_neighbour": 657,
+            "rows_without_dilution": 5
+          },
+          "r42": {
+            "max_D": 133.14224093514233,
+            "median_D": 0.1151138844489302,
+            "median_inflation_factor": 1.0559895283044276,
+            "rows": 765,
+            "rows_D_gt_0": 753,
+            "rows_with_dilution": 760,
+            "rows_with_hostable_neighbour": 689,
+            "rows_without_dilution": 5
+          }
+        }
+      },
+      "double_applied_rows": 0,
+      "host_ambiguous_rows": 271,
+      "host_flux_missing_rows": 1,
+      "host_hypothesis_counts": {
+        "diluted_blended": 22,
+        "identity_unresolved": 6,
+        "neighbor_candidate": 967,
+        "original_host": 232
+      },
+      "no_gaia_host_rows": 5,
+      "no_gaia_host_unique_tics": 5,
+      "provenance_counts": {
+        "CATALOG-SOURCE-ONLY-UNVERIFIED": 1227
+      },
+      "rows_by_radius": {
+        "r21": {
+          "max_D": 108.70508158134453,
+          "median_D": 0.011444792030797696,
+          "median_inflation_factor": 1.0057061161347274,
+          "rows": 1227,
+          "rows_D_gt_0": 1037,
+          "rows_with_dilution": 1221,
+          "rows_with_hostable_neighbour": 745,
+          "rows_without_dilution": 6
+        },
+        "r31p5": {
+          "max_D": 114.89109031344972,
+          "median_D": 0.02827698952686171,
+          "median_inflation_factor": 1.0140399348777451,
+          "rows": 1227,
+          "rows_D_gt_0": 1133,
+          "rows_with_dilution": 1221,
+          "rows_with_hostable_neighbour": 887,
+          "rows_without_dilution": 6
+        },
+        "r42": {
+          "max_D": 133.14224093514233,
+          "median_D": 0.06513419139646455,
+          "median_inflation_factor": 1.0320533859236471,
+          "rows": 1227,
+          "rows_D_gt_0": 1184,
+          "rows_with_dilution": 1221,
+          "rows_with_hostable_neighbour": 967,
+          "rows_without_dilution": 6
+        }
+      },
+      "toi_rows": 1227,
+      "unique_tics": 1163
+    },
+    "cal_val": {
+      "by_disposition": {
+        "CP": {
+          "r21": {
+            "max_D": 19.15809693263382,
+            "median_D": 0.001155422860839673,
+            "median_inflation_factor": 1.0005775446515075,
+            "rows": 154,
+            "rows_D_gt_0": 113,
+            "rows_with_dilution": 153,
+            "rows_with_hostable_neighbour": 54,
+            "rows_without_dilution": 1
+          },
+          "r31p5": {
+            "max_D": 20.97136412544344,
+            "median_D": 0.006759295374154552,
+            "median_inflation_factor": 1.003373955897877,
+            "rows": 154,
+            "rows_D_gt_0": 135,
+            "rows_with_dilution": 153,
+            "rows_with_hostable_neighbour": 79,
+            "rows_without_dilution": 1
+          },
+          "r42": {
+            "max_D": 26.282532015473688,
+            "median_D": 0.011411902550496523,
+            "median_inflation_factor": 1.0056897645648466,
+            "rows": 154,
+            "rows_D_gt_0": 145,
+            "rows_with_dilution": 153,
+            "rows_with_hostable_neighbour": 95,
+            "rows_without_dilution": 1
+          }
+        },
+        "FP": {
+          "r21": {
+            "max_D": 14.479285387362891,
+            "median_D": 0.018009293628876863,
+            "median_inflation_factor": 1.0089644550539663,
+            "rows": 255,
+            "rows_D_gt_0": 229,
+            "rows_with_dilution": 254,
+            "rows_with_hostable_neighbour": 185,
+            "rows_without_dilution": 1
+          },
+          "r31p5": {
+            "max_D": 366.37230250766265,
+            "median_D": 0.04149461047409102,
+            "median_inflation_factor": 1.0205363729567427,
+            "rows": 255,
+            "rows_D_gt_0": 245,
+            "rows_with_dilution": 254,
+            "rows_with_hostable_neighbour": 210,
+            "rows_without_dilution": 1
+          },
+          "r42": {
+            "max_D": 401.12231371636113,
+            "median_D": 0.06166848354366421,
+            "median_inflation_factor": 1.0303729824360195,
+            "rows": 255,
+            "rows_D_gt_0": 250,
+            "rows_with_dilution": 254,
+            "rows_with_hostable_neighbour": 220,
+            "rows_without_dilution": 1
+          }
+        }
+      },
+      "double_applied_rows": 0,
+      "host_ambiguous_rows": 75,
+      "host_flux_missing_rows": 0,
+      "host_hypothesis_counts": {
+        "diluted_blended": 7,
+        "identity_unresolved": 2,
+        "neighbor_candidate": 315,
+        "original_host": 85
+      },
+      "no_gaia_host_rows": 2,
+      "no_gaia_host_unique_tics": 2,
+      "provenance_counts": {
+        "CATALOG-SOURCE-ONLY-UNVERIFIED": 409
+      },
+      "rows_by_radius": {
+        "r21": {
+          "max_D": 19.15809693263382,
+          "median_D": 0.006990051249714517,
+          "median_inflation_factor": 1.0034889392762207,
+          "rows": 409,
+          "rows_D_gt_0": 342,
+          "rows_with_dilution": 407,
+          "rows_with_hostable_neighbour": 239,
+          "rows_without_dilution": 2
+        },
+        "r31p5": {
+          "max_D": 366.37230250766265,
+          "median_D": 0.01888009806485017,
+          "median_inflation_factor": 1.009395907493611,
+          "rows": 409,
+          "rows_D_gt_0": 380,
+          "rows_with_dilution": 407,
+          "rows_with_hostable_neighbour": 289,
+          "rows_without_dilution": 2
+        },
+        "r42": {
+          "max_D": 401.12231371636113,
+          "median_D": 0.03569285926787356,
+          "median_inflation_factor": 1.0176899622517035,
+          "rows": 409,
+          "rows_D_gt_0": 395,
+          "rows_with_dilution": 407,
+          "rows_with_hostable_neighbour": 315,
+          "rows_without_dilution": 2
+        }
+      },
+      "toi_rows": 409,
+      "unique_tics": 383
+    }
+  },
+  "radius_meaning": "21.0/31.5/42.0 arcsec are exploratory search radii for neighbour enumeration; they are NOT TESS photometric apertures, and 3.0 arcsec is the host-adoption radius, not a blend radius",
+  "scored_splits": [
+    "cal_train",
+    "cal_val",
+    "cal_test",
+    "audit_pc"
+  ],
+  "threshold_calibration": {
+    "audit_pc_and_mixed_rows_in_selection": 0,
+    "cal_test_rows_in_selection": 0,
+    "cal_val_confirmation": {
+      "r21": {
+        "fpr": 0.32857142857142857,
+        "n_neg": 140,
+        "n_pos": 192,
+        "n_rows": 332,
+        "tpr": 0.6927083333333334,
+        "youden_j": 0.3641369047619048
+      },
+      "r31p5": {
+        "fpr": 0.4857142857142857,
+        "n_neg": 140,
+        "n_pos": 192,
+        "n_rows": 332,
+        "tpr": 0.7916666666666666,
+        "youden_j": 0.3059523809523809
+      },
+      "r42": {
+        "fpr": 0.42857142857142855,
+        "n_neg": 140,
+        "n_pos": 192,
+        "n_rows": 332,
+        "tpr": 0.7604166666666666,
+        "youden_j": 0.3318452380952381
+      }
+    },
+    "confirmation_split": "cal_val",
+    "criterion": "max Youden J = TPR - FPR, ties to the higher threshold",
+    "eligibility": "split == cal_train, disposition in CP/FP, dilution_status = HOST-RESOLVED, D defined",
+    "locked_by_radius": {
+      "r21": {
+        "fpr": 0.3053435114503817,
+        "inflation_threshold": 1.0018965913869442,
+        "n_flagged": 525,
+        "n_neg": 393,
+        "n_pos": 557,
+        "n_rows": 950,
+        "threshold": 0.003796779832777541,
+        "tpr": 0.7271095152603232,
+        "youden_j": 0.4217660038099415
+      },
+      "r31p5": {
+        "fpr": 0.38676844783715014,
+        "inflation_threshold": 1.0031561355004495,
+        "n_flagged": 609,
+        "n_neg": 393,
+        "n_pos": 557,
+        "n_rows": 950,
+        "threshold": 0.006322232192196161,
+        "tpr": 0.8204667863554758,
+        "youden_j": 0.4336983385183256
+      },
+      "r42": {
+        "fpr": 0.40966921119592875,
+        "inflation_threshold": 1.0071498177541967,
+        "n_flagged": 613,
+        "n_neg": 393,
+        "n_pos": 557,
+        "n_rows": 950,
+        "threshold": 0.014350755402311361,
+        "tpr": 0.8114901256732495,
+        "youden_j": 0.40182091447732077
+      }
+    },
+    "negative_class": "CP (confirmed planet)",
+    "note": "thresholds are fitted on cal_train only and confirmed on cal_val without re-tuning; cal_test and audit_pc are scored once with the locked numbers",
+    "positive_class": "FP (contamination)",
+    "primary_radius_arcsec": 42.0,
+    "selection_dispositions": [
+      "CP",
+      "FP"
+    ],
+    "selection_set_leakage": {
+      "r21": {
+        "audit_pc_rows_dilution_defined": 3458,
+        "pc_sky_groups_in_selection_set": 0
+      },
+      "r31p5": {
+        "audit_pc_rows_dilution_defined": 3458,
+        "pc_sky_groups_in_selection_set": 0
+      },
+      "r42": {
+        "audit_pc_rows_dilution_defined": 3458,
+        "pc_sky_groups_in_selection_set": 0
+      }
+    },
+    "selection_split": "cal_train"
+  },
+  "toi_rows_scored": 6698,
+  "unique_tics_scored": 6463
+}

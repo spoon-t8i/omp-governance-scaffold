@@ -1,0 +1,16 @@
+{
+  "artifact": "TESS-VENDOR-PIN-1",
+  "fig_points_sha256": "ec1bdcc80594d22c37c7354307befaf429b5eb73a8b2577c155ff9acac1651a8",
+  "files": {
+    "run/receipts/final_review_packet.json": "b93063cde3cce1b4fa370113abd9661e29499b0bca6f65cf6efeee9f634d2374",
+    "run/receipts/m3_dilution_pool.csv": "25c8ac47f3adb40cc9ce4ae08cc84c53ffd6576c0593be36b9c013b8e9014602",
+    "run/receipts/m3_dilution_receipt.json": "0d00356aa57d2cdefaa2b0cc5693e94bfdc6ba7194cdedbf91820410ca37b8af",
+    "run/receipts/m4_astrometry_receipt.json": "1a9245a78dd53e7351ddab8613d575502ea846e165e26c2d1cb489cddc424ef1",
+    "run/receipts/m5_top_audit_pc_shortlist.csv": "b3fb9132117c494665e7512be47cc28ec9730d5a38b22b89d8ec0ac4783a329a"
+  },
+  "source_head": "031e42e",
+  "source_head_full": "031e42e1edcae562fbf2f4aec3f76dbb9f102466",
+  "source_pinned_artifacts": 28,
+  "source_remotes": 0,
+  "source_repo": "tess-toi-gaia-dr4-audit"
+}

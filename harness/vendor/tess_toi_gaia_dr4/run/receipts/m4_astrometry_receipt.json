@@ -1,0 +1,584 @@
+{
+  "artifact": "Module 4 astrometric vetting + proper-motion epoch propagation",
+  "audit_pc_followup_priority": {
+    "cal_test_for_reference_only": {
+      "n_multi_signal": 112,
+      "n_nss_only": 56,
+      "n_priority": 266,
+      "n_rows": 409,
+      "n_ruwe_only": 4,
+      "n_rv_only": 94
+    },
+    "n_multi_signal": 1467,
+    "n_nss_only": 302,
+    "n_priority": 3655,
+    "n_rows": 4653,
+    "n_ruwe_only": 85,
+    "n_rv_only": 1801,
+    "zero_pc_tuning_law": "no threshold in this receipt was selected using any PC row"
+  },
+  "disclosures": [
+    "search radii 21.0\"/42.0\" are exploratory neighbour-enumeration radii, NOT TESS photometric apertures",
+    "a low RUWE (e.g. <= 1.4) does NOT exclude tight or high-contrast stellar companions; it only says the astrometric solution shows no excess scatter, which a close or faint companion need not produce",
+    "ruwe, ra_error and dec_error are Gaia catalogue quantities; RUWE is an astrometric-fit excess, not a companion detection",
+    "nss_* membership flags a published orbit/solution family for that source_id; it is follow-up priority, not a validated false positive",
+    "proper-motion propagation is linear over dt_yr (no parallax, no RV acceleration term); dt_yr is ~2-8 yr, so the neglected second-order terms are orders of magnitude below the 3.0\" boundary being tested",
+    "quadrature of the pinned census ra_error/dec_error, converted deg->arcsec; the pinned Module 2 projection carries no pmra_error/pmdec_error, so this is a positional lower bound that ignores proper-motion error growth"
+  ],
+  "epoch_propagation": {
+    "dt_yr_max": 9.03418444,
+    "dt_yr_min": 1.06378964,
+    "formula_dec": "dec_prop = dec + pmdec*dt_yr / 3.6e6",
+    "formula_jy": "obs_epoch_jy = 2000.0 + (Epoch (BJD) - 2451545.0) / 365.25",
+    "formula_ra": "ra_prop = (ra + pmra*dt_yr / (3.6e6 * cos(dec))) mod 360",
+    "n_rows_pm_boundary_cross_any": 185,
+    "obs_epoch_jy_max": 2026.53418444,
+    "obs_epoch_jy_min": 2018.56378964,
+    "pm_boundary_cross_counts": {
+      "HOST-3.0": 45,
+      "NEIGHBOR-21.0": 81,
+      "NEIGHBOR-42.0": 65
+    },
+    "pm_disp_arcsec_max": 10.19941862,
+    "pm_disp_arcsec_max_row": {
+      "dt_yr": 7.987098502395611,
+      "pm_disp_arcsec": 10.199418620053263,
+      "pm_total_mas_yr": 1277.0034556613898,
+      "toi_id": "910.01"
+    },
+    "pm_disp_arcsec_median_by_split": {
+      "audit_pc": 0.06629473,
+      "cal_test": 0.08410344,
+      "cal_train": 0.09480596,
+      "cal_val": 0.08996308
+    },
+    "ref_epoch_equals_pinned_value": true,
+    "ref_epoch_values_seen": {
+      "2017.5": 6667
+    }
+  },
+  "evidentiary_boundary": "high RUWE / elevated RV error / an nss_* match flags unresolved multiplicity for follow-up, NOT a confirmed false positive; low RUWE does not exclude tight or high-contrast companions",
+  "gate": "M4-ASTROMETRY",
+  "identity_contract_fields": {
+    "columns": [
+      "toi_id",
+      "tic_id",
+      "sky_group_id",
+      "split",
+      "disposition",
+      "host_hypothesis",
+      "calibration_role",
+      "catalog_source_field",
+      "lightcurve_crowding_provenance",
+      "tess_sectors",
+      "exofop_ra",
+      "exofop_dec",
+      "target_ra_deg",
+      "target_dec_deg",
+      "epoch_bjd",
+      "obs_epoch_jy",
+      "ref_epoch",
+      "gaia_ref_epoch",
+      "dt_yr",
+      "gaia_dr4_source_id",
+      "host_identity_basis",
+      "host_identity_confidence",
+      "host_angular_sep_arcsec",
+      "host_phot_g_mean_mag",
+      "host_ra_deg",
+      "host_dec_deg",
+      "host_pmra_mas_yr",
+      "host_pmdec_mas_yr",
+      "propagated_ra",
+      "propagated_dec",
+      "pm_disp_arcsec",
+      "sep_at_ref_epoch_arcsec",
+      "sep_at_obs_epoch_arcsec",
+      "angular_sep_arcsec",
+      "pm_boundary_cross",
+      "pm_boundary_cross_any",
+      "n_neighbors_le21_ref",
+      "n_neighbors_le21_obs",
+      "n_neighbors_le42_ref",
+      "n_neighbors_le42_obs",
+      "n_neighbor_cross_21",
+      "n_neighbor_cross_42",
+      "n_neighbors_no_pm",
+      "max_neighbor_sep_shift_arcsec",
+      "pos_uncertainty_arcsec",
+      "search_radius_arcsec",
+      "ruwe",
+      "ruwe_followup_priority",
+      "radial_velocity_error",
+      "rv_err_followup_priority",
+      "nss_match_flag",
+      "nss_query_coverage",
+      "nss_table_names",
+      "nss_n_rows",
+      "nss_solution_types",
+      "multiplicity_followup_priority",
+      "astrometry_status"
+    ],
+    "n_required_names_in_columns": 14,
+    "pos_uncertainty_arcsec_basis": "quadrature of the pinned census ra_error/dec_error, converted deg->arcsec; the pinned Module 2 projection carries no pmra_error/pmdec_error, so this is a positional lower bound that ignores proper-motion error growth",
+    "required_names": [
+      "tic_id",
+      "toi_id",
+      "tess_sectors",
+      "obs_epoch_jy",
+      "catalog_source_field",
+      "lightcurve_crowding_provenance",
+      "gaia_dr4_source_id",
+      "gaia_ref_epoch",
+      "propagated_ra",
+      "propagated_dec",
+      "angular_sep_arcsec",
+      "pos_uncertainty_arcsec",
+      "search_radius_arcsec",
+      "host_hypothesis"
+    ]
+  },
+  "inputs": {
+    "exofop_tess_toi": {
+      "n_rows": 8198,
+      "path": "data/exofop/exofop_tess_toi.csv",
+      "sha256": "2f5ded32919209a69125a1b4d5602cf922211127c8837c22bd7312d81dbf3712"
+    },
+    "gaia_dr4_nss_matches": {
+      "n_source_ids": 2289,
+      "path": "data/gaia_dr4_m4/gaia_dr4_nss_matches.csv",
+      "sha256": "9039b70a4ac37387b60a8b6f0ace1cdb046b0059ed9e23ac967db2765de3e921"
+    },
+    "gaia_dr4_real_42arcsec": {
+      "n_rows": 179366,
+      "path": "data/gaia_dr4_m2/gaia_dr4_real_42arcsec.csv",
+      "sha256": "8f3943294977ad6a63bf285ba9ee89ce86cd45bcc60584ae5f4392b47f78d648"
+    },
+    "m3_dilution_table": {
+      "n_rows": 6698,
+      "path": "run/receipts/m3_dilution_table.csv",
+      "sha256": "b9e53f19200b791e422789b8342b314b89daf25c29cfc12fd03d447e810a6540"
+    },
+    "m4_nss_tap_ledger": {
+      "path": "run/receipts/m4_nss_tap_ledger.json",
+      "sha256": "faaf871d2b1b4b837acebf6825e825609614760e9673c0a8f54964896b26ee1f"
+    }
+  },
+  "no_silent_zero_coercion": {
+    "law": "missing TESS epoch, proper motion, RUWE and RV error stay explicit sentinels and leave the denominator they would poison; TAP-UNRESOLVED coverage never becomes a zero binary-match count",
+    "max_abs_host_separation_parity_deviation_arcsec": 2.4682274255699577e-06,
+    "max_abs_pm_two_form_deviation_arcsec": 0.00013376821384269988,
+    "n_epoch_bjd_to_jy_parity_mismatch_vs_m3": 0,
+    "n_host_field_parity_mismatch_vs_m3": 0,
+    "pm_two_form_curvature_basis": "planar estimate hypot(mu_alpha*,mu_delta)*dt vs exact great-circle displacement; residual normalized by the second-order sphericity bound disp^2*|tan(dec)|/(2*206265) arcsec",
+    "pm_two_form_deviation_over_curvature_bound_max": 0.38484486451766114,
+    "tag_counts": {
+      "HOST-3.0": 45,
+      "IDENTITY-UNRESOLVED": 31,
+      "NEIGHBOR-21.0": 81,
+      "NEIGHBOR-42.0": 65,
+      "NO-GAIA-PM": 314,
+      "NO-RUWE": 930,
+      "NO-RV-ERR": 218
+    }
+  },
+  "nss_multiplicity": {
+    "chunk_slice_parity": {
+      "n_chunks_total": 80,
+      "n_sha_parity_mismatch": 0,
+      "n_sha_parity_ok": 80,
+      "n_unresolved_chunks": 0,
+      "n_unresolved_source_ids": 0
+    },
+    "hit_counts_by_disposition": {
+      "CP": {
+        "nss_acceleration_astro": 31,
+        "nss_masses": 30,
+        "nss_multiple_orbits": 0,
+        "nss_multiplicity": 73,
+        "nss_non_linear_spectro": 0,
+        "nss_resolved_pair": 37,
+        "nss_two_body_orbit": 36,
+        "nss_vim_fl": 0
+      },
+      "FP": {
+        "nss_acceleration_astro": 96,
+        "nss_masses": 333,
+        "nss_multiple_orbits": 18,
+        "nss_multiplicity": 305,
+        "nss_non_linear_spectro": 5,
+        "nss_resolved_pair": 166,
+        "nss_two_body_orbit": 341,
+        "nss_vim_fl": 0
+      },
+      "PC": {
+        "nss_acceleration_astro": 232,
+        "nss_masses": 357,
+        "nss_multiple_orbits": 20,
+        "nss_multiplicity": 1077,
+        "nss_non_linear_spectro": 5,
+        "nss_resolved_pair": 559,
+        "nss_two_body_orbit": 366,
+        "nss_vim_fl": 0
+      }
+    },
+    "hit_rate_by_disposition": {
+      "CP": {
+        "hit_rate": 0.17142857142857143,
+        "n_nss_hit": 132,
+        "n_rows": 770
+      },
+      "FP": {
+        "hit_rate": 0.5145098039215686,
+        "n_nss_hit": 656,
+        "n_rows": 1275
+      },
+      "PC": {
+        "hit_rate": 0.3309692671394799,
+        "n_nss_hit": 1540,
+        "n_rows": 4653
+      }
+    },
+    "hit_source_ids": 2289,
+    "n_no_gaia_host": 31,
+    "n_no_nss_query_unresolved": 0,
+    "n_rows_with_unresolved_table_coverage": 0,
+    "tables_queried": [
+      "nss_two_body_orbit",
+      "nss_non_linear_spectro",
+      "nss_acceleration_astro",
+      "nss_multiple_orbits",
+      "nss_resolved_pair",
+      "nss_multiplicity",
+      "nss_masses",
+      "nss_vim_fl"
+    ],
+    "tap_ledger_summary": {
+      "n_unresolved": 0,
+      "per_table": {
+        "nss_acceleration_astro": {
+          "n_chunks": 10,
+          "n_raw_rows": 349,
+          "status_counts": {
+            "TAP-OK": 10
+          }
+        },
+        "nss_masses": {
+          "n_chunks": 10,
+          "n_raw_rows": 738,
+          "status_counts": {
+            "TAP-OK": 10
+          }
+        },
+        "nss_multiple_orbits": {
+          "n_chunks": 10,
+          "n_raw_rows": 39,
+          "status_counts": {
+            "TAP-OK": 10
+          }
+        },
+        "nss_multiplicity": {
+          "n_chunks": 10,
+          "n_raw_rows": 1430,
+          "status_counts": {
+            "TAP-OK": 10
+          }
+        },
+        "nss_non_linear_spectro": {
+          "n_chunks": 10,
+          "n_raw_rows": 10,
+          "status_counts": {
+            "TAP-OK": 10
+          }
+        },
+        "nss_resolved_pair": {
+          "n_chunks": 10,
+          "n_raw_rows": 773,
+          "status_counts": {
+            "TAP-OK": 10
+          }
+        },
+        "nss_two_body_orbit": {
+          "n_chunks": 10,
+          "n_raw_rows": 1058,
+          "status_counts": {
+            "TAP-OK": 10
+          }
+        },
+        "nss_vim_fl": {
+          "n_chunks": 10,
+          "n_raw_rows": 0,
+          "status_counts": {
+            "TAP-OK": 10
+          }
+        }
+      },
+      "status_counts": {
+        "TAP-OK": 80
+      }
+    }
+  },
+  "output_table": {
+    "n_columns": 57,
+    "n_rows": 6698,
+    "path": "run/receipts/m4_astrometry_table.csv",
+    "sha256": "0a662b4ae96c932e86ab008d99c57cb75a8c18a56cbdd230cd464f6bd6c5a435"
+  },
+  "population": {
+    "rows_by_disposition": {
+      "CP": 770,
+      "FP": 1275,
+      "PC": 4653
+    },
+    "rows_by_split": {
+      "audit_pc": 4653,
+      "cal_test": 409,
+      "cal_train": 1227,
+      "cal_val": 409
+    },
+    "rows_without_adopted_host": 31,
+    "unique_host_source_ids": 6429
+  },
+  "ruwe_threshold": {
+    "cal_train_scan": [
+      {
+        "fpr_cp_flagged": 0.5898617511520737,
+        "n_cp": 434,
+        "n_cp_flagged": 256,
+        "n_fp": 585,
+        "n_fp_flagged": 359,
+        "n_scored": 1019,
+        "threshold": 1.0,
+        "tpr_fp_flagged": 0.6136752136752137,
+        "youden_j": 0.023813462523139983
+      },
+      {
+        "fpr_cp_flagged": 0.02304147465437788,
+        "n_cp": 434,
+        "n_cp_flagged": 10,
+        "n_fp": 585,
+        "n_fp_flagged": 120,
+        "n_scored": 1019,
+        "threshold": 1.2,
+        "tpr_fp_flagged": 0.20512820512820512,
+        "youden_j": 0.18208673047382723
+      },
+      {
+        "fpr_cp_flagged": 0.01152073732718894,
+        "n_cp": 434,
+        "n_cp_flagged": 5,
+        "n_fp": 585,
+        "n_fp_flagged": 97,
+        "n_scored": 1019,
+        "threshold": 1.4,
+        "tpr_fp_flagged": 0.1658119658119658,
+        "youden_j": 0.15429122848477686
+      },
+      {
+        "fpr_cp_flagged": 0.009216589861751152,
+        "n_cp": 434,
+        "n_cp_flagged": 4,
+        "n_fp": 585,
+        "n_fp_flagged": 80,
+        "n_scored": 1019,
+        "threshold": 1.6,
+        "tpr_fp_flagged": 0.13675213675213677,
+        "youden_j": 0.12753554689038563
+      },
+      {
+        "fpr_cp_flagged": 0.009216589861751152,
+        "n_cp": 434,
+        "n_cp_flagged": 4,
+        "n_fp": 585,
+        "n_fp_flagged": 75,
+        "n_scored": 1019,
+        "threshold": 1.8,
+        "tpr_fp_flagged": 0.1282051282051282,
+        "youden_j": 0.11898853834337704
+      },
+      {
+        "fpr_cp_flagged": 0.0069124423963133645,
+        "n_cp": 434,
+        "n_cp_flagged": 3,
+        "n_fp": 585,
+        "n_fp_flagged": 71,
+        "n_scored": 1019,
+        "threshold": 2.0,
+        "tpr_fp_flagged": 0.12136752136752137,
+        "youden_j": 0.114455078971208
+      },
+      {
+        "fpr_cp_flagged": 0.002304147465437788,
+        "n_cp": 434,
+        "n_cp_flagged": 1,
+        "n_fp": 585,
+        "n_fp_flagged": 56,
+        "n_scored": 1019,
+        "threshold": 2.5,
+        "tpr_fp_flagged": 0.09572649572649573,
+        "youden_j": 0.09342234826105794
+      }
+    ],
+    "cal_train_selection_row": {
+      "fpr_cp_flagged": 0.02304147465437788,
+      "n_cp": 434,
+      "n_cp_flagged": 10,
+      "n_fp": 585,
+      "n_fp_flagged": 120,
+      "n_scored": 1019,
+      "threshold": 1.2,
+      "tpr_fp_flagged": 0.20512820512820512,
+      "youden_j": 0.18208673047382723
+    },
+    "direction": "high RUWE = unresolved-multiplicity follow-up priority (NOT a false positive)",
+    "locked_threshold": 1.2,
+    "medians_by_disposition": {
+      "CP": {
+        "median": 1.0062589,
+        "n_missing": 46,
+        "n_populated": 724
+      },
+      "FP": {
+        "median": 1.0151675,
+        "n_missing": 307,
+        "n_populated": 968
+      },
+      "PC": {
+        "median": 1.0058872,
+        "n_missing": 608,
+        "n_populated": 4045
+      }
+    },
+    "per_split": {
+      "audit_pc": {
+        "fpr_cp_flagged": null,
+        "n_cp": 0,
+        "n_cp_flagged": 0,
+        "n_fp": 0,
+        "n_fp_flagged": 0,
+        "n_missing_excluded": 608,
+        "n_rows": 4653,
+        "n_scored": 4045,
+        "tpr_fp_flagged": null
+      },
+      "cal_test": {
+        "fpr_cp_flagged": 0.013888888888888888,
+        "n_cp": 144,
+        "n_cp_flagged": 2,
+        "n_fp": 189,
+        "n_fp_flagged": 36,
+        "n_missing_excluded": 76,
+        "n_rows": 409,
+        "n_scored": 333,
+        "tpr_fp_flagged": 0.19047619047619047
+      },
+      "cal_train": {
+        "fpr_cp_flagged": 0.02304147465437788,
+        "n_cp": 434,
+        "n_cp_flagged": 10,
+        "n_fp": 585,
+        "n_fp_flagged": 120,
+        "n_missing_excluded": 208,
+        "n_rows": 1227,
+        "n_scored": 1019,
+        "tpr_fp_flagged": 0.20512820512820512
+      },
+      "cal_val": {
+        "fpr_cp_flagged": 0.0,
+        "n_cp": 146,
+        "n_cp_flagged": 0,
+        "n_fp": 194,
+        "n_fp_flagged": 42,
+        "n_missing_excluded": 69,
+        "n_rows": 409,
+        "n_scored": 340,
+        "tpr_fp_flagged": 0.21649484536082475
+      }
+    },
+    "selection_caliber": "cal_train CP vs FP, Youden J = TPR(FP flagged) - FPR(CP flagged), ties to the larger (fewer-flagged) threshold"
+  },
+  "rv_err_threshold": {
+    "cal_train_selection_row": {
+      "fpr_cp_flagged": 0.23672566371681417,
+      "n_cp": 452,
+      "n_cp_flagged": 107,
+      "n_fp": 723,
+      "n_fp_flagged": 405,
+      "n_scored": 1175,
+      "threshold": 0.5,
+      "tpr_fp_flagged": 0.5601659751037344,
+      "youden_j": 0.3234403113869203
+    },
+    "calibration_sample_size": 1175,
+    "direction": "high radial_velocity_error = unresolved-multiplicity / RV follow-up priority",
+    "locked_threshold": 0.5,
+    "medians_by_disposition": {
+      "CP": {
+        "median": 0.25553858,
+        "n_missing": 17,
+        "n_populated": 753
+      },
+      "FP": {
+        "median": 0.7164724,
+        "n_missing": 73,
+        "n_populated": 1202
+      },
+      "PC": {
+        "median": 0.967560685,
+        "n_missing": 159,
+        "n_populated": 4494
+      }
+    },
+    "minimum_sample_size": 50,
+    "per_split": {
+      "audit_pc": {
+        "fpr_cp_flagged": null,
+        "n_cp": 0,
+        "n_cp_flagged": 0,
+        "n_fp": 0,
+        "n_fp_flagged": 0,
+        "n_missing_excluded": 159,
+        "n_rows": 4653,
+        "n_scored": 4494,
+        "tpr_fp_flagged": null
+      },
+      "cal_test": {
+        "fpr_cp_flagged": 0.3,
+        "n_cp": 150,
+        "n_cp_flagged": 45,
+        "n_fp": 240,
+        "n_fp_flagged": 155,
+        "n_missing_excluded": 19,
+        "n_rows": 409,
+        "n_scored": 390,
+        "tpr_fp_flagged": 0.6458333333333334
+      },
+      "cal_train": {
+        "fpr_cp_flagged": 0.23672566371681417,
+        "n_cp": 452,
+        "n_cp_flagged": 107,
+        "n_fp": 723,
+        "n_fp_flagged": 405,
+        "n_missing_excluded": 52,
+        "n_rows": 1227,
+        "n_scored": 1175,
+        "tpr_fp_flagged": 0.5601659751037344
+      },
+      "cal_val": {
+        "fpr_cp_flagged": 0.18543046357615894,
+        "n_cp": 151,
+        "n_cp_flagged": 28,
+        "n_fp": 239,
+        "n_fp_flagged": 147,
+        "n_missing_excluded": 19,
+        "n_rows": 409,
+        "n_scored": 390,
+        "tpr_fp_flagged": 0.6150627615062761
+      }
+    },
+    "status": "CALIBRATED"
+  },
+  "scope": "per-TOI cos(dec) proper-motion propagation to each TOI's own ExoFOP epoch, RUWE / RV-error follow-up thresholds locked on cal_train and confirmed on cal_val before cal_test / audit_pc, live nss_* binary joins, PM boundary-cross tracking",
+  "status": "OK",
+  "utc_timestamp": "2026-12-27T21:19:26+00:00"
+}

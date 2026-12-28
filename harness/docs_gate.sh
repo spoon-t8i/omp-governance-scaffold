@@ -167,6 +167,11 @@
 #                                        nothing vouches for the pixels the page shows
 #   --mutant-table-glue-askap (rc=1)   : a published ASKAP table lost the blank line that opens
 #                                        its block, so the Pages build renders raw pipes
+#   --mutant-table-glue-tess (rc=1)    : a published TESS table lost that same blank line, so the
+#                                        Pages build renders raw pipes on the optical pair
+#   --mutant-figure-digest-tess (rc=1) : a served TESS figure pin was rewritten while the PNG
+#                                        bytes and the receipts stayed untouched, so nothing
+#                                        vouches for the pixels the optical pages show
 #   --mutant-table-glue-chime (rc=1)   : a published CHIME table lost the blank line that opens
 #                                        its block, so the Pages build renders raw pipes
 #   --mutant-site-drift-chime (rc=1)    : index.html, README.md or docs/llms.txt quotes a CHIME
@@ -399,6 +404,14 @@ APLAIN="plain-english/askap-racs-low2-stokesv-governance.md"
 APLOTGEN=src/tools/askap_plots_gen.py
 AFIG1=assets/askap/stokesv_snr_polarization.png
 AFIG2=assets/askap/wx_uma_epoch_separation.png
+# TESS x Gaia DR4: the dual-outcome optical audit served from vendored receipts (green rows below).
+TTOOL=src/tools/tess_vendor.py
+TDOCGEN=src/tools/tess_docs_gen.py
+TPLOTGEN=src/tools/tess_plots_gen.py
+TENG="engineering/tess-toi-gaia-dr4-governance.md"
+TPLAIN="plain-english/tess-toi-gaia-dr4-governance.md"
+TFIG1=assets/tess/dilution_and_nss_separation.png
+TFIG2=assets/tess/audit_pc_tiering_and_fpr_drift.png
 CPAGES="$CENG $CPLAIN"
 CSRC="${CHIME_SRC:-$HOME/Projects/chime-frb-cat2-repeater-audit}"
 chime_fact_ok(){ python3 "$CVTOOL" --facts --root "$1"; }
@@ -767,7 +780,9 @@ SYNC_SET=(harness/vendor docs/cfs-gate4.md docs/chemgym-v2.md docs/guppi-gate5.m
  docs/engineering/askap-racs-low2-stokesv-governance.md
  docs/plain-english/askap-racs-low2-stokesv-governance.md
  docs/assets/askap/stokesv_snr_polarization.png
- docs/assets/askap/wx_uma_epoch_separation.png)
+ docs/assets/askap/wx_uma_epoch_separation.png
+ docs/assets/tess/dilution_and_nss_separation.png
+ docs/assets/tess/audit_pc_tiering_and_fpr_drift.png)
 sync_drift(){ git -C "$1" status --porcelain -- "${SYNC_SET[@]}" 2>/dev/null; }
 # askap_ink_ok: the manifest pin proves the served PNGs are the pinned bytes; this proves those
 # bytes are a plot rather than a blank canvas, inside the pinned pixel box. A figure that was
@@ -791,6 +806,28 @@ for rel, want in sorted(man["figures"].items()):
         print(f"INK-FLAT {rel}: ink fraction {ink:.4f}"); bad += 1
 raise SystemExit(1 if bad else 0)
 PYA
+}
+# tess_ink_ok: same law on the optical pair - the manifest pin proves the served PNGs are the
+# pinned bytes, this proves those bytes are a plot rather than a blank canvas at that size.
+tess_ink_ok(){ python3 - <<'PYT'
+import json, pathlib
+import numpy as np
+from PIL import Image
+man = json.loads(pathlib.Path("harness/vendor/tess_toi_gaia_dr4/fig_manifest.json")
+                   .read_text(encoding="utf-8"))
+bad = 0
+for rel, want in sorted(man["figures"].items()):
+    page = pathlib.Path("docs") / rel
+    if not page.is_file():
+        print(f"INK-MISSING {rel}"); bad += 1; continue
+    with Image.open(page) as im:
+        size, ink = list(im.size), float((np.asarray(im.convert("L")) < 235).mean())
+    if size != man["dims"][rel]:
+        print(f"INK-DIMS {rel}: {size} != pinned {man["dims"][rel]}"); bad += 1
+    if not 0.002 <= ink <= 0.60:
+        print(f"INK-FLAT {rel}: ink fraction {ink:.4f}"); bad += 1
+raise SystemExit(1 if bad else 0)
+PYT
 }
 # exo_fact_ok <docs-dir>: the fitted control gain exponent the vendored GUPPI receipt yields must
 # still be the numeral the engineering page prints. The figure and its pin can both be honest
@@ -932,6 +969,8 @@ case "${1:-}" in
   --mutant-table-glue-chime)           MODE=cptable ;;
   --mutant-table-glue-askap)           MODE=atable ;;
   --mutant-figure-digest-askap)        MODE=afig ;;
+  --mutant-table-glue-tess)            MODE=ttable ;;
+  --mutant-figure-digest-tess)         MODE=tfig ;;
   *) echo "usage: $0 [--sync-commensal-gen|--mutant-pin-stale-commensal-gen|--mutant-contract-cross-commensal-gen|--mutant-fact-drift-commensal-gen|--mutant-prereg-stale-commensal-gen|--sync-htru2|--mutant-scores-cross-htru2|--mutant-manifest-cross-htru2|--mutant-fact-drift-htru2|--mutant-prereg-stale-htru2|--mutant-mutant-cross-htru2|--mutant-leak-cross-htru2|--mutant-site-drift-htru2|--sync-chime|--mutant-scores-data-cross-chime|--mutant-marginal-cross-chime|--mutant-fact-drift-chime|--mutant-prereg-stale-chime|--mutant-site-drift-chime|--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat|--mutant-partial-sync|--mutant-vendor-drift-six|--mutant-pin-stale-six|--mutant-stale-six-figure|--mutant-stale-six-page|--mutant-six-path-leak|--mutant-unverified-contradiction|--mutant-home-leak-vendor|--mutant-stale-scint|--mutant-fact-drift-scint|--mutant-blind-scint-page|--mutant-stale-scint-region|--mutant-stale-scint-llms|--mutant-stripped-scint-marker|--mutant-vendor-drift-scint|--mutant-pin-stale-scint|--mutant-figure-digest-scint|--sync-scint|--mutant-stale-euclid|--mutant-fact-drift-euclid|--mutant-blind-euclid-page|--mutant-stale-euclid-region|--mutant-stale-euclid-llms|--mutant-stripped-euclid-marker|--mutant-vendor-drift-euclid|--mutant-pin-stale-euclid|--mutant-figure-digest-euclid|--mutant-array-byte-euclid|--sync-euclid|--sync-spherex|--mutant-stale-spherex|--mutant-fact-drift-spherex|--mutant-blind-spherex-page|--mutant-stale-spherex-region|--mutant-stale-spherex-llms|--mutant-stripped-spherex-marker|--mutant-vendor-drift-spherex|--mutant-pin-stale-spherex|--mutant-figure-digest-spherex|--mutant-array-byte-spherex|--mutant-unembedded-spherex-figure|--mutant-live-drift-spherex|--mutant-figure-byte-exoipm|--mutant-figure-data-exoipm|--mutant-pin-stale-exoipm|--mutant-fact-drift-exoipm|--sync-milkyway|--mutant-figure-byte-milkyway|--mutant-figure-data-milkyway|--mutant-pin-stale-milkyway|--mutant-fact-drift-milkyway|--mutant-g4-cross-milkyway|--sync-galaxy|--mutant-figure-byte-galaxy|--mutant-figure-data-galaxy|--mutant-pin-stale-galaxy|--mutant-fact-drift-galaxy||--sync-commensal|--mutant-figure-byte-commensal|--mutant-figure-data-commensal|--mutant-pin-stale-commensal|--mutant-fact-drift-commensal|--mutant-g4-cross-commensal]"
      echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2 ;;
 esac
@@ -1368,7 +1407,8 @@ PY
 --mutant-scores-data-cross-chime --mutant-marginal-cross-chime \
 --mutant-fact-drift-chime --mutant-prereg-stale-chime --mutant-site-drift-chime \
 --mutant-table-glue-chime --mutant-table-glue-askap \
---mutant-figure-digest-askap; do
+--mutant-figure-digest-askap --mutant-table-glue-tess \
+--mutant-figure-digest-tess; do
     out="$TMP/${m#--}.out"; r=0; bash "harness/docs_gate.sh" "$m" >"$out" 2>&1 || r=$?
     # An arm that could not grade a control says so on its own stdout; that note otherwise
     # stays in the per-arm file, and an arm that graded less still exits 1 like a clean one.
@@ -1570,6 +1610,43 @@ yes_ 'askap_vendor scans the vendored ASKAP files and both pages for local path 
      "$(yesrc python3 "$AVTOOL" --leaks)"
 yes_ 'the ASKAP index card, README row and llms.txt entry quote only receipt-derived numerals' \
      "$(yesrc python3 "$AVTOOL" --site)"
+yes_ 'the TESS vendor tool re-derives every receipt pin from the vendored bytes' \
+     "$(yesrc python3 "$TTOOL" --verify)"
+yes_ 'tess_vendor re-derives every fact pin both served TESS pages quote' \
+     "$(yesrc python3 "$TTOOL" --facts)"
+yes_ 'tess_docs_gen regenerates both served TESS pages byte-for-byte' \
+     "$(yesrc python3 "$TDOCGEN" --check)"
+yes_ 'tess_plots_gen re-renders both served TESS figures pixel-for-pixel from the pinned receipts' \
+     "$(yesrc python3 "$TPLOTGEN" --check)"
+yes_ 'all four TESS figure embeds are live: both PNGs on both served pages' \
+     "$(n=0; for g in "$TFIG1" "$TFIG2"; do for p in "$TENG" "$TPLAIN"; do grep -q "$g" "$DOCS/$p" && n=$((n + 1)); done; done; [ "$n" -eq 4 ] && printf yes || printf no)"
+yes_ 'both served TESS figures carry real ink at their pinned pixel size' \
+     "$(yesrc tess_ink_ok)"
+yes_ 'both served TESS pages embed every figure as markdown image syntax: zero raw <img> tags' \
+     "$(if grep -qi '<img' "$DOCS/$TENG" || grep -qi '<img' "$DOCS/$TPLAIN"; then printf no; else printf yes; fi)"
+yes_ 'tess_vendor scans the vendored TESS files and both pages for local path leaks' \
+     "$(yesrc python3 "$TTOOL" --leaks)"
+yes_ 'the TESS index card, README row and llms.txt entries quote only receipt-derived numerals' \
+     "$(yesrc python3 "$TTOOL" --site)"
+yes_ 'the TESS figure manifest pins exactly the served optical figures' \
+     "$(python3 - <<'PYM'
+import json, pathlib
+man = json.loads(pathlib.Path("harness/vendor/tess_toi_gaia_dr4/fig_manifest.json")
+                 .read_text(encoding="utf-8"))
+served = {"assets/tess/" + q.name for q in pathlib.Path("docs/assets/tess").glob("*.png")}
+print("yes" if set(man["figures"]) == served == set(man["dims"]) else "no")
+PYM
+)"
+yes_ 'the TESS page pair carries the dual-outcome transfer scorecard and the follow-up framing' \
+     "$(grep -qF 'Dual-outcome OMP transfer scorecard' "$DOCS/$TENG" \
+       && grep -qF '51.4' "$DOCS/$TPLAIN" && grep -qF '942' "$DOCS/$TPLAIN" \
+       && printf yes || printf no)"
+yes_ 'the TESS engineering page publishes the tiering, the ceiling and the packet verdict' \
+     "$(for tok in '4,653' '1,086' '0.093679' '9.37%'; do \
+          grep -qF -- "$tok" "$DOCS/$TENG" || exit 1; done; printf yes || printf no)"
+yes_ 'the TESS nav surfaces name the local-only audit repo on index and README' \
+     "$(grep -q 'tess-toi-gaia-dr4-audit' docs/index.html \
+       && grep -q 'tess-toi-gaia-dr4-audit' README.md && printf yes || printf no)"
 yes_ 'both ASKAP pages carry the three-act numerals: the 102.4-sigma lead and the epoch veto' \
      "$(for tok in '102.4' 'RACS_1110+43' '2.292'; do \
           grep -qF -- "$tok" "$DOCS/$AENG" && grep -qF -- "$tok" "$DOCS/$APLAIN" || exit 1; done; printf yes || printf no)"
@@ -4319,6 +4396,81 @@ PYM
        "$(yesrc python3 "$AVTOOL" --site)"
 fi
 
+if [ "$MODE" = tfig ]; then
+  # The false-green this arm exists to kill: the vendored receipts and both served PNGs stay
+  # untouched while one fig_manifest.json digest is rewritten, so a sums check and a page scan
+  # both sail past pixels nothing vouches for any more. The arm rewrites one digest inside a
+  # copy of the vendor tree; the control arm keeps the untouched tree green.
+  TROOT="$TMP/tfig"
+  mkdir -p "$TROOT/harness"
+  cp -a harness/vendor "$TROOT/harness/vendor"
+  cp -a docs "$TROOT/docs"
+  r=0; python3 - "$TROOT/harness/vendor/tess_toi_gaia_dr4/fig_manifest.json" >"$TMP/tfigmut.log" 2>&1 <<'PYM' || r=$?
+import json, pathlib, sys
+f = pathlib.Path(sys.argv[1]); d = json.loads(f.read_text(encoding="utf-8"))
+figs = d.get("figures") or {}
+if not figs:
+    sys.exit("no figure pins to rewrite")
+name = sorted(figs)[0]
+h = figs[name]
+d["figures"][name] = ("0" if h[0] != "0" else "1") + h[1:]
+f.write_text(json.dumps(d, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+print(f"rewrote {name}")
+PYM
+  yes_ 'perturbation rewrote one served TESS figure digest' \
+       "$([ "$r" = 0 ] && grep -q '^rewrote ' "$TMP/tfigmut.log" && printf yes || printf no)"
+  out="$TMP/tfig.out"; r=0; python3 "$TPLOTGEN" --check --root "$TROOT" >"$out" 2>&1 || r=$?
+  yes_ 'tess_plots_gen refuses a figure pin that contradicts the bytes it serves' \
+       "$([ "$r" = 1 ] && grep -q 'FIGURE-DIGEST' "$out" && printf yes || printf no)"
+  yes=no
+  out="$(python3 "$TPLOTGEN" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"PLOT-OK"* ]] && yes=yes
+  yes_ 'control: the untouched TESS figure pins still grade green' "$yes"
+fi
+
+if [ "$MODE" = ttable ]; then
+  # Same kramdown boundary law as the ASKAP arm, on the TESS pair: a header glued to the
+  # sentence above it publishes as literal pipes, and fresh-generation parity cannot see the
+  # fault because the generator wrote exactly those bytes. The control grades the published
+  # surface (check_docs_assets.py TABLE-GLUE) and stays green on the pinned vendor.
+  cp -a "$DOCS" "$TMP/m"
+  r=0; python3 - "$TMP/m" >"$TMP/gluet.log" 2>&1 <<'PYM' || r=$?
+import pathlib, re, sys
+is_row = lambda s: bool(re.match(r'(?:<!--[\s\S]*?-->)*\s*\|', s))
+for name in ("plain-english/tess-toi-gaia-dr4-governance.md",
+             "engineering/tess-toi-gaia-dr4-governance.md"):
+    f = pathlib.Path(sys.argv[1]) / name
+    lines = f.read_text().splitlines()
+    fence = False
+    for i, ln in enumerate(lines):
+        if ln.startswith('```'):
+            fence = not fence
+        if fence:
+            continue                       # pipes inside a code sample are not rows
+        if not is_row(ln) or not i or lines[i - 1].strip():
+            continue                       # not the first row of a separated block
+        if i < 2 or not lines[i - 2].strip():
+            continue                       # nothing above the blank line to glue onto
+        del lines[i - 1]                   # drop the blank that opens the table block
+        f.write_text('\n'.join(lines) + '\n')
+        print(f"glued {name} line {i}")
+        sys.exit(0)
+sys.exit("no TESS table separated from prose")
+PYM
+  yes_ 'perturbation glued a TESS table onto the prose above it' \
+       "$([ "$r" = 0 ] && grep -q '^glued ' "$TMP/gluet.log" && printf yes || printf no)"
+  out="$TMP/ttable.out"; r=0; python3 "$ASSET" --docs "$TMP/m" >"$out" 2>&1 || r=$?
+  yes_ 'the asset check refuses the unrendered TESS table' \
+       "$([ "$r" = 1 ] && grep -q 'TABLE-GLUE' "$out" \
+         && grep -q 'tess-toi-gaia-dr4-governance.md' "$out" && printf yes || printf no)"
+  yes_ 'control: the asset check accepts the committed docs' \
+       "$(yesrc python3 "$ASSET" --docs "$DOCS")"
+  yes_ 'control: the vendored TESS receipts stay pinned while the page mutates' \
+       "$(yesrc python3 "$TTOOL" --verify)"
+  yes_ 'control: the TESS site files quote only receipt-derived numerals' \
+       "$(yesrc python3 "$TTOOL" --site)"
+fi
+
 if [ "$MODE" = sixpage ]; then
   rm -rf "$TMP/dr"; mkdir -p "$TMP/dr"; cp -a docs "$TMP/dr/docs"
   python3 - "$TMP/dr/docs/plain-english/seam-01.md" <<'PY' || { echo "six mutant: no numeral to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
@@ -4522,6 +4674,7 @@ if [ "$MODE" = numeral ] || [ "$MODE" = bundle ] || [ "$MODE" = asset ] \
    || [ "$MODE" = cpfact ] || [ "$MODE" = cpprereg ] || [ "$MODE" = cpsite ] \
    || [ "$MODE" = cptable ] \
    || [ "$MODE" = atable ] \
+   || [ "$MODE" = ttable ] || [ "$MODE" = tfig ] \
    || [ "$MODE" = homeleak ] \
    || [ "$MODE" = sixclaim ] \
    || [ "$MODE" = partialsync ]; then
