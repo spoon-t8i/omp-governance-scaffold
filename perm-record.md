@@ -289,3 +289,116 @@ not to a sentence someone liked.
 ## Environment at closeout
 Python 3 with matplotlib (figure), curl for live checks; GitHub Pages classic builder, source `/docs`,
 no local jekyll/ruby available, so Liquid output is verified against the served site, not locally.
+
+## Closeout 2026-12-26: CHIME/FRB Catalog 2 (Modules 1-4) dual-track pages
+**Status:** CLOSED 2026-12-26 · human-approved push; `main...origin/main` in sync at `18e66ea`.
+
+The closed repeater audit publishes as two receipt-governed tracks -
+`docs/plain-english/chime-frb-cat2-repeater-governance.md` (9,783 B) and
+`docs/engineering/chime-frb-cat2-repeater-governance.md` (13,420 B) - wired into `docs/index.html`,
+the `bundle_docs.py` ORDER, `docs/llms.txt` and `docs/llms-full.txt` (610,055 B,
+sha256 `3adfc3cbb89988fd...`). Every rendered metric, McNemar p-value, candidate ID and commit SHA is
+derived at generation time from vendored receipts, never from prose.
+
+New tools: `src/tools/chime_vendor.py` (`--sync-vendor / --check / --facts / --site`) vendors the
+audit's JSON and text artifacts under `harness/vendor/chime_frb_cat2/` (raw `.bin` score streams
+stay behind), verifies all 56 pins of `run/preflight/SHA256SUMS`, and re-checks 0 source-ID/TNS/event/row
+overlap, 10 bake-off cells, 20 review-packet entries with 4 triple-arm consensus IDs, 70 operating
+points, 126 McNemar tables with 0/63 row-level marginal contradictions against operating-point
+`test_tp_count`, plus the `PREREGISTRATION.md` / `perm-record.md` digests.
+`src/tools/chime_docs_gen.py` renders both pages from those receipts, each numeral carrying a
+`<!--fact:-->` digest.
+
+### Durable findings
+1. **Fresh-generation parity is blind to a generator that writes unrenderable bytes.** The first
+   release passed `chime_docs_gen.py --check` (generator output == committed page) while Pages served
+   10 glued tables as raw pipes: parity grades the generator against itself. Measured on the live
+   site before the fix - plain 3 `<table>` / 124 raw pipes, engineering 3 `<table>` / 392 raw pipes;
+   after - 3 / 0 and 10 / 0. A docs release therefore needs a check on the committed or served page,
+   not only on emit. [A]
+2. **The kramdown table-boundary law was already on record** (`notes/2026-12-20_kramdown-table-boundary-law.md`,
+   scaffold `@c5144ba`): one blank line before the header row *and* after the last row, fenced code
+   left alone. The CHIME track re-broke it because a new generator wrote its own half-law (no trailing
+   separator, no fence exclusion); `18e66ea` replaces that helper with a faithful `norm_tables()` and
+   the page bytes are unchanged (23,203 B across both), proving the committed pages were already canonical.
+3. **The same rule caught an older fault outside this session's scope**: the hand-written Milky Way
+   engineering page had 5 glued sites and published 137 raw pipes; separators inserted, now 10
+   `<table>` with the 18 remaining pipes all inside `<code>` spans (`|sin l|` notation).
+4. **A row classifier must tolerate a pinned-fact comment** (`<!--fact:key-->| col |`): without it
+   `spherex-ice.md:77` reads as a fault, which is the scanner trap the 2026-12-20 note already records.
+
+### Verification at closeout
+* `bash harness/docs_gate.sh` rc=0, 331 checks / 331 pass / 0 fail (330 before the new arm row),
+  0 `<img>` tags, 0 machine-local path or username leaks, `bundle_docs.py --check` current.
+* New gate coverage: positive rows `chime_vendor.py --check / --facts / --site` and
+  `chime_docs_gen.py --check`; sabotage arm `--mutant-table-glue-chime` exits rc=1 on the exact token
+  `TABLE-GLUE` with a green committed-docs control, 3/3, registered in usage, case dispatch, runner
+  loop and tail allow-list.
+* Two-sided live control: both tracks serve 200, `<table>` counts 3 and 10, stripped-text raw-pipe
+  count 0, and the receipt-derived numeral `0.7177` plus the `de0506f` shared-tau fix render on both.
+* Commits: `466f47b` (vendor + pages) -> `f5c44f4` (separators, checker, arm) -> `18e66ea` (adopt the
+  canonical law), each pushed through the `pre-push` hook that runs this gate. Read-only sources
+  `../chime-frb-cat2-repeater-audit` and `../htru2-pulsar-governance-audit` were clean at closeout.
+
+
+## Closeout 2026-12-27: TESS TOI x Gaia DR4 dual-outcome audit - dual-track publication
+**Status:** CLOSED 2026-12-27 - human-approved push; `main...origin/main` in sync at `414aefe`.
+
+The closed M1-M5 optical audit publishes as two receipt-governed tracks -
+`docs/plain-english/tess-toi-gaia-dr4-governance.md` (12,633 B) and
+`docs/engineering/tess-toi-gaia-dr4-governance.md` (15,060 B) - wired into `docs/index.html`,
+`README.md`, `docs/llms.txt`, the `bundle_docs.py` ORDER and `docs/llms-full.txt` (652,745 B), with two
+native figures under `docs/assets/tess/` (84,504 B sha `626d49383547`; 86,039 B sha `da78e9d1f6c0`;
+1140x660 px at 150 dpi, `SOURCE_DATE_EPOCH=0`, null PNG metadata). Every numeral, ratio, shortlist row,
+mutant count and commit SHA is derived at generation time from the vendored packet - never typed.
+`harness/vendor/tess_toi_gaia_dr4/` carries `run/receipts/{final_review_packet.json,
+m3_dilution_receipt.json, m4_astrometry_receipt.json, m3_dilution_pool.csv,
+m5_top_audit_pc_shortlist.csv}` plus `pin.json` (source head `031e42e` of
+`../tess-toi-gaia-dr4-audit`), `fig_points.csv` and `fig_manifest.json`.
+
+New tools: `src/tools/tess_vendor.py` (`--sync-vendor / --verify / --facts / --site / --leaks`),
+`src/tools/tess_plots_gen.py` (`--write / --check`, re-rendering both figures and grading served digests,
+pixel dimensions and the points pin), `src/tools/tess_docs_gen.py` (`--write / --check`). Gate coverage:
+`--mutant-table-glue-tess` (refuses `TABLE-GLUE-TESS`) and `--mutant-figure-digest-tess` (refuses
+`FIGURE-DIGEST`), each with a green control, registered in usage, case dispatch, runner loop and the
+tail allow-list.
+
+### Durable findings
+1. **The kramdown table-boundary law re-proved on a third figure family.** Fresh-generation parity was
+   green while the Pages build rendered pipes as literal text - the false FAIL came from `0.0851`, which
+   contains no letters, so the whole bolded cell was one unrenderable byte-run. Source bytes and
+   rendered bytes are different claims; the canonical authority is
+   `~/.omp/agent/notes/2026-12-20_kramdown-table-boundary-law.md`, adopted unchanged rather than
+   re-derived.
+2. **A mutant arm that stages a scratch tree can grade a proof out of nothing.** `mkdir -p "$TROOT/docs"`
+   followed by `cp -a docs "$TROOT/docs"` copies *into* the existing leaf, producing
+   `$TROOT/docs/docs`, so the sabotaged manifest was never the bytes under test - yet the arm still
+   exited 1, because its untouched-tree control passed. Create only the parent (`mkdir -p
+   "$TROOT/harness"`) and let `cp -a` make the leaf; keep the arm's own "the perturbation landed" row as
+   the tripwire that a silent no-op cannot clear.
+3. **A gate row speaks in verdict strings, not exit codes.** The figure-manifest-lists row signalled only
+   through `SystemExit`, so the comparator saw `want yes got ` and failed a control that had graded
+   correctly. Failure is the safe direction, but a control with no output contract is unauditable.
+4. **Markdown is not evaluated inside an image `alt` attribute.** Backticked identifiers in caption
+   strings reached the live site as literal backticks for a screen reader to read aloud, while every
+   repo-side control stayed green (byte parity, 0 raw `<img>`, 0 broken links). The embed helper now
+   scrubs backticks at the single choke point that emits the embed.
+5. **The gate grades repository bytes; only an HTTP fetch grades the built artifact.** The closing control
+   compares served PNG byte counts against the committed SHA-256 pins, which pins *which* build served
+   them rather than that some page exists; build convergence took three polls (~60 s) after the push.
+
+### Verification at closeout
+* `tess_vendor.py --verify` -> `TESS-VENDOR-OK files=5 points_sha=ec1bdcc80594 cells=21 rates=3
+  shortlist=25`; `--facts` re-derives 24 packet coordinates and both drift ratios; `--site` agrees with
+  the 6 `upstream_verdicts` dispositions; `--leaks` reports `LEAKS-OK files=10`.
+* `tess_plots_gen.py --check` -> `PLOT-OK figures=2 dpi=150`; `tess_docs_gen.py --check` -> `DOCS-OK`
+  byte-parity; `bundle_docs.py --check` -> current; `check_docs_assets.py` -> `ok (23 pages, 0
+  unresolved)`.
+* `bash harness/docs_gate.sh` rc=0, **364 checks / 364 pass / 0 fail** (331 before this family), with
+  `TABLE-GLUE-TESS`, `TABLE-GLUE-ASKAP`, `FIGURE-DIGEST-TESS` arms refusing at rc=1 with 0 FAIL rows and
+  green controls, 0 raw `<img>` tags and 0 machine-local path or username leaks.
+* Two-sided live control: both tracks serve 200 with `<table>` counts 8 and 3, stripped-text raw-pipe
+  count 0, alt-attribute backtick count 0, and both figures served at exactly the committed byte sizes.
+* Commits: `019b81b` (vendor + figures + pages + gates) -> `414aefe` (alt-text scrub), each pushed
+  through the `pre-push` hook that runs this gate. Read-only source
+  `../tess-toi-gaia-dr4-audit` was clean at `031e42e` throughout.
