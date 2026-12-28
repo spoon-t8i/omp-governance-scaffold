@@ -136,8 +136,10 @@ class D:
         raise KeyError(module)
 
     def img(self, name, alt):
+        # Markdown is not processed inside an alt attribute, so a backtick here is
+        # published as a literal backtick for a screen reader to read aloud.
         rel = self.fig(name)[0]
-        return f"![{alt}](../{rel})"
+        return f"![{alt.replace(chr(96), '')}](../{rel})"
 
 
 def header(d, title, sibling, sibling_href):

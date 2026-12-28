@@ -52,7 +52,7 @@ Inside `TIER-1` there are `959` rows whose flag set survives the threshold sweep
 
 Error ceilings are fitted on a calibration split and then must hold out of sample. The false-positive rate the tiering rule earns on the calibration split is `2.08%` (`144` confirmed-planet rows); on the held-out split it is `8.51%` (`141` rows) - a `4.09x` drift, still inside the locked `z=3` ceiling of `9.37%`, using `90.85%` of the budget. That is a pass on the letter of the rule and a warning on its spirit: a tier list tuned on `409` rows is much shyer about flagging real planets than the same list looks when nobody re-measures it.
 
-![Left: follow-up priority tiering of the 4,653 pending candidate rows, with the stable-flag and unannotated counts inside `TIER-1`. Right: `TIER-1` confirmed-planet flag rate on the calibration split against the held-out split, with the locked `z=3` ceiling.](../assets/tess/audit_pc_tiering_and_fpr_drift.png)
+![Left: follow-up priority tiering of the 4,653 pending candidate rows, with the stable-flag and unannotated counts inside TIER-1. Right: TIER-1 confirmed-planet flag rate on the calibration split against the held-out split, with the locked z=3 ceiling.](../assets/tess/audit_pc_tiering_and_fpr_drift.png)
 
 ## What came straight out of radio astronomy, unchanged
 

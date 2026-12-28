@@ -149,7 +149,7 @@ The ledger partitions by provenance, which is what makes the transfer claim fals
 
 ![Left: median Gaia-G proxy dilution D by label at 21, 31.5 and 42 arcsecond search radii, with the false-positive and pending-to-confirmed separation ratios under each radius. Right: Gaia DR4 non-single-star match rate by label](../assets/tess/dilution_and_nss_separation.png)
 
-![Left: follow-up priority tiering of the 4,653 `audit_pc` rows with the `FLAG-STABLE` and `UNANNOTATED-PRIORITY` counts inside `TIER-1`. Right: `TIER-1` CP flag rate on `cal_val` against `cal_test` next to the locked Wilson `z=3` ceiling](../assets/tess/audit_pc_tiering_and_fpr_drift.png)
+![Left: follow-up priority tiering of the 4,653 audit_pc rows with the FLAG-STABLE and UNANNOTATED-PRIORITY counts inside TIER-1. Right: TIER-1 CP flag rate on cal_val against cal_test next to the locked Wilson z=3 ceiling](../assets/tess/audit_pc_tiering_and_fpr_drift.png)
 
 | Figure | Pixels | dpi | sha256 (first 12) | Points referent |
 |---|---|---|---|---|
