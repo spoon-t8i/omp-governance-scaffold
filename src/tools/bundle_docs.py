@@ -54,7 +54,9 @@ ORDER = ['architecture.md', 'compaction-sieve.md', 'attractors.md', 'workstation
     'engineering/chime-frb-cat2-repeater-governance.md',
     'engineering/askap-racs-low2-stokesv-governance.md',
     'engineering/tess-toi-gaia-dr4-governance.md',
-    'engineering/six-pilots-audit.md']
+    'engineering/six-pilots-audit.md',
+    'plain-english/omp-radio-to-optical-transfer.md',
+    'engineering/omp-radio-to-optical-transfer.md']
 SEP = '=' * 80
 HEADER = '# OMP Governance Scaffold \u2014 Complete Documentation Bundle (llms-full.txt)\n\n\n'
 

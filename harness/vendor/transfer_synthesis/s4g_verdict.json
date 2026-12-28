@@ -1,0 +1,192 @@
+{
+  "artifact": "SYNTH-M4-GATE-VERDICT",
+  "checks": [
+    {
+      "check": "figure_on_disk_matches_pin:assets/transfer_synthesis/governance_cost_and_drift.png",
+      "detail": "141200",
+      "ok": true
+    },
+    {
+      "check": "figure_on_disk_matches_pin:assets/transfer_synthesis/transfer_taxonomy_and_matching.png",
+      "detail": "142718",
+      "ok": true
+    },
+    {
+      "check": "plots_check_passes",
+      "detail": "rc=0",
+      "ok": true
+    },
+    {
+      "check": "docs_check_passes",
+      "detail": "rc=0",
+      "ok": true
+    },
+    {
+      "check": "assets_gate_passes",
+      "detail": "rc=0",
+      "ok": true
+    },
+    {
+      "check": "bundle_check_passes",
+      "detail": "rc=0",
+      "ok": true
+    },
+    {
+      "check": "dual_track_pages_present",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "both_figures_embedded_in_both_tracks",
+      "detail": "embeds=4",
+      "ok": true
+    },
+    {
+      "check": "alt_text_and_img_hygiene",
+      "detail": "[(0, 0), (0, 0)]",
+      "ok": true
+    },
+    {
+      "check": "index_and_llms_wire_both_tracks",
+      "detail": "2",
+      "ok": true
+    },
+    {
+      "check": "llms_full_carries_both_bodies",
+      "detail": "True/True",
+      "ok": true
+    },
+    {
+      "check": "docs_gate_enrolls_module4",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "check": "real_tree_pinnable",
+      "detail": "rc=0",
+      "ok": true
+    },
+    {
+      "check": "doc_parity_names_the_drifted_track",
+      "detail": "rc=1",
+      "ok": true
+    },
+    {
+      "check": "doc_parity_paired_control_still_ok",
+      "detail": "rc=0",
+      "ok": true
+    },
+    {
+      "check": "figure_digest_names_the_figure",
+      "detail": "rc=1",
+      "ok": true
+    },
+    {
+      "check": "figure_digest_paired_control_still_ok",
+      "detail": "rc=0",
+      "ok": true
+    },
+    {
+      "check": "write_through_is_a_real_edit",
+      "detail": "harness/vendor/askap_racs_low2/run/module5/pm_receipt.json",
+      "ok": true
+    },
+    {
+      "check": "write_through_refused",
+      "detail": "rc=1",
+      "ok": true
+    },
+    {
+      "check": "write_through_paired_control_still_ok",
+      "detail": "rc=0",
+      "ok": true
+    },
+    {
+      "check": "site_region_refuses_an_emptied_card",
+      "detail": "rc=1",
+      "ok": true
+    },
+    {
+      "check": "site_region_paired_control_still_ok",
+      "detail": "rc=0",
+      "ok": true
+    },
+    {
+      "check": "every_mutant_is_a_real_edit",
+      "detail": "arms=4",
+      "ok": true
+    },
+    {
+      "check": "every_mutant_is_refused",
+      "detail": "[[\"doc_parity\", 1], [\"figure_digest\", 1], [\"receipt_write_through\", 1], [\"site_region\", 1]]",
+      "ok": true
+    },
+    {
+      "check": "every_paired_control_still_passes",
+      "detail": "[[\"doc_parity\", 0], [\"figure_digest\", 0], [\"receipt_write_through\", 0], [\"site_region\", 0]]",
+      "ok": true
+    },
+    {
+      "check": "authoritative_receipts_untouched",
+      "detail": "232 digests, guard_rc=0, drifted=[]",
+      "ok": true
+    }
+  ],
+  "checks_failed": 0,
+  "checks_run": 26,
+  "failed_checks": [],
+  "figures": {
+    "assets/transfer_synthesis/governance_cost_and_drift.png": {
+      "height_px": 825,
+      "sha256": "294a3b01e61a5475d3b0f6e954ea788e0a92063918694408c0e19dea3247e273",
+      "size_bytes": 141200,
+      "width_px": 1890
+    },
+    "assets/transfer_synthesis/transfer_taxonomy_and_matching.png": {
+      "height_px": 825,
+      "sha256": "fc8d99992173572e4b2162fec09703cdd54ba6c63b29c1765877c7d1ab74974e",
+      "size_bytes": 142718,
+      "width_px": 1890
+    }
+  },
+  "mutant_arms": [
+    {
+      "arm": "doc_parity",
+      "control_rc": 0,
+      "rc": 1,
+      "token": "DRIFT:"
+    },
+    {
+      "arm": "figure_digest",
+      "control_rc": 0,
+      "rc": 1,
+      "token": "manifest pin"
+    },
+    {
+      "arm": "receipt_write_through",
+      "control_rc": 0,
+      "rc": 1,
+      "token": "RECEIPT-WRITE-THROUGH"
+    },
+    {
+      "arm": "site_region",
+      "control_rc": 0,
+      "rc": 1,
+      "token": "DRIFT:"
+    }
+  ],
+  "mutant_token": "RECEIPT-WRITE-THROUGH",
+  "path_leaks": 0,
+  "rc": 0,
+  "receipts_digest_manifest": "1253b284cabe",
+  "receipts_protected": 232,
+  "schema_version": 1,
+  "source_artifacts": [
+    "assets/transfer_synthesis/governance_cost_and_drift.png",
+    "assets/transfer_synthesis/transfer_taxonomy_and_matching.png",
+    "docs/engineering/omp-radio-to-optical-transfer.md",
+    "docs/plain-english/omp-radio-to-optical-transfer.md",
+    "harness/vendor/transfer_synthesis/fig_manifest.json"
+  ],
+  "verdict": "SYNTH-M4-PASS"
+}

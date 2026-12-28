@@ -1,0 +1,33 @@
+{
+  "artifact": "TRANSFER-SYNTHESIS-FIG-MANIFEST-M4",
+  "detail": {
+    "assets/transfer_synthesis/governance_cost_and_drift.png": {
+      "height_px": 825,
+      "sha256": "294a3b01e61a5475d3b0f6e954ea788e0a92063918694408c0e19dea3247e273",
+      "size_bytes": 141200,
+      "width_px": 1890
+    },
+    "assets/transfer_synthesis/transfer_taxonomy_and_matching.png": {
+      "height_px": 825,
+      "sha256": "fc8d99992173572e4b2162fec09703cdd54ba6c63b29c1765877c7d1ab74974e",
+      "size_bytes": 142718,
+      "width_px": 1890
+    }
+  },
+  "dpi": 150,
+  "figures": {
+    "assets/transfer_synthesis/governance_cost_and_drift.png": "294a3b01e61a5475d3b0f6e954ea788e0a92063918694408c0e19dea3247e273",
+    "assets/transfer_synthesis/transfer_taxonomy_and_matching.png": "fc8d99992173572e4b2162fec09703cdd54ba6c63b29c1765877c7d1ab74974e"
+  },
+  "receipt_sha256": {
+    "s3g_verdict.json": "3f0f29c8f9114a2af193c596db3192d59c42940e8a81cddbdc2b86b6a0759186",
+    "transfer_inventory.json": "4967a40aaf1f5129f118fd2e36a5c27f1d7bed02d6fc7dc12b430f0cffe93602",
+    "transfer_metrics.json": "1b7cd7dbb7b42687843725cd4f4b7c90145541e328388725eba9045a23e71556"
+  },
+  "schema_version": "1.0",
+  "source_artifacts": [
+    "transfer_inventory.json",
+    "transfer_metrics.json",
+    "s3g_verdict.json"
+  ]
+}

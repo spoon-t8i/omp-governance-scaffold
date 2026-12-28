@@ -170,6 +170,11 @@
 #   --mutant-table-glue-tess (rc=1)    : a published TESS table lost that same blank line, so the
 #                                        Pages build renders raw pipes on the optical pair
 #   --mutant-figure-digest-tess (rc=1) : a served TESS figure pin was rewritten while the PNG
+#   --mutant-figure-digest-synth (rc=1) : a digit of a served transfer figure digest was
+#       replaced through os.replace() inside a clone; synthesis_plots_gen.py must refuse it and
+#       the untouched twin clone must still grade green.
+#   --mutant-doc-parity-synth (rc=1)    : one numeral of the served plain-English transfer page
+#       was edited; synthesis_docs_gen.py must refuse the page and the twin copy must stay green.
 #                                        bytes and the receipts stayed untouched, so nothing
 #                                        vouches for the pixels the optical pages show
 #   --mutant-table-glue-chime (rc=1)   : a published CHIME table lost the blank line that opens
@@ -413,6 +418,11 @@ AFIG2=assets/askap/wx_uma_epoch_separation.png
 TTOOL=src/tools/tess_vendor.py
 TDOCGEN=src/tools/tess_docs_gen.py
 TPLOTGEN=src/tools/tess_plots_gen.py
+SDOCGEN=src/tools/synthesis_docs_gen.py
+SPLOTGEN=src/tools/synthesis_plots_gen.py
+SGATE=src/tools/gates_synthesis_m4.py
+SPLAIN=plain-english/omp-radio-to-optical-transfer.md
+SENG=engineering/omp-radio-to-optical-transfer.md
 TENG="engineering/tess-toi-gaia-dr4-governance.md"
 TPLAIN="plain-english/tess-toi-gaia-dr4-governance.md"
 TFIG1=assets/tess/dilution_and_nss_separation.png
@@ -978,6 +988,8 @@ case "${1:-}" in
   --mutant-figure-digest-askap)        MODE=afig ;;
   --mutant-table-glue-tess)            MODE=ttable ;;
   --mutant-figure-digest-tess)         MODE=tfig ;;
+  --mutant-figure-digest-synth)        MODE=sfig ;;
+  --mutant-doc-parity-synth)           MODE=sdoc ;;
   *) echo "usage: $0 [--sync-commensal-gen|--mutant-pin-stale-commensal-gen|--mutant-contract-cross-commensal-gen|--mutant-fact-drift-commensal-gen|--mutant-prereg-stale-commensal-gen|--sync-htru2|--mutant-scores-cross-htru2|--mutant-manifest-cross-htru2|--mutant-fact-drift-htru2|--mutant-prereg-stale-htru2|--mutant-mutant-cross-htru2|--mutant-leak-cross-htru2|--mutant-site-drift-htru2|--sync-chime|--mutant-scores-data-cross-chime|--mutant-marginal-cross-chime|--mutant-fact-drift-chime|--mutant-prereg-stale-chime|--mutant-site-drift-chime|--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat|--mutant-partial-sync|--mutant-vendor-drift-six|--mutant-pin-stale-six|--mutant-stale-six-figure|--mutant-stale-six-page|--mutant-six-path-leak|--mutant-unverified-contradiction|--mutant-home-leak-vendor|--mutant-stale-scint|--mutant-fact-drift-scint|--mutant-blind-scint-page|--mutant-stale-scint-region|--mutant-stale-scint-llms|--mutant-stripped-scint-marker|--mutant-vendor-drift-scint|--mutant-pin-stale-scint|--mutant-figure-digest-scint|--sync-scint|--mutant-stale-euclid|--mutant-fact-drift-euclid|--mutant-blind-euclid-page|--mutant-stale-euclid-region|--mutant-stale-euclid-llms|--mutant-stripped-euclid-marker|--mutant-vendor-drift-euclid|--mutant-pin-stale-euclid|--mutant-figure-digest-euclid|--mutant-array-byte-euclid|--sync-euclid|--sync-spherex|--mutant-stale-spherex|--mutant-fact-drift-spherex|--mutant-blind-spherex-page|--mutant-stale-spherex-region|--mutant-stale-spherex-llms|--mutant-stripped-spherex-marker|--mutant-vendor-drift-spherex|--mutant-pin-stale-spherex|--mutant-figure-digest-spherex|--mutant-array-byte-spherex|--mutant-unembedded-spherex-figure|--mutant-live-drift-spherex|--mutant-figure-byte-exoipm|--mutant-figure-data-exoipm|--mutant-pin-stale-exoipm|--mutant-fact-drift-exoipm|--sync-milkyway|--mutant-figure-byte-milkyway|--mutant-figure-data-milkyway|--mutant-pin-stale-milkyway|--mutant-fact-drift-milkyway|--mutant-g4-cross-milkyway|--sync-galaxy|--mutant-figure-byte-galaxy|--mutant-figure-data-galaxy|--mutant-pin-stale-galaxy|--mutant-fact-drift-galaxy||--sync-commensal|--mutant-figure-byte-commensal|--mutant-figure-data-commensal|--mutant-pin-stale-commensal|--mutant-fact-drift-commensal|--mutant-g4-cross-commensal]"
      echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2 ;;
 esac
@@ -1429,7 +1441,7 @@ PY
 --mutant-fact-drift-chime --mutant-prereg-stale-chime --mutant-site-drift-chime \
 --mutant-table-glue-chime --mutant-table-glue-askap \
 --mutant-figure-digest-askap --mutant-table-glue-tess \
---mutant-figure-digest-tess; do
+--mutant-figure-digest-tess --mutant-figure-digest-synth --mutant-doc-parity-synth; do
     out="$TMP/${m#--}.out"; r=0; bash "harness/docs_gate.sh" "$m" >"$out" 2>&1 || r=$?
     # An arm that could not grade a control says so on its own stdout; that note otherwise
     # stays in the per-arm file, and an arm that graded less still exits 1 like a clean one.
@@ -1631,6 +1643,45 @@ yes_ 'askap_vendor scans the vendored ASKAP files and both pages for local path 
      "$(yesrc python3 "$AVTOOL" --leaks)"
 yes_ 'the ASKAP index card, README row and llms.txt entry quote only receipt-derived numerals' \
      "$(yesrc python3 "$AVTOOL" --site)"
+yes_ 'synthesis_docs_gen regenerates both served transfer pages and both site regions byte-for-byte' \
+     "$(yesrc python3 "$SDOCGEN" --check)"
+yes_ 'synthesis_plots_gen re-renders both served transfer figures byte-for-byte at the pinned digest' \
+     "$(yesrc python3 "$SPLOTGEN" --check)"
+yes_ 'the transfer figure manifest pins exactly the served transfer figures' \
+     "$(python3 - <<'PYM'
+import json, pathlib
+man = json.loads(pathlib.Path("harness/vendor/transfer_synthesis/fig_manifest.json")
+                 .read_text(encoding="utf-8"))
+served = {"assets/transfer_synthesis/" + q.name
+          for q in pathlib.Path("docs/assets/transfer_synthesis").glob("*.png")}
+print("yes" if set(man["figures"]) == served == set(man["detail"]) else "no")
+PYM
+)"
+yes_ 'both served transfer pages embed both figures as markdown image syntax: zero raw <img> tags, zero backticks in alt text' \
+     "$(python3 - <<'PYM'
+import pathlib, re
+bad = False
+for p in ("docs/plain-english/omp-radio-to-optical-transfer.md",
+          "docs/engineering/omp-radio-to-optical-transfer.md"):
+    t = pathlib.Path(p).read_text(encoding="utf-8")
+    bad |= "<img" in t.lower() or bool(re.findall(r"!\[[^\]]*`", t)) or t.count("![") != 2
+print("no" if bad else "yes")
+PYM
+)"
+yes_ 'the index card and llms.txt entry wire both transfer tracks' \
+     "$(n=0; for h in plain-english/omp-radio-to-optical-transfer.html engineering/omp-radio-to-optical-transfer.html; do for f in "$DOCS/index.html" "$DOCS/llms.txt"; do grep -q "$h" "$f" && n=$((n + 1)); done; done; [ "$n" -eq 4 ] && printf yes || printf no)"
+yes_ 'llms-full.txt carries both served transfer page bodies' \
+     "$(python3 - <<'PYM'
+import pathlib
+full = pathlib.Path("docs/llms-full.txt").read_text(encoding="utf-8")
+ok = all(pathlib.Path(p).read_text(encoding="utf-8") in full
+         for p in ("docs/plain-english/omp-radio-to-optical-transfer.md",
+                   "docs/engineering/omp-radio-to-optical-transfer.md"))
+print("yes" if ok else "no")
+PYM
+)"
+yes_ 'S4G grades the transfer figures, dual-track pages, site wiring and four paired sabotage arms' \
+     "$(yesrc python3 "$SGATE" --quiet --json-out "$TMP/s4g_probe.json")"
 yes_ 'the TESS vendor tool re-derives every receipt pin from the vendored bytes' \
      "$(yesrc python3 "$TTOOL" --verify)"
 yes_ 'tess_vendor re-derives every fact pin both served TESS pages quote' \
@@ -4449,6 +4500,29 @@ PYM
   yes_ 'control: the untouched TESS figure pins still grade green' "$yes"
 fi
 
+if [ "$MODE" = sfig ]; then
+  # The transfer figure manifest pins the two PNG digests both served pages quote. Rewriting a
+  # digit of one digest through os.replace() inside a throwaway clone must stop
+  # synthesis_plots_gen.py --check; S4G grades the mutant and its untouched twin, and the
+  # authoritative tree is never the victim.
+  out="$TMP/sfig.out"; r=0; python3 "$SGATE" --arm figure_digest >"$out" 2>&1 || r=$?
+  yes_ 'synthesis_plots_gen refuses a transfer figure pin that contradicts the bytes it serves' \
+       "$([ "$r" = 0 ] && grep -q '^MUTANT-REFUSED arm=figure_digest' "$out" && printf yes || printf no)"
+  yes_ 'control: the untouched transfer figure pins still grade green' \
+       "$(grep -q '^CONTROL-OK arm=figure_digest' "$out" && printf yes || printf no)"
+fi
+
+if [ "$MODE" = sdoc ]; then
+  # One numeral edited inside the served plain-English transfer page: a hand-edit that the
+  # pinned receipts no longer support must stop synthesis_docs_gen.py --check, while the twin
+  # copy rebuilt from the same receipts stays green.
+  out="$TMP/sdoc.out"; r=0; python3 "$SGATE" --arm doc_parity >"$out" 2>&1 || r=$?
+  yes_ 'synthesis_docs_gen refuses a served transfer page whose numeral the receipts contradict' \
+       "$([ "$r" = 0 ] && grep -q '^MUTANT-REFUSED arm=doc_parity' "$out" && printf yes || printf no)"
+  yes_ 'control: the untouched transfer page pair still rebuilds byte-identically' \
+       "$(grep -q '^CONTROL-OK arm=doc_parity' "$out" && printf yes || printf no)"
+fi
+
 if [ "$MODE" = ttable ]; then
   # Same kramdown boundary law as the ASKAP arm, on the TESS pair: a header glued to the
   # sentence above it publishes as literal pipes, and fresh-generation parity cannot see the
@@ -4711,6 +4785,7 @@ if [ "$MODE" = numeral ] || [ "$MODE" = bundle ] || [ "$MODE" = asset ] \
    || [ "$MODE" = cptable ] \
    || [ "$MODE" = atable ] \
    || [ "$MODE" = ttable ] || [ "$MODE" = tfig ] \
+   || [ "$MODE" = sfig ] || [ "$MODE" = sdoc ] \
    || [ "$MODE" = homeleak ] \
    || [ "$MODE" = sixclaim ] \
    || [ "$MODE" = partialsync ]; then

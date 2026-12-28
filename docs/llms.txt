@@ -92,3 +92,10 @@
 - [SETI Plasma Broadening Engineering](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/seti-plasma.html): Gate-by-gate binding for the Exo-IPM audit: the dated F7/F11 retraction, retention conventions, cliff brackets, RFI thresholds and declared deviations.
 - [Six-Pilot Audit Surface](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/six-pilots-audit.html): Vendor layout, pin schema, figure manifest and gate contract behind every numeral.
 <!-- END GENERATED: six-pilots -->
+
+<!-- BEGIN GENERATED: synthesis-index -->
+## Cross-Domain Transfer Synthesis (ASKAP radio &rarr; TESS optical)
+
+- [Radio-to-Optical Governance Transfer, Plain English](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/omp-radio-to-optical-transfer.html): the same governance framework run on a radio survey and an exoplanet catalogue: 29 mechanisms graded, 12 claimed-unchanged downgrades, 7 label contradictions, a 26.9xx-to-5.69xx dilution gap surviving 528 matched pairs, and a false-positive ceiling whose CI contains the ceiling
+- [Radio-to-Optical Governance Transfer, Engineering](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/omp-radio-to-optical-transfer.html): full ledgers (3 unchanged, 16 modified, 8 optical-specific, 2 unresolved), the 43,871,538 B full-byte digest, cost ratios 1.34x and 1.73x, cal_test 8.5% with CI 4.9%-14.3% and p=0.015 against the locked ceiling, and the 231-receipt write-through guard
+<!-- END GENERATED: synthesis-index -->
