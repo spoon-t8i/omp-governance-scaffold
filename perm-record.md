@@ -402,3 +402,72 @@ tail allow-list.
 * Commits: `019b81b` (vendor + figures + pages + gates) -> `414aefe` (alt-text scrub), each pushed
   through the `pre-push` hook that runs this gate. Read-only source
   `../tess-toi-gaia-dr4-audit` was clean at `031e42e` throughout.
+
+## Closeout 2026-12-27: Radio->optical governance transfer synthesis, Modules 1-4 - dual-track publication
+
+**Status:** CLOSED 2026-12-27 · the cross-domain transfer synthesis (ASKAP radio audit -> TESS optical
+audit) publishes on both tracks with two deterministic figures, every headline numeral pulled
+programmatically from the pinned Module 1-3 receipts, behind S4G and a 376/0 docs gate; pushed @8a555d0
+and live. Modules 1-3 (S1G inventory, S2G grading/cost/FPR/matched controls, S3G
+receipt-write-through guard) were committed earlier; this closeout adds Module 4 (figures, pages, gate
+enrollment).
+
+### Durable findings
+
+1. **A page must never quote its own gate's verdict numerals.** S4G re-runs `--check` over the two
+   transfer pages, so any S4G numeral printed inside them makes every gate run rewrite its own inputs
+   and go stale on its own success. The S4G row cells are `&mdash;` with the reason stated in the page
+   prose and a pointer to `s4g_verdict.json`; the pages quote only S1G/S2G/S3G verdicts, which S4G
+   never rewrites.
+2. **A gate runner that writes its own verdict into the authoritative tree is mutating, not verifying.**
+   Running `gates_synthesis_m3.py --quiet` for verification rewrote `s3g_verdict.json` (the guard's live
+   receipt count moved `231` -> `233` after Module 4 vendored two more files), and the pages - built
+   against the pinned copy - then failed 6 S4G checks. Verification runs of such gates take
+   `--json-out` to a path outside `harness/vendor/`; the drifted receipt was restored from HEAD.
+3. **A crash inside a sabotage arm looks exactly like a silent non-refusal.** A stray
+   `shutil.rmtree(snap_dir)` left in the shared arm path raised `NameError` before the arm could
+   refuse, and the docs-gate rows read `want 1 got 0` - indistinguishable from a blind control. The
+   paired untouched control (must grade green in the same call) is what separates "harness said no"
+   from a proof.
+4. `num()` backticks strings but not ints, so a table template that adds its own backticks double-ticks
+   a string cell; one `bcell()` helper owns cell quoting.
+5. Byte counts in prose need a unit suffix (`42,974,708 B`); float-formatted `42,974,708.000` is what
+   the assets gate flags as an unexplained decimal numeral.
+6. **Transfer result, all receipt-derived.** 29 hypotheses grade 3 `TRANSFERRED-UNCHANGED` /
+   16 `TRANSFERRED-MODIFIED` / 8 `OPTICAL-SPECIFIC` / 2 `CONFLICT-UNRESOLVED`, with 12 downgrades and 7
+   optical-label contradictions (incl. SCHEMA-DRIFT) reported rather than reconciled. The 1:1 matched
+   `CP/FP` control (528 pairs on `mag` + `|b|`) collapses the dilution gap (`26.9x` -> `5.69x` at
+   `21"`) while the `nss_*` binary-match gap survives intact (`34.55 pp` -> `36.17 pp`, `104.7%`
+   retained): the quantitative ratio was selection bias, the binary label gap was not. `cal_test`
+   `8.51%` CI `[4.94%, 14.29%]` contains the locked `9.37%` ceiling (two-proportion `p = 0.0151`), so
+   the ceiling is not refuted on the calibration split. Governance LOC is `1.34x` science LOC in ASKAP
+   and `1.73x` in TESS. The unexplained `0`-byte writer in the throwaway `pos`-mode clone stays an open
+   `[E]` observation, unresolved, in both tracks.
+7. Pages build latency, not path error: new Pages URLs return 404 for ~75 s after push; checking an
+   older page at the same URL shape (200) separates build latency from a wrong path before any repair.
+
+### Verification at closeout
+
+* `synthesis_plots_gen.py --check` -> "2 figures match the pin and the re-render at 150 dpi":
+  `transfer_taxonomy_and_matching.png` 141,200 B 1890x825
+  sha256 `294a3b01e61a5475a603012e65c68dcf3b9d9fab3689de78bfe34de52826496f`;
+  `governance_cost_and_drift.png` 142,718 B 1890x825
+  sha256 `fc8d99992173572e03775b24a652d412884889cc68c55a86d0f4dd0f5e2b69d3`, both pinned in
+  `harness/vendor/transfer_synthesis/fig_manifest.json` (`Agg`, 150 dpi, `SOURCE_DATE_EPOCH=0`,
+  `Software`/`Creation Time` metadata stripped).
+* `gates_synthesis_m4.py` (S4G) rc=0: 26 checks, 0 failed, 0 path leaks, `232` receipts verified, 4
+  paired arms (`figure_digest`, `doc_parity`, `site_region`, `receipt_write_through`) each refusing at
+  rc=1 with a green control, every edit applied through atomic `os.replace()` in a throwaway clone only;
+  a fresh `--json-out` run reproduces the committed `s4g_verdict.json` byte-for-byte (`8902485e...`).
+* `synthesis_docs_gen.py --check` -> byte parity for both pages, both site regions and `llms.txt`;
+  `bundle_docs.py --check` -> current (711,810 B); `check_docs_assets.py` -> `ok (23 pages, 0
+  unresolved)`; 2 markdown image embeds per page, 0 alt-text backticks, 0 raw `<img>` tags.
+* `bash harness/docs_gate.sh` rc=0, **376 checks / 376 pass / 0 fail**, immutability-guard row `PASS`,
+  0 machine-local path or username leaks; Module 4 enrollment is the whole-gate row plus
+  `--mutant-figure-digest-synth` and `--mutant-doc-parity-synth` in the mutant sweep.
+* Live control: both tracks, both PNGs and `llms-full.txt` serve 200; the live plain-English HTML
+  carries 2 `assets/transfer_synthesis/*.png` references, `42,974,708 B`, the `= 0` intersection, the
+  `231` protected-receipt count read from the S3G receipt, and the open `0-byte` writer observation.
+* Commits: `8a555d0` (14 files, +3,270) pushed `685ccc2..8a555d0` through the `pre-push` hook, whose
+  gate run read 376 pass / 0 fail. Read-only sources `../askap-racs-low2-stokesv-audit` @`60a4758` and
+  `../tess-toi-gaia-dr4-audit` @`031e42e` stayed clean (0 modified) throughout.
