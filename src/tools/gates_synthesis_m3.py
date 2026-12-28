@@ -118,10 +118,29 @@ def truncate_in_place(path, keep):
         os.fsync(fh.fileno())
 
 
-def link_and_truncate(victim, alias):
+def refuse_shared_inode(path, rel, want_nlink):
+    """F1G: never drive bytes through an inode an authoritative receipt still points at. The
+    Module 5 defect was a fixture built from HARD LINKS: truncating what looked like a copy
+    truncated the live receipt too - the 2,584,179 -> 0 transition. A mutant arm may damage only
+    a PRIVATE inode (its own copy, or exactly one alias it just made), so a planted truncation
+    stays at its planted size and an intact receipt can never reach 0 bytes."""
+    st = os.stat(path)
+    twin = SCAFFOLD / rel
+    if st.st_nlink != want_nlink or \
+            (st.st_dev, st.st_ino) == (os.stat(twin).st_dev, os.stat(twin).st_ino):
+        raise RuntimeError(f"F1G-INODE-SHARED {rel}: refusing to truncate a shared inode")
+
+
+def link_and_truncate(victim, alias, rel):
     """The Module 5 defect: the fixture shares the receipt's inode, so its truncation is the
-    receipt's truncation."""
+    receipt's truncation. Re-enacted only on a copy whose inode is provably private: the fresh
+    alias must hold exactly the two links it just made and must not be the scaffold twin."""
     os.link(victim, alias)
+    try:
+        refuse_shared_inode(alias, rel, 2)
+    except RuntimeError:
+        os.unlink(alias)
+        raise
     truncate_in_place(alias, 0)
 
 
@@ -214,10 +233,12 @@ def main():
 
         def write_through(root, victim):
             size = (root / victim).stat().st_size
+            refuse_shared_inode(root / victim, victim, 1)
             truncate_in_place(root / victim, size // 2)
 
         def hardlink_truncate(root, victim):
-            link_and_truncate(root / victim, root / "harness" / "vendor" / "fixture_alias.json")
+            link_and_truncate(root / victim, root / "harness" / "vendor" / "fixture_alias.json",
+                              victim)
 
         arm.rank = 0
         arms_run.append(arm("mutant_write_through_truncation", write_through, tmp, rels, add, notes))

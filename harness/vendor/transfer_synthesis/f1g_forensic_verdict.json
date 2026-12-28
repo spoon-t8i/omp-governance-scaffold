@@ -1,0 +1,72 @@
+{
+ "artifact": "F1G-FORENSIC-VERDICT",
+ "schema_version": 1,
+ "culprit": {
+  "path": "src/tools/gates_synthesis_m3.py",
+  "pre_patch_lines": "124-125",
+  "primitive": "link_and_truncate: os.link(receipt inode) then truncate_in_place(alias, 0)",
+  "mechanism": "os.ftruncate through a hard alias zeroes every link of the shared inode, live authoritative receipt included: 2,584,179 -> 0 bytes during pos-mode verification while the guard pin was still open",
+  "precondition": "fixture built from a hard link of the receipt (the Module 5 defect class S3G re-enacts)"
+ },
+ "pre_patch_reproduction": {
+  "commits_tested": [
+   "64e2cc2",
+   "d78267f"
+  ],
+  "method": "full pos docs_gate.sh in a throwaway clone with the 2,584,179 B truncation planted, stdout row-timestamped, os.stat sampler at 50 ms",
+  "size_transitions_observed": 0,
+  "note": "neither commit zeroes the planted file: the shipped build_copy uses copy2, so no arm touches the live inode. The observed M3 zeroing requires the hard-linked fixture state of the same primitive - the one 0-byte writer of an authoritative receipt in this repository."
+ },
+ "fix": {
+  "path": "src/tools/gates_synthesis_m3.py",
+  "change": "refuse_shared_inode(): every mutant truncation must drive a PRIVATE inode (nlink exactly as expected, scaffold-twin inode excluded); a shared inode raises F1G-INODE-SHARED before any bytes change"
+ },
+ "planted_bytes": 2584179,
+ "post_patch_bytes_after_full_pos": 2584179,
+ "guard_fail_closed": {
+  "rc": 1,
+  "token": "RECEIPT-WRITE-THROUGH"
+ },
+ "checks": [
+  {
+   "check": "guard_clean_snapshot_verify_ok",
+   "ok": true,
+   "detail": "rc=0/0"
+  },
+  {
+   "check": "pos_clean_clone_passes",
+   "ok": true,
+   "detail": "rc=0 passed=377 failed=0"
+  },
+  {
+   "check": "s3g_cli_clean_clone_all_ok",
+   "ok": true,
+   "detail": "rc=0 failed=[]"
+  },
+  {
+   "check": "pos_planted_keeps_planted_size",
+   "ok": true,
+   "detail": "rc=1 failed=8 planted=2584179 post=2584179 transitions=[(0.0, 2584179)]"
+  },
+  {
+   "check": "guard_refuses_external_zero_writer",
+   "ok": true,
+   "detail": "snapshot=0 verify=1"
+  },
+  {
+   "check": "patched_arm_refuses_inode_share",
+   "ok": true,
+   "detail": "rc=0 REFUSED=yes TWIN=2584179 PRIV=0"
+  },
+  {
+   "check": "verdict_zero_path_leaks",
+   "ok": true,
+   "detail": "leaks=0"
+  }
+ ],
+ "checks_run": 6,
+ "checks_failed": 0,
+ "path_leaks": 0,
+ "verdict": "PASS",
+ "rc": 0
+}
