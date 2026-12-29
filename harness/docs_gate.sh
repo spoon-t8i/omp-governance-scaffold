@@ -1709,7 +1709,7 @@ yes_ 'the M0PG verdict reports PASS with zero failed checks, both paired mutants
 yes_ 'M0PG leaves harness/vendor/askap_120ly_feasibility byte-identical (external --json-out guard)' \
      "$([ "$(find harness/vendor/askap_120ly_feasibility -type f -exec sha256sum {} + | sort | sha256sum)" = "$f1v_before" ] && printf yes || printf no)"
 yes_ 'the index card and llms.txt entry wire both 120 ly feasibility tracks' \
-     "$(n=0; for h in "$F1PLAIN" "$F1ENG"; do for f in "$DOCS/index.html" "$DOCS/llms.txt"; do grep -q "$h" "$f" && n=$((n + 1)); done; done; [ "$n" -eq 4 ] && printf yes || printf no)"
+     "$(n=0; for h in "${F1PLAIN%.md}.html" "${F1ENG%.md}.html"; do for f in "$DOCS/index.html" "$DOCS/llms.txt"; do grep -q "$h" "$f" && n=$((n + 1)); done; done; [ "$n" -eq 4 ] && printf yes || printf no)"
 yes_ 'llms-full.txt carries both served 120 ly feasibility page bodies' \
      "$(python3 - <<'PYM'
 import pathlib
