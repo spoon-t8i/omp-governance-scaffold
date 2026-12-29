@@ -502,3 +502,49 @@ Module 1-4 receipts are vendored, never linked.
 * Frozen sources stayed clean throughout: `../askap-racs-low2-stokesv-audit` @`60a4758`
   (0 dirty, M5G `frozen-baseline-untouched`). Pushes ran through the `pre-push` hook
   (379 pass / 0 fail at `f6e7b82`).
+
+## 2026-12-28 ASKAP x Gaia DR4 120 ly Earth-reference feasibility audit, Module 0p: published calibrated limits, Track C refused
+
+**Status:** CLOSED 2026-12-28 · human-approved push; `main...origin/main` in sync at `f4c7047`
+(both tracks + both PNGs + `llms.txt` serve 200). Source repo
+`../askap-gaia-dr4-120ly-anomaly-audit` is LOCAL-ONLY (0 remotes) at `5a02d45`, so its Module 0
+receipts are vendored, never linked; frozen `../askap-racs-multiband-stokesv-audit` @`c69c893`
+stayed 0 dirty (M0PG `frozen-baseline-untouched`).
+
+* Published a calibrated NEGATIVE limit: 2 deterministic 150-dpi 1890x825 figures
+  (`SOURCE_DATE_EPOCH=1766633540`, digests in `m0p_fig_manifest.json`), dual-track pages built
+  wholly from 3 vendored receipts (zero hand-typed numerals, headline table parity 36/36 cells),
+  `M0PG` 27 checks / 0 fail, `docs_gate.sh` 385 pass / 0 fail (379 -> 385), re-run by the
+  `pre-push` hook at `f4c7047`.
+* Durable law - a null is publishable when the instrument cannot constrain: `STOP_PUBLISH_LIMITS`
+  with no Track C is correct, because a null continuum cross-match cannot constrain Earth-equivalent
+  leakage below the 1.2 mJy floor - every below-floor row stays `UNCONSTRAINED_BELOW_THRESHOLD` and a
+  non-detection buys zero population leverage. The honest artifact is then the INVERSION
+  (required EIRP 5.60e+16 W at 120 ly for 288 MHz duty 1; 3.73e+17 W for 20 MHz duty 0.15) plus the
+  measured shortfall (aggregate 2.44 / 3.07 / 3.60 decades below floor at 10 / 65 / 120 ly, ratios
+  277.7 / 11,731 / 39,982) - not a survey that cannot answer the question asked.
+* Durable law - band overlap is a (class x epoch) predicate, never a class constant: the same class
+  is out of band in 1950 and in band in 2000 (AVIATION False/True/True, BROADCAST_TV_FM
+  True/True/False), so a single-epoch or any-era hull verdict mislabels it. Two exclusions are
+  different kinds and must be reported separately: `never_in_band_any_era` (DEEP_SPACE_NETWORK,
+  PLANETARY_RADAR - permanent) versus an epoch-hull that SPANS 744-1032 MHz with no active subband
+  inside (AVIATION/1950 = `HULL_STRADDLE`, refused, not `IN_BAND`). Corollary tool law: a figure or
+  gate must read the predicate the model published
+  (`class_summary[*].epoch_band[epoch].in_band_subband_count`), never recompute it from diluted flux
+  output - the first flux-vs-floor figure recomputed `288/bandwidth_mhz > 1` from the post-dilution
+  rows (288/288 = 1) and drew 0 classes; a chart silently plotting fewer series than the receipt has
+  is invisible to byte-determinism checks, so `m0p_figures.py` now pins class/epoch/bracket counts
+  against the receipt and fails otherwise.
+* Durable law - an external gate that validates `harness/vendor/` must be unable to write there:
+  enroll it with `--json-out "$TMP/<verdict>.json"` plus a before/after digest pair over the vendor
+  dir (immutability guard row). The cross-repo pin is directional: `PINNED_SCAFFOLD_HEAD` names the
+  scaffold commit carrying its OWN publication, so the order is scaffold-publish -> re-pin source ->
+  run gate -> amend source. A later HEAD-moving fix re-breaks that pin: the fix is another
+  re-pin cycle, never an amend of the published commit.
+* Durable law - a site-wiring check greps the SERVED href form: index/`llms.txt` wire
+  `.../<page>.html`, so matching the `.md` source name fails a correct page (observed 1/380 FAIL).
+  The graded artifact is the published HTML: final proof is HTTP 200 with PNG `size_download` equal
+  to the committed bytes (193,066 / 112,021) and the headline numerals present in the served text.
+* Sync write-set law recurred: regenerating pages rebuilds `llms.txt` + `llms-full.txt` too, and an
+  untracked vendor dir fails `sync output reaches HEAD whole` (observed rc=1 at 379/1, fixed by
+  committing the whole set before the gate row can pass).
