@@ -104,3 +104,7 @@
 - [ASKAP RACS Multi-band Stokes-V Audit, plain English](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/askap-multiband-stokesv-audit.html): 221 low-band Stokes-V sources re-measured against RACS-mid and RACS-high; 155 three-band, 30 TIER-1 candidates, 84 vetted-out artifacts; zero hand-typed numerals.
 - [ASKAP RACS Multi-band Stokes-V Audit, engineering](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/askap-multiband-stokesv-audit.html): vendored receipts, gate ledger, spectral-index stats (median alpha -1.374), ordered vetting rules at the 0.02 leakage floor, deterministic figures.
 <!-- END GENERATED: multiband-index -->
+<!-- BEGIN GENERATED: askap120ly-index -->
+- [ASKAP x Gaia DR4 120 ly Earth Feasibility, plain English](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/askap-120ly-earth-feasibility.html): Earth-equivalent leakage inside 120 ly is 2.44-11.73 decades below the 1.2 mJy ASKAP continuum floor; deep space network and planetary radar never in band; STOP_PUBLISH_LIMITS, zero hand-typed numerals.
+- [ASKAP x Gaia DR4 120 ly Earth Feasibility, engineering](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/askap-120ly-earth-feasibility.html): vendored module 0 receipts, epoch-gated band matrix, dilution model (288 MHz), required EIRP 5.60e+16 W at 120 ly, deterministic figures.
+<!-- END GENERATED: askap120ly-index -->

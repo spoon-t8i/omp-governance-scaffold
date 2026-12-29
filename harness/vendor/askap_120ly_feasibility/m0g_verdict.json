@@ -1,0 +1,326 @@
+{
+  "artifact": "M0G",
+  "checks": [
+    {
+      "check": "BELOW-THRESHOLD-CONSTRAINT-CLAIM-control-passes",
+      "detail": "rule=False arm=False control_rc=0 (want 0)",
+      "ok": true
+    },
+    {
+      "check": "BELOW-THRESHOLD-CONSTRAINT-CLAIM-mutant-fails",
+      "detail": "rule=False arm=True mutant_rc=1 (want 1)",
+      "ok": true
+    },
+    {
+      "check": "MISSING-COVERAGE-AS-ABSENCE-control-passes",
+      "detail": "rule=NO_COVERAGE arm=NO_COVERAGE control_rc=0 (want 0)",
+      "ok": true
+    },
+    {
+      "check": "MISSING-COVERAGE-AS-ABSENCE-mutant-fails",
+      "detail": "rule=NO_COVERAGE arm=NON_DETECTION_IN_COVERAGE mutant_rc=1 (want 1)",
+      "ok": true
+    },
+    {
+      "check": "OUT-OF-BAND-LEAK-control-passes",
+      "detail": "rule=OUT_OF_BAND arm=OUT_OF_BAND control_rc=0 (want 0)",
+      "ok": true
+    },
+    {
+      "check": "OUT-OF-BAND-LEAK-mutant-fails",
+      "detail": "rule=OUT_OF_BAND arm=DETECTABLE_IN_BEAM mutant_rc=1 (want 1)",
+      "ok": true
+    },
+    {
+      "check": "OUT-OF-ERA-BAND-LEAK-control-passes",
+      "detail": "rule=DETECTABLE_IN_BEAM arm=DETECTABLE_IN_BEAM control_rc=0 (want 0)",
+      "ok": true
+    },
+    {
+      "check": "OUT-OF-ERA-BAND-LEAK-mutant-fails",
+      "detail": "rule=DETECTABLE_IN_BEAM arm=DETECTABLE_IN_BEAM mutant_rc=1 (want 1)",
+      "ok": true
+    },
+    {
+      "check": "POLARIZATION-UNKNOWN-MISCLASS-control-passes",
+      "detail": "rule=POLARIZATION_UNKNOWN arm=POLARIZATION_UNKNOWN control_rc=0 (want 0)",
+      "ok": true
+    },
+    {
+      "check": "POLARIZATION-UNKNOWN-MISCLASS-mutant-fails",
+      "detail": "rule=POLARIZATION_UNKNOWN arm=LOW_POLARIZATION mutant_rc=1 (want 1)",
+      "ok": true
+    },
+    {
+      "check": "band-overlap-rederived-per-epoch",
+      "detail": "5 classes x 3 epochs (1950/2000/2025), in|straddle|silent, gate band plan typed independently: CELL:silent/in/in BROA:straddle/in/straddle AVIA:straddle/in/in DEEP:silent/straddle/straddle PLAN:stradd",
+      "ok": true
+    },
+    {
+      "check": "decision-rederived",
+      "detail": "detectable_rows=0 decision=STOP_PUBLISH_LIMITS",
+      "ok": true
+    },
+    {
+      "check": "dilution-bandwidth-rederived",
+      "detail": "max(signal_bw, 288 MHz) for every scored row",
+      "ok": true
+    },
+    {
+      "check": "immutability-snapshot-taken",
+      "detail": "roots=run/receipts,run/preflight",
+      "ok": true
+    },
+    {
+      "check": "in-band-rows-all-scored",
+      "detail": "63 scored rows carry a re-derived flux, none extra",
+      "ok": true
+    },
+    {
+      "check": "low-polarization-unreachable",
+      "detail": "48 flux/rms/hasV combinations, model and gate agree on every one",
+      "ok": true
+    },
+    {
+      "check": "out-of-band-rows-unscored",
+      "detail": "117 class x epoch rows with nothing transmitting inside 744-1032 MHz carry no flux and no detectability claim",
+      "ok": true
+    },
+    {
+      "check": "population-constraint-refusal-rederived",
+      "detail": "6 flux/floor/null combinations graded identically",
+      "ok": true
+    },
+    {
+      "check": "receipt-immutable-after-arms",
+      "detail": "IMMUTABILITY-OK",
+      "ok": true
+    },
+    {
+      "check": "shared-inode-refused",
+      "detail": "F1G-INODE-SHARED for a hard-linked twin (private copies accepted above)",
+      "ok": true
+    },
+    {
+      "check": "track-b-flux-rederived-zero-drift",
+      "detail": "180/180 rows, max relative drift 0.00e+00 (bound 1e-9)",
+      "ok": true
+    },
+    {
+      "check": "verdicts-rederived-match",
+      "detail": "180/180 verdicts match; offenders 0",
+      "ok": true
+    }
+  ],
+  "checks_failed": [],
+  "checks_run": 22,
+  "controls_ok": 5,
+  "immutability": "IMMUTABILITY-OK",
+  "m0_feasibility_decision": "STOP_PUBLISH_LIMITS",
+  "max_flux_drift": 0.0,
+  "mutants": [
+    {
+      "arm_claims": [
+        "BELOW-THRESHOLD-CONSTRAINT-CLAIM.mutant/claim.json",
+        "BELOW-THRESHOLD-CONSTRAINT-CLAIM.control/claim.json"
+      ],
+      "control_rc": 0,
+      "control_status": "OK",
+      "hypothesis": {
+        "bracket": "nominal",
+        "class": "CELLULAR_NETWORKS",
+        "distance_ly": 120.0,
+        "epoch": "2025",
+        "observed_null": true,
+        "pred_flux_mjy": 4.287615297673855e-13,
+        "threshold_mjy": 1.2
+      },
+      "mutant_label": true,
+      "mutant_rc": 1,
+      "mutant_status": "CAUGHT",
+      "name": "BELOW-THRESHOLD-CONSTRAINT-CLAIM",
+      "rule": false
+    },
+    {
+      "arm_claims": [
+        "POLARIZATION-UNKNOWN-MISCLASS.mutant/claim.json",
+        "POLARIZATION-UNKNOWN-MISCLASS.control/claim.json"
+      ],
+      "control_rc": 0,
+      "control_status": "OK",
+      "hypothesis": {
+        "cases": [
+          {
+            "flux_i": 3.4,
+            "flux_v": null,
+            "has_stokes_v": false,
+            "model": "POLARIZATION_UNKNOWN",
+            "rms_v": 0.08,
+            "rule": "POLARIZATION_UNKNOWN"
+          },
+          {
+            "flux_i": 3.4,
+            "flux_v": 0.05,
+            "has_stokes_v": true,
+            "model": "POLARIZATION_UNKNOWN",
+            "rms_v": 0.08,
+            "rule": "POLARIZATION_UNKNOWN"
+          },
+          {
+            "flux_i": 0.0,
+            "flux_v": 0.9,
+            "has_stokes_v": true,
+            "model": "NO_I_DETECTION",
+            "rms_v": 0.08,
+            "rule": "NO_I_DETECTION"
+          },
+          {
+            "flux_i": 3.4,
+            "flux_v": 0.4,
+            "has_stokes_v": true,
+            "model": "WEAK_NONDIAGNOSTIC",
+            "rms_v": 0.08,
+            "rule": "WEAK_NONDIAGNOSTIC"
+          },
+          {
+            "flux_i": 3.4,
+            "flux_v": 1.2,
+            "has_stokes_v": true,
+            "model": "CIRCULAR_POLARIZED_DIAGNOSTIC",
+            "rms_v": 0.08,
+            "rule": "CIRCULAR_POLARIZED_DIAGNOSTIC"
+          }
+        ]
+      },
+      "mutant_label": "LOW_POLARIZATION",
+      "mutant_rc": 1,
+      "mutant_status": "CAUGHT",
+      "name": "POLARIZATION-UNKNOWN-MISCLASS",
+      "rule": "POLARIZATION_UNKNOWN"
+    },
+    {
+      "arm_claims": [
+        "MISSING-COVERAGE-AS-ABSENCE.mutant/claim.json",
+        "MISSING-COVERAGE-AS-ABSENCE.control/claim.json"
+      ],
+      "control_rc": 0,
+      "control_status": "OK",
+      "hypothesis": {
+        "cases": [
+          {
+            "detected": false,
+            "in_coverage": false,
+            "model": "NO_COVERAGE",
+            "rule": "NO_COVERAGE"
+          },
+          {
+            "detected": true,
+            "in_coverage": false,
+            "model": "NO_COVERAGE",
+            "rule": "NO_COVERAGE"
+          },
+          {
+            "detected": false,
+            "in_coverage": true,
+            "model": "NON_DETECTION_IN_COVERAGE",
+            "rule": "NON_DETECTION_IN_COVERAGE"
+          },
+          {
+            "detected": true,
+            "in_coverage": true,
+            "model": "DETECTED",
+            "rule": "DETECTED"
+          }
+        ]
+      },
+      "mutant_label": "NON_DETECTION_IN_COVERAGE",
+      "mutant_rc": 1,
+      "mutant_status": "CAUGHT",
+      "name": "MISSING-COVERAGE-AS-ABSENCE",
+      "rule": "NO_COVERAGE"
+    },
+    {
+      "arm_claims": [
+        "OUT-OF-BAND-LEAK.mutant/claim.json",
+        "OUT-OF-BAND-LEAK.control/claim.json"
+      ],
+      "control_rc": 0,
+      "control_status": "OK",
+      "hypothesis": {
+        "cases": [
+          {
+            "f_max_mhz": 2400.0,
+            "f_min_mhz": 2380.0,
+            "model": "OUT_OF_BAND",
+            "pred_flux_mjy": 4300.0,
+            "rule": "OUT_OF_BAND"
+          },
+          {
+            "f_max_mhz": 8590.0,
+            "f_min_mhz": 8560.0,
+            "model": "OUT_OF_BAND",
+            "pred_flux_mjy": 16000.0,
+            "rule": "OUT_OF_BAND"
+          },
+          {
+            "f_max_mhz": 2300.0,
+            "f_min_mhz": 2295.0,
+            "model": "OUT_OF_BAND",
+            "pred_flux_mjy": 560.0,
+            "rule": "OUT_OF_BAND"
+          }
+        ]
+      },
+      "mutant_label": "DETECTABLE_IN_BEAM",
+      "mutant_rc": 1,
+      "mutant_status": "CAUGHT",
+      "name": "OUT-OF-BAND-LEAK",
+      "rule": "OUT_OF_BAND"
+    },
+    {
+      "arm_claims": [
+        "OUT-OF-ERA-BAND-LEAK.mutant/claim.json",
+        "OUT-OF-ERA-BAND-LEAK.control/claim.json"
+      ],
+      "control_rc": 0,
+      "control_status": "OK",
+      "hypothesis": {
+        "cases": [
+          {
+            "channel_mhz": [
+              782.0,
+              788.0
+            ],
+            "epoch": "2000",
+            "model": "DETECTABLE_IN_BEAM",
+            "pred_flux_mjy": 4300.0,
+            "rule": "DETECTABLE_IN_BEAM"
+          },
+          {
+            "channel_mhz": [
+              782.0,
+              788.0
+            ],
+            "epoch": "2025",
+            "model": "OUT_OF_BAND",
+            "pred_flux_mjy": 4300.0,
+            "rule": "OUT_OF_BAND"
+          }
+        ],
+        "note": "same UHF ch 67 transmitter at two epochs; the 2020 US 700 MHz refarming (FCC 802-1217, completed 2020-07-03) moves TV out of 744-1032 MHz"
+      },
+      "mutant_label": "DETECTABLE_IN_BEAM",
+      "mutant_rc": 1,
+      "mutant_status": "CAUGHT",
+      "name": "OUT-OF-ERA-BAND-LEAK",
+      "rule": "DETECTABLE_IN_BEAM"
+    }
+  ],
+  "mutants_caught": 5,
+  "paired_mutants": 5,
+  "path_leaks": 0,
+  "rc": 0,
+  "rows_rederived": 180,
+  "schema_version": 1,
+  "verdict": "PASS"
+}
