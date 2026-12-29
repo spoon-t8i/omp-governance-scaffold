@@ -471,3 +471,34 @@ enrollment).
 * Commits: `8a555d0` (14 files, +3,270) pushed `685ccc2..8a555d0` through the `pre-push` hook, whose
   gate run read 376 pass / 0 fail. Read-only sources `../askap-racs-low2-stokesv-audit` @`60a4758` and
   `../tess-toi-gaia-dr4-audit` @`031e42e` stayed clean (0 modified) throughout.
+
+## 2026-12-28 ASKAP RACS multi-band Stokes-V audit, Module 5: figures + dual-track pages + M5G
+
+**Status:** CLOSED 2026-12-28 · human-approved push; `main...origin/main` in sync at `f6e7b82`
+(site rows) with the perm-record closeout as the only later local commit; source repo
+`../askap-racs-multiband-stokesv-audit` is LOCAL-ONLY (0 remotes) at `c69c893`, so its
+Module 1-4 receipts are vendored, never linked.
+
+* Published: 2 deterministic 150-dpi 1890x825 figures (`SOURCE_DATE_EPOCH=0`, digests pinned
+  in `m5_fig_manifest.json`), dual-track pages built wholly from 6 vendored receipts + csv,
+  M5G `pages-deterministic-bytes`/`figure-bytes-and-geometry-pinned`/`zero-path-leaks` etc.,
+  `docs_gate.sh` 379 pass / 0 fail; live probes grade the PUBLISHED surface (both tracks,
+  both PNGs, `llms-full.txt` serve 200; engineering carries 6 `<table>` and 0 raw table
+  pipes, the 10 surviving `|` glyphs all math notation; plain-English 0 pipes).
+* Durable law - determinism is not rendering-integrity: the first push shipped an unresolved
+  `{GATE.rows}` placeholder inside the gate ledger, and `--check` byte-identity, numeral
+  parity and the independent pagecheck ALL passed it, because the defect is regenerated
+  byte-identically every run. Root cause: `render()` fills only `{{KEY}}` and the
+  single-brace normalize prepass matches `[A-Z][A-Z0-9._]*`, so a key containing lowercase
+  (`GATE.rows`) silently escaped substitution. Fix `GATEROWS` + new M5G check
+  `pages-fully-rendered` positively asserting (a) zero unresolved `{token}` placeholders on
+  either page and (b) every markdown table blank-line separated with a data row after its
+  separator - the kramdown law's second half: header+separator with NO body row is not a
+  table, it degrades to a paragraph and smart typography eats `---` into em-dashes, visible
+  only on the published surface.
+* Durable law - commit the whole sync write-set: regenerating a page rebuilds
+  `llms-full.txt` too; a page-only commit fails the sync row `sync output reaches HEAD
+  whole` (observed rc=1, fixed by amend), same class as the pointing-scrub row lesson.
+* Frozen sources stayed clean throughout: `../askap-racs-low2-stokesv-audit` @`60a4758`
+  (0 dirty, M5G `frozen-baseline-untouched`). Pushes ran through the `pre-push` hook
+  (379 pass / 0 fail at `f6e7b82`).
