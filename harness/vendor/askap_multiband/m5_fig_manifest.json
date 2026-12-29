@@ -1,0 +1,50 @@
+{
+  "artifact": "M5-FIG-MANIFEST",
+  "detail": {
+    "docs/assets/racs_multiband/multiband_coverage_and_top_candidates.png": {
+      "bytes": 188237,
+      "height_px": 825,
+      "sha256": "77e98b72bc6f021a239a79e2568d11e72da704c125e6fe9de383ca0389abfa4b",
+      "width_px": 1890
+    },
+    "docs/assets/racs_multiband/multiband_spectral_and_vetting.png": {
+      "bytes": 135077,
+      "height_px": 825,
+      "sha256": "89604b36a187d03f64cc00f4507f8764c2ba39e0ab71afd287c41743b79b7d42",
+      "width_px": 1890
+    }
+  },
+  "dpi": 150,
+  "figures": [
+    "multiband_coverage_and_top_candidates.png",
+    "multiband_spectral_and_vetting.png"
+  ],
+  "generated_by": "src/m5_figures.py",
+  "inputs": {
+    "run/receipts/m2_crossmatch_receipt.json": {
+      "bytes": 4137,
+      "sha256": "69345a45c18f9f121850fdfb0f5bb26f3795bd22eeb2a93de612eb26806c5e3e"
+    },
+    "run/receipts/m2_multiband_matches.csv": {
+      "bytes": 68486,
+      "sha256": "ce143c090fc59c9ff5716b866f8626438f104e9acedd59855412a9a81415e5f3"
+    },
+    "run/receipts/m3_spectral_receipt.json": {
+      "bytes": 2958,
+      "sha256": "8d7ca384e957f33d01f0b1ed7b74304796f02ae5f8d97d90730055d6e47f6cf6"
+    },
+    "run/receipts/m4_vetted_candidates.csv": {
+      "bytes": 90480,
+      "sha256": "bc849ffea37ee71807bc1e4a4a39b48b3a5db34f77258326bfba3b5fc943e007"
+    },
+    "run/receipts/m4_vetting_receipt.json": {
+      "bytes": 11661,
+      "sha256": "9aa8741b64aa2f208a13bb9a2e0f8221a1f8579545a86ff468936ef044633344"
+    }
+  },
+  "schema_version": 1,
+  "size_px": [
+    1890,
+    825
+  ]
+}

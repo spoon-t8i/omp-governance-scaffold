@@ -99,3 +99,8 @@
 - [Radio-to-Optical Governance Transfer, Plain English](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/omp-radio-to-optical-transfer.html): the same governance framework run on a radio survey and an exoplanet catalogue: 29 mechanisms graded, 12 claimed-unchanged downgrades, 7 label contradictions, a 26.9xx-to-5.69xx dilution gap surviving 528 matched pairs, and a false-positive ceiling whose CI contains the ceiling
 - [Radio-to-Optical Governance Transfer, Engineering](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/omp-radio-to-optical-transfer.html): full ledgers (3 unchanged, 16 modified, 8 optical-specific, 2 unresolved), the 43,871,538 B full-byte digest, cost ratios 1.34x and 1.73x, cal_test 8.5% with CI 4.9%-14.3% and p=0.015 against the locked ceiling, and the 231-receipt write-through guard
 <!-- END GENERATED: synthesis-index -->
+
+<!-- BEGIN GENERATED: multiband-index -->
+- [ASKAP RACS Multi-band Stokes-V Audit, plain English](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/askap-multiband-stokesv-audit.html): 221 low-band Stokes-V sources re-measured against RACS-mid and RACS-high; 155 three-band, 30 TIER-1 candidates, 84 vetted-out artifacts; zero hand-typed numerals.
+- [ASKAP RACS Multi-band Stokes-V Audit, engineering](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/askap-multiband-stokesv-audit.html): vendored receipts, gate ledger, spectral-index stats (median alpha -1.374), ordered vetting rules at the 0.02 leakage floor, deterministic figures.
+<!-- END GENERATED: multiband-index -->

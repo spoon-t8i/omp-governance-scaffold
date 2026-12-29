@@ -1,0 +1,106 @@
+{
+ "alpha_stats": {
+  "alpha12": {
+   "iqr": 2.261292475323618,
+   "max": 4.421544607409128,
+   "median": -1.4266061100052376,
+   "min": -7.45190517422061,
+   "n": 171,
+   "q1": -2.4900173732824946,
+   "q3": -0.22872489795887685
+  },
+  "alpha123": {
+   "iqr": 1.9715420362805873,
+   "max": 4.1888040375947355,
+   "median": -1.3738987474438733,
+   "min": -7.376981761449648,
+   "n": 155,
+   "q1": -2.2561801454862778,
+   "q3": -0.2846381092056903
+  },
+  "alpha13": {
+   "median": -1.2872213481235517,
+   "n": 160
+  },
+  "alpha23": {
+   "median": -1.2552868171438878,
+   "n": 155
+  }
+ },
+ "artifact": "M3-SPECTRAL-RECEIPT",
+ "band_mask_counts": {
+  "ALL-3-BANDS": 155,
+  "LOW+HIGH": 5,
+  "LOW+MID": 16,
+  "LOW-ONLY": 45
+ },
+ "classification_boundaries": {
+  "FLAT-OR-INVERTED": "alpha_primary >= -0.5",
+  "LOW-ONLY-NON-DETECTION": "band_mask == LOW-ONLY, all alpha fields null",
+  "MODERATE-SYNCHROTRON": "-1.5 < alpha_primary < -0.5",
+  "STEEP-PULSAR-LIKE": "alpha_primary <= -1.5"
+ },
+ "frequencies_mhz": {
+  "high": 1655.5,
+  "low": 887.5,
+  "mid": 1367.5
+ },
+ "generated_by": "m3_spectral_pol.py",
+ "input_sha256_post_verified": true,
+ "input_sha256_pre_verified": true,
+ "inputs": {
+  "frozen::data/racs_low2/racs_low2_v_v01.csv": {
+   "bytes": 91320,
+   "nlink": 1,
+   "path": "frozen::data/racs_low2/racs_low2_v_v01.csv",
+   "sha256": "74528235bf8dddd8c60c74ff37ab387fa4ceddc46095f9463209aa0e35d75c83"
+  },
+  "run/receipts/m2_crossmatch_receipt.json": {
+   "bytes": 4137,
+   "nlink": 1,
+   "path": "run/receipts/m2_crossmatch_receipt.json",
+   "sha256": "69345a45c18f9f121850fdfb0f5bb26f3795bd22eeb2a93de612eb26806c5e3e"
+  },
+  "run/receipts/m2_multiband_matches.csv": {
+   "bytes": 68486,
+   "nlink": 1,
+   "path": "run/receipts/m2_multiband_matches.csv",
+   "sha256": "ce143c090fc59c9ff5716b866f8626438f104e9acedd59855412a9a81415e5f3"
+  }
+ },
+ "low2_reference": {
+  "access": "read-only, zero writes",
+  "commit_prefix": "60a4758",
+  "repo": "askap-racs-low2-stokesv-audit",
+  "rows": 221
+ },
+ "low_only_non_detection_count": 45,
+ "module": 3,
+ "polarization": {
+  "median_abs_vi_by_spectral_class": {
+   "FLAT-OR-INVERTED": 0.018661503708891598,
+   "LOW-ONLY-NON-DETECTION": 0.6167467498101266,
+   "MODERATE-SYNCHROTRON": 0.08750479950105042,
+   "STEEP-PULSAR-LIKE": 0.10216325452341665
+  },
+  "median_abs_vi_overall": 0.13707762489675515,
+  "median_signed_vi_overall": 0.010425101649484535
+ },
+ "rows_written": 221,
+ "sign_convention": "S_nu proportional to nu^alpha; alpha_ij = ln(S_j/S_i)/ln(nu_j/nu_i); alpha123 = inverse-variance weighted ln S vs ln nu fit, sigma from sqrt(W/(W*Sxx-Sx^2)); V/I signed, |V|/I magnitude",
+ "spectral_class_counts": {
+  "FLAT-OR-INVERTED": 57,
+  "LOW-ONLY-NON-DETECTION": 45,
+  "MODERATE-SYNCHROTRON": 37,
+  "STEEP-PULSAR-LIKE": 82
+ },
+ "upstream": {
+  "m2_band_mask_counts": {
+   "ALL-3-BANDS": 155,
+   "LOW+HIGH": 5,
+   "LOW+MID": 16,
+   "LOW-ONLY": 45
+  },
+  "m2_receipt_artifact": "M2-CROSSMATCH-RECEIPT"
+ }
+}

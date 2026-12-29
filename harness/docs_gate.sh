@@ -430,6 +430,7 @@ TFIG2=assets/tess/audit_pc_tiering_and_fpr_drift.png
 TFIG3=assets/tess/all_sky_contamination_map.png
 CPAGES="$CENG $CPLAIN"
 CSRC="${CHIME_SRC:-$HOME/Projects/chime-frb-cat2-repeater-audit}"
+MPROOT="${ASKAP_MULTIBAND_SRC:-$HOME/Projects/askap-racs-multiband-stokesv-audit}"
 chime_fact_ok(){ python3 "$CVTOOL" --facts --root "$1"; }
 SPVEND=harness/vendor/spherex_ice_pilot
 SPLIVE="${SPHEREX_LIVE:-$HOME/tmp/spherex_ice_pilot}"
@@ -1682,6 +1683,17 @@ PYM
 )"
 yes_ 'S4G grades the transfer figures, dual-track pages, site wiring and four paired sabotage arms' \
      "$(yesrc python3 "$SGATE" --quiet --json-out "$TMP/s4g_probe.json")"
+# ASKAP RACS multi-band M5G: the external gate runs from the audit repo with --json-out pointed at
+# $TMP, so it never writes into harness/vendor or run/receipts here; the gate refuses self-mutation
+# to run/receipts internally (graded by its own rc), and the digest below proves the vendor tree is
+# byte-identical across the run.
+mpv_before="$(find harness/vendor/askap_multiband -type f -exec sha256sum {} + | sort | sha256sum)"
+yes_ 'multiband M5G passes every check: deterministic figures, page byte-parity, receipt-to-HTML numerals, paired numeral-drift and caveat-omission mutants' \
+     "$(yesrc python3 "$MPROOT/src/gates_m5.py" --json-out "$TMP/m5g_verdict.json")"
+yes_ 'the M5G verdict reports PASS with zero failed checks and zero path leaks' \
+     "$(yesrc python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); sys.exit(0 if d["verdict"]=="PASS" and d["rc"]==0 and not d["checks_failed"] and d["path_leaks"]==0 else 1)' "$TMP/m5g_verdict.json")"
+yes_ 'M5G leaves harness/vendor/askap_multiband byte-identical (external --json-out guard)' \
+     "$([ "$(find harness/vendor/askap_multiband -type f -exec sha256sum {} + | sort | sha256sum)" = "$mpv_before" ] && printf yes || printf no)"
 yes_ 'the TESS vendor tool re-derives every receipt pin from the vendored bytes' \
      "$(yesrc python3 "$TTOOL" --verify)"
 yes_ 'tess_vendor re-derives every fact pin both served TESS pages quote' \

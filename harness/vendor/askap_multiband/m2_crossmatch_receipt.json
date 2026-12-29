@@ -1,0 +1,155 @@
+{
+ "artifact": "M2-CROSSMATCH-RECEIPT",
+ "band_mask_counts": {
+  "ALL-3-BANDS": 155,
+  "LOW+HIGH": 5,
+  "LOW+MID": 16,
+  "LOW-ONLY": 45
+ },
+ "coverage": {
+  "cone_radius_arcsec": 30.0,
+  "coverage_probe_arcsec": 7200.0,
+  "crossmatch_radius_arcsec": 15.0,
+  "high_covered": 221,
+  "high_out_of_footprint": 0,
+  "in_sample": 221,
+  "mid_covered": 221,
+  "mid_out_of_footprint": 0,
+  "mode": "cone-221-supplement",
+  "note": "full-sample targeted cones; a covered source with no counterpart inside 10 arcsec is a genuine non-detection, an uncovered one is OUT_OF_SURVEY_FOOTPRINT, never a non-detection"
+ },
+ "dropout": {
+  "ALL-3-BANDS": 155,
+  "dropped_both": 45,
+  "dropped_high": 61,
+  "dropped_mid": 50
+ },
+ "epochs": {
+  "gaia": {
+   "authority": "frozen::run/module5/pm_receipt.json",
+   "conversion": "t_jy = 2000.0 + (mjd - 51544.5)/365.25",
+   "ref_epoch_jy": 2016.0
+  },
+  "high1655": {
+   "evidence": "no epoch column exists in AS110.racs_high_sources_v01; no MJD is fabricated for 1655.5 MHz anywhere in Module 2",
+   "status": "EPOCH-UNAVAILABLE"
+  },
+  "low887": {
+   "column": "scan_start_mjd",
+   "per_row": true
+  },
+  "mid1367": {
+   "column": "scan_start_mjd",
+   "median_pinned_matches_receipt": true,
+   "per_row": true,
+   "pinned_median_mjd": 59221.5734,
+   "recomputed_median_mjd": 59221.5734
+  }
+ },
+ "filenames": {
+  "high": {
+   "actual": "data/racs_high/racs_high_221cones.csv",
+   "note": "same cone-extract mapping",
+   "requested": "AS110.racs_high_sources_v01.csv"
+  },
+  "mid": {
+   "actual": "data/racs_mid/racs_mid_221cones.csv",
+   "note": "pinned 221-source targeted-cone extract of that TAP table (m1b)",
+   "requested": "AS110.racs_mid_sources_v01.csv"
+  }
+ },
+ "generated_by": "m2_crossmatch.py",
+ "input_sha256_post_verified": true,
+ "input_sha256_pre_verified": true,
+ "inputs": {
+  "data/racs_high/racs_high_221cones.csv": {
+   "bytes": 81861,
+   "nlink": 1,
+   "path": "data/racs_high/racs_high_221cones.csv",
+   "rows": 134,
+   "sha256": "a775f7deef1391d76ab2d75edac03ffb39da1e2c3e7ef657c3efebb8c54353e5"
+  },
+  "data/racs_mid/racs_mid_221cones.csv": {
+   "bytes": 100957,
+   "nlink": 1,
+   "path": "data/racs_mid/racs_mid_221cones.csv",
+   "rows": 144,
+   "sha256": "84c3d4eb493a1b83dd58e3ab3c66acb4ec5b8f5cc6e381b61cb6cba93c3930dd"
+  },
+  "frozen::data/racs_low2/racs_low2_v_v01.csv": {
+   "bytes": 91320,
+   "nlink": 1,
+   "path": "frozen::data/racs_low2/racs_low2_v_v01.csv",
+   "rows": 221,
+   "sha256": "74528235bf8dddd8c60c74ff37ab387fa4ceddc46095f9463209aa0e35d75c83"
+  },
+  "frozen::run/module5/pm_receipt.json": {
+   "bytes": 5168359,
+   "nlink": 1,
+   "path": "frozen::run/module5/pm_receipt.json",
+   "rows": 17,
+   "sha256": "c2512fd893d9a466c8d38380b78ef854a7b7b493ea14ee49ab679ecdc1845e32"
+  },
+  "run/receipts/m1b_cone_receipt.json": {
+   "bytes": 62349,
+   "nlink": 1,
+   "path": "run/receipts/m1b_cone_receipt.json",
+   "rows": 221,
+   "sha256": "d10e9eebed990889594439307e19841d35b93b58e6c3db570f93e2be4171b5ef"
+  }
+ },
+ "locked_primary_radius_arcsec": 10.0,
+ "low2_reference": {
+  "access": "read-only, zero writes",
+  "commit_prefix": "60a4758",
+  "repo": "askap-racs-low2-stokesv-audit",
+  "rows": 221
+ },
+ "m1_authority": "run/receipts/m1_ingestion_receipt.json",
+ "match_counts": {
+  "high": {
+   "10.0": 160,
+   "15.0": 160,
+   "5.0": 158
+  },
+  "mid": {
+   "10.0": 171,
+   "15.0": 172,
+   "5.0": 167
+  }
+ },
+ "median_offset_arcsec": {
+  "high": {
+   "10.0": 1.318,
+   "15.0": 1.318,
+   "5.0": 1.3133
+  },
+  "mid": {
+   "10.0": 1.3166,
+   "15.0": 1.3168,
+   "5.0": 1.2674
+  }
+ },
+ "module": 2,
+ "non_detections_at_primary_radius": {
+  "high": 61,
+  "mid": 50
+ },
+ "omp_core_head": "581ccbcbd7a4a5a9d72d3a72423039c795ea512b",
+ "proper_motion": {
+  "attached_rows": 1,
+  "propagation": "exact great-circle (gnomonic) step from per-row low epoch to the matched-row RACS-mid epoch, pinned median otherwise; 1655.5 MHz never receives propagation (EPOCH-UNAVAILABLE)",
+  "status_counts": {
+   "ATTACHED": 1,
+   "CONE-NO-COUNTERPART": 16,
+   "NO-PM-RECEIPT": 204
+  }
+ },
+ "rows_written": 221,
+ "sensitivity_radii_arcsec": [
+  5.0,
+  10.0,
+  15.0
+ ],
+ "source_mode": "cone"
+}

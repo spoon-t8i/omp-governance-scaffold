@@ -1,0 +1,642 @@
+{
+ "artifact": "M1-INGESTION-RECEIPT",
+ "bands": {
+  "1367.5": {
+   "epoch": {
+    "column": "scan_start_mjd",
+    "median_mjd": 59221.5734
+   },
+   "role": "ingested",
+   "stokes_i": {
+    "adql": "SELECT * FROM AS110.racs_mid_sources_v01 WHERE ra BETWEEN 0 AND 90 AND dec BETWEEN -60 AND -20 AND e_total_flux > 0 AND total_flux/e_total_flux >= 7 ORDER BY id",
+    "bytes": 81884802,
+    "file": "data/racs_mid/racs_mid_sources_v01_footprint.csv",
+    "http": {
+     "bytes_landed": 81884802,
+     "content_type": "text/csv;header=present;charset=UTF-8",
+     "declared_content_length": -1,
+     "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+     "http_status": 200,
+     "response_date": "Mon, 28 Dec 2026 17:42:51 GMT",
+     "server": "cloudflare"
+    },
+    "median_epoch_mjd": 59221.5734,
+    "required_schema_columns": [
+     "ra",
+     "dec",
+     "e_ra",
+     "e_dec",
+     "total_flux",
+     "e_total_flux",
+     "scan_start_mjd"
+    ],
+    "rows_downloaded": 115065,
+    "schema_ok": true,
+    "sha256": "a31c1ad774ee10b245500eaef6d54fb5da5730d2b2be2a2d615aeb5f8f215c3b",
+    "table": "AS110.racs_mid_sources_v01"
+   },
+   "stokes_v": {
+    "evidence": {
+     "column_search_sha256": "f27bb78048ff377a7bd072022ab1c572e4f27fc64229a176b887ff7b80b08294",
+     "column_search_tables_hit": [
+      "AS110.spice_racs_dr1_corrected_cut_v01",
+      "AS110.spice_racs_dr1_corrected_cut_v02"
+     ],
+     "name_probes": [
+      {
+       "available": false,
+       "error_verbatim": "UNPARSEABLE count response: <?xml version=\"1.0\"?>\r\n<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns=\"http://www.ivoa.net/xml/VOTable/v1.3\" xmlns:stc=\"http://www.ivoa.net/xml/STC/v1.30\" >\r\n<RESOURCE name=\"CASDA TAP Result\" type='results'>\r\n<INFO name=\"QUERY_STATUS\" value=\"ERROR\">Unable to inter",
+       "table": "AS110.racs_mid_v_v01"
+      }
+     ],
+     "vizier_status": "UNREACHABLE_ALL_HOSTS"
+    },
+    "row_count": null,
+    "status": "UNAVAILABLE"
+   },
+   "survey": "RACS-mid"
+  },
+  "1655.5": {
+   "epoch": {
+    "column": null,
+    "evidence": "no MJD/time column exists in the released racs_high_sources_v01 schema (discovery band_schemas rows_verbatim pinned in this receipt)",
+    "status": "UNAVAILABLE"
+   },
+   "role": "ingested",
+   "stokes_i": {
+    "adql": "SELECT * FROM AS110.racs_high_sources_v01 WHERE ra BETWEEN 0 AND 90 AND dec BETWEEN -60 AND -20 AND e_total_flux > 0 AND total_flux/e_total_flux >= 7 ORDER BY id",
+    "bytes": 48738393,
+    "file": "data/racs_high/racs_high_sources_v01_footprint.csv",
+    "http": {
+     "bytes_landed": 48738393,
+     "content_type": "text/csv;header=present;charset=UTF-8",
+     "declared_content_length": -1,
+     "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+     "http_status": 200,
+     "response_date": "Mon, 28 Dec 2026 17:43:08 GMT",
+     "server": "cloudflare"
+    },
+    "median_epoch_mjd": null,
+    "required_schema_columns": [
+     "ra",
+     "dec",
+     "e_ra",
+     "e_dec",
+     "total_flux",
+     "e_total_flux"
+    ],
+    "rows_downloaded": 78160,
+    "schema_ok": true,
+    "sha256": "fb90e8238309908bdbeabb06f75c11e3570de24c9bd5501509cd910043535300",
+    "table": "AS110.racs_high_sources_v01"
+   },
+   "stokes_v": {
+    "evidence": {
+     "column_search_sha256": "f27bb78048ff377a7bd072022ab1c572e4f27fc64229a176b887ff7b80b08294",
+     "column_search_tables_hit": [
+      "AS110.spice_racs_dr1_corrected_cut_v01",
+      "AS110.spice_racs_dr1_corrected_cut_v02"
+     ],
+     "name_probes": [
+      {
+       "available": false,
+       "error_verbatim": "UNPARSEABLE count response: <?xml version=\"1.0\"?>\r\n<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns=\"http://www.ivoa.net/xml/VOTable/v1.3\" xmlns:stc=\"http://www.ivoa.net/xml/STC/v1.30\" >\r\n<RESOURCE name=\"CASDA TAP Result\" type='results'>\r\n<INFO name=\"QUERY_STATUS\" value=\"ERROR\">Unable to inter",
+       "table": "AS110.racs_high_v_v01"
+      }
+     ],
+     "vizier_status": "UNREACHABLE_ALL_HOSTS"
+    },
+    "row_count": null,
+    "status": "UNAVAILABLE"
+   },
+   "survey": "RACS-high"
+  },
+  "887.5": {
+   "epoch": {
+    "column": "scan_start_mjd",
+    "median_mjd": 59678.6454
+   },
+   "role": "baseline-reference",
+   "stokes_i": {
+    "downloaded": false,
+    "in_table_stokes_i_columns": [
+     "total_flux",
+     "e_total_flux",
+     "noise"
+    ],
+    "required_schema_columns": [
+     "ra",
+     "dec",
+     "e_ra",
+     "e_dec",
+     "total_flux",
+     "e_total_flux"
+    ],
+    "table": "AS110.racs_low2_v02"
+   },
+   "stokes_v": {
+    "file": "frozen::data/racs_low2/racs_low2_v_v01.csv",
+    "required_schema_columns": [
+     "ra",
+     "dec",
+     "e_ra",
+     "e_dec",
+     "total_flux",
+     "e_total_flux",
+     "scan_start_mjd"
+    ],
+    "row_count_server": 221,
+    "rows_on_disk": 221,
+    "schema_ok": true,
+    "status": "AVAILABLE",
+    "table": "AS110.racs_low2_v_v01"
+   },
+   "survey": "RACS-low2"
+  }
+ },
+ "discovery": {
+  "band_schemas": {
+   "as110.racs_high_sources_v01": {
+    "adql": "SELECT table_name, column_name, datatype FROM TAP_SCHEMA.columns WHERE lower(table_name) = 'as110.racs_high_sources_v01' ORDER BY column_name",
+    "bytes": 1774,
+    "columns": [
+     "catalogue_id",
+     "dc_maj_axis",
+     "dc_min_axis",
+     "dc_pa",
+     "dec",
+     "dec_corr",
+     "e_dc_maj_axis",
+     "e_dc_min_axis",
+     "e_dc_pa",
+     "e_dec",
+     "e_dec_corr",
+     "e_maj_axis",
+     "e_min_axis",
+     "e_pa",
+     "e_peak_flux",
+     "e_peak_flux_pybdsf",
+     "e_ra",
+     "e_total_flux",
+     "e_total_flux_pybdsf",
+     "field_id",
+     "flag",
+     "id",
+     "maj_axis",
+     "min_axis",
+     "name",
+     "n_gaussians",
+     "noise",
+     "pa",
+     "peak_flux",
+     "psf_maj",
+     "psf_min",
+     "psf_pa",
+     "ra",
+     "s_code",
+     "source_id",
+     "tile_l",
+     "tile_m",
+     "tile_sep",
+     "total_flux"
+    ],
+    "http": {
+     "bytes_landed": 1774,
+     "content_type": "text/csv;header=present;charset=UTF-8",
+     "declared_content_length": 1774,
+     "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+     "http_status": 200,
+     "response_date": "Mon, 28 Dec 2026 17:42:02 GMT",
+     "server": "cloudflare"
+    },
+    "sha256": "3b4fac49d828537827124059a419cad88864b4debbccb2a64fdf815235c083b7"
+   },
+   "as110.racs_mid_sources_v01": {
+    "adql": "SELECT table_name, column_name, datatype FROM TAP_SCHEMA.columns WHERE lower(table_name) = 'as110.racs_mid_sources_v01' ORDER BY column_name",
+    "bytes": 2004,
+    "columns": [
+     "catalogue_id",
+     "dc_maj_axis",
+     "dc_min_axis",
+     "dc_pa",
+     "dec",
+     "dec_corr",
+     "e_dc_maj_axis",
+     "e_dc_min_axis",
+     "e_dc_pa",
+     "e_dec",
+     "e_dec_corr",
+     "e_flux_scale",
+     "e_maj_axis",
+     "e_min_axis",
+     "e_pa",
+     "e_peak_flux",
+     "e_peak_flux_pybdsf",
+     "e_ra",
+     "e_total_flux",
+     "e_total_flux_pybdsf",
+     "field_id",
+     "flag",
+     "gal_lat",
+     "gal_lon",
+     "id",
+     "maj_axis",
+     "min_axis",
+     "name",
+     "n_gaussians",
+     "noise",
+     "pa",
+     "peak_flux",
+     "psf_maj",
+     "psf_min",
+     "psf_pa",
+     "ra",
+     "sbid",
+     "scan_length",
+     "scan_start_mjd",
+     "s_code",
+     "source_id",
+     "tile_l",
+     "tile_m",
+     "tile_sep",
+     "total_flux"
+    ],
+    "http": {
+     "bytes_landed": 2004,
+     "content_type": "text/csv;header=present;charset=UTF-8",
+     "declared_content_length": 2004,
+     "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+     "http_status": 200,
+     "response_date": "Mon, 28 Dec 2026 17:42:01 GMT",
+     "server": "cloudflare"
+    },
+    "sha256": "602e2c71ad2dfa5f3fe24565c9dc8b307e91ca316ed3c22c29778f9dbd6eeead"
+   }
+  },
+  "racs_tables": {
+   "adql": "SELECT table_name FROM TAP_SCHEMA.tables WHERE lower(table_name) LIKE '%racs%' ORDER BY table_name",
+   "bytes": 823,
+   "http": {
+    "bytes_landed": 823,
+    "content_type": "text/csv;header=present;charset=UTF-8",
+    "declared_content_length": 823,
+    "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+    "http_status": 200,
+    "response_date": "Mon, 28 Dec 2026 17:41:53 GMT",
+    "server": "cloudflare"
+   },
+   "response_rows": 20,
+   "rows_verbatim": [
+    "AS110.racs_dr1_gaussians_galacticcut_v2021_08_v01",
+    "AS110.racs_dr1_gaussians_galacticcut_v2021_08_v02",
+    "AS110.racs_dr1_gaussians_galacticregion_v2021_08_v01",
+    "AS110.racs_dr1_gaussians_galacticregion_v2021_08_v02",
+    "AS110.racs_dr1_sources_galacticcut_v2021_08_v01",
+    "AS110.racs_dr1_sources_galacticcut_v2021_08_v02",
+    "AS110.racs_dr1_sources_galacticregion_v2021_08_v01",
+    "AS110.racs_dr1_sources_galacticregion_v2021_08_v02",
+    "AS110.racs_dr1_sources_spice_racs_dr1_corrected_cut_v01",
+    "AS110.racs_high_components_v01",
+    "AS110.racs_high_sources_v01",
+    "AS110.racs_low2_v01",
+    "AS110.racs_low2_v02",
+    "AS110.racs_low2_v_v01",
+    "AS110.racs_mid_25arcsec_components_v01",
+    "AS110.racs_mid_25arcsec_sources_v01",
+    "AS110.racs_mid_components_v01",
+    "AS110.racs_mid_sources_v01",
+    "AS110.spice_racs_dr1_corrected_cut_v01",
+    "AS110.spice_racs_dr1_corrected_cut_v02"
+   ],
+   "sha256": "32a5f929280e4225182537fd761f2aa5f24618afaacae0773ec62b37ed0d9677"
+  },
+  "stokes_v_columns": {
+   "adql": "SELECT table_name, column_name FROM TAP_SCHEMA.columns WHERE lower(table_name) LIKE '%racs%' AND (lower(column_name) LIKE '%stokes%' OR lower(column_name) LIKE 'fluxv%' OR lower(column_name) LIKE '%fluxv' OR lower(column_name) LIKE 'vflux%' OR lower(ucd) LIKE '%pol%' OR lower(ucd) LIKE '%stokes%') ORDER BY table_name, column_name",
+   "bytes": 4566,
+   "http": {
+    "bytes_landed": 4566,
+    "content_type": "text/csv;header=present;charset=UTF-8",
+    "declared_content_length": 4566,
+    "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+    "http_status": 200,
+    "response_date": "Mon, 28 Dec 2026 17:41:55 GMT",
+    "server": "cloudflare"
+   },
+   "response_rows": 84,
+   "rows_verbatim": [
+    "AS110.spice_racs_dr1_corrected_cut_v01,derot_polangle",
+    "AS110.spice_racs_dr1_corrected_cut_v01,derot_polangle_err",
+    "AS110.spice_racs_dr1_corrected_cut_v01,fdf_noise_mad",
+    "AS110.spice_racs_dr1_corrected_cut_v01,fdf_noise_rms",
+    "AS110.spice_racs_dr1_corrected_cut_v01,fdf_noise_th",
+    "AS110.spice_racs_dr1_corrected_cut_v01,fracpol",
+    "AS110.spice_racs_dr1_corrected_cut_v01,fracpol_err",
+    "AS110.spice_racs_dr1_corrected_cut_v01,leakage",
+    "AS110.spice_racs_dr1_corrected_cut_v01,peak_i_flux",
+    "AS110.spice_racs_dr1_corrected_cut_v01,peak_i_flux_err",
+    "AS110.spice_racs_dr1_corrected_cut_v01,polangle",
+    "AS110.spice_racs_dr1_corrected_cut_v01,polangle_err",
+    "AS110.spice_racs_dr1_corrected_cut_v01,polint",
+    "AS110.spice_racs_dr1_corrected_cut_v01,polint_err",
+    "AS110.spice_racs_dr1_corrected_cut_v01,reffreq_i",
+    "AS110.spice_racs_dr1_corrected_cut_v01,reffreq_pol",
+    "AS110.spice_racs_dr1_corrected_cut_v01,rm",
+    "AS110.spice_racs_dr1_corrected_cut_v01,rm_err",
+    "AS110.spice_racs_dr1_corrected_cut_v01,rm_width",
+    "AS110.spice_racs_dr1_corrected_cut_v01,rm_width_err",
+    "AS110.spice_racs_dr1_corrected_cut_v01,sigma_add",
+    "AS110.spice_racs_dr1_corrected_cut_v01,sigma_add_err",
+    "AS110.spice_racs_dr1_corrected_cut_v01,snr_polint",
+    "AS110.spice_racs_dr1_corrected_cut_v01,stokesi",
+    "AS110.spice_racs_dr1_corrected_cut_v01,stokesi_chi2_red",
+    "AS110.spice_racs_dr1_corrected_cut_v01,stokesi_err",
+    "AS110.spice_racs_dr1_corrected_cut_v01,stokesi_fit_flag",
+    "AS110.spice_racs_dr1_corrected_cut_v01,stokesi_fit_flag_is_close_to_zero",
+    "AS110.spice_racs_dr1_corrected_cut_v01,stokesi_fit_flag_is_negative",
+    "AS110.spice_racs_dr1_corrected_cut_v01,stokesi_fit_flag_is_not_finite",
+    "AS110.spice_racs_dr1_corrected_cut_v01,stokesi_fit_flag_is_not_normal",
+    "AS110.spice_racs_dr1_corrected_cut_v01,stokesi_model_coef",
+    "AS110.spice_racs_dr1_corrected_cut_v01,stokesi_model_coef_err",
+    "AS110.spice_racs_dr1_corrected_cut_v01,stokesi_model_order",
+    "AS110.spice_racs_dr1_corrected_cut_v01,stokesq",
+    "AS110.spice_racs_dr1_corrected_cut_v01,stokesq_err",
+    "AS110.spice_racs_dr1_corrected_cut_v01,stokesu",
+    "AS110.spice_racs_dr1_corrected_cut_v01,stokesu_err",
+    "AS110.spice_racs_dr1_corrected_cut_v01,stokesv",
+    "AS110.spice_racs_dr1_corrected_cut_v01,stokesv_err",
+    "AS110.spice_racs_dr1_corrected_cut_v01,total_i_flux",
+    "AS110.spice_racs_dr1_corrected_cut_v01,total_i_flux_err",
+    "AS110.spice_racs_dr1_corrected_cut_v02,derot_polangle",
+    "AS110.spice_racs_dr1_corrected_cut_v02,derot_polangle_err",
+    "AS110.spice_racs_dr1_corrected_cut_v02,fdf_noise_mad",
+    "AS110.spice_racs_dr1_corrected_cut_v02,fdf_noise_rms",
+    "AS110.spice_racs_dr1_corrected_cut_v02,fdf_noise_th",
+    "AS110.spice_racs_dr1_corrected_cut_v02,fracpol",
+    "AS110.spice_racs_dr1_corrected_cut_v02,fracpol_err",
+    "AS110.spice_racs_dr1_corrected_cut_v02,leakage",
+    "AS110.spice_racs_dr1_corrected_cut_v02,peak_i_flux",
+    "AS110.spice_racs_dr1_corrected_cut_v02,peak_i_flux_err",
+    "AS110.spice_racs_dr1_corrected_cut_v02,polangle",
+    "AS110.spice_racs_dr1_corrected_cut_v02,polangle_err",
+    "AS110.spice_racs_dr1_corrected_cut_v02,polint",
+    "AS110.spice_racs_dr1_corrected_cut_v02,polint_err",
+    "AS110.spice_racs_dr1_corrected_cut_v02,reffreq_i",
+    "AS110.spice_racs_dr1_corrected_cut_v02,reffreq_pol",
+    "AS110.spice_racs_dr1_corrected_cut_v02,rm",
+    "AS110.spice_racs_dr1_corrected_cut_v02,rm_err",
+    "AS110.spice_racs_dr1_corrected_cut_v02,rm_width",
+    "AS110.spice_racs_dr1_corrected_cut_v02,rm_width_err",
+    "AS110.spice_racs_dr1_corrected_cut_v02,sigma_add",
+    "AS110.spice_racs_dr1_corrected_cut_v02,sigma_add_err",
+    "AS110.spice_racs_dr1_corrected_cut_v02,snr_polint",
+    "AS110.spice_racs_dr1_corrected_cut_v02,stokesi",
+    "AS110.spice_racs_dr1_corrected_cut_v02,stokesi_chi2_red",
+    "AS110.spice_racs_dr1_corrected_cut_v02,stokesi_err",
+    "AS110.spice_racs_dr1_corrected_cut_v02,stokesi_fit_flag",
+    "AS110.spice_racs_dr1_corrected_cut_v02,stokesi_fit_flag_is_close_to_zero",
+    "AS110.spice_racs_dr1_corrected_cut_v02,stokesi_fit_flag_is_negative",
+    "AS110.spice_racs_dr1_corrected_cut_v02,stokesi_fit_flag_is_not_finite",
+    "AS110.spice_racs_dr1_corrected_cut_v02,stokesi_fit_flag_is_not_normal",
+    "AS110.spice_racs_dr1_corrected_cut_v02,stokesi_model_coef",
+    "AS110.spice_racs_dr1_corrected_cut_v02,stokesi_model_coef_err",
+    "AS110.spice_racs_dr1_corrected_cut_v02,stokesi_model_order",
+    "AS110.spice_racs_dr1_corrected_cut_v02,stokesq",
+    "AS110.spice_racs_dr1_corrected_cut_v02,stokesq_err",
+    "AS110.spice_racs_dr1_corrected_cut_v02,stokesu",
+    "AS110.spice_racs_dr1_corrected_cut_v02,stokesu_err",
+    "AS110.spice_racs_dr1_corrected_cut_v02,stokesv",
+    "AS110.spice_racs_dr1_corrected_cut_v02,stokesv_err",
+    "AS110.spice_racs_dr1_corrected_cut_v02,total_i_flux",
+    "AS110.spice_racs_dr1_corrected_cut_v02,total_i_flux_err"
+   ],
+   "sha256": "f27bb78048ff377a7bd072022ab1c572e4f27fc64229a176b887ff7b80b08294"
+  },
+  "stokes_v_name_probes": [
+   {
+    "available": false,
+    "error_verbatim": "UNPARSEABLE count response: <?xml version=\"1.0\"?>\r\n<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns=\"http://www.ivoa.net/xml/VOTable/v1.3\" xmlns:stc=\"http://www.ivoa.net/xml/STC/v1.30\" >\r\n<RESOURCE name=\"CASDA TAP Result\" type='results'>\r\n<INFO name=\"QUERY_STATUS\" value=\"ERROR\">Unable to inter",
+    "table": "AS110.racs_mid_v_v01"
+   },
+   {
+    "available": true,
+    "count": 3105668,
+    "http": {
+     "bytes_landed": 12,
+     "content_type": "text/csv;header=present;charset=UTF-8",
+     "declared_content_length": 12,
+     "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+     "http_status": 200,
+     "response_date": "Mon, 28 Dec 2026 17:41:58 GMT",
+     "server": "cloudflare"
+    },
+    "table": "AS110.racs_mid_sources_v01"
+   },
+   {
+    "available": false,
+    "error_verbatim": "UNPARSEABLE count response: <?xml version=\"1.0\"?>\r\n<VOTABLE version=\"1.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns=\"http://www.ivoa.net/xml/VOTable/v1.3\" xmlns:stc=\"http://www.ivoa.net/xml/STC/v1.30\" >\r\n<RESOURCE name=\"CASDA TAP Result\" type='results'>\r\n<INFO name=\"QUERY_STATUS\" value=\"ERROR\">Unable to inter",
+    "table": "AS110.racs_high_v_v01"
+   },
+   {
+    "available": true,
+    "count": 2677509,
+    "http": {
+     "bytes_landed": 12,
+     "content_type": "text/csv;header=present;charset=UTF-8",
+     "declared_content_length": 12,
+     "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+     "http_status": 200,
+     "response_date": "Mon, 28 Dec 2026 17:42:00 GMT",
+     "server": "cloudflare"
+    },
+    "table": "AS110.racs_high_sources_v01"
+   }
+  ],
+  "table_name_v_pol_patterns": {
+   "adql": "SELECT table_name FROM TAP_SCHEMA.tables WHERE lower(table_name) LIKE '%stokes%' OR lower(table_name) LIKE '%pol%' OR lower(table_name) LIKE '%v_v%' ORDER BY table_name",
+   "bytes": 35,
+   "http": {
+    "bytes_landed": 35,
+    "content_type": "text/csv;header=present;charset=UTF-8",
+    "declared_content_length": 35,
+    "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+    "http_status": 200,
+    "response_date": "Mon, 28 Dec 2026 17:41:56 GMT",
+    "server": "cloudflare"
+   },
+   "response_rows": 1,
+   "rows_verbatim": [
+    "AS110.racs_low2_v_v01"
+   ],
+   "sha256": "58d6fffa249dbbc67fbc06fd83bac1edbd0da465d061f6d7e82262494abc972b"
+  },
+  "vizier": {
+   "adql": "SELECT TOP 20 id, title FROM metaTable WHERE title ILIKE '%rapid askap continuum%' OR id ILIKE '%racs%' ORDER BY id",
+   "probes": [
+    {
+     "endpoint": "https://tapvizier.cds.u-strasbg.fr/TAPVizieR/tap/sync",
+     "error_verbatim": "URLError from https://tapvizier.cds.u-strasbg.fr/TAPVizieR/tap/sync: [Errno -2] Name or service not known",
+     "reachable": false
+    },
+    {
+     "endpoint": "https://tapvizier.cds.unistra.fr/TAPVizieR/tap/sync",
+     "error_verbatim": "URLError from https://tapvizier.cds.unistra.fr/TAPVizieR/tap/sync: timed out",
+     "reachable": false
+    }
+   ],
+   "status": "UNREACHABLE_ALL_HOSTS"
+  }
+ },
+ "footprint": {
+  "box_adql": "ra BETWEEN 0 AND 90 AND dec BETWEEN -60 AND -20",
+  "rationale": "same ra/dec box the 887.5 MHz baseline locked, plus flux SNR floor so both bands stay under the row ceiling; the high-band released flux-error floor caps SNR below 10, so 7 is the highest floor that populates both bands",
+  "row_ceiling": 500000,
+  "snr_min": 7.0,
+  "where_adql": "ra BETWEEN 0 AND 90 AND dec BETWEEN -60 AND -20 AND e_total_flux > 0 AND total_flux/e_total_flux >= 7"
+ },
+ "low2_reference": {
+  "access": "read-only, zero writes",
+  "commit_head": "60a47584b9fe41503844d4b70877ca284868d6f0",
+  "files": [
+   {
+    "alias": "frozen::PREREGISTRATION.md",
+    "bytes": 15098,
+    "sha256": "dc7af46b7b1ea6592604715a0d4165f71f893114c6c87b518b56d719f735fe67"
+   },
+   {
+    "alias": "frozen::data/racs_low2/racs_low2_v_v01.csv",
+    "bytes": 91320,
+    "sha256": "74528235bf8dddd8c60c74ff37ab387fa4ceddc46095f9463209aa0e35d75c83"
+   },
+   {
+    "alias": "frozen::run/preflight/SHA256SUMS",
+    "bytes": 108627,
+    "sha256": "29458f0e3f79ef3b5b4d29589434232bb92bcae695052ad408e9590d7a5fc49b"
+   },
+   {
+    "alias": "frozen::run/preflight/download_receipts.json",
+    "bytes": 6862,
+    "sha256": "aeb6e5a49ef0ca3a5fa616c95e2924c2a2b5ba657c39bcfb6887d31b14505189"
+   }
+  ],
+  "median_epoch_mjd": 59678.6454,
+  "paired_stokes_i": {
+   "downloaded": false,
+   "reason": "Stokes V table carries in-table Stokes I (total_flux, e_total_flux); count cross-checked live against the frozen receipt",
+   "table": "AS110.racs_low2_v02"
+  },
+  "porcelain_clean": true,
+  "repo": "askap-racs-low2-stokesv-audit",
+  "required_schema_columns": [
+   "ra",
+   "dec",
+   "e_ra",
+   "e_dec",
+   "total_flux",
+   "e_total_flux",
+   "scan_start_mjd"
+  ],
+  "stokes_i_count_live": {
+   "adql": "SELECT COUNT(*) AS n FROM AS110.racs_low2_v02",
+   "count": 5324477,
+   "http": {
+    "bytes_landed": 12,
+    "content_type": "text/csv;header=present;charset=UTF-8",
+    "declared_content_length": 12,
+    "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+    "http_status": 200,
+    "response_date": "Mon, 28 Dec 2026 17:43:29 GMT",
+    "server": "cloudflare"
+   }
+  },
+  "stokes_v_count_live": {
+   "adql": "SELECT COUNT(*) AS n FROM AS110.racs_low2_v_v01",
+   "count": 221,
+   "http": {
+    "bytes_landed": 8,
+    "content_type": "text/csv;header=present;charset=UTF-8",
+    "declared_content_length": 8,
+    "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+    "http_status": 200,
+    "response_date": "Mon, 28 Dec 2026 17:43:25 GMT",
+    "server": "cloudflare"
+   }
+  },
+  "stokes_v_rows_on_disk": 221
+ },
+ "omp_core": {
+  "head_sha": "581ccbcbd7a4a5a9d72d3a72423039c795ea512b",
+  "import_path": "$HOME/Projects/omp-governance-scaffold/src",
+  "modules": [
+   "immutability",
+   "atomic_mutant",
+   "pinning",
+   "gate_io"
+  ]
+ },
+ "query_truncation_guards": [
+  "MAXREC=2000000 declared explicitly on every query",
+  "TRANSFER-TRUNCATED sentinel rejected in the response tail",
+  "declared content-length must equal bytes landed",
+  "server COUNT(*) over the identical WHERE must equal rows on disk"
+ ],
+ "row_counts": {
+  "AS110.racs_high_sources_v01": {
+   "footprint": {
+    "adql": "SELECT COUNT(*) AS n FROM AS110.racs_high_sources_v01 WHERE ra BETWEEN 0 AND 90 AND dec BETWEEN -60 AND -20 AND e_total_flux > 0 AND total_flux/e_total_flux >= 7",
+    "count": 78160,
+    "http": {
+     "bytes_landed": 10,
+     "content_type": "text/csv;header=present;charset=UTF-8",
+     "declared_content_length": 10,
+     "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+     "http_status": 200,
+     "response_date": "Mon, 28 Dec 2026 17:42:49 GMT",
+     "server": "cloudflare"
+    }
+   },
+   "full": {
+    "adql": "SELECT COUNT(*) AS n FROM AS110.racs_high_sources_v01",
+    "count": 2677509,
+    "http": {
+     "bytes_landed": 12,
+     "content_type": "text/csv;header=present;charset=UTF-8",
+     "declared_content_length": 12,
+     "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+     "http_status": 200,
+     "response_date": "Mon, 28 Dec 2026 17:42:48 GMT",
+     "server": "cloudflare"
+    }
+   }
+  },
+  "AS110.racs_mid_sources_v01": {
+   "footprint": {
+    "adql": "SELECT COUNT(*) AS n FROM AS110.racs_mid_sources_v01 WHERE ra BETWEEN 0 AND 90 AND dec BETWEEN -60 AND -20 AND e_total_flux > 0 AND total_flux/e_total_flux >= 7",
+    "count": 115065,
+    "http": {
+     "bytes_landed": 11,
+     "content_type": "text/csv;header=present;charset=UTF-8",
+     "declared_content_length": 11,
+     "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+     "http_status": 200,
+     "response_date": "Mon, 28 Dec 2026 17:42:47 GMT",
+     "server": "cloudflare"
+    }
+   },
+   "full": {
+    "adql": "SELECT COUNT(*) AS n FROM AS110.racs_mid_sources_v01",
+    "count": 3105668,
+    "http": {
+     "bytes_landed": 12,
+     "content_type": "text/csv;header=present;charset=UTF-8",
+     "declared_content_length": 12,
+     "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+     "http_status": 200,
+     "response_date": "Mon, 28 Dec 2026 17:42:45 GMT",
+     "server": "cloudflare"
+    }
+   }
+  }
+ },
+ "schema_version": "1.0",
+ "tap_endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync"
+}

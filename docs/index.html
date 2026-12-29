@@ -601,6 +601,35 @@ against stored bytes. Enforced in this repo: <code>prove_gate_harness.py</code> 
 </div>
 </section>
 <!-- END GENERATED: synthesis-card -->
+<!-- BEGIN GENERATED: multiband-card -->
+<section>
+<h2>ASKAP RACS Multi-band Stokes-V Audit (Modules M1&ndash;M5)</h2>
+<div class="cards">
+    <div class="card pos">
+        <h3>Plain English</h3>
+        <p>221 low-band Stokes-V sources re-measured against the mid and high RACS
+        catalogues: <code>155</code> appear in all three bands,
+        <code>16</code> and <code>5</code> in pairs, and
+        <code>45</code> only at low frequency. <code>30</code> stand out as
+        genuine polarization candidates; <code>84</code> are vetted out as artifacts or
+        leakage, and the faint-source noise-ratio trap is called out by name.</p>
+        <p><a href="plain-english/askap-multiband-stokesv-audit.html">Read the plain-English version</a></p>
+    </div>
+    <div class="card">
+        <h3>Engineering</h3>
+        <p>The full ledger: CASDA TAP ingestion of <code>0</code>/<code>115,065</code>/
+        <code>78,160</code> band rows, cone coverage over all <code>221</code> targets with
+        <code>0</code> silent truncations, <code>171</code>/<code>160</code>
+        matches at the locked radius, spectral-index fits with median <code>-1.374</code>, and
+        ordered vetting rules under a pinned <code>0.02</code> leakage floor. The
+        <code>1655.5</code> MHz band stays <code>EPOCH-UNAVAILABLE</code> on
+        <code>221</code>/<code>221</code> rows and says so in print. Every numeral is
+        machine-emitted from <code>7</code> pinned receipts.</p>
+        <p><a href="engineering/askap-multiband-stokesv-audit.html">Read the engineering report</a></p>
+    </div>
+</div>
+</section>
+<!-- END GENERATED: multiband-card -->
 
     <section>
       <h2>Why Signal-to-Noise Ratio Beats Giant Context Windows</h2>

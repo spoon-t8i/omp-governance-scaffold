@@ -1,0 +1,429 @@
+{
+ "artifact": "M4-VETTING-RECEIPT",
+ "band_mask_counts": {
+  "ALL-3-BANDS": 155,
+  "LOW+HIGH": 5,
+  "LOW+MID": 16,
+  "LOW-ONLY": 45
+ },
+ "generated_by": "src/m4_vetting.py",
+ "guards": {
+  "artifact_rows_vetted_out": 44,
+  "low_only_rows": 45,
+  "low_only_snr_vetted_kept_at_tier2": 1,
+  "noise_ratio_artifact_rows": 44,
+  "sub_floor_min_abs_snr_v_low": 5.12667506069,
+  "sub_floor_min_flux_i_jy": 37.64,
+  "sub_floor_rows": 40,
+  "sub_floor_rows_vetted_out": 40,
+  "tier1_all_multi_band": true,
+  "tier1_all_pass_leakage_floor": true,
+  "tier1_low_only_rows": 0,
+  "tier1_pulsar_all_snr_vetted": true,
+  "tier1_total": 30
+ },
+ "input_sha256_post_verified": true,
+ "input_sha256_pre_verified": true,
+ "inputs": {
+  "frozen::data/racs_low2/racs_low2_v_v01.csv": {
+   "bytes": 91320,
+   "nlink": 1,
+   "path": "frozen::data/racs_low2/racs_low2_v_v01.csv",
+   "sha256": "74528235bf8dddd8c60c74ff37ab387fa4ceddc46095f9463209aa0e35d75c83"
+  },
+  "run/receipts/m2_multiband_matches.csv": {
+   "bytes": 68486,
+   "nlink": 1,
+   "path": "run/receipts/m2_multiband_matches.csv",
+   "sha256": "ce143c090fc59c9ff5716b866f8626438f104e9acedd59855412a9a81415e5f3"
+  },
+  "run/receipts/m3_spectral_receipt.json": {
+   "bytes": 2958,
+   "nlink": 1,
+   "path": "run/receipts/m3_spectral_receipt.json",
+   "sha256": "8d7ca384e957f33d01f0b1ed7b74304796f02ae5f8d97d90730055d6e47f6cf6"
+  },
+  "run/receipts/m3_spectral_table.csv": {
+   "bytes": 57031,
+   "nlink": 1,
+   "path": "run/receipts/m3_spectral_table.csv",
+   "sha256": "b26ca8016cb2566a064c2c97b3a3da6515552d30639facf24ad0878ffa1b3d3c"
+  }
+ },
+ "low2_reference": {
+  "columns_used": [
+   "id",
+   "total_flux",
+   "e_total_flux",
+   "peak_flux_v",
+   "noise_v",
+   "e_peak_vi_upper",
+   "leakage",
+   "source_association",
+   "source_type",
+   "flag"
+  ],
+  "commit_pinned": "60a4758",
+  "csv_rel": "data/racs_low2/racs_low2_v_v01.csv",
+  "low_only_median_abs_vi_over_i": 0.6167467498101266,
+  "repo": "askap-racs-low2-stokesv-audit"
+ },
+ "m3_class_counts": {
+  "FLAT-OR-INVERTED": 57,
+  "LOW-ONLY-NON-DETECTION": 45,
+  "MODERATE-SYNCHROTRON": 37,
+  "STEEP-PULSAR-LIKE": 82
+ },
+ "m3_class_x_m4_tier": {
+  "FLAT-OR-INVERTED": {
+   "TIER-1-STELLAR-COHERENT": 3,
+   "TIER-2-MODERATE-OR-AMBIGUOUS": 25,
+   "VETTED-OUT-ARTIFACT-OR-LEAKAGE": 29
+  },
+  "LOW-ONLY-NON-DETECTION": {
+   "TIER-2-MODERATE-OR-AMBIGUOUS": 1,
+   "VETTED-OUT-ARTIFACT-OR-LEAKAGE": 44
+  },
+  "MODERATE-SYNCHROTRON": {
+   "TIER-2-MODERATE-OR-AMBIGUOUS": 29,
+   "VETTED-OUT-ARTIFACT-OR-LEAKAGE": 8
+  },
+  "STEEP-PULSAR-LIKE": {
+   "TIER-1-PULSAR-CANDIDATE": 27,
+   "TIER-2-MODERATE-OR-AMBIGUOUS": 52,
+   "VETTED-OUT-ARTIFACT-OR-LEAKAGE": 3
+  }
+ },
+ "median_abs_vi_by_tier": {
+  "TIER-1-PULSAR-CANDIDATE": 0.0846696358504,
+  "TIER-1-STELLAR-COHERENT": 0.101374198023,
+  "TIER-2-MODERATE-OR-AMBIGUOUS": 0.166519484879,
+  "VETTED-OUT-ARTIFACT-OR-LEAKAGE": 0.3462295131345
+ },
+ "module": 4,
+ "one_to_one_with": "run/receipts/m3_spectral_table.csv",
+ "outputs": {
+  "run/receipts/m4_vetted_candidates.csv": {
+   "bytes": 90480,
+   "rows": 221,
+   "sha256": "bc849ffea37ee71807bc1e4a4a39b48b3a5db34f77258326bfba3b5fc943e007"
+  }
+ },
+ "rows_written": 221,
+ "rule_hit_counts": {
+  "R1-NOISE-RATIO-ARTIFACT": 44,
+  "R2-LEAKAGE-FLOOR": 40,
+  "R3-TIER1-PULSAR": 27,
+  "R4-TIER1-STELLAR": 3,
+  "R5-TIER2-AMBIGUOUS": 107
+ },
+ "rule_order": [
+  "R1-NOISE-RATIO-ARTIFACT: band_mask == LOW-ONLY and not (snr_i_low >= 10.0 and |snr_v_low| >= 5.0 and snr_vi >= 3.0) -> VETTED-OUT-ARTIFACT-OR-LEAKAGE",
+  "R2-LEAKAGE-FLOOR: |V|/I < 0.02 -> VETTED-OUT-ARTIFACT-OR-LEAKAGE",
+  "R3-TIER1-PULSAR: spectral_class == STEEP-PULSAR-LIKE and alpha_primary <= -1.5 and band_mask in ('ALL-3-BANDS', 'LOW+MID', 'LOW+HIGH') and SNR pass -> TIER-1-PULSAR-CANDIDATE",
+  "R4-TIER1-STELLAR: spectral_class == FLAT-OR-INVERTED and alpha_primary >= -0.5 and band_mask in ('ALL-3-BANDS', 'LOW+MID', 'LOW+HIGH') and (SNR pass or pm_status == ATTACHED) -> TIER-1-STELLAR-COHERENT",
+  "R5-TIER2-AMBIGUOUS: otherwise -> TIER-2-MODERATE-OR-AMBIGUOUS"
+ ],
+ "snr_i_low_stats_by_tier": {
+  "TIER-1-PULSAR-CANDIDATE": {
+   "max": 16.6225490196,
+   "median": 16.3316582915,
+   "min": 14.9032258065,
+   "n": 27
+  },
+  "TIER-1-STELLAR-COHERENT": {
+   "max": 16.5811965812,
+   "median": 16.3494623656,
+   "min": 15.4680851064,
+   "n": 3
+  },
+  "TIER-2-MODERATE-OR-AMBIGUOUS": {
+   "max": 16.6216216216,
+   "median": 12.221574344,
+   "min": 3.34291799787,
+   "n": 107
+  },
+  "VETTED-OUT-ARTIFACT-OR-LEAKAGE": {
+   "max": 16.6988636364,
+   "median": 13.003537068450001,
+   "min": 2.85833333333,
+   "n": 84
+  }
+ },
+ "snr_vi_stats_by_tier": {
+  "TIER-1-PULSAR-CANDIDATE": {
+   "max": 15.8811434994,
+   "median": 7.482197168,
+   "min": 3.11022157112,
+   "n": 27
+  },
+  "TIER-1-STELLAR-COHERENT": {
+   "max": 15.662172928,
+   "median": 9.34217857308,
+   "min": 8.51064765737,
+   "n": 3
+  },
+  "TIER-2-MODERATE-OR-AMBIGUOUS": {
+   "max": 16.1323308157,
+   "median": 0.639618045237,
+   "min": 0.0264282008412,
+   "n": 107
+  },
+  "VETTED-OUT-ARTIFACT-OR-LEAKAGE": {
+   "max": 16.5736038938,
+   "median": 0.859571250354,
+   "min": 0.0185275717342,
+   "n": 84
+  }
+ },
+ "thresholds": {
+  "alpha_flat_min": -0.5,
+  "alpha_steep_max": -1.5,
+  "bright_stokes_i_jy": 1.0,
+  "leakage_floor_abs_vi_over_i": 0.02,
+  "leakage_prior_frozen_low2": {
+   "askap_if_to_v_leakage_percent": [
+    0.5,
+    1.0
+   ],
+   "source": "frozen low2 PREREGISTRATION.md section 4"
+  },
+  "multi_band_masks": [
+   "ALL-3-BANDS",
+   "LOW+MID",
+   "LOW+HIGH"
+  ],
+  "snr_i_low_min": 10.0,
+  "snr_v_low_abs_min": 5.0,
+  "snr_vi_min": 3.0,
+  "tier1_requires_multi_band": true
+ },
+ "tier1_low2_source_type_counts": {
+  "TIER-1-PULSAR-CANDIDATE": {
+   "pulsar": 24,
+   "star": 3
+  },
+  "TIER-1-STELLAR-COHERENT": {
+   "pulsar": 2,
+   "star": 1
+  }
+ },
+ "tier_counts": {
+  "TIER-1-PULSAR-CANDIDATE": 27,
+  "TIER-1-STELLAR-COHERENT": 3,
+  "TIER-2-MODERATE-OR-AMBIGUOUS": 107,
+  "VETTED-OUT-ARTIFACT-OR-LEAKAGE": 84
+ },
+ "tier_totals_sum": 221,
+ "top15_tier1": [
+  {
+   "abs_snr_v_low": 32.3639857033,
+   "alpha_primary": -1.58834921589,
+   "band_mask": "ALL-3-BANDS",
+   "low_id": 85,
+   "rank": 1,
+   "snr_i_low": 16.5593220339,
+   "snr_vi": 15.8811434994,
+   "source_id": "RACS_0739-37_2812",
+   "spectral_class": "STEEP-PULSAR-LIKE",
+   "vetting_tier": "TIER-1-PULSAR-CANDIDATE",
+   "vi_abs": 0.0407448335875
+  },
+  {
+   "abs_snr_v_low": 63.0222261091,
+   "alpha_primary": -2.82694629602,
+   "band_mask": "ALL-3-BANDS",
+   "low_id": 91,
+   "rank": 2,
+   "snr_i_low": 16.5398230088,
+   "snr_vi": 15.5867192764,
+   "source_id": "RACS_0822-43_420",
+   "spectral_class": "STEEP-PULSAR-LIKE",
+   "vetting_tier": "TIER-1-PULSAR-CANDIDATE",
+   "vi_abs": 0.185458664312
+  },
+  {
+   "abs_snr_v_low": 25.9963955732,
+   "alpha_primary": -3.71656999117,
+   "band_mask": "ALL-3-BANDS",
+   "low_id": 115,
+   "rank": 3,
+   "snr_i_low": 16.61,
+   "snr_vi": 15.2060609855,
+   "source_id": "RACS_1433-69_1079",
+   "spectral_class": "STEEP-PULSAR-LIKE",
+   "vetting_tier": "TIER-1-PULSAR-CANDIDATE",
+   "vi_abs": 0.0245721499398
+  },
+  {
+   "abs_snr_v_low": 138.773835643,
+   "alpha_primary": -1.80299761182,
+   "band_mask": "ALL-3-BANDS",
+   "low_id": 9,
+   "rank": 4,
+   "snr_i_low": 16.3986254296,
+   "snr_vi": 15.1491840242,
+   "source_id": "RACS_0144-18_4659",
+   "spectral_class": "STEEP-PULSAR-LIKE",
+   "vetting_tier": "TIER-1-PULSAR-CANDIDATE",
+   "vi_abs": 0.407131957041
+  },
+  {
+   "abs_snr_v_low": 75.5930923005,
+   "alpha_primary": -2.67007926152,
+   "band_mask": "ALL-3-BANDS",
+   "low_id": 118,
+   "rank": 5,
+   "snr_i_low": 16.5547263682,
+   "snr_vi": 15.1236964049,
+   "source_id": "RACS_1600-50_2017",
+   "spectral_class": "STEEP-PULSAR-LIKE",
+   "vetting_tier": "TIER-1-PULSAR-CANDIDATE",
+   "vi_abs": 0.241943330729
+  },
+  {
+   "abs_snr_v_low": 20.6781883869,
+   "alpha_primary": -3.69048738795,
+   "band_mask": "ALL-3-BANDS",
+   "low_id": 114,
+   "rank": 6,
+   "snr_i_low": 16.6038500507,
+   "snr_vi": 14.5800355378,
+   "source_id": "RACS_1430-68_847",
+   "spectral_class": "STEEP-PULSAR-LIKE",
+   "vetting_tier": "TIER-1-PULSAR-CANDIDATE",
+   "vi_abs": 0.0211980452099
+  },
+  {
+   "abs_snr_v_low": 28.86784975,
+   "alpha_primary": -3.59784299294,
+   "band_mask": "ALL-3-BANDS",
+   "low_id": 102,
+   "rank": 7,
+   "snr_i_low": 16.6225490196,
+   "snr_vi": 14.0498097038,
+   "source_id": "RACS_1224-62_1082",
+   "spectral_class": "STEEP-PULSAR-LIKE",
+   "vetting_tier": "TIER-1-PULSAR-CANDIDATE",
+   "vi_abs": 0.057888934916
+  },
+  {
+   "abs_snr_v_low": 16.6087310109,
+   "alpha_primary": -3.12226539048,
+   "band_mask": "ALL-3-BANDS",
+   "low_id": 131,
+   "rank": 8,
+   "snr_i_low": 16.5054347826,
+   "snr_vi": 10.5342673145,
+   "source_id": "RACS_1713-50_460",
+   "spectral_class": "STEEP-PULSAR-LIKE",
+   "vetting_tier": "TIER-1-PULSAR-CANDIDATE",
+   "vi_abs": 0.0503129158051
+  },
+  {
+   "abs_snr_v_low": 17.2048045143,
+   "alpha_primary": -3.37564704701,
+   "band_mask": "ALL-3-BANDS",
+   "low_id": 103,
+   "rank": 9,
+   "snr_i_low": 16.3664259928,
+   "snr_vi": 10.259874696,
+   "source_id": "RACS_1314-62_4558",
+   "spectral_class": "STEEP-PULSAR-LIKE",
+   "vetting_tier": "TIER-1-PULSAR-CANDIDATE",
+   "vi_abs": 0.0730544804015
+  },
+  {
+   "abs_snr_v_low": 20.8487388286,
+   "alpha_primary": -2.75133951218,
+   "band_mask": "ALL-3-BANDS",
+   "low_id": 107,
+   "rank": 10,
+   "snr_i_low": 16.0456621005,
+   "snr_vi": 9.47032672605,
+   "source_id": "RACS_1314-62_1291",
+   "spectral_class": "STEEP-PULSAR-LIKE",
+   "vetting_tier": "TIER-1-PULSAR-CANDIDATE",
+   "vi_abs": 0.0519141903102
+  },
+  {
+   "abs_snr_v_low": 120.440250347,
+   "alpha_primary": -2.84861021762,
+   "band_mask": "LOW+HIGH",
+   "low_id": 52,
+   "rank": 11,
+   "snr_i_low": 15.2722513089,
+   "snr_vi": 9.45706614311,
+   "source_id": "RACS_1550-25_1311",
+   "spectral_class": "STEEP-PULSAR-LIKE",
+   "vetting_tier": "TIER-1-PULSAR-CANDIDATE",
+   "vi_abs": 0.714301107645
+  },
+  {
+   "abs_snr_v_low": 25.0381334036,
+   "alpha_primary": -2.36329649291,
+   "band_mask": "ALL-3-BANDS",
+   "low_id": 125,
+   "rank": 12,
+   "snr_i_low": 16.4281524927,
+   "snr_vi": 9.31165584991,
+   "source_id": "RACS_1644-43_1434",
+   "spectral_class": "STEEP-PULSAR-LIKE",
+   "vetting_tier": "TIER-1-PULSAR-CANDIDATE",
+   "vi_abs": 0.0996698277222
+  },
+  {
+   "abs_snr_v_low": 15.169424098,
+   "alpha_primary": -2.67520489652,
+   "band_mask": "ALL-3-BANDS",
+   "low_id": 132,
+   "rank": 13,
+   "snr_i_low": 16.5263157895,
+   "snr_vi": 8.42486688278,
+   "source_id": "RACS_1713-50_477",
+   "spectral_class": "STEEP-PULSAR-LIKE",
+   "vetting_tier": "TIER-1-PULSAR-CANDIDATE",
+   "vi_abs": 0.0535613838964
+  },
+  {
+   "abs_snr_v_low": 15.2207914178,
+   "alpha_primary": -3.00011522674,
+   "band_mask": "ALL-3-BANDS",
+   "low_id": 113,
+   "rank": 14,
+   "snr_i_low": 16.3316582915,
+   "snr_vi": 7.482197168,
+   "source_id": "RACS_1453-62_2877",
+   "spectral_class": "STEEP-PULSAR-LIKE",
+   "vetting_tier": "TIER-1-PULSAR-CANDIDATE",
+   "vi_abs": 0.0341882391846
+  },
+  {
+   "abs_snr_v_low": 21.416983943,
+   "alpha_primary": -2.81338733254,
+   "band_mask": "ALL-3-BANDS",
+   "low_id": 111,
+   "rank": 15,
+   "snr_i_low": 16.1666666667,
+   "snr_vi": 6.63597759069,
+   "source_id": "RACS_1404-62_2798",
+   "spectral_class": "STEEP-PULSAR-LIKE",
+   "vetting_tier": "TIER-1-PULSAR-CANDIDATE",
+   "vi_abs": 0.114411254428
+  }
+ ],
+ "upstream": {
+  "frozen_low2_csv": "74528235bf8dddd8",
+  "m2_crossmatch_receipt": "ce143c090fc59c9f",
+  "m3_spectral_receipt": "8d7ca384e957f33d",
+  "m3_spectral_table": "b26ca8016cb2566a"
+ },
+ "vetting_flag_counts": {
+  "LEAKAGE-RISK": 40,
+  "NOISE-RATIO-ARTIFACT": 44,
+  "PM-GAIA-ATTACHED": 1,
+  "SINGLE-BAND-SNR-PASS": 1,
+  "SNR-CHECK-FAIL": 148,
+  "SNR-VETTED": 73
+ }
+}

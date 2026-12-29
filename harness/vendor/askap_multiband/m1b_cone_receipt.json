@@ -1,0 +1,3023 @@
+{
+ "artifact": "M1B-CONE-RECEIPT",
+ "bands": {
+  "1367.5": {
+   "batch_detail": {
+    "cone": [
+     {
+      "adql_sha256": "9a97553210db25d89b0b47e1dcccf46cdea31fde27dcf7e8e63b051d8533bcdf",
+      "http": {
+       "bytes_landed": 8033,
+       "content_type": "text/csv;header=present;charset=UTF-8",
+       "declared_content_length": 8033,
+       "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+       "http_status": 200,
+       "response_date": "Mon, 28 Dec 2026 19:05:44 GMT",
+       "server": "cloudflare"
+      },
+      "n_targets": 25,
+      "radius_arcsec": 30.0,
+      "response_sha256": "91b71654a3ff1e1c6aa2655f518a869914d1ae424330979784e30b50fde897cc",
+      "rows_landed": 11,
+      "server_count": 11,
+      "source_ids": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25
+      ]
+     },
+     {
+      "adql_sha256": "f426e18928e827fd153567b329f2fd2069fba027f78901c610a657bed5cefc4f",
+      "http": {
+       "bytes_landed": 3908,
+       "content_type": "text/csv;header=present;charset=UTF-8",
+       "declared_content_length": 3908,
+       "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+       "http_status": 200,
+       "response_date": "Mon, 28 Dec 2026 19:06:00 GMT",
+       "server": "cloudflare"
+      },
+      "n_targets": 25,
+      "radius_arcsec": 30.0,
+      "response_sha256": "955471bf7b6cd012a09f5e3cd532ed097ca9635dc0b7959e8e3d923e8d0c92fc",
+      "rows_landed": 5,
+      "server_count": 5,
+      "source_ids": [
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50
+      ]
+     },
+     {
+      "adql_sha256": "4898be2939c7ded307fad1dbe5c8053e03867e9844d6dc42f416e9eaa0fc6c51",
+      "http": {
+       "bytes_landed": 8048,
+       "content_type": "text/csv;header=present;charset=UTF-8",
+       "declared_content_length": 8048,
+       "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+       "http_status": 200,
+       "response_date": "Mon, 28 Dec 2026 19:06:17 GMT",
+       "server": "cloudflare"
+      },
+      "n_targets": 25,
+      "radius_arcsec": 30.0,
+      "response_sha256": "18afe4a759b2d7f1c1df1e23e611e965575f3ea82757d3df1ea7567b99d3cbc2",
+      "rows_landed": 11,
+      "server_count": 11,
+      "source_ids": [
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       57,
+       58,
+       59,
+       60,
+       61,
+       62,
+       63,
+       64,
+       65,
+       66,
+       67,
+       68,
+       69,
+       70,
+       71,
+       72,
+       73,
+       74,
+       75
+      ]
+     },
+     {
+      "adql_sha256": "f5e13055472c8ee9486f36834b68eead90bd842b7e3be615142e1a847a2841a1",
+      "http": {
+       "bytes_landed": 14446,
+       "content_type": "text/csv;header=present;charset=UTF-8",
+       "declared_content_length": -1,
+       "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+       "http_status": 200,
+       "response_date": "Mon, 28 Dec 2026 19:06:33 GMT",
+       "server": "cloudflare"
+      },
+      "n_targets": 25,
+      "radius_arcsec": 30.0,
+      "response_sha256": "8e8dda333bebc42c7c0e1c34798c4e5284c43d9a1b3fe99793b0c1b06ae423fb",
+      "rows_landed": 20,
+      "server_count": 20,
+      "source_ids": [
+       76,
+       77,
+       78,
+       79,
+       80,
+       81,
+       82,
+       83,
+       84,
+       85,
+       86,
+       87,
+       88,
+       89,
+       90,
+       91,
+       92,
+       93,
+       94,
+       95,
+       96,
+       97,
+       98,
+       99,
+       100
+      ]
+     },
+     {
+      "adql_sha256": "ca8668d9fb61111ba71f420d2c84ef7bf849dee060df50ee2afa9a00577c93b1",
+      "http": {
+       "bytes_landed": 14256,
+       "content_type": "text/csv;header=present;charset=UTF-8",
+       "declared_content_length": -1,
+       "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+       "http_status": 200,
+       "response_date": "Mon, 28 Dec 2026 19:06:49 GMT",
+       "server": "cloudflare"
+      },
+      "n_targets": 25,
+      "radius_arcsec": 30.0,
+      "response_sha256": "61b0b18b632c06af38209e892a2dba49ec4a5c6b795ec98ec99ca8cd5cb60954",
+      "rows_landed": 20,
+      "server_count": 20,
+      "source_ids": [
+       101,
+       102,
+       103,
+       104,
+       105,
+       106,
+       107,
+       108,
+       109,
+       110,
+       111,
+       112,
+       113,
+       114,
+       115,
+       116,
+       117,
+       118,
+       119,
+       120,
+       121,
+       122,
+       123,
+       124,
+       125
+      ]
+     },
+     {
+      "adql_sha256": "a8163af6ed81db9818036525ed292cf89550d30d702468befdeb5376f5082d06",
+      "http": {
+       "bytes_landed": 12886,
+       "content_type": "text/csv;header=present;charset=UTF-8",
+       "declared_content_length": -1,
+       "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+       "http_status": 200,
+       "response_date": "Mon, 28 Dec 2026 19:07:05 GMT",
+       "server": "cloudflare"
+      },
+      "n_targets": 25,
+      "radius_arcsec": 30.0,
+      "response_sha256": "ffbf54c353711e428ec773c720233de7f6abea74312e795a14b74420e816b584",
+      "rows_landed": 18,
+      "server_count": 18,
+      "source_ids": [
+       126,
+       127,
+       128,
+       129,
+       130,
+       131,
+       132,
+       133,
+       134,
+       135,
+       136,
+       137,
+       138,
+       139,
+       140,
+       141,
+       142,
+       143,
+       144,
+       145,
+       146,
+       147,
+       148,
+       149,
+       150
+      ]
+     },
+     {
+      "adql_sha256": "e9c05c191eae2b20f06e2e0050224c6c0200cc8d445e0a6c2e1ad0620651a20b",
+      "http": {
+       "bytes_landed": 13618,
+       "content_type": "text/csv;header=present;charset=UTF-8",
+       "declared_content_length": -1,
+       "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+       "http_status": 200,
+       "response_date": "Mon, 28 Dec 2026 19:07:23 GMT",
+       "server": "cloudflare"
+      },
+      "n_targets": 25,
+      "radius_arcsec": 30.0,
+      "response_sha256": "2da1625ba4097285cd07dbb07431ab1b93c4631fff686de6241e53a55c09af8a",
+      "rows_landed": 19,
+      "server_count": 19,
+      "source_ids": [
+       151,
+       152,
+       153,
+       154,
+       155,
+       156,
+       157,
+       158,
+       159,
+       160,
+       161,
+       162,
+       163,
+       164,
+       165,
+       166,
+       167,
+       168,
+       169,
+       170,
+       171,
+       172,
+       173,
+       174,
+       175
+      ]
+     },
+     {
+      "adql_sha256": "1ebc6814c2758462da5fd8abe658158a7b82d11888fbf90833a2a3be82c38824",
+      "http": {
+       "bytes_landed": 15336,
+       "content_type": "text/csv;header=present;charset=UTF-8",
+       "declared_content_length": -1,
+       "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+       "http_status": 200,
+       "response_date": "Mon, 28 Dec 2026 19:07:39 GMT",
+       "server": "cloudflare"
+      },
+      "n_targets": 25,
+      "radius_arcsec": 30.0,
+      "response_sha256": "62bed4b4acacf5bf5bd297580657235ffa7457d6ebb65471950b1ccf6bb77a9e",
+      "rows_landed": 21,
+      "server_count": 21,
+      "source_ids": [
+       176,
+       177,
+       178,
+       179,
+       180,
+       181,
+       182,
+       183,
+       184,
+       185,
+       186,
+       187,
+       188,
+       189,
+       190,
+       191,
+       192,
+       193,
+       194,
+       195,
+       196,
+       197,
+       198,
+       199,
+       200
+      ]
+     },
+     {
+      "adql_sha256": "1b44f168aea90c349eac7012cb5faf949f3112d468b9e8cb911fce5e7d55638b",
+      "http": {
+       "bytes_landed": 13891,
+       "content_type": "text/csv;header=present;charset=UTF-8",
+       "declared_content_length": -1,
+       "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+       "http_status": 200,
+       "response_date": "Mon, 28 Dec 2026 19:07:54 GMT",
+       "server": "cloudflare"
+      },
+      "n_targets": 21,
+      "radius_arcsec": 30.0,
+      "response_sha256": "5a62bc628af96407f6c8ddd20bd598095c6424b7c31d9d962fc64f99d4a84a22",
+      "rows_landed": 19,
+      "server_count": 19,
+      "source_ids": [
+       201,
+       202,
+       203,
+       204,
+       205,
+       206,
+       207,
+       208,
+       209,
+       210,
+       211,
+       212,
+       213,
+       214,
+       215,
+       216,
+       217,
+       218,
+       219,
+       220,
+       221
+      ]
+     }
+    ],
+    "coverage_probe": [
+     {
+      "adql_sha256": "22bdda6f76016b9668683f024624bf2cf733b30a5109d608dca7c09592da65f1",
+      "http": {
+       "bytes_landed": 440708,
+       "content_type": "text/csv;header=present;charset=UTF-8",
+       "declared_content_length": -1,
+       "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+       "http_status": 200,
+       "response_date": "Mon, 28 Dec 2026 19:08:02 GMT",
+       "server": "cloudflare"
+      },
+      "n_targets": 10,
+      "radius_arcsec": 7200.0,
+      "response_sha256": "db97bb3e345763c4a02c62ffc8690a88197be5a16cf2e996fa4556a3a560cd00",
+      "rows_landed": 9892,
+      "server_count": 9892,
+      "source_ids": [
+       2,
+       3,
+       8,
+       14,
+       17,
+       19,
+       20,
+       21,
+       22,
+       23
+      ]
+     },
+     {
+      "adql_sha256": "bcb2d46d66b5b3ca5ac9c23968a10f8ae4e3f771f695b5a261b25d703fd73f43",
+      "http": {
+       "bytes_landed": 423584,
+       "content_type": "text/csv;header=present;charset=UTF-8",
+       "declared_content_length": -1,
+       "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+       "http_status": 200,
+       "response_date": "Mon, 28 Dec 2026 19:08:12 GMT",
+       "server": "cloudflare"
+      },
+      "n_targets": 10,
+      "radius_arcsec": 7200.0,
+      "response_sha256": "8ea55b9d33a271bf050fdcb2d56b4b4fd2a0ac53917656ef099f250fdb36e176",
+      "rows_landed": 9190,
+      "server_count": 9190,
+      "source_ids": [
+       24,
+       25,
+       26,
+       27,
+       29,
+       30,
+       31,
+       34,
+       35,
+       37
+      ]
+     },
+     {
+      "adql_sha256": "503b318e3716e6b350c33e04aa8724d7e77c53d18a7c4a2cd5f20b631fddb5cb",
+      "http": {
+       "bytes_landed": 502275,
+       "content_type": "text/csv;header=present;charset=UTF-8",
+       "declared_content_length": -1,
+       "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+       "http_status": 200,
+       "response_date": "Mon, 28 Dec 2026 19:08:22 GMT",
+       "server": "cloudflare"
+      },
+      "n_targets": 10,
+      "radius_arcsec": 7200.0,
+      "response_sha256": "b7933e0776ba1b31cd067464e37676e6d1ccc22861284e7c846860827c744431",
+      "rows_landed": 10750,
+      "server_count": 10750,
+      "source_ids": [
+       38,
+       39,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       48,
+       49
+      ]
+     },
+     {
+      "adql_sha256": "f677962db67dd42c9cdc3749fcec67012f9c78370113b2827d6e1219e273250d",
+      "http": {
+       "bytes_landed": 399700,
+       "content_type": "text/csv;header=present;charset=UTF-8",
+       "declared_content_length": -1,
+       "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+       "http_status": 200,
+       "response_date": "Mon, 28 Dec 2026 19:08:32 GMT",
+       "server": "cloudflare"
+      },
+      "n_targets": 10,
+      "radius_arcsec": 7200.0,
+      "response_sha256": "fdde583f65e0002e84137a33c580739e639ee0290332e280f81cc4f3314f450d",
+      "rows_landed": 8575,
+      "server_count": 8575,
+      "source_ids": [
+       50,
+       52,
+       55,
+       57,
+       58,
+       59,
+       60,
+       61,
+       62,
+       63
+      ]
+     },
+     {
+      "adql_sha256": "488211080d6018b84564f639b1bd446d2387c61227629001bed914440bc6005b",
+      "http": {
+       "bytes_landed": 436139,
+       "content_type": "text/csv;header=present;charset=UTF-8",
+       "declared_content_length": -1,
+       "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+       "http_status": 200,
+       "response_date": "Mon, 28 Dec 2026 19:08:40 GMT",
+       "server": "cloudflare"
+      },
+      "n_targets": 9,
+      "radius_arcsec": 7200.0,
+      "response_sha256": "1848f978effca807ac7960caf443cb9a7cc6064f1929eb465a559562b47b810d",
+      "rows_landed": 9453,
+      "server_count": 9453,
+      "source_ids": [
+       65,
+       66,
+       67,
+       68,
+       165,
+       169,
+       172,
+       176,
+       216
+      ]
+     }
+    ]
+   },
+   "batches_cone": 9,
+   "batches_probe": 5,
+   "coverage": {
+    "covered": 221,
+    "covered_by_probe_only": 49,
+    "out_of_survey_footprint": 0
+   },
+   "covered_by_source": {
+    "1": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "10": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "100": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "101": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "102": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "103": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "104": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "105": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "106": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "107": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "108": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "109": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "11": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "110": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "111": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "112": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "113": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "114": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "115": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "116": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "117": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "118": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "119": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "12": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "120": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "121": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "122": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "123": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "124": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "125": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "126": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "127": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "128": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "129": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "13": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "130": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "131": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "132": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "133": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "134": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "135": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "136": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "137": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "138": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "139": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "14": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "140": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "141": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "142": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "143": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "144": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "145": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "146": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "147": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "148": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "149": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "15": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "150": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "151": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "152": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "153": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "154": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "155": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "156": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "157": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "158": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "159": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "16": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "160": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "161": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "162": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "163": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "164": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "165": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "166": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "167": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "168": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "169": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "17": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "170": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "171": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "172": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "173": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "174": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "175": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "176": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "177": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "178": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "179": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "18": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "180": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "181": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "182": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "183": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "184": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "185": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "186": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "187": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "188": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "189": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "19": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "190": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "191": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "192": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "193": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "194": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "195": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "196": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "197": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "198": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "199": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "2": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "20": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "200": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "201": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "202": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "203": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "204": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "205": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "206": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "207": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "208": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "209": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "21": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "210": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "211": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "212": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "213": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "214": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "215": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "216": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "217": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "218": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "219": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "22": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "220": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "221": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "23": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "24": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "25": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "26": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "27": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "28": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "29": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "3": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "30": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "31": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "32": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "33": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "34": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "35": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "36": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "37": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "38": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "39": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "4": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "40": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "41": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "42": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "43": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "44": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "45": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "46": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "47": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "48": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "49": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "5": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "50": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "51": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "52": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "53": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "54": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "55": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "56": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "57": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "58": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "59": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "6": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "60": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "61": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "62": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "63": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "64": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "65": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "66": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "67": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "68": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "69": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "7": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "70": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "71": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "72": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "73": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "74": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "75": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "76": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "77": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "78": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "79": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "8": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "80": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "81": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "82": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "83": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "84": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "85": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "86": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "87": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "88": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "89": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "9": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "90": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "91": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "92": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "93": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "94": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "95": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "96": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "97": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "98": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "99": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    }
+   },
+   "cross_batch_duplicate_rows": 0,
+   "dec_limit_max": 49.438544508462115,
+   "epoch_column": "scan_start_mjd",
+   "files": {
+    "cone": {
+     "bytes": 100957,
+     "path": "data/racs_mid/racs_mid_221cones.csv",
+     "rows": 144,
+     "sha256": "84c3d4eb493a1b83dd58e3ab3c66acb4ec5b8f5cc6e381b61cb6cba93c3930dd"
+    },
+    "coverage_probe": {
+     "bytes": 2113982,
+     "path": "data/racs_mid/racs_mid_coverage2deg.csv",
+     "rows": 46958,
+     "sha256": "f053048b5dfc86d07e1512fc24b63679a6a94a2d0ba2e37af48ccd831569bf55"
+    }
+   },
+   "median_epoch_mjd": 59232.0946,
+   "probe_rows_returned_total": 47860,
+   "rows_after_id_dedup": 144,
+   "rows_returned_total": 144,
+   "silent_truncations": 0,
+   "survey": "RACS-mid",
+   "table": "AS110.racs_mid_sources_v01"
+  },
+  "1655.5": {
+   "batch_detail": {
+    "cone": [
+     {
+      "adql_sha256": "9f0ba890688ac66df1994dc799531c90ebf3715730e78f68de3e823aa8f05af9",
+      "http": {
+       "bytes_landed": 5160,
+       "content_type": "text/csv;header=present;charset=UTF-8",
+       "declared_content_length": 5160,
+       "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+       "http_status": 200,
+       "response_date": "Mon, 28 Dec 2026 19:08:58 GMT",
+       "server": "cloudflare"
+      },
+      "n_targets": 25,
+      "radius_arcsec": 30.0,
+      "response_sha256": "31b4fc07f273c1e0c913d8a380be33507dfcaefc6a848b6bd1b3db67fa71c64e",
+      "rows_landed": 8,
+      "server_count": 8,
+      "source_ids": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25
+      ]
+     },
+     {
+      "adql_sha256": "2fda6a6cb3b802ae258078de9d94e4ef829c30ee5b7d3ea1113b423c01e9db84",
+      "http": {
+       "bytes_landed": 2782,
+       "content_type": "text/csv;header=present;charset=UTF-8",
+       "declared_content_length": 2782,
+       "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+       "http_status": 200,
+       "response_date": "Mon, 28 Dec 2026 19:09:12 GMT",
+       "server": "cloudflare"
+      },
+      "n_targets": 25,
+      "radius_arcsec": 30.0,
+      "response_sha256": "a731dd85b447849c1de2393138608d6812b307941aa5eb090cac133ea188bebd",
+      "rows_landed": 4,
+      "server_count": 4,
+      "source_ids": [
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50
+      ]
+     },
+     {
+      "adql_sha256": "a65e6d96dfaf9072ddea857ad9af6017d889fc064e42c6fab62888251833d151",
+      "http": {
+       "bytes_landed": 6477,
+       "content_type": "text/csv;header=present;charset=UTF-8",
+       "declared_content_length": 6477,
+       "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+       "http_status": 200,
+       "response_date": "Mon, 28 Dec 2026 19:09:26 GMT",
+       "server": "cloudflare"
+      },
+      "n_targets": 25,
+      "radius_arcsec": 30.0,
+      "response_sha256": "6f005a753dd92a52da142a6eb688a2caea18e0809ae92bbae7e49bcd2f3b44f3",
+      "rows_landed": 10,
+      "server_count": 10,
+      "source_ids": [
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       57,
+       58,
+       59,
+       60,
+       61,
+       62,
+       63,
+       64,
+       65,
+       66,
+       67,
+       68,
+       69,
+       70,
+       71,
+       72,
+       73,
+       74,
+       75
+      ]
+     },
+     {
+      "adql_sha256": "af1b01a88a32d1a0746b53eb932e47d1ad9b1473e843667b3b0c3665f722e456",
+      "http": {
+       "bytes_landed": 11811,
+       "content_type": "text/csv;header=present;charset=UTF-8",
+       "declared_content_length": -1,
+       "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+       "http_status": 200,
+       "response_date": "Mon, 28 Dec 2026 19:09:40 GMT",
+       "server": "cloudflare"
+      },
+      "n_targets": 25,
+      "radius_arcsec": 30.0,
+      "response_sha256": "0b62527bc4c3df75069f89dbe6accd048a9de01284eb16d3c55bdf3500e2976b",
+      "rows_landed": 19,
+      "server_count": 19,
+      "source_ids": [
+       76,
+       77,
+       78,
+       79,
+       80,
+       81,
+       82,
+       83,
+       84,
+       85,
+       86,
+       87,
+       88,
+       89,
+       90,
+       91,
+       92,
+       93,
+       94,
+       95,
+       96,
+       97,
+       98,
+       99,
+       100
+      ]
+     },
+     {
+      "adql_sha256": "dfc139d31c3682ea14aa1fd7f13b1e8a3afeae3a9d0d646d6b3d036215d2a6f6",
+      "http": {
+       "bytes_landed": 11811,
+       "content_type": "text/csv;header=present;charset=UTF-8",
+       "declared_content_length": -1,
+       "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+       "http_status": 200,
+       "response_date": "Mon, 28 Dec 2026 19:09:54 GMT",
+       "server": "cloudflare"
+      },
+      "n_targets": 25,
+      "radius_arcsec": 30.0,
+      "response_sha256": "f87c2379bd2be426944374bef54a83aa0281856dd7052e8dd15bb3f3acc3a799",
+      "rows_landed": 19,
+      "server_count": 19,
+      "source_ids": [
+       101,
+       102,
+       103,
+       104,
+       105,
+       106,
+       107,
+       108,
+       109,
+       110,
+       111,
+       112,
+       113,
+       114,
+       115,
+       116,
+       117,
+       118,
+       119,
+       120,
+       121,
+       122,
+       123,
+       124,
+       125
+      ]
+     },
+     {
+      "adql_sha256": "a74c109fb850e9011c1afb4df4d29f4acaf4f4d7c4a0ee6186bb7765bd675ef9",
+      "http": {
+       "bytes_landed": 11200,
+       "content_type": "text/csv;header=present;charset=UTF-8",
+       "declared_content_length": -1,
+       "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+       "http_status": 200,
+       "response_date": "Mon, 28 Dec 2026 19:10:07 GMT",
+       "server": "cloudflare"
+      },
+      "n_targets": 25,
+      "radius_arcsec": 30.0,
+      "response_sha256": "7ac42da904900e3642c98e79dcf48741720fd0a2909b9da58ef0c96742129b3f",
+      "rows_landed": 18,
+      "server_count": 18,
+      "source_ids": [
+       126,
+       127,
+       128,
+       129,
+       130,
+       131,
+       132,
+       133,
+       134,
+       135,
+       136,
+       137,
+       138,
+       139,
+       140,
+       141,
+       142,
+       143,
+       144,
+       145,
+       146,
+       147,
+       148,
+       149,
+       150
+      ]
+     },
+     {
+      "adql_sha256": "f0202db2eabe5d576fbd893f0bbc41b99dec0798cd2998bb1dd8e810e3353940",
+      "http": {
+       "bytes_landed": 10666,
+       "content_type": "text/csv;header=present;charset=UTF-8",
+       "declared_content_length": -1,
+       "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+       "http_status": 200,
+       "response_date": "Mon, 28 Dec 2026 19:10:22 GMT",
+       "server": "cloudflare"
+      },
+      "n_targets": 25,
+      "radius_arcsec": 30.0,
+      "response_sha256": "557108902072b0d26d67fe5624107fb1f5f96e9991596c591772e610eddda3b6",
+      "rows_landed": 17,
+      "server_count": 17,
+      "source_ids": [
+       151,
+       152,
+       153,
+       154,
+       155,
+       156,
+       157,
+       158,
+       159,
+       160,
+       161,
+       162,
+       163,
+       164,
+       165,
+       166,
+       167,
+       168,
+       169,
+       170,
+       171,
+       172,
+       173,
+       174,
+       175
+      ]
+     },
+     {
+      "adql_sha256": "d655d94d8c840c07b5e52e10a6c0ec3e8f1406d12eb3604923943cb48d4ecd2a",
+      "http": {
+       "bytes_landed": 13377,
+       "content_type": "text/csv;header=present;charset=UTF-8",
+       "declared_content_length": -1,
+       "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+       "http_status": 200,
+       "response_date": "Mon, 28 Dec 2026 19:10:36 GMT",
+       "server": "cloudflare"
+      },
+      "n_targets": 25,
+      "radius_arcsec": 30.0,
+      "response_sha256": "cd652157a6bf47551a9ae56752217417113b56f77e836a3c2887fb5cacdd3643",
+      "rows_landed": 21,
+      "server_count": 21,
+      "source_ids": [
+       176,
+       177,
+       178,
+       179,
+       180,
+       181,
+       182,
+       183,
+       184,
+       185,
+       186,
+       187,
+       188,
+       189,
+       190,
+       191,
+       192,
+       193,
+       194,
+       195,
+       196,
+       197,
+       198,
+       199,
+       200
+      ]
+     },
+     {
+      "adql_sha256": "f0a9d33250619240638a4a3fb7b1602aa9ca4c5242b9289fdbd058fa6a656d26",
+      "http": {
+       "bytes_landed": 11544,
+       "content_type": "text/csv;header=present;charset=UTF-8",
+       "declared_content_length": -1,
+       "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+       "http_status": 200,
+       "response_date": "Mon, 28 Dec 2026 19:10:49 GMT",
+       "server": "cloudflare"
+      },
+      "n_targets": 21,
+      "radius_arcsec": 30.0,
+      "response_sha256": "35db68ae8102eb3750b75e211106f560b31adef45ff953fc6dd72e49b405e427",
+      "rows_landed": 18,
+      "server_count": 18,
+      "source_ids": [
+       201,
+       202,
+       203,
+       204,
+       205,
+       206,
+       207,
+       208,
+       209,
+       210,
+       211,
+       212,
+       213,
+       214,
+       215,
+       216,
+       217,
+       218,
+       219,
+       220,
+       221
+      ]
+     }
+    ],
+    "coverage_probe": [
+     {
+      "adql_sha256": "e7781b7655dc3f1a85635fa9575a2d2b6a565079b92b3bfcc69b6f9ca8e8d5be",
+      "http": {
+       "bytes_landed": 357584,
+       "content_type": "text/csv;header=present;charset=UTF-8",
+       "declared_content_length": -1,
+       "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+       "http_status": 200,
+       "response_date": "Mon, 28 Dec 2026 19:10:56 GMT",
+       "server": "cloudflare"
+      },
+      "n_targets": 10,
+      "radius_arcsec": 7200.0,
+      "response_sha256": "d0241a50e984397a69372cc06914d61a57728db9c355c2db4462c709ac178fac",
+      "rows_landed": 7995,
+      "server_count": 7995,
+      "source_ids": [
+       1,
+       2,
+       3,
+       7,
+       8,
+       14,
+       15,
+       16,
+       17,
+       19
+      ]
+     },
+     {
+      "adql_sha256": "4e8d9cad249ab39b964ecaa4c1b03aed16e02d35af014b5286642c2dc7d2afaf",
+      "http": {
+       "bytes_landed": 353007,
+       "content_type": "text/csv;header=present;charset=UTF-8",
+       "declared_content_length": -1,
+       "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+       "http_status": 200,
+       "response_date": "Mon, 28 Dec 2026 19:11:05 GMT",
+       "server": "cloudflare"
+      },
+      "n_targets": 10,
+      "radius_arcsec": 7200.0,
+      "response_sha256": "579a568033c6ee05459d87d5e98ea8e14808ad69a3eda8a1ad386f686a4a8758",
+      "rows_landed": 7870,
+      "server_count": 7870,
+      "source_ids": [
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       29,
+       30
+      ]
+     },
+     {
+      "adql_sha256": "95719d5fbd969198e0e48c4a4a2b2e0840ccd4590047a73c70b0355a6a425a3d",
+      "http": {
+       "bytes_landed": 405525,
+       "content_type": "text/csv;header=present;charset=UTF-8",
+       "declared_content_length": -1,
+       "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+       "http_status": 200,
+       "response_date": "Mon, 28 Dec 2026 19:11:13 GMT",
+       "server": "cloudflare"
+      },
+      "n_targets": 10,
+      "radius_arcsec": 7200.0,
+      "response_sha256": "0e45e7649953836f4f19dc4a8b2388660f92ade48c030d39fd508e863eb3da96",
+      "rows_landed": 8710,
+      "server_count": 8710,
+      "source_ids": [
+       31,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       42,
+       43
+      ]
+     },
+     {
+      "adql_sha256": "80d61d3dd09f307f27d80eadb72b40f8422a17563c8eec2badbda3e26ea3617e",
+      "http": {
+       "bytes_landed": 447297,
+       "content_type": "text/csv;header=present;charset=UTF-8",
+       "declared_content_length": -1,
+       "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+       "http_status": 200,
+       "response_date": "Mon, 28 Dec 2026 19:11:21 GMT",
+       "server": "cloudflare"
+      },
+      "n_targets": 10,
+      "radius_arcsec": 7200.0,
+      "response_sha256": "c65cbce4de95ed07d6ccad821dc25b38d9c375f119a389d5e0ff36cd4db740d5",
+      "rows_landed": 9515,
+      "server_count": 9515,
+      "source_ids": [
+       44,
+       45,
+       46,
+       48,
+       49,
+       50,
+       54,
+       55,
+       57,
+       58
+      ]
+     },
+     {
+      "adql_sha256": "a1d51c2c96569075577234e35b0a6c94308ea3850917f63416dc9a8e06ea7ee8",
+      "http": {
+       "bytes_landed": 374919,
+       "content_type": "text/csv;header=present;charset=UTF-8",
+       "declared_content_length": -1,
+       "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+       "http_status": 200,
+       "response_date": "Mon, 28 Dec 2026 19:11:27 GMT",
+       "server": "cloudflare"
+      },
+      "n_targets": 10,
+      "radius_arcsec": 7200.0,
+      "response_sha256": "e54f8479e4474c5efa280c45774109cb8061e20ab2250d2132f31d2dd9b367f9",
+      "rows_landed": 8144,
+      "server_count": 8144,
+      "source_ids": [
+       59,
+       60,
+       61,
+       62,
+       63,
+       66,
+       67,
+       68,
+       71,
+       72
+      ]
+     },
+     {
+      "adql_sha256": "c7cddc9b9037287fbe23becb66d0c48232cce399c9e3d94659f7a22381805fdd",
+      "http": {
+       "bytes_landed": 383541,
+       "content_type": "text/csv;header=present;charset=UTF-8",
+       "declared_content_length": -1,
+       "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+       "http_status": 200,
+       "response_date": "Mon, 28 Dec 2026 19:11:35 GMT",
+       "server": "cloudflare"
+      },
+      "n_targets": 10,
+      "radius_arcsec": 7200.0,
+      "response_sha256": "799a86b1a2bb232902a1abe6014000b65876e1dc814c3e0b61cf54e773e5bd31",
+      "rows_landed": 8326,
+      "server_count": 8326,
+      "source_ids": [
+       76,
+       119,
+       120,
+       153,
+       157,
+       159,
+       169,
+       172,
+       176,
+       210
+      ]
+     },
+     {
+      "adql_sha256": "3bdb8567ea93094d25c579ec69f7a48ec152f1afd0e18962a1feb8e9c49e5392",
+      "http": {
+       "bytes_landed": 38377,
+       "content_type": "text/csv;header=present;charset=UTF-8",
+       "declared_content_length": -1,
+       "endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+       "http_status": 200,
+       "response_date": "Mon, 28 Dec 2026 19:11:44 GMT",
+       "server": "cloudflare"
+      },
+      "n_targets": 1,
+      "radius_arcsec": 7200.0,
+      "response_sha256": "b3423f7dfce9b67e3503f70c2047144ddfc3227a751e3e6f0a911abac728671b",
+      "rows_landed": 840,
+      "server_count": 840,
+      "source_ids": [
+       216
+      ]
+     }
+    ]
+   },
+   "batches_cone": 9,
+   "batches_probe": 7,
+   "coverage": {
+    "covered": 221,
+    "covered_by_probe_only": 61,
+    "out_of_survey_footprint": 0
+   },
+   "covered_by_source": {
+    "1": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "10": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "100": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "101": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "102": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "103": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "104": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "105": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "106": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "107": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "108": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "109": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "11": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "110": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "111": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "112": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "113": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "114": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "115": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "116": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "117": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "118": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "119": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "12": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "120": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "121": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "122": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "123": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "124": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "125": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "126": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "127": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "128": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "129": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "13": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "130": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "131": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "132": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "133": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "134": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "135": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "136": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "137": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "138": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "139": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "14": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "140": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "141": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "142": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "143": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "144": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "145": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "146": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "147": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "148": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "149": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "15": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "150": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "151": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "152": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "153": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "154": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "155": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "156": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "157": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "158": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "159": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "16": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "160": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "161": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "162": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "163": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "164": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "165": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "166": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "167": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "168": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "169": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "17": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "170": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "171": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "172": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "173": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "174": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "175": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "176": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "177": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "178": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "179": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "18": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "180": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "181": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "182": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "183": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "184": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "185": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "186": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "187": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "188": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "189": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "19": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "190": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "191": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "192": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "193": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "194": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "195": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "196": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "197": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "198": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "199": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "2": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "20": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "200": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "201": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "202": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "203": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "204": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "205": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "206": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "207": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "208": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "209": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "21": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "210": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "211": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "212": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "213": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "214": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "215": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "216": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "217": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "218": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "219": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "22": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "220": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "221": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "23": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "24": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "25": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "26": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "27": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "28": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "29": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "3": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "30": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "31": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "32": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "33": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "34": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "35": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "36": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "37": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "38": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "39": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "4": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "40": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "41": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "42": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "43": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "44": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "45": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "46": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "47": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "48": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "49": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "5": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "50": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "51": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "52": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "53": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "54": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "55": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "56": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "57": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "58": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "59": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "6": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "60": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "61": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "62": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "63": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "64": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "65": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "66": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "67": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "68": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "69": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "7": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "70": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "71": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "72": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "73": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "74": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "75": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "76": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "77": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "78": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "79": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "8": {
+     "in_cone_30": false,
+     "in_probe_2deg": true
+    },
+    "80": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "81": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "82": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "83": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "84": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "85": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "86": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "87": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "88": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "89": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "9": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "90": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "91": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "92": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "93": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "94": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "95": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "96": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "97": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "98": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    },
+    "99": {
+     "in_cone_30": true,
+     "in_probe_2deg": false
+    }
+   },
+   "cross_batch_duplicate_rows": 0,
+   "dec_limit_max": 47.999730449609466,
+   "epoch_column": null,
+   "files": {
+    "cone": {
+     "bytes": 81861,
+     "path": "data/racs_high/racs_high_221cones.csv",
+     "rows": 134,
+     "sha256": "a775f7deef1391d76ab2d75edac03ffb39da1e2c3e7ef657c3efebb8c54353e5"
+    },
+    "coverage_probe": {
+     "bytes": 2264546,
+     "path": "data/racs_high/racs_high_coverage2deg.csv",
+     "rows": 50442,
+     "sha256": "c813586f67fb96523ad16740f3e928370bcda0c3e03b4a0e7ac2b74cb8addad5"
+    }
+   },
+   "median_epoch_mjd": null,
+   "probe_rows_returned_total": 51400,
+   "rows_after_id_dedup": 134,
+   "rows_returned_total": 134,
+   "silent_truncations": 0,
+   "survey": "RACS-high",
+   "table": "AS110.racs_high_sources_v01"
+  }
+ },
+ "coverage_rule": "covered(band, source) <=> dec <= live MAX(dec) AND (>=1 row within 30 arcsec OR >=1 row within the 2-degree coverage-probe cone); covered without a 10-arcsec counterpart is a genuine non-detection, everything else is OUT_OF_SURVEY_FOOTPRINT",
+ "epochs": {
+  "1367.5": {
+   "column": "scan_start_mjd",
+   "median_mjd": 59232.0946
+  },
+  "1655.5": {
+   "column": null,
+   "median_mjd": null,
+   "status": "EPOCH-UNAVAILABLE"
+  }
+ },
+ "high_epoch": null,
+ "module": "1b",
+ "omp_core": {
+  "head_sha": "581ccbcbd7a4a5a9d72d3a72423039c795ea512b",
+  "import_path": "$HOME/Projects/omp-governance-scaffold/src",
+  "modules": [
+   "immutability",
+   "atomic_mutant",
+   "pinning",
+   "gate_io"
+  ]
+ },
+ "purpose": "targeted 30-arcsec cones for all 221 frozen low2 Stokes-V coordinates; replaces the Module 1 sky-crop limitation without a full-sky download",
+ "query_discipline": {
+  "adql_pattern": "SELECT <cols> FROM <table> WHERE CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', <ra>, <dec>, <radius>)) = 1 OR ... ORDER BY id",
+  "batch_size_cone": 25,
+  "batch_size_probe": 10,
+  "guards": [
+   "server COUNT(*) over the identical WHERE == rows landed, per batch",
+   "TRANSFER-TRUNCATED sentinel rejected (batch bisected and re-run, never kept)",
+   "declared content-length == bytes landed",
+   "transient URLError/5xx retried with 5/15/45 s backoff"
+  ],
+  "maxrec": 100000
+ },
+ "schema_version": "1.0",
+ "silent_truncations": 0,
+ "tap_endpoint": "https://casda.csiro.au/casda_vo_tools/tap/sync",
+ "targets": {
+  "access": "read-only",
+  "file": "frozen::data/racs_low2/racs_low2_v_v01.csv",
+  "rows": 221,
+  "sha256": "74528235bf8dddd8c60c74ff37ab387fa4ceddc46095f9463209aa0e35d75c83"
+ }
+}
