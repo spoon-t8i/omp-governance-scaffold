@@ -9220,7 +9220,11 @@ Gate ledger (this page never quotes M5G's own counts; see its verdict receipt):
 
 | gate | verdict receipt | checks run | verdict |
 |---|---|---|---|
-{GATE.rows}
+| M1G | `receipts/m1g_verdict.json` | 11 | PASS |
+| M2G | `receipts/m2g_verdict.json` | 11 | PASS |
+| M3G | `receipts/m3g_verdict.json` | 11 | PASS |
+| M4G | `receipts/m4g_verdict.json` | 18 | PASS |
+| M5G | `receipts/m5g_verdict.json` | - | - |
 
 ## Vetting outcome
 
