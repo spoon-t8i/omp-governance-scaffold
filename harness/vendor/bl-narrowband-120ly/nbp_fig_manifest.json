@@ -1,0 +1,42 @@
+{
+  "artifact": "NBP-FIG-MANIFEST",
+  "detail": {
+    "docs/assets/nb_120ly/nb_drift_recovery_matrix.png": {
+      "bytes": 98672,
+      "px": [
+        1890,
+        825
+      ],
+      "sha256": "d727918cdb753d42b4e88a2c2c20176f3b9b504299c4315d8d90a07fc275e1a5"
+    },
+    "docs/assets/nb_120ly/nb_narrowband_vs_continuum_flips.png": {
+      "bytes": 85120,
+      "px": [
+        1890,
+        825
+      ],
+      "sha256": "10cf747eb55579617188c5dc0d1f9e8192a1e21a573b709688e188e394ab8bba"
+    }
+  },
+  "dpi": 150,
+  "figures": [
+    "nb_drift_recovery_matrix.png",
+    "nb_narrowband_vs_continuum_flips.png"
+  ],
+  "generated_by": "src/nbp_figures.py",
+  "inputs": {
+    "run/receipts/nb1_feasibility_receipt.json": {
+      "bytes": 2002514,
+      "sha256": "0b0c6d09f9e5980e48fd3119c6412229cdb897de58421b384643d9b37c2d3fbc"
+    },
+    "run/receipts/nb2_drift_recovery_receipt.json": {
+      "bytes": 2342914,
+      "sha256": "012e015e24498085a659e3ade14f12d25cbb586b674a6c788542ddeadd8f9640"
+    }
+  },
+  "schema_version": 1,
+  "size_px": [
+    1890,
+    825
+  ]
+}

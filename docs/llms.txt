@@ -108,3 +108,8 @@
 - [ASKAP x Gaia DR4 120 ly Earth Feasibility, plain English](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/askap-120ly-earth-feasibility.html): Earth-equivalent leakage inside 120 ly is 2.44-11.73 decades below the 1.2 mJy ASKAP continuum floor; deep space network and planetary radar never in band; STOP_PUBLISH_LIMITS, zero hand-typed numerals.
 - [ASKAP x Gaia DR4 120 ly Earth Feasibility, engineering](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/askap-120ly-earth-feasibility.html): vendored module 0 receipts, epoch-gated band matrix, dilution model (288 MHz), required EIRP 5.60e+16 W at 120 ly, deterministic figures.
 <!-- END GENERATED: askap120ly-index -->
+
+<!-- BEGIN GENERATED: bl-narrowband-index -->
+- [Could We Hear a Nearby Civilization's Radar? (plain English)](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/bl-narrowband-120ly-feasibility.html): narrowband carrier feasibility and drift-mode recovery at 10/65/120 ly from pinned receipts; 0 wideband-envelope flips, 4 detectable-if-illuminated carrier cells at 10 ly, drift rescue only where flux already survives
+- [Narrowband Feasibility and Drift-Mode Recovery (engineering ledger)](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/bl-narrowband-120ly-feasibility.html): instrument floors, drift grid, recovery matrix, governance ledger of caught physics bugs, and verdict artifacts; every numeral receipt-derived
+<!-- END GENERATED: bl-narrowband-index -->

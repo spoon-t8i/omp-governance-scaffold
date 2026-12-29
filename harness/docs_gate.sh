@@ -434,6 +434,9 @@ MPROOT="${ASKAP_MULTIBAND_SRC:-$HOME/Projects/askap-racs-multiband-stokesv-audit
 F1ROOT="${ASKAP_120LY_SRC:-$HOME/Projects/askap-gaia-dr4-120ly-anomaly-audit}"
 F1ENG="engineering/askap-120ly-earth-feasibility.md"
 F1PLAIN="plain-english/askap-120ly-earth-feasibility.md"
+NBPROOT="${BL_NARROWBAND_SRC:-$HOME/Projects/bl-narrowband-120ly-feasibility-audit}"
+NBPENG="engineering/bl-narrowband-120ly-feasibility.md"
+NBPPLAIN="plain-english/bl-narrowband-120ly-feasibility.md"
 chime_fact_ok(){ python3 "$CVTOOL" --facts --root "$1"; }
 SPVEND=harness/vendor/spherex_ice_pilot
 SPLIVE="${SPHEREX_LIVE:-$HOME/tmp/spherex_ice_pilot}"
@@ -1722,6 +1725,31 @@ PYM
 )"
 yes_ 'both 120 ly feasibility figures are live on both served tracks with zero raw <img> tags' \
      "$(n=0; for g in feasibility_flux_vs_floor.png feasibility_epoch_band_matrix.png; do for p in "$F1ENG" "$F1PLAIN"; do grep -q "$g" "$DOCS/$p" && n=$((n + 1)); done; done; m=$(grep -c '<img' "$DOCS/$F1ENG" "$DOCS/$F1PLAIN" | awk -F: '{s+=$2} END {print s}'); [ "$n" -eq 4 ] && [ "${m:-0}" -eq 0 ] && printf yes || printf no)"
+# bl narrowband 10/65/120 ly package: the external NBPG gate runs from the audit repo with
+# --json-out pointed at $TMP, so it never writes into harness/vendor/bl-narrowband-120ly here;
+# the gate refuses self-mutation to run/receipts internally (graded by its own rc), and the
+# digest below proves the vendored receipts, verdicts and figure manifest are byte-identical.
+nbv_before="$(find harness/vendor/bl-narrowband-120ly -type f -exec sha256sum {} + | sort | sha256sum)"
+yes_ 'NBPG passes every check: deterministic figures and dual-track pages, receipt-to-page numeral parity, paired numeral-drift and decision-flip mutants' \
+     "$(yesrc python3 "$NBPROOT/src/gates_nbp.py" --json-out "$TMP/nbpg_verdict.json")"
+yes_ 'the NBPG verdict reports PASS with zero failed checks, both paired mutants caught and zero path leaks' \
+     "$(yesrc python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); sys.exit(0 if d["verdict"]=="PASS" and d["rc"]==0 and not d["checks_failed"] and d["artifact"]=="NBPG" and d["paired_mutants"]==2 and len(d["mutants_caught"])==2 and len(d["controls_ok"])==2 and d["path_leaks"]==0 else 1)' "$TMP/nbpg_verdict.json")"
+yes_ 'NBPG leaves harness/vendor/bl-narrowband-120ly byte-identical (external --json-out guard)' \
+     "$([ "$(find harness/vendor/bl-narrowband-120ly -type f -exec sha256sum {} + | sort | sha256sum)" = "$nbv_before" ] && printf yes || printf no)"
+yes_ 'the index card and llms.txt entry wire both narrowband feasibility tracks' \
+     "$(n=0; for h in "${NBPPLAIN%.md}.html" "${NBPENG%.md}.html"; do for f in "$DOCS/index.html" "$DOCS/llms.txt"; do grep -q "$h" "$f" && n=$((n + 1)); done; done; [ "$n" -eq 4 ] && printf yes || printf no)"
+yes_ 'llms-full.txt carries both served narrowband feasibility page bodies' \
+     "$(python3 - <<'PYN'
+import pathlib
+full = pathlib.Path("docs/llms-full.txt").read_text(encoding="utf-8")
+ok = all(pathlib.Path("docs/" + p).read_text(encoding="utf-8") in full
+         for p in ("plain-english/bl-narrowband-120ly-feasibility.md",
+                   "engineering/bl-narrowband-120ly-feasibility.md"))
+print("yes" if ok else "no")
+PYN
+)"
+yes_ 'both narrowband feasibility figures are live on both served tracks with zero raw <img> tags' \
+     "$(n=0; for g in nb_narrowband_vs_continuum_flips.png nb_drift_recovery_matrix.png; do for p in "$NBPENG" "$NBPPLAIN"; do grep -q "$g" "$DOCS/$p" && n=$((n + 1)); done; done; m=$(grep -c '<img' "$DOCS/$NBPENG" "$DOCS/$NBPPLAIN" | awk -F: '{s+=$2} END {print s}'); [ "$n" -eq 4 ] && [ "${m:-0}" -eq 0 ] && printf yes || printf no)"
 yes_ 'the TESS vendor tool re-derives every receipt pin from the vendored bytes' \
      "$(yesrc python3 "$TTOOL" --verify)"
 yes_ 'tess_vendor re-derives every fact pin both served TESS pages quote' \
