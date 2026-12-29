@@ -4808,6 +4808,37 @@ if [ -f "$RCSNAP" ]; then
   fi
 fi
 
+# earth-reference radio observability manifest: dual-track pages rendered from vendored
+# audit receipts with zero hand-typed numerals; the ERMG oracle gate runs from this repo
+# with --json-out pointed at $TMP so it never writes into harness/vendor/earth-radio-manifest.
+# VENDOR-NO-HEAD: the gate re-reads the four source verdicts fresh and re-derives the
+# head-free tally on every run; byte-identity to the source receipts is asserted below.
+ermv_before="$(find harness/vendor/earth-radio-manifest -type f -exec sha256sum {} + | sort | sha256sum)"
+yes_ 'ERMG passes every check: ledger anchors resolve, receipt-to-page numeral parity, paired numeral-drift and decision-flip mutants' \
+     "$(yesrc python3 src/tools/gates_earth_manifest.py --json-out "$TMP/ermg_verdict.json")"
+yes_ 'the ERMG verdict reports PASS with zero failed checks, both paired mutants caught and both controls accepted' \
+     "$(yesrc python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); sys.exit(0 if d["verdict"]=="PASS" and not d["checks_failed"] and d["artifact"]=="ERMG" and d["paired_mutants"]==2 and len(d["mutants_caught"])==2 and len(d["controls_ok"])==2 else 1)' "$TMP/ermg_verdict.json")"
+yes_ 'ERMG leaves harness/vendor/earth-radio-manifest byte-identical (external --json-out guard)' \
+     "$([ "$(find harness/vendor/earth-radio-manifest -type f -exec sha256sum {} + | sort | sha256sum)" = "$ermv_before" ] && printf yes || printf no)"
+yes_ 'the ERM publisher regenerates both served manifest pages byte-for-byte from the vendored receipts' \
+     "$(yesrc python3 src/tools/erm_publish.py --check)"
+yes_ 'the ERM figure tool re-renders both served manifest figures byte-identically' \
+     "$(yesrc python3 src/tools/erm_figures.py --check)"
+yes_ 'the ERM index cards and llms.txt entries wire both manifest tracks' \
+     "$(n=0; for f in "$DOCS/index.html" "$DOCS/llms.txt"; do m=$(grep -c 'earth-radio-manifest' "$f"); [ "${m:-0}" -eq 2 ] && n=$((n + 1)); done; [ "$n" -eq 2 ] && printf yes || printf no)"
+yes_ 'llms-full.txt carries both served manifest page bodies' \
+     "$(python3 - <<'PYM'
+import pathlib
+full = pathlib.Path("docs/llms-full.txt").read_text(encoding="utf-8")
+ok = all(pathlib.Path("docs/" + p).read_text(encoding="utf-8") in full
+         for p in ("plain-english/earth-radio-observability-manifest.md",
+                   "engineering/earth-radio-observability-manifest.md"))
+print("yes" if ok else "no")
+PYM
+)"
+yes_ 'both manifest figures are live on both served tracks with zero raw <img> tags' \
+     "$(n=0; for g in erm_detectability_ladder.png erm_drift_recovery_ladder.png; do for p in engineering/earth-radio-observability-manifest.md plain-english/earth-radio-observability-manifest.md; do grep -q "$g" "$DOCS/$p" && n=$((n + 1)); done; done; m=$(grep -c '<img' "$DOCS/engineering/earth-radio-observability-manifest.md" "$DOCS/plain-english/earth-radio-observability-manifest.md" | awk -F: '{s+=$2} END {print s}'); [ "$n" -eq 4 ] && [ "${m:-0}" -eq 0 ] && printf yes || printf no)"
+
 echo "passed: $PASS failed: $FAIL"
 echo "checks: $N"
 if [ "$MODE" = numeral ] || [ "$MODE" = bundle ] || [ "$MODE" = asset ] \

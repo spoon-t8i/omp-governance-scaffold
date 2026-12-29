@@ -1,0 +1,49 @@
+{
+  "artifact": "ERM-FAILURE-LEDGER",
+  "anchors": {
+    "sefd-blowup-introduced": {
+      "repo": "bl",
+      "sha": "9fec9ce"
+    },
+    "sefd-blowup-fixed": {
+      "repo": "bl",
+      "sha": "660cf6c"
+    },
+    "scallop-convention": {
+      "repo": "bl",
+      "sha": "e141219"
+    },
+    "vendor-no-head-bl": {
+      "repo": "bl",
+      "sha": "9ebb670"
+    },
+    "vendor-no-head-scaffold": {
+      "repo": "scaffold",
+      "sha": "8a801a2"
+    },
+    "spine-checkpoint-closeout": {
+      "repo": "spine",
+      "sha": "7a57a8a"
+    },
+    "m0p-stop-limits": {
+      "repo": "askap120ly",
+      "sha": "80b94e0"
+    },
+    "epoch-hull-law": {
+      "repo": "scaffold",
+      "sha": "1302bcc"
+    },
+    "table-rows-law": {
+      "repo": "racs",
+      "sha": "c69c893"
+    },
+    "lowercase-key-law": {
+      "repo": "racs",
+      "sha": "c69c893"
+    },
+    "repin-law": {
+      "repo": "scaffold",
+      "sha": "88dfb34"
+    }
+  }
+}

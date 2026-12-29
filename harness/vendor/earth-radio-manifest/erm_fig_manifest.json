@@ -1,0 +1,21 @@
+{
+  "artifact": "ERM-FIGURES",
+  "figures": [
+    {
+      "name": "erm_detectability_ladder.png",
+      "sha256": "c147944bd129c3b2398c60578f5473a0e57951654410f04f183ff9857604b2b5",
+      "bytes": 97168,
+      "dpi": 150,
+      "width_px": 1890,
+      "height_px": 825
+    },
+    {
+      "name": "erm_drift_recovery_ladder.png",
+      "sha256": "195eeded08a2b66e1bd58129bbbc22dd4e86afc0518fdc58231217ed11c842ea",
+      "bytes": 55508,
+      "dpi": 150,
+      "width_px": 1890,
+      "height_px": 825
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "artifact": "ERM-GATE-TALLY",
+  "gates": {
+    "M0PG": {
+      "artifact": "M0PG",
+      "checks": 27,
+      "checks_failed": 0,
+      "controls_ok": 2,
+      "mutants_caught": 2,
+      "paired_mutants": 2
+    },
+    "NB1G": {
+      "artifact": "NB1G",
+      "checks": 18,
+      "checks_failed": 0,
+      "controls_ok": 7,
+      "mutants_caught": 7,
+      "paired_mutants": 7
+    },
+    "NB2G": {
+      "artifact": "NB2G",
+      "checks": 22,
+      "checks_failed": 0,
+      "controls_ok": 4,
+      "mutants_caught": 4,
+      "paired_mutants": 4
+    },
+    "NBPG": {
+      "artifact": "NBPG",
+      "checks": 20,
+      "checks_failed": 0,
+      "controls_ok": 2,
+      "mutants_caught": 2,
+      "paired_mutants": 2
+    }
+  }
+}

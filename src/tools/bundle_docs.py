@@ -21,7 +21,7 @@ import argparse
 import pathlib
 import sys
 
-ORDER = ['engineering/bl-narrowband-120ly-feasibility.md', 'plain-english/bl-narrowband-120ly-feasibility.md', 'architecture.md', 'compaction-sieve.md', 'attractors.md', 'workstation.md',
+ORDER = ['engineering/bl-narrowband-120ly-feasibility.md', 'plain-english/bl-narrowband-120ly-feasibility.md', 'engineering/earth-radio-observability-manifest.md', 'plain-english/earth-radio-observability-manifest.md', 'architecture.md', 'compaction-sieve.md', 'attractors.md', 'workstation.md',
          'projects.md', 'theory.md', 'influences.md', 'omp-governance.md', 'gate-contracts.md',
 'mutant-gates.md',
          'cfs-gate4.md', 'chemgym-v2.md', 'cfs-g5.md', 'cfs-g6.md', 'cfs-g9.md', 'radio-guppi.md', 'radio-rrat.md', 'radio-mdwarf.md', 'radio-scint.md',
