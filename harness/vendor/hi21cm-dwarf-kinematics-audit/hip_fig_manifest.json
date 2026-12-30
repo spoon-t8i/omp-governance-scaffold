@@ -1,0 +1,79 @@
+{
+ "artifact": "HIP-FIG-MANIFEST",
+ "detail": {
+  "docs/assets/hi21cm/hi_btfr_plane_matched_80.png": {
+   "bytes": 93189,
+   "px": [
+    1890,
+    825
+   ],
+   "sha256": "d0037131accd863faeb21645b704eaa571f0c6bea8c9c4e8aada9def00c2289e"
+  },
+  "docs/assets/hi21cm/hi_error_budget_attribution_scorecard.png": {
+   "bytes": 88309,
+   "px": [
+    1890,
+    825
+   ],
+   "sha256": "7984d272fa6487b86925fc525b4fc4a50b9447d9ba177072769fb2fb17bdaf49"
+  },
+  "docs/assets/hi21cm/hi_kinematics_hygiene_funnel.png": {
+   "bytes": 65800,
+   "px": [
+    1890,
+    825
+   ],
+   "sha256": "c22697eb9846810b11092a301df7a4367c771536cb2ea8cb0264a892bb729c1b"
+  }
+ },
+ "dpi": 150,
+ "figures": [
+  "hi_btfr_plane_matched_80.png",
+  "hi_error_budget_attribution_scorecard.png",
+  "hi_kinematics_hygiene_funnel.png"
+ ],
+ "generated_by": "src/hip_figures.py",
+ "inputs": {
+  "git://7cb8efe/subject": {
+   "bytes": 212,
+   "sha256": "cf694c7475ecfb907ec9de46f89e137f1b71653d309950d5c7da5a9984953d43"
+  },
+  "run/receipts/hi1_kinematics_receipt.json": {
+   "bytes": 78943,
+   "sha256": "4c2222585d43b64779b582408b6ffe5c3a82fd8922ea121e3037500f6e965c1f"
+  },
+  "run/receipts/hi1g_verdict.json": {
+   "bytes": 2091,
+   "sha256": "e98f9bfe789b87dc52721730c049a22ef462071807f643a672f4f0e003a42dfe"
+  },
+  "run/receipts/hi2_wallaby_receipt.json": {
+   "bytes": 255844,
+   "sha256": "b72ea43f7c9c6b48f8accea8e34f0316da1f22313a2643f96cfc08cbd057c6be"
+  },
+  "run/receipts/hi2g_verdict.json": {
+   "bytes": 7005,
+   "sha256": "ff2a15365bed774503b0b0dfddba734b6b20fa38e7c288d9a07d848ad98eea48"
+  },
+  "run/receipts/hi32_btfr_receipt.json": {
+   "bytes": 218484,
+   "sha256": "c3ecc82510d8c0a3c07f04dcde0e4001948eaafa99d9b203491669bac4db4a5d"
+  },
+  "run/receipts/hi32g_verdict.json": {
+   "bytes": 18921,
+   "sha256": "110a08d75ef8641d9ac8dc145b6947fb8a01c3c6da9b593a6cbc7f549c2989f5"
+  },
+  "run/receipts/hi3_btfr_receipt.json": {
+   "bytes": 103410,
+   "sha256": "d219224d96b68843b1409ec5fec42243119b8a7fbe35fb22c92ba31ea83e1529"
+  },
+  "run/receipts/hi3g_verdict.json": {
+   "bytes": 12584,
+   "sha256": "85d96f26b3b0d19fc1823385549ab1a9c5bc7ad8f93339ae8275dec6f118d504"
+  }
+ },
+ "schema_version": 1,
+ "size_px": [
+  1890,
+  825
+ ]
+}

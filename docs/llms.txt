@@ -117,3 +117,8 @@
 - [Can We Hear a Neighbour? (plain English)](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/earth-radio-observability-manifest.html): what it takes to detect Earth's transmitter inventory at 10/65/120 ly; 0 wideband flips anywhere, tone-only cells audible up close, drift correction rescues only where flux already survives; silence is a measurement of the instrument, not of the sky
 - [Earth-Reference Radio Observability Manifest (engineering ledger)](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/earth-radio-observability-manifest.html): three-regime observability from vendored receipts with zero hand-typed numerals, nine-entry failure ledger with commit anchors and guards, head-free gate tally, and two deterministic figures
 <!-- END GENERATED: earth-radio-manifest-index -->
+
+<!-- BEGIN GENERATED: hi21cm-index -->
+- [21-cm HI kinematics and the BTFR, in plain english](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/hi21cm-dwarf-kinematics-audit.html): funnel, flat BTFR fit, attribution
+- [HI kinematics and BTFR audit - engineering report](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/hi21cm-dwarf-kinematics-audit.html): state tables, error budget, scorecard
+<!-- END GENERATED: hi21cm-index -->

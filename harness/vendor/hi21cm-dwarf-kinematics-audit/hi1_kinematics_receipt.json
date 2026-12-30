@@ -1,0 +1,3067 @@
+{
+  "dataset": {
+    "beam_arcsec": 198.0,
+    "citations": [
+      "Haynes+2018 ApJ 861 49",
+      "Jordan+2018 AJ 156 191",
+      "Heyer+2004 PASP 116 470"
+    ],
+    "downloaded": "2026-12-29",
+    "file": "data/raw/alfalfa_a100_code12_table2.csv",
+    "name": "ALFALFA alpha.100 code12 table2 (Haynes et al. 2018, ApJ 861, 49)",
+    "rows": 31502,
+    "sha256": "a029d2786d0c41098777f1c2a17d2a4c993d1654a5144618b7998a537d6bdcd6",
+    "url": "https://egg.astro.cornell.edu/alfalfa/data/a100files/a100.code12.table2.190808.csv"
+  },
+  "forbidden_emitted": false,
+  "forbidden_state": "CONFIRMED_DARK_GALAXY",
+  "kinematics": {
+    "btfr": null,
+    "inclination_available": false,
+    "reason": "CATALOG_LACKS_INCLINATION_AND_SIZE",
+    "resolved_rows": 0,
+    "size_available": false,
+    "v_rot_computed": 0
+  },
+  "mhi_audit": {
+    "abs_dex_max": 0.005349272296632179,
+    "abs_dex_median": 0.0022624219668099244,
+    "n_compared": 501,
+    "over05dex": 0
+  },
+  "physics": {
+    "beam_arcsec": 198.0,
+    "c_kms": 299792.458,
+    "f_hi_mhz": 1420.4055,
+    "i_min_deg": 30.0,
+    "mhi_const": 235600.0,
+    "n_beam_resolved": 3.0,
+    "notch_mhz": [
+      1400.1,
+      1401.1
+    ],
+    "notch_vhelio_kms": [
+      4130.785310055722,
+      4347.857835811044
+    ]
+  },
+  "sample": [
+    {
+      "agcnr": 105367,
+      "distance_uncertain": false,
+      "mhi_recomputed": 7401100703.999999,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 102735,
+      "distance_uncertain": false,
+      "mhi_recomputed": 695152972.64,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 15,
+      "distance_uncertain": false,
+      "mhi_recomputed": 18660205808.04,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 102741,
+      "distance_uncertain": false,
+      "mhi_recomputed": 595503737.9999999,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 103739,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1400399214.2,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 101927,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2255307952.64,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 105382,
+      "distance_uncertain": false,
+      "mhi_recomputed": 12338666876.959997,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 748781,
+      "distance_uncertain": false,
+      "mhi_recomputed": 5191248096.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 143,
+      "distance_uncertain": false,
+      "mhi_recomputed": 10505109971.199999,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 100138,
+      "distance_uncertain": false,
+      "mhi_recomputed": 5512926912.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 100158,
+      "distance_uncertain": false,
+      "mhi_recomputed": 11183784113.88,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 102910,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3521518383.2000003,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 217,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2439024686.08,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 102015,
+      "distance_uncertain": false,
+      "mhi_recomputed": 9224968135.68,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 252,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2425207500.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 284,
+      "distance_uncertain": false,
+      "mhi_recomputed": 6746098023.68,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 101154,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1641746629.0800002,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 104543,
+      "distance_uncertain": false,
+      "mhi_recomputed": 888327632.4800001,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 100737,
+      "distance_uncertain": false,
+      "mhi_recomputed": 711030127.3199999,
+      "state": "RFI_NOTCH_MASK"
+    },
+    {
+      "agcnr": 100739,
+      "distance_uncertain": false,
+      "mhi_recomputed": 721503207.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 102104,
+      "distance_uncertain": false,
+      "mhi_recomputed": 5669478400.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 104552,
+      "distance_uncertain": false,
+      "mhi_recomputed": 8692511664.48,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 102120,
+      "distance_uncertain": false,
+      "mhi_recomputed": 10351404554.76,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 489,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2774900475.36,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 102151,
+      "distance_uncertain": false,
+      "mhi_recomputed": 13096211347.36,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 100604,
+      "distance_uncertain": false,
+      "mhi_recomputed": 5726114755.200001,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 102817,
+      "distance_uncertain": false,
+      "mhi_recomputed": 723326114.88,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 572,
+      "distance_uncertain": false,
+      "mhi_recomputed": 12728058923.52,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 102569,
+      "distance_uncertain": false,
+      "mhi_recomputed": 7536353268.759999,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 112570,
+      "distance_uncertain": false,
+      "mhi_recomputed": 675607149.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 114739,
+      "distance_uncertain": false,
+      "mhi_recomputed": 6210045071.360001,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 112622,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4642728346.12,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 110049,
+      "distance_uncertain": false,
+      "mhi_recomputed": 25686859562.999996,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 104216,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1923689007.72,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 110118,
+      "distance_uncertain": false,
+      "mhi_recomputed": 12200816633.720001,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 775,
+      "distance_uncertain": false,
+      "mhi_recomputed": 15888026677.6,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 116443,
+      "distance_uncertain": false,
+      "mhi_recomputed": 918889758.7199999,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 115659,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2715978258.2799997,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 115959,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4677110914.84,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 112909,
+      "distance_uncertain": false,
+      "mhi_recomputed": 11311583802.48,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 111287,
+      "distance_uncertain": false,
+      "mhi_recomputed": 11774296854.359999,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 116089,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4643522106.08,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 985,
+      "distance_uncertain": false,
+      "mhi_recomputed": 21958834128.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 112977,
+      "distance_uncertain": false,
+      "mhi_recomputed": 6863966347.68,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 113797,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2726798400.32,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 113023,
+      "distance_uncertain": false,
+      "mhi_recomputed": 9343227720.599998,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 116372,
+      "distance_uncertain": false,
+      "mhi_recomputed": 14263349339.2,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 1153,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3563928927.68,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 1172,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1104310210.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 113292,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3459446382.6,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 113826,
+      "distance_uncertain": false,
+      "mhi_recomputed": 6259420800.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 1237,
+      "distance_uncertain": false,
+      "mhi_recomputed": 10301299008.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 116385,
+      "distance_uncertain": false,
+      "mhi_recomputed": 994797534.24,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 113950,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4030917624.7999988,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 112453,
+      "distance_uncertain": false,
+      "mhi_recomputed": 8276946813.919998,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 110601,
+      "distance_uncertain": false,
+      "mhi_recomputed": 730564383.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 114603,
+      "distance_uncertain": false,
+      "mhi_recomputed": 10126073864.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 111906,
+      "distance_uncertain": false,
+      "mhi_recomputed": 691041328.5600001,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 114695,
+      "distance_uncertain": false,
+      "mhi_recomputed": 403926187.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 1483,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1938334351.3600004,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 122253,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1467134799.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 1560,
+      "distance_uncertain": false,
+      "mhi_recomputed": 15411718586.880001,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 125602,
+      "distance_uncertain": false,
+      "mhi_recomputed": 634495585.12,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 124787,
+      "distance_uncertain": false,
+      "mhi_recomputed": 8665855150.12,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 124911,
+      "distance_uncertain": false,
+      "mhi_recomputed": 20880533922.4,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 123851,
+      "distance_uncertain": false,
+      "mhi_recomputed": 936792720.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 125589,
+      "distance_uncertain": false,
+      "mhi_recomputed": 10925508579.84,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 120117,
+      "distance_uncertain": false,
+      "mhi_recomputed": 21346810165.12,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 125559,
+      "distance_uncertain": false,
+      "mhi_recomputed": 858107950.8400003,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 123456,
+      "distance_uncertain": false,
+      "mhi_recomputed": 12906603388.800001,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 122989,
+      "distance_uncertain": false,
+      "mhi_recomputed": 5780798269.12,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 1828,
+      "distance_uncertain": false,
+      "mhi_recomputed": 7688261174.999999,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 124130,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4678132146.599999,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 125461,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3908052978.7200003,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 122875,
+      "distance_uncertain": false,
+      "mhi_recomputed": 7256538900.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 120269,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1311509808.0000002,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 120285,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2670563507.52,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 125582,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3276887364.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 121096,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4600693136.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 2052,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1882085888.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 2082,
+      "distance_uncertain": true,
+      "mhi_recomputed": 1991265095.52,
+      "state": "DISTANCE_UNCERTAIN"
+    },
+    {
+      "agcnr": 2121,
+      "distance_uncertain": false,
+      "mhi_recomputed": 8111642785.92,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 120417,
+      "distance_uncertain": false,
+      "mhi_recomputed": 5905306932.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 2174,
+      "distance_uncertain": false,
+      "mhi_recomputed": 8247988464.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 123170,
+      "distance_uncertain": true,
+      "mhi_recomputed": 47946932.44,
+      "state": "DISTANCE_UNCERTAIN"
+    },
+    {
+      "agcnr": 2236,
+      "distance_uncertain": false,
+      "mhi_recomputed": 6906678554.400001,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 748884,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1468740012.4800003,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 121125,
+      "distance_uncertain": false,
+      "mhi_recomputed": 17760280412.16,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 120553,
+      "distance_uncertain": false,
+      "mhi_recomputed": 13846365516.960001,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 2364,
+      "distance_uncertain": false,
+      "mhi_recomputed": 7294410304.2,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 2391,
+      "distance_uncertain": false,
+      "mhi_recomputed": 5940079253.799999,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 124972,
+      "distance_uncertain": false,
+      "mhi_recomputed": 9854733720.96,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 120824,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4493871012.24,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 132365,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4348585562.84,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 2532,
+      "distance_uncertain": false,
+      "mhi_recomputed": 28786897226.76,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 174656,
+      "distance_uncertain": false,
+      "mhi_recomputed": 262794813.24,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 171478,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2902297500.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 171647,
+      "distance_uncertain": false,
+      "mhi_recomputed": 8234575096.320001,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 174703,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4644949370.88,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 4025,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2287393868.9999995,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 172549,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4435463534.04,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 172651,
+      "distance_uncertain": false,
+      "mhi_recomputed": 5242895314.92,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 171186,
+      "distance_uncertain": false,
+      "mhi_recomputed": 20746034311.68,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 172101,
+      "distance_uncertain": false,
+      "mhi_recomputed": 5779972915.200001,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 172204,
+      "distance_uncertain": false,
+      "mhi_recomputed": 557884025.28,
+      "state": "RFI_NOTCH_MASK"
+    },
+    {
+      "agcnr": 170998,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4078686891.2799997,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 721235,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4459968572.759999,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 182460,
+      "distance_uncertain": false,
+      "mhi_recomputed": 396206399.6,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 4216,
+      "distance_uncertain": false,
+      "mhi_recomputed": 16667368294.56,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 181913,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3917476696.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 716649,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1870999777.12,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 188950,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1070274256.0000002,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 189071,
+      "distance_uncertain": false,
+      "mhi_recomputed": 8694666179.36,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 181985,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2697828977.2,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 716735,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3245836697.6,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 4421,
+      "distance_uncertain": false,
+      "mhi_recomputed": 20384007676.319996,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 189078,
+      "distance_uncertain": false,
+      "mhi_recomputed": 7048948818.559999,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 180350,
+      "distance_uncertain": false,
+      "mhi_recomputed": 933339413.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 181949,
+      "distance_uncertain": false,
+      "mhi_recomputed": 626751790.08,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 749281,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2414753174.08,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 184092,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3297196084.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 738896,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1696979303.0399997,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 182069,
+      "distance_uncertain": false,
+      "mhi_recomputed": 17125325571.960001,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 182410,
+      "distance_uncertain": false,
+      "mhi_recomputed": 12551905892.480001,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 189203,
+      "distance_uncertain": false,
+      "mhi_recomputed": 7084747484.639999,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 749394,
+      "distance_uncertain": false,
+      "mhi_recomputed": 720046468.64,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 184599,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3420970900.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 198450,
+      "distance_uncertain": false,
+      "mhi_recomputed": 5135461220.16,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 193846,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1611249552.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 717273,
+      "distance_uncertain": false,
+      "mhi_recomputed": 8826117691.52,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 193853,
+      "distance_uncertain": false,
+      "mhi_recomputed": 14476714542.08,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 194019,
+      "distance_uncertain": true,
+      "mhi_recomputed": 12552768.0,
+      "state": "DISTANCE_UNCERTAIN"
+    },
+    {
+      "agcnr": 749288,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3922010299.6800003,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 194566,
+      "distance_uncertain": false,
+      "mhi_recomputed": 8404269459.64,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 192488,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1538667317.6,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 196081,
+      "distance_uncertain": false,
+      "mhi_recomputed": 8222633192.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 193868,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4877950043.2,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 739019,
+      "distance_uncertain": false,
+      "mhi_recomputed": 5266726514.08,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 194849,
+      "distance_uncertain": false,
+      "mhi_recomputed": 7508936049.12,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 5002,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4477856008.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 194925,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1182416463.36,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 717757,
+      "distance_uncertain": false,
+      "mhi_recomputed": 10662166986.12,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 191224,
+      "distance_uncertain": false,
+      "mhi_recomputed": 9200787518.16,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 192602,
+      "distance_uncertain": false,
+      "mhi_recomputed": 12161037293.6,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 5092,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2211315589.76,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 5105,
+      "distance_uncertain": false,
+      "mhi_recomputed": 415259136.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 5121,
+      "distance_uncertain": false,
+      "mhi_recomputed": 11384003260.839998,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 190408,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1425623421.92,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 191281,
+      "distance_uncertain": false,
+      "mhi_recomputed": 6236260943.04,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 198315,
+      "distance_uncertain": false,
+      "mhi_recomputed": 14810681500.160002,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 191295,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4293791340.48,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 721595,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1157994968.4,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 5216,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3635715870.7200003,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 191737,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2213697600.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 193516,
+      "distance_uncertain": false,
+      "mhi_recomputed": 5391143505.000001,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 190834,
+      "distance_uncertain": false,
+      "mhi_recomputed": 703182951.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 721688,
+      "distance_uncertain": false,
+      "mhi_recomputed": 26987930524.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 192956,
+      "distance_uncertain": false,
+      "mhi_recomputed": 5396134243.36,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 194098,
+      "distance_uncertain": false,
+      "mhi_recomputed": 80689277.52,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 191609,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3421660948.84,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 198435,
+      "distance_uncertain": false,
+      "mhi_recomputed": 23899028400.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 718246,
+      "distance_uncertain": false,
+      "mhi_recomputed": 6491247783.799999,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 718261,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1578001680.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 204224,
+      "distance_uncertain": false,
+      "mhi_recomputed": 576114447.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 5401,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1098679228.6399999,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 204633,
+      "distance_uncertain": false,
+      "mhi_recomputed": 11825289105.28,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 203085,
+      "distance_uncertain": false,
+      "mhi_recomputed": 8253610492.559999,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 203420,
+      "distance_uncertain": false,
+      "mhi_recomputed": 10123317344.000002,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 718373,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2376895269.7599998,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 5487,
+      "distance_uncertain": false,
+      "mhi_recomputed": 6146471804.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 206190,
+      "distance_uncertain": false,
+      "mhi_recomputed": 7688578481.08,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 718460,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2132299166.48,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 200209,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4666693083.36,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 204300,
+      "distance_uncertain": false,
+      "mhi_recomputed": 9679162056.48,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 200243,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3837849361.92,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 5574,
+      "distance_uncertain": true,
+      "mhi_recomputed": 255165873.2,
+      "state": "DISTANCE_UNCERTAIN"
+    },
+    {
+      "agcnr": 203474,
+      "distance_uncertain": false,
+      "mhi_recomputed": 11771049461.76,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 200292,
+      "distance_uncertain": false,
+      "mhi_recomputed": 21974238669.079998,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 203679,
+      "distance_uncertain": false,
+      "mhi_recomputed": 10039983268.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 739394,
+      "distance_uncertain": false,
+      "mhi_recomputed": 339770846.28,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 718762,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4934377751.04,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 718807,
+      "distance_uncertain": false,
+      "mhi_recomputed": 8458669452.52,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 739481,
+      "distance_uncertain": false,
+      "mhi_recomputed": 8176215751.200002,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 5702,
+      "distance_uncertain": false,
+      "mhi_recomputed": 14431929243.84,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 722268,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1704213189.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 206530,
+      "distance_uncertain": false,
+      "mhi_recomputed": 6290197228.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 5738,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1011054853.0799998,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 719001,
+      "distance_uncertain": false,
+      "mhi_recomputed": 13309414481.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 719033,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2170374576.72,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 205768,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2645861625.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 722426,
+      "distance_uncertain": false,
+      "mhi_recomputed": 6968249504.480001,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 200525,
+      "distance_uncertain": false,
+      "mhi_recomputed": 5860188283.32,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 200543,
+      "distance_uncertain": true,
+      "mhi_recomputed": 239546300.0,
+      "state": "DISTANCE_UNCERTAIN"
+    },
+    {
+      "agcnr": 205181,
+      "distance_uncertain": false,
+      "mhi_recomputed": 38494444913.12,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 739888,
+      "distance_uncertain": false,
+      "mhi_recomputed": 8291649856.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 205502,
+      "distance_uncertain": false,
+      "mhi_recomputed": 15949108522.08,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 5913,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2989428764.7599993,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 205196,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2160697024.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 722590,
+      "distance_uncertain": false,
+      "mhi_recomputed": 11163135234.6,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 204598,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1813921530.5600002,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 201093,
+      "distance_uncertain": false,
+      "mhi_recomputed": 11565010570.72,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 740263,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4020613446.76,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 203998,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4458743193.599999,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 201693,
+      "distance_uncertain": false,
+      "mhi_recomputed": 9607252813.480001,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 203236,
+      "distance_uncertain": false,
+      "mhi_recomputed": 6375656792.96,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 202239,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3315396985.04,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 719245,
+      "distance_uncertain": false,
+      "mhi_recomputed": 23303365632.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 202117,
+      "distance_uncertain": false,
+      "mhi_recomputed": 6175385861.120002,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 722802,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2696305446.2400002,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 213241,
+      "distance_uncertain": false,
+      "mhi_recomputed": 11150013139.2,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 216352,
+      "distance_uncertain": false,
+      "mhi_recomputed": 5488595180.64,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 212898,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2529201434.24,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 211047,
+      "distance_uncertain": false,
+      "mhi_recomputed": 5327655124.320001,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 219522,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3466262691.12,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 214208,
+      "distance_uncertain": false,
+      "mhi_recomputed": 11587066123.360003,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 723026,
+      "distance_uncertain": false,
+      "mhi_recomputed": 6066846284.040001,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 740622,
+      "distance_uncertain": true,
+      "mhi_recomputed": 33584497.279999994,
+      "state": "DISTANCE_UNCERTAIN"
+    },
+    {
+      "agcnr": 210168,
+      "distance_uncertain": false,
+      "mhi_recomputed": 6744572443.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 202256,
+      "distance_uncertain": true,
+      "mhi_recomputed": 15785200.000000002,
+      "state": "DISTANCE_UNCERTAIN"
+    },
+    {
+      "agcnr": 731599,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4815089512.959999,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 211263,
+      "distance_uncertain": false,
+      "mhi_recomputed": 22339493236.48,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 210236,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4554088251.84,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 210251,
+      "distance_uncertain": false,
+      "mhi_recomputed": 6765542751.360001,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 731641,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2392737013.7599993,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 213295,
+      "distance_uncertain": false,
+      "mhi_recomputed": 10473245919.359999,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 740822,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1615600683.48,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 723531,
+      "distance_uncertain": false,
+      "mhi_recomputed": 12012216784.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 212224,
+      "distance_uncertain": false,
+      "mhi_recomputed": 5389373183.04,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 723577,
+      "distance_uncertain": false,
+      "mhi_recomputed": 10372219037.28,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 214088,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2124558340.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 216843,
+      "distance_uncertain": false,
+      "mhi_recomputed": 7080219158.4,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 6494,
+      "distance_uncertain": false,
+      "mhi_recomputed": 5618082095.08,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 217497,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2185492298.36,
+      "state": "RFI_NOTCH_MASK"
+    },
+    {
+      "agcnr": 731746,
+      "distance_uncertain": false,
+      "mhi_recomputed": 5174139012.4800005,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 215905,
+      "distance_uncertain": false,
+      "mhi_recomputed": 41728199.76,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 719378,
+      "distance_uncertain": false,
+      "mhi_recomputed": 6355957900.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 215312,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1348143888.12,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 731776,
+      "distance_uncertain": false,
+      "mhi_recomputed": 346471969.96,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 741200,
+      "distance_uncertain": false,
+      "mhi_recomputed": 6664302604.16,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 217034,
+      "distance_uncertain": false,
+      "mhi_recomputed": 7552162688.44,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 214345,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1055858693.04,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 210605,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4741148738.280001,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 217080,
+      "distance_uncertain": false,
+      "mhi_recomputed": 10093525111.44,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 210650,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4701781274.079999,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 210709,
+      "distance_uncertain": false,
+      "mhi_recomputed": 18157155774.399998,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 217190,
+      "distance_uncertain": false,
+      "mhi_recomputed": 5471409244.400001,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 214120,
+      "distance_uncertain": false,
+      "mhi_recomputed": 12014517370.880001,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 212519,
+      "distance_uncertain": false,
+      "mhi_recomputed": 8286097329.440001,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 731804,
+      "distance_uncertain": false,
+      "mhi_recomputed": 44194036.48,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 215648,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2552734293.12,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 212359,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1870398573.0400002,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 6853,
+      "distance_uncertain": false,
+      "mhi_recomputed": 5280036712.52,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 219185,
+      "distance_uncertain": false,
+      "mhi_recomputed": 9646071918.68,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 741584,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1369557312.96,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 210927,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3001972862.6799994,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 214986,
+      "distance_uncertain": false,
+      "mhi_recomputed": 326309392.64,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 6965,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2917111438.9999995,
+      "state": "RFI_NOTCH_MASK"
+    },
+    {
+      "agcnr": 213151,
+      "distance_uncertain": false,
+      "mhi_recomputed": 800047535.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 741708,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4158457800.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 741754,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2620804222.08,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 220009,
+      "distance_uncertain": false,
+      "mhi_recomputed": 5821187554.08,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 221587,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3306439802.8799996,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 226852,
+      "distance_uncertain": false,
+      "mhi_recomputed": 5162677473.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 226593,
+      "distance_uncertain": true,
+      "mhi_recomputed": 70402368.96000001,
+      "state": "DISTANCE_UNCERTAIN"
+    },
+    {
+      "agcnr": 226963,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2727496812.96,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 731970,
+      "distance_uncertain": false,
+      "mhi_recomputed": 347524230.24,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 222399,
+      "distance_uncertain": false,
+      "mhi_recomputed": 9367540816.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 220196,
+      "distance_uncertain": false,
+      "mhi_recomputed": 947793355.1999999,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 7227,
+      "distance_uncertain": false,
+      "mhi_recomputed": 129441773.48,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 227094,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2379148878.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 220255,
+      "distance_uncertain": false,
+      "mhi_recomputed": 285611942.88,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 226051,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4473530439.12,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 7334,
+      "distance_uncertain": false,
+      "mhi_recomputed": 13504169851.92,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 7347,
+      "distance_uncertain": false,
+      "mhi_recomputed": 8699580795.36,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 225495,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4888443196.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 229052,
+      "distance_uncertain": true,
+      "mhi_recomputed": 10844079.0,
+      "state": "DISTANCE_UNCERTAIN"
+    },
+    {
+      "agcnr": 7427,
+      "distance_uncertain": true,
+      "mhi_recomputed": 88443486.08,
+      "state": "DISTANCE_UNCERTAIN"
+    },
+    {
+      "agcnr": 220473,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1489800202.24,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 7476,
+      "distance_uncertain": false,
+      "mhi_recomputed": 365985115.88,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 225930,
+      "distance_uncertain": false,
+      "mhi_recomputed": 11030493329.88,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 724831,
+      "distance_uncertain": true,
+      "mhi_recomputed": 169525131.84,
+      "state": "DISTANCE_UNCERTAIN"
+    },
+    {
+      "agcnr": 7557,
+      "distance_uncertain": true,
+      "mhi_recomputed": 1652610734.0799994,
+      "state": "DISTANCE_UNCERTAIN"
+    },
+    {
+      "agcnr": 224884,
+      "distance_uncertain": false,
+      "mhi_recomputed": 9523272580.92,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 220660,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1282842000.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 227967,
+      "distance_uncertain": false,
+      "mhi_recomputed": 250376831.99999997,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 225153,
+      "distance_uncertain": false,
+      "mhi_recomputed": 5114162320.48,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 7704,
+      "distance_uncertain": true,
+      "mhi_recomputed": 131722617.07999998,
+      "state": "DISTANCE_UNCERTAIN"
+    },
+    {
+      "agcnr": 732167,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1583648093.1599998,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 226420,
+      "distance_uncertain": false,
+      "mhi_recomputed": 10023262052.76,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 229366,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1979040000.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 220864,
+      "distance_uncertain": false,
+      "mhi_recomputed": 5358674880.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 742532,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2927356505.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 728273,
+      "distance_uncertain": false,
+      "mhi_recomputed": 733413376.0,
+      "state": "RFI_NOTCH_MASK"
+    },
+    {
+      "agcnr": 747974,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2495626573.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 229353,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2022676065.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 732263,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1310108223.6,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 7937,
+      "distance_uncertain": false,
+      "mhi_recomputed": 7682547333.12,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 228094,
+      "distance_uncertain": false,
+      "mhi_recomputed": 174329675.52,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 222221,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3699092930.3999996,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 7999,
+      "distance_uncertain": false,
+      "mhi_recomputed": 8323916454.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 8015,
+      "distance_uncertain": false,
+      "mhi_recomputed": 10440266961.2,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 728415,
+      "distance_uncertain": false,
+      "mhi_recomputed": 10303082782.720001,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 227974,
+      "distance_uncertain": true,
+      "mhi_recomputed": 48042232.64000001,
+      "state": "DISTANCE_UNCERTAIN"
+    },
+    {
+      "agcnr": 221209,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4098468150.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 227757,
+      "distance_uncertain": false,
+      "mhi_recomputed": 10867050000.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 728520,
+      "distance_uncertain": false,
+      "mhi_recomputed": 9347380618.24,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 8153,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3901496796.16,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 234235,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2996741529.6,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 234273,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3278873542.68,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 742758,
+      "distance_uncertain": false,
+      "mhi_recomputed": 867375088.36,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 728652,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4901820705.360001,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 232081,
+      "distance_uncertain": false,
+      "mhi_recomputed": 856496117.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 233301,
+      "distance_uncertain": false,
+      "mhi_recomputed": 560693790.88,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 232857,
+      "distance_uncertain": false,
+      "mhi_recomputed": 11107760281.800001,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 231298,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2393397023.6000004,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 234379,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1769753692.8000002,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 8341,
+      "distance_uncertain": false,
+      "mhi_recomputed": 7740682198.56,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 232771,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1611747633.96,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 230238,
+      "distance_uncertain": false,
+      "mhi_recomputed": 9255271196.16,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 232889,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3551754815.9999995,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 230275,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3536901696.72,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 742952,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3606166942.28,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 233800,
+      "distance_uncertain": false,
+      "mhi_recomputed": 18219537848.16,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 238627,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3572383410.12,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 230347,
+      "distance_uncertain": false,
+      "mhi_recomputed": 9812558116.800001,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 232401,
+      "distance_uncertain": false,
+      "mhi_recomputed": 12266906980.8,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 732652,
+      "distance_uncertain": false,
+      "mhi_recomputed": 5258766344.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 232901,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1944125587.84,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 743070,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2130244593.1200001,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 233642,
+      "distance_uncertain": false,
+      "mhi_recomputed": 15778158552.12,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 233884,
+      "distance_uncertain": false,
+      "mhi_recomputed": 6219181686.48,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 234990,
+      "distance_uncertain": false,
+      "mhi_recomputed": 7059831041.2,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 743144,
+      "distance_uncertain": false,
+      "mhi_recomputed": 6236875953.28,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 231433,
+      "distance_uncertain": false,
+      "mhi_recomputed": 8862933018.72,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 743201,
+      "distance_uncertain": false,
+      "mhi_recomputed": 6920937961.679999,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 235085,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1121552501.76,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 232943,
+      "distance_uncertain": false,
+      "mhi_recomputed": 5426345231.36,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 233517,
+      "distance_uncertain": false,
+      "mhi_recomputed": 6428244880.4800005,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 238848,
+      "distance_uncertain": false,
+      "mhi_recomputed": 806111619.84,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 239062,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2513153045.48,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 729269,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4946265561.599999,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 233252,
+      "distance_uncertain": false,
+      "mhi_recomputed": 7728771699.719999,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 235386,
+      "distance_uncertain": false,
+      "mhi_recomputed": 5935762944.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 238637,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4591829675.52,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 743678,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3141424761.8399997,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 8865,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3988134054.84,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 239147,
+      "distance_uncertain": false,
+      "mhi_recomputed": 384107538.56,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 743781,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3851200248.4799995,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 243904,
+      "distance_uncertain": false,
+      "mhi_recomputed": 9431791881.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 249092,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1070566400.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 8951,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4707174912.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 8983,
+      "distance_uncertain": false,
+      "mhi_recomputed": 9440845400.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 240067,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3392695978.5600004,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 242062,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2243853222.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 726125,
+      "distance_uncertain": false,
+      "mhi_recomputed": 5575003176.96,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 240142,
+      "distance_uncertain": false,
+      "mhi_recomputed": 9148413496.8,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 241425,
+      "distance_uncertain": false,
+      "mhi_recomputed": 9136739964.439999,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 243051,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1938516800.0000002,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 241140,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2429782215.88,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 240223,
+      "distance_uncertain": false,
+      "mhi_recomputed": 17153378558.2,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 243106,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4296781316.52,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 9162,
+      "distance_uncertain": false,
+      "mhi_recomputed": 44722752282.880005,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 9180,
+      "distance_uncertain": false,
+      "mhi_recomputed": 6142371539.400001,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 244204,
+      "distance_uncertain": false,
+      "mhi_recomputed": 7988656405.32,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 242514,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1591136945.44,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 244270,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3029712336.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 714078,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3991407033.5999994,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 9259,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4186868615.52,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 748505,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1051983450.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 9306,
+      "distance_uncertain": false,
+      "mhi_recomputed": 874738625.0,
+      "state": "RFI_NOTCH_MASK"
+    },
+    {
+      "agcnr": 249177,
+      "distance_uncertain": false,
+      "mhi_recomputed": 156025982.20000005,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 726665,
+      "distance_uncertain": false,
+      "mhi_recomputed": 8193649680.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 241275,
+      "distance_uncertain": false,
+      "mhi_recomputed": 868036629.6000001,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 244511,
+      "distance_uncertain": false,
+      "mhi_recomputed": 7773322788.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 726715,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3597308217.36,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 732985,
+      "distance_uncertain": false,
+      "mhi_recomputed": 432402428.6399999,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 733000,
+      "distance_uncertain": false,
+      "mhi_recomputed": 8802755548.400002,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 244710,
+      "distance_uncertain": false,
+      "mhi_recomputed": 11744720078.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 244770,
+      "distance_uncertain": false,
+      "mhi_recomputed": 6668986662.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 745164,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3832476433.2399993,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 241644,
+      "distance_uncertain": false,
+      "mhi_recomputed": 5520575618.88,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 9491,
+      "distance_uncertain": false,
+      "mhi_recomputed": 10750934021.68,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 246118,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2498245102.08,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 244953,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3233507089.92,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 240705,
+      "distance_uncertain": false,
+      "mhi_recomputed": 6021013201.92,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 242139,
+      "distance_uncertain": false,
+      "mhi_recomputed": 7480071067.480002,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 242634,
+      "distance_uncertain": false,
+      "mhi_recomputed": 7129871504.999999,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 242639,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3922355123.8399997,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 248934,
+      "distance_uncertain": false,
+      "mhi_recomputed": 21027886785.36,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 241716,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4697554892.8,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 240975,
+      "distance_uncertain": false,
+      "mhi_recomputed": 9138879518.720001,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 745900,
+      "distance_uncertain": false,
+      "mhi_recomputed": 16600136253.44,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 241029,
+      "distance_uncertain": false,
+      "mhi_recomputed": 15055959100.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 716133,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4920998239.08,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 250032,
+      "distance_uncertain": false,
+      "mhi_recomputed": 5749211471.36,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 252665,
+      "distance_uncertain": false,
+      "mhi_recomputed": 6983353349.28,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 250086,
+      "distance_uncertain": false,
+      "mhi_recomputed": 25759546875.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 252975,
+      "distance_uncertain": false,
+      "mhi_recomputed": 9956138599.68,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 258396,
+      "distance_uncertain": false,
+      "mhi_recomputed": 7227339225.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 746285,
+      "distance_uncertain": false,
+      "mhi_recomputed": 6503717243.64,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 250329,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2728178615.8,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 250373,
+      "distance_uncertain": false,
+      "mhi_recomputed": 9498684022.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 257891,
+      "distance_uncertain": false,
+      "mhi_recomputed": 20321394478.96,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 253784,
+      "distance_uncertain": false,
+      "mhi_recomputed": 17967145788.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 253283,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4791524989.44,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 250575,
+      "distance_uncertain": false,
+      "mhi_recomputed": 6944256754.400001,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 746627,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2110766975.68,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 253334,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2192604661.84,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 250888,
+      "distance_uncertain": false,
+      "mhi_recomputed": 10090351720.8,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 734030,
+      "distance_uncertain": false,
+      "mhi_recomputed": 5689300158.360001,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 9898,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4925461893.12,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 257922,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1010104913.8800001,
+      "state": "RFI_NOTCH_MASK"
+    },
+    {
+      "agcnr": 251721,
+      "distance_uncertain": false,
+      "mhi_recomputed": 15745957875.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 727227,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3656674469.76,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 252842,
+      "distance_uncertain": false,
+      "mhi_recomputed": 11637346273.28,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 715119,
+      "distance_uncertain": false,
+      "mhi_recomputed": 8010094921.56,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 251214,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2613649215.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 257942,
+      "distance_uncertain": false,
+      "mhi_recomputed": 7270671366.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 253567,
+      "distance_uncertain": false,
+      "mhi_recomputed": 9823957764.16,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 258646,
+      "distance_uncertain": false,
+      "mhi_recomputed": 5106851464.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 252931,
+      "distance_uncertain": false,
+      "mhi_recomputed": 7448314944.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 258043,
+      "distance_uncertain": false,
+      "mhi_recomputed": 15123127057.920002,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 252353,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3628487003.0399995,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 267936,
+      "distance_uncertain": false,
+      "mhi_recomputed": 8732761380.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 267946,
+      "distance_uncertain": false,
+      "mhi_recomputed": 11174979200.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 267952,
+      "distance_uncertain": false,
+      "mhi_recomputed": 7119943580.16,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 262520,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4430453877.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 268302,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4810805739.520001,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 263349,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2066729283.3600004,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 263497,
+      "distance_uncertain": false,
+      "mhi_recomputed": 17227673251.2,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 267981,
+      "distance_uncertain": false,
+      "mhi_recomputed": 8506531380.48,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 268148,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1039415909.88,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 260388,
+      "distance_uncertain": false,
+      "mhi_recomputed": 7183571011.96,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 262561,
+      "distance_uncertain": false,
+      "mhi_recomputed": 9767276762.76,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 261403,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2426443269.12,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 268168,
+      "distance_uncertain": false,
+      "mhi_recomputed": 9153790360.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 268226,
+      "distance_uncertain": false,
+      "mhi_recomputed": 5116247003.520001,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 265059,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4105396557.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 310762,
+      "distance_uncertain": false,
+      "mhi_recomputed": 5348195863.2,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 311173,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4078915281.92,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 310247,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4422558049.28,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 323268,
+      "distance_uncertain": false,
+      "mhi_recomputed": 7401015511.04,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 748681,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2323368716.76,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 321306,
+      "distance_uncertain": false,
+      "mhi_recomputed": 5630829445.12,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 748695,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2827163882.52,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 322150,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4110781807.56,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 321476,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3292322556.64,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 748705,
+      "distance_uncertain": false,
+      "mhi_recomputed": 5091705776.639999,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 320220,
+      "distance_uncertain": false,
+      "mhi_recomputed": 18867181703.840004,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 729769,
+      "distance_uncertain": false,
+      "mhi_recomputed": 11813395428.28,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 12084,
+      "distance_uncertain": false,
+      "mhi_recomputed": 10368559226.880001,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 323196,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2681825658.72,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 320625,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4847941200.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 321429,
+      "distance_uncertain": false,
+      "mhi_recomputed": 356878963.84,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 322735,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1336930011.3600001,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 323466,
+      "distance_uncertain": false,
+      "mhi_recomputed": 9565902728.16,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 321383,
+      "distance_uncertain": false,
+      "mhi_recomputed": 784483539.8400002,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 320401,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4119683505.92,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 323245,
+      "distance_uncertain": false,
+      "mhi_recomputed": 6454839691.2,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 321226,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1019702056.32,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 323332,
+      "distance_uncertain": false,
+      "mhi_recomputed": 549208338.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 321563,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3868308483.84,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 12303,
+      "distance_uncertain": false,
+      "mhi_recomputed": 12870006509.920002,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 335190,
+      "distance_uncertain": false,
+      "mhi_recomputed": 191105714.88,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 333356,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2204634162.24,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 331156,
+      "distance_uncertain": false,
+      "mhi_recomputed": 6450260334.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 337045,
+      "distance_uncertain": false,
+      "mhi_recomputed": 7376635246.08,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 12382,
+      "distance_uncertain": false,
+      "mhi_recomputed": 7666585244.64,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 331834,
+      "distance_uncertain": false,
+      "mhi_recomputed": 9594790021.12,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 332462,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3030777248.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 12422,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1592747577.72,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 12442,
+      "distance_uncertain": false,
+      "mhi_recomputed": 11464698593.279999,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 12461,
+      "distance_uncertain": false,
+      "mhi_recomputed": 18983697000.6,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 331742,
+      "distance_uncertain": false,
+      "mhi_recomputed": 7542685937.6,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 335960,
+      "distance_uncertain": false,
+      "mhi_recomputed": 8348782267.000002,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 333378,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4817367859.2,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 333276,
+      "distance_uncertain": false,
+      "mhi_recomputed": 836881804.4399999,
+      "state": "RFI_NOTCH_MASK"
+    },
+    {
+      "agcnr": 335967,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3052261612.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 336797,
+      "distance_uncertain": false,
+      "mhi_recomputed": 8905337202.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 333284,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4508764607.6,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 330428,
+      "distance_uncertain": false,
+      "mhi_recomputed": 17675109033.12,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 12598,
+      "distance_uncertain": false,
+      "mhi_recomputed": 18369452672.64,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 332916,
+      "distance_uncertain": false,
+      "mhi_recomputed": 2394761288.96,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 334955,
+      "distance_uncertain": false,
+      "mhi_recomputed": 7776462040.200001,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 331884,
+      "distance_uncertain": false,
+      "mhi_recomputed": 26972346055.2,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 334493,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1445598744.36,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 332946,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1784983795.6399999,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 12685,
+      "distance_uncertain": false,
+      "mhi_recomputed": 5328433287.559999,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 330588,
+      "distance_uncertain": false,
+      "mhi_recomputed": 13244445660.6,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 333177,
+      "distance_uncertain": false,
+      "mhi_recomputed": 1526746900.0,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 630746,
+      "distance_uncertain": false,
+      "mhi_recomputed": 9979172269.279999,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 334983,
+      "distance_uncertain": false,
+      "mhi_recomputed": 3442876328.32,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 330818,
+      "distance_uncertain": false,
+      "mhi_recomputed": 6564478601.44,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 333421,
+      "distance_uncertain": false,
+      "mhi_recomputed": 4130123978.5600004,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 333424,
+      "distance_uncertain": false,
+      "mhi_recomputed": 6019321405.44,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 335247,
+      "distance_uncertain": false,
+      "mhi_recomputed": 556951049.2800001,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 334347,
+      "distance_uncertain": false,
+      "mhi_recomputed": 10297535109.52,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 331930,
+      "distance_uncertain": false,
+      "mhi_recomputed": 5485420894.72,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 334791,
+      "distance_uncertain": false,
+      "mhi_recomputed": 7651254540.6,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 335026,
+      "distance_uncertain": false,
+      "mhi_recomputed": 7354690307.64,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    },
+    {
+      "agcnr": 332965,
+      "distance_uncertain": false,
+      "mhi_recomputed": 509266174.71999997,
+      "state": "UNRESOLVED_INTEGRATED_ONLY"
+    }
+  ],
+  "schema": "hi1-kinematics-1.0",
+  "state_counts": {
+    "DISTANCE_UNCERTAIN": 1305,
+    "FACE_ON_UNCONSTRAINED": 0,
+    "GALACTIC_HI_MASK": 25,
+    "KINEMATIC_OUTLIER_LEAD": 0,
+    "OPTICALLY_FAINT_HI_CANDIDATE": 0,
+    "RESOLVED_ROTATION_CURVE": 0,
+    "RFI_NOTCH_MASK": 437,
+    "UNRESOLVED_INTEGRATED_ONLY": 29735
+  }
+}
