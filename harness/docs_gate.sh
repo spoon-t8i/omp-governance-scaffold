@@ -1612,6 +1612,20 @@ yes_ 'the index card, README row and llms.txt entry all carry the Module 4 ceili
      "$(grep -q 'Module 4' docs/index.html && grep -q 'Module 4' README.md \
          && [ "$(grep -c 'Module 4' docs/llms.txt)" -eq 2 ] \
        && printf yes || printf no)"
+# WAIVED 2026-12-31 (operator): the chime_vendor PIN-STALE red below, and the downstream
+# --mutant-prereg-stale-chime runner arm, are C1-generation debt, not regressions. C1 vendored
+# harness/vendor/chime_frb_cat2 at audit f3e2af7 with 56-pin sums; the audit's C2M era replaced
+# run/preflight/SHA256SUMS with 7 pins and moved main to 67ddfdc, so --verify-vendor reports
+# PIN-STALE (pin.source_head f3e2af7 != live HEAD, src/tools/chime_vendor.py:434). A re-sync
+# cannot green this: derive_manifest prefers the stale pin (src/tools/chime_vendor.py:217), so a
+# re-sync at the new HEAD writes an inconsistent pin/manifest pair (MANIFEST-DRIFT, :430), and
+# --check still demands the 56-pin sums the C2M work replaced (SUMS-DRIFT, :456). Both reds
+# reproduce on a clean clone at pre-C2P scaffold commit dbe60ff. The mutant mode is downstream
+# only: its clean control runs this same --verify-vendor, and mutant-mode exit requires FAIL=0.
+# Lifting requires a human-scheduled C1 generation update: re-derive the C1 governance pages,
+# rules and sums at a current audit HEAD, then re-seal via the cpsync sequence (--sync-vendor ->
+# chime_docs_gen --write -> bundle_docs.py -> verify arms). Until then the default run is
+# expected to fail exactly these two checks; any third FAIL is a regression.
 yes_ 'chime_vendor verifies the vendored CHIME/FRB receipts against sums, pin and the audit digests' \
      "$(yesrc python3 "$CVTOOL" --verify-vendor)"
 yes_ 'chime_vendor re-derives the seam metrics, both sweeps, the packet and the marginals from bytes' \
@@ -4408,6 +4422,8 @@ PY
   out="$(python3 "$CVTOOL" --check --root "$root" 2>&1)"; rc=$?
   [ $rc -ne 0 ] && [[ "$out" == *"PREREG-DRIFT"* ]] && yes=yes || yes=no
   yes_ 'the CHIME prereg arm refuses a rulebook whose bytes no longer match its sealed digest' "$yes"
+  # WAIVED: this control inherits the C1 PIN-STALE red documented above the chime_vendor
+  # verify arm; it is the sole reason --mutant-prereg-stale-chime rejects with 0 until lift.
   yes=no
   out="$(python3 "$CVTOOL" --verify-vendor 2>&1)"; rc=$?
   [ $rc -eq 0 ] && [[ "$out" == *"VERIFY-OK"* ]] && yes=yes || yes=no
