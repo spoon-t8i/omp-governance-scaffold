@@ -4964,8 +4964,8 @@ ok = all(pathlib.Path("docs/" + p).read_text(encoding="utf-8") in full
 print("yes" if ok else "no")
 PYC
 )"
-yes_ 'all six repeater-audit figure embeds are live on both served tracks with zero raw <img> tags' \
-     "$(n=0; for g in c2p_fig1_hygiene_funnel.png c2p_fig2_spectral_scattering.png c2p_fig3_coverage_selection.png; do for p in "$C2PENG" "$C2PPLAIN"; do grep -q "$g" "$DOCS/$p" && n=$((n + 1)); done; done; m=$(grep -c '<img' "$DOCS/$C2PENG" "$DOCS/$C2PPLAIN" | awk -F: '{s+=$2} END {print s}'); [ "$n" -eq 6 ] && [ "${m:-0}" -eq 0 ] && printf yes || printf no)"
+yes_ 'all ten repeater-audit figure embeds are live on both served tracks with zero raw <img> tags' \
+     "$(n=0; for g in c2p_fig1_hygiene_funnel.png c2p_fig2_spectral_scattering.png c2p_fig3_coverage_selection.png c2p_fig4_morph_confound.png c2p_fig5_epoch_coverage.png; do for p in "$C2PENG" "$C2PPLAIN"; do grep -q "$g" "$DOCS/$p" && n=$((n + 1)); done; done; m=$(grep -c '<img' "$DOCS/$C2PENG" "$DOCS/$C2PPLAIN" | awk -F: '{s+=$2} END {print s}'); [ "$n" -eq 10 ] && [ "${m:-0}" -eq 0 ] && printf yes || printf no)"
 yes_ 'the C2PG sandbox leaves zero .c2pg-* strays in the audit repo after the gate run' \
      "$([ -z "$(find "$C2PROOT" -maxdepth 1 -name '.c2pg-*' 2>/dev/null)" ] && printf yes || printf no)"
 

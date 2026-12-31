@@ -2,35 +2,53 @@
  "artifact": "C2P-FIG-MANIFEST",
  "detail": {
   "docs/assets/c2p/c2p_fig1_hygiene_funnel.png": {
-   "bytes": 76311,
+   "bytes": 75599,
    "px": [
     1890,
     825
    ],
-   "sha256": "1f0a7606d838139e6f74c4442df4cc6cfecf5da9f68c98e4709a1d0bbb2d726e"
+   "sha256": "89bb87c18195f6aa38aa4a354edb2919afffb80d92fa043980d3f1adba05f01a"
   },
   "docs/assets/c2p/c2p_fig2_spectral_scattering.png": {
-   "bytes": 112363,
+   "bytes": 117139,
    "px": [
     1890,
     825
    ],
-   "sha256": "f87c30d9444d5b25396ce9065a0b2fa1156ec770a2f5b5ce1a1f6e65b5a6fa7c"
+   "sha256": "1203880d2809651e2bc6a70160a8129d02adf6f30e8835b6aa22d7c987d4b470"
   },
   "docs/assets/c2p/c2p_fig3_coverage_selection.png": {
-   "bytes": 72153,
+   "bytes": 71440,
    "px": [
     1890,
     825
    ],
-   "sha256": "18b28cb601d582eeafcfb4aafae5ad402db283c144e3a34d2eea95a72d55a980"
+   "sha256": "7d2511fc7c64166230b055568742a0f435e39b9e842905aec80e497609501e39"
+  },
+  "docs/assets/c2p/c2p_fig4_morph_confound.png": {
+   "bytes": 120423,
+   "px": [
+    1890,
+    825
+   ],
+   "sha256": "8093850ecea9278230fd523902c3fd8458df7874beaca95ad972190e14aa2110"
+  },
+  "docs/assets/c2p/c2p_fig5_epoch_coverage.png": {
+   "bytes": 110731,
+   "px": [
+    1890,
+    825
+   ],
+   "sha256": "f4bb6461808484b14f349712226338c7a36a27ac7cea6eca8f11e6b4631d5962"
   }
  },
  "dpi": 150,
  "figures": [
   "c2p_fig1_hygiene_funnel.png",
   "c2p_fig2_spectral_scattering.png",
-  "c2p_fig3_coverage_selection.png"
+  "c2p_fig3_coverage_selection.png",
+  "c2p_fig4_morph_confound.png",
+  "c2p_fig5_epoch_coverage.png"
  ],
  "generated_by": "src/c2p_figures.py",
  "inputs": {

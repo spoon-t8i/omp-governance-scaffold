@@ -104,7 +104,40 @@ first (human ruling 2026-12-30). For
 of the 75 leads scattering cannot even be separated from
 intrinsic width, so a narrow profile is not evidence of a clean source.
 
+A second trap is baked into the width numbers themselves. Burst width and
+bandwidth in this catalog are outputs of a fitted spectral model, not readings
+from instrument channels, and `3619` rows have
+that model's contour pinned to the very edge of the
+`400.2`-`800.2` MHz band
+(`72.95`% of the rows that carry a model at all): a narrow
+profile there is an instrument limit, not a property of the source. Of the
+`4389` distinct edge frequencies the catalog publishes,
+`5` do not land on the dyadic grid
+(`4.88e-04` MHz) that the rest follow, so comparing two rows can
+mean comparing two resolutions.
+
 ![C2P figure 2: spectral provenance, scattering bound, routing ladder](../assets/c2p/c2p_fig2_spectral_scattering.png)
+
+![C2P figure 4: morphology space, missing discriminators, confounder annotations](../assets/c2p/c2p_fig4_morph_confound.png)
+
+Plotting the same leads makes the routing visible: contour width against
+scattering, coloured by triage label, with the frozen narrowness and scattering
+thresholds drawn as reference lines - and only leads that carry an uncensored
+contour can be drawn at all. The counts beside it say why the triage argues about
+confounders rather than shapes: on most leads the discriminator simply does not
+exist. The annotation panel heads with `BANDWIDTH_IS_MODEL_DERIVED_NOT_CHANNEL_MEASURED` on
+`75` leads - the contour is a model output, not a
+channel measurement, so narrowness alone is never a repeater argument. Text drawn
+inside the figures is abbreviated for space; every code spelled out in this page
+and in the receipts is verbatim.
+
+The band-bottom constraint is the same story as a single number: the catalog
+quotes its scattering time at `400.2`
+MHz, the bottom edge of the band, so every scattering figure here is an upper
+bound over the band, never an average across it.
+`27` leads carry that annotation and
+`46` carry a scattering time of exactly zero - a
+floor, not a measurement.
 
 ## Stage 4: does another catalog already have our leads?
 
@@ -126,6 +159,19 @@ metadata (`basecat1`: false, `outriggers1`: false),
 so absence may mean "never searched" rather than "searched and missed":
 "neither basecat1 nor outriggers1 ships per-source coverage metadata; absence from a catalog is not a non-detection claim, so unmatched leads are NOT_IN_PUBLIC_CATALOG". "basecat1 selects on baseband-voltage availability and outriggers1 on targeted KKO follow-up; neither selection is comparable to the Cat2 pools, so no population-level rate or fraction claim is made anywhere in this receipt". This report states a
 coverage result, not a rate.
+
+The years say it more plainly. `3` leads carry a name year of
+`2018` and `6` of `2019`, the baseband catalog's window, while
+`20` are named for `2020` and `21` for `2021` - years
+no public catalog in this chain covers at all. The outrigger catalog is just as
+narrow at the other end: `1` of its records carry `2022`,
+`80` carry `2023` and `2` carry `2024`, while
+`13` of our leads are named for `2022` and `12` for
+`2023`, none for `2024`. Two catalogs sampled for other reasons overlap our leads
+only where their windows happen to fall, and a year with no records there is not
+a year nothing happened.
+
+![C2P figure 5: coverage years, in-window leads, control joins](../assets/c2p/c2p_fig5_epoch_coverage.png)
 
 ![C2P figure 3: coverage windows and selection classes](../assets/c2p/c2p_fig3_coverage_selection.png)
 
