@@ -1,0 +1,79 @@
+{
+ "artifact": "C2P-FIG-MANIFEST",
+ "detail": {
+  "docs/assets/c2p/c2p_fig1_hygiene_funnel.png": {
+   "bytes": 76311,
+   "px": [
+    1890,
+    825
+   ],
+   "sha256": "1f0a7606d838139e6f74c4442df4cc6cfecf5da9f68c98e4709a1d0bbb2d726e"
+  },
+  "docs/assets/c2p/c2p_fig2_spectral_scattering.png": {
+   "bytes": 112363,
+   "px": [
+    1890,
+    825
+   ],
+   "sha256": "f87c30d9444d5b25396ce9065a0b2fa1156ec770a2f5b5ce1a1f6e65b5a6fa7c"
+  },
+  "docs/assets/c2p/c2p_fig3_coverage_selection.png": {
+   "bytes": 72153,
+   "px": [
+    1890,
+    825
+   ],
+   "sha256": "18b28cb601d582eeafcfb4aafae5ad402db283c144e3a34d2eea95a72d55a980"
+  }
+ },
+ "dpi": 150,
+ "figures": [
+  "c2p_fig1_hygiene_funnel.png",
+  "c2p_fig2_spectral_scattering.png",
+  "c2p_fig3_coverage_selection.png"
+ ],
+ "generated_by": "src/c2p_figures.py",
+ "inputs": {
+  "git://67ddfdc/subject": {
+   "bytes": 124,
+   "sha256": "4fd89c4769c4fd8000fcb23ca693d7a0946f7de4bf76dc87f9254db00b20db3c"
+  },
+  "run/receipts/c2m1_catalog_receipt.json": {
+   "bytes": 8533,
+   "sha256": "1c3ff828bc13f220704d6df44f8650b9ea84fe5a58b9a4b1b8a9b6da27f6a283"
+  },
+  "run/receipts/c2m1g_verdict.json": {
+   "bytes": 6810,
+   "sha256": "f799d5ecc790fb962f4d376b68fd168135d43556f32fbb35d5a7b60c01212287"
+  },
+  "run/receipts/c2m2_repeater_receipt.json": {
+   "bytes": 101717,
+   "sha256": "0d65da9451c363fa9549693b72ab6be6ac4addd0531cd7a58f75fc0c7f55285c"
+  },
+  "run/receipts/c2m2g_verdict.json": {
+   "bytes": 10687,
+   "sha256": "c4a0f9c42a910c09d6e3b7618efe24f2519199d4943967a2a65c64dd530b1d50"
+  },
+  "run/receipts/c2m3_morphology_receipt.json": {
+   "bytes": 379377,
+   "sha256": "d363837fdf0a791d3dfefd3a40be7c8d0bb07af99c897042e9fb1ca8bfa81607"
+  },
+  "run/receipts/c2m3g_verdict.json": {
+   "bytes": 34949,
+   "sha256": "b4dff8aeb5deb51aa7066b9562b17f3763002b589501d9940726e29f2480d88e"
+  },
+  "run/receipts/c2m4_external_receipt.json": {
+   "bytes": 49432,
+   "sha256": "292079f495c00edca4722db12ed139ad3ca78c7ceb1a52eba4254a31457ba211"
+  },
+  "run/receipts/c2m4g_verdict.json": {
+   "bytes": 24653,
+   "sha256": "e7377642dd1e0cd73a777422daceeb41d6149679dc26b0f5e95b357635cb93f4"
+  }
+ },
+ "schema_version": 1,
+ "size_px": [
+  1890,
+  825
+ ]
+}

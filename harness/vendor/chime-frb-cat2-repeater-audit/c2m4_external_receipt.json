@@ -1,0 +1,1440 @@
+{
+  "artifact": "c2m4_external_receipt",
+  "contract": {
+    "path": "run/preflight/PREFLIGHT_C2M4.md",
+    "sha256": "fa26005831537c884720d53b930a13403a92309c6d7996832cf76be61f0f480e",
+    "status": "S7 signed off by human 2026-12-30"
+  },
+  "coverage_policy": {
+    "classes_emitted": [
+      "MATCHED",
+      "NOT_IN_PUBLIC_CATALOG"
+    ],
+    "coverage_metadata_available": {
+      "basecat1": false,
+      "outriggers1": false
+    },
+    "prohibited": [
+      "OBSERVED_NOT_DETECTED",
+      "NOT_OBSERVED"
+    ],
+    "reason": "neither basecat1 nor outriggers1 ships per-source coverage metadata; absence from a catalog is not a non-detection claim, so unmatched leads are NOT_IN_PUBLIC_CATALOG"
+  },
+  "engine": "src/c2m4_outrigger_baseband_audit.py",
+  "epistemics": {
+    "host_fields_are_characterization_only": true,
+    "host_proof_published": 0,
+    "lead_not_verdict": true,
+    "polarization_fields_are_characterization_only": true,
+    "population_claims": [],
+    "population_rate_claim_prohibited": true,
+    "repeater_verdict_published": 0,
+    "selection_comparability_note": "basecat1 selects on baseband-voltage availability and outriggers1 on targeted KKO follow-up; neither selection is comparable to the Cat2 pools, so no population-level rate or fraction claim is made anywhere in this receipt"
+  },
+  "hygiene": {
+    "c2m1_source_state_counts": {
+      "APPARENT_ONE_OFF_CLEAN": 72,
+      "KNOWN_REPEATER_BURST": 3
+    },
+    "coverage_class_counts": {
+      "MATCHED": 1,
+      "NOT_IN_PUBLIC_CATALOG": 74
+    },
+    "evidence_role_counts": {
+      "CHARACTERIZATION_ONLY": 11,
+      "POSITIONAL_CONTEXT_ONLY": 8
+    },
+    "label_counts": {
+      "AMBIGUOUS_INCOMPLETE_DATA": 29,
+      "MORPHOLOGY_CONSISTENT_LEAD": 9,
+      "NONREPEATER_LIKE_REJECTED": 4,
+      "SCATTERING_OR_GALACTIC_CONFOUNDED": 33
+    },
+    "matched_catalog_counts": {
+      "None": 74,
+      "basecat1": 1
+    },
+    "n_host_proof_non_null": 0,
+    "n_verdict_non_null": 0,
+    "outriggers_csv_json_names_equal": true,
+    "sentinel_tag_counts": {
+      "minus9999-sentinel": 1,
+      "numeric": 18
+    }
+  },
+  "join": {
+    "key": "tns_name",
+    "mode": "exact string equality only; no fuzzy sky match; no coordinate conversion; one source counted once"
+  },
+  "join_census": {
+    "basecat_x_cat2": {
+      "matched_state_counts": {
+        "APPARENT_ONE_OFF_CLEAN": 99,
+        "EXCLUDED_ARTIFACT": 25,
+        "KNOWN_REPEATER_BURST": 15,
+        "SIDELOBE_SUSPECT": 1
+      },
+      "n_absent": 0,
+      "n_matched": 140
+    },
+    "in_window_basecat": {
+      "n_leads": 9,
+      "n_leads_matched": 1,
+      "years": [
+        2018,
+        2019
+      ]
+    },
+    "in_window_outriggers": {
+      "n_leads": 25,
+      "n_leads_matched": 0,
+      "years": [
+        2022,
+        2023,
+        2024
+      ]
+    },
+    "leads_x_basecat": {
+      "n": 1,
+      "tns_names": [
+        "FRB20190111B"
+      ]
+    },
+    "leads_x_outriggers": {
+      "n": 0,
+      "tns_names": []
+    },
+    "n_basecat_records": 140,
+    "n_cat2_sources": 4539,
+    "n_leads": 75,
+    "n_outrigger_records": 83,
+    "n_unique_lead_names": 75,
+    "outriggers_x_cat2": {
+      "matched_state_counts": {
+        "APPARENT_ONE_OFF_CLEAN": 18,
+        "EXCLUDED_ARTIFACT": 5
+      },
+      "n_absent": 60,
+      "n_matched": 23
+    },
+    "stem_year_census": {
+      "basecat1": {
+        "2018": 20,
+        "2019": 120
+      },
+      "leads": {
+        "2018": 3,
+        "2019": 6,
+        "2020": 20,
+        "2021": 21,
+        "2022": 13,
+        "2023": 12
+      },
+      "outriggers1": {
+        "2022": 1,
+        "2023": 80,
+        "2024": 2
+      }
+    }
+  },
+  "leads": [
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "SCATTERING_OR_GALACTIC_CONFOUNDED",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": true,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20181119D"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "SCATTERING_OR_GALACTIC_CONFOUNDED",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": true,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20181213C"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "SCATTERING_OR_GALACTIC_CONFOUNDED",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": true,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20181228C"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "AMBIGUOUS_INCOMPLETE_DATA",
+      "coverage_class": "MATCHED",
+      "coverage_note": "MATCHED_BY_EXACT_TNS_NAME",
+      "external_evidence": {
+        "DM": {
+          "evidence_role": "POSITIONAL_CONTEXT_ONLY",
+          "field": "DM",
+          "sentinel_mapped": "numeric",
+          "source_file": "data/chime_outrigger_baseband/basecat1_catalog.json",
+          "source_sha256_16": "499b5f13e6fd1ece",
+          "value": 1336.866
+        },
+        "DM_err": {
+          "evidence_role": "POSITIONAL_CONTEXT_ONLY",
+          "field": "DM_err",
+          "sentinel_mapped": "numeric",
+          "source_file": "data/chime_outrigger_baseband/basecat1_catalog.json",
+          "source_sha256_16": "499b5f13e6fd1ece",
+          "value": 0.011
+        },
+        "dec": {
+          "evidence_role": "POSITIONAL_CONTEXT_ONLY",
+          "field": "dec",
+          "sentinel_mapped": "numeric",
+          "source_file": "data/chime_outrigger_baseband/basecat1_catalog.json",
+          "source_sha256_16": "499b5f13e6fd1ece",
+          "value": 13.5434
+        },
+        "depol_frac": {
+          "evidence_role": "CHARACTERIZATION_ONLY",
+          "field": "depol_frac",
+          "sentinel_mapped": "minus9999-sentinel",
+          "source_file": "data/chime_outrigger_baseband/basecat1_catalog.json",
+          "source_sha256_16": "499b5f13e6fd1ece",
+          "value": null
+        },
+        "dm_mw": {
+          "evidence_role": "CHARACTERIZATION_ONLY",
+          "field": "dm_mw",
+          "sentinel_mapped": "numeric",
+          "source_file": "data/chime_outrigger_baseband/basecat1_catalog.json",
+          "source_sha256_16": "499b5f13e6fd1ece",
+          "value": 46.0
+        },
+        "fluence": {
+          "evidence_role": "POSITIONAL_CONTEXT_ONLY",
+          "field": "fluence",
+          "sentinel_mapped": "numeric",
+          "source_file": "data/chime_outrigger_baseband/basecat1_catalog.json",
+          "source_sha256_16": "499b5f13e6fd1ece",
+          "value": 28.1
+        },
+        "fluence_err": {
+          "evidence_role": "POSITIONAL_CONTEXT_ONLY",
+          "field": "fluence_err",
+          "sentinel_mapped": "numeric",
+          "source_file": "data/chime_outrigger_baseband/basecat1_catalog.json",
+          "source_sha256_16": "499b5f13e6fd1ece",
+          "value": 2.9
+        },
+        "flux": {
+          "evidence_role": "POSITIONAL_CONTEXT_ONLY",
+          "field": "flux",
+          "sentinel_mapped": "numeric",
+          "source_file": "data/chime_outrigger_baseband/basecat1_catalog.json",
+          "source_sha256_16": "499b5f13e6fd1ece",
+          "value": 30.8
+        },
+        "flux_err": {
+          "evidence_role": "POSITIONAL_CONTEXT_ONLY",
+          "field": "flux_err",
+          "sentinel_mapped": "numeric",
+          "source_file": "data/chime_outrigger_baseband/basecat1_catalog.json",
+          "source_sha256_16": "499b5f13e6fd1ece",
+          "value": 3.1
+        },
+        "li": {
+          "evidence_role": "CHARACTERIZATION_ONLY",
+          "field": "li",
+          "sentinel_mapped": "numeric",
+          "source_file": "data/chime_outrigger_baseband/basecat1_catalog.json",
+          "source_sha256_16": "499b5f13e6fd1ece",
+          "value": 0.63
+        },
+        "li_err": {
+          "evidence_role": "CHARACTERIZATION_ONLY",
+          "field": "li_err",
+          "sentinel_mapped": "numeric",
+          "source_file": "data/chime_outrigger_baseband/basecat1_catalog.json",
+          "source_sha256_16": "499b5f13e6fd1ece",
+          "value": 0.013000000000000001
+        },
+        "pa_chi_squared": {
+          "evidence_role": "CHARACTERIZATION_ONLY",
+          "field": "pa_chi_squared",
+          "sentinel_mapped": "numeric",
+          "source_file": "data/chime_outrigger_baseband/basecat1_catalog.json",
+          "source_sha256_16": "499b5f13e6fd1ece",
+          "value": 2.45
+        },
+        "ra": {
+          "evidence_role": "POSITIONAL_CONTEXT_ONLY",
+          "field": "ra",
+          "sentinel_mapped": "numeric",
+          "source_file": "data/chime_outrigger_baseband/basecat1_catalog.json",
+          "source_sha256_16": "499b5f13e6fd1ece",
+          "value": 259.9929
+        },
+        "rm_fdf": {
+          "evidence_role": "CHARACTERIZATION_ONLY",
+          "field": "rm_fdf",
+          "sentinel_mapped": "numeric",
+          "source_file": "data/chime_outrigger_baseband/basecat1_catalog.json",
+          "source_sha256_16": "499b5f13e6fd1ece",
+          "value": 332.0
+        },
+        "rm_fdf_err": {
+          "evidence_role": "CHARACTERIZATION_ONLY",
+          "field": "rm_fdf_err",
+          "sentinel_mapped": "numeric",
+          "source_file": "data/chime_outrigger_baseband/basecat1_catalog.json",
+          "source_sha256_16": "499b5f13e6fd1ece",
+          "value": 0.099
+        },
+        "rm_mw": {
+          "evidence_role": "CHARACTERIZATION_ONLY",
+          "field": "rm_mw",
+          "sentinel_mapped": "numeric",
+          "source_file": "data/chime_outrigger_baseband/basecat1_catalog.json",
+          "source_sha256_16": "499b5f13e6fd1ece",
+          "value": 37.0
+        },
+        "rm_mw_err": {
+          "evidence_role": "CHARACTERIZATION_ONLY",
+          "field": "rm_mw_err",
+          "sentinel_mapped": "numeric",
+          "source_file": "data/chime_outrigger_baseband/basecat1_catalog.json",
+          "source_sha256_16": "499b5f13e6fd1ece",
+          "value": 15.0
+        },
+        "rm_qu": {
+          "evidence_role": "CHARACTERIZATION_ONLY",
+          "field": "rm_qu",
+          "sentinel_mapped": "numeric",
+          "source_file": "data/chime_outrigger_baseband/basecat1_catalog.json",
+          "source_sha256_16": "499b5f13e6fd1ece",
+          "value": 331.9
+        },
+        "rm_qu_err": {
+          "evidence_role": "CHARACTERIZATION_ONLY",
+          "field": "rm_qu_err",
+          "sentinel_mapped": "numeric",
+          "source_file": "data/chime_outrigger_baseband/basecat1_catalog.json",
+          "source_sha256_16": "499b5f13e6fd1ece",
+          "value": 0.10400000000000001
+        }
+      },
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": true,
+      "in_window_outriggers": false,
+      "matched_catalog": "basecat1",
+      "repeater_verdict": null,
+      "tns_name": "FRB20190111B"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "AMBIGUOUS_INCOMPLETE_DATA",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": true,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20190129A"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "MORPHOLOGY_CONSISTENT_LEAD",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": true,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20190429B"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "MORPHOLOGY_CONSISTENT_LEAD",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": true,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20190527A"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "SCATTERING_OR_GALACTIC_CONFOUNDED",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": true,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20190716D"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "MORPHOLOGY_CONSISTENT_LEAD",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": true,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20190722A"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "SCATTERING_OR_GALACTIC_CONFOUNDED",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20200116B"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "AMBIGUOUS_INCOMPLETE_DATA",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20200207A"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "AMBIGUOUS_INCOMPLETE_DATA",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20200511C"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "SCATTERING_OR_GALACTIC_CONFOUNDED",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20200525B"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "SCATTERING_OR_GALACTIC_CONFOUNDED",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20200612A"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "SCATTERING_OR_GALACTIC_CONFOUNDED",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20200625A"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "AMBIGUOUS_INCOMPLETE_DATA",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20200629A"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "SCATTERING_OR_GALACTIC_CONFOUNDED",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20200701D"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "AMBIGUOUS_INCOMPLETE_DATA",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20200813C"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "SCATTERING_OR_GALACTIC_CONFOUNDED",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20200814C"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "AMBIGUOUS_INCOMPLETE_DATA",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20200901A"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "MORPHOLOGY_CONSISTENT_LEAD",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20200919A"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "AMBIGUOUS_INCOMPLETE_DATA",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20200919C"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "SCATTERING_OR_GALACTIC_CONFOUNDED",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20201120C"
+    },
+    {
+      "c2m1_source_state": "KNOWN_REPEATER_BURST",
+      "c2m3_label": "SCATTERING_OR_GALACTIC_CONFOUNDED",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20201124A"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "SCATTERING_OR_GALACTIC_CONFOUNDED",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20201205B"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "SCATTERING_OR_GALACTIC_CONFOUNDED",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20201216A"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "MORPHOLOGY_CONSISTENT_LEAD",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20201216E"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "NONREPEATER_LIKE_REJECTED",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20201218C"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "AMBIGUOUS_INCOMPLETE_DATA",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20201226B"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "AMBIGUOUS_INCOMPLETE_DATA",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20210111A"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "AMBIGUOUS_INCOMPLETE_DATA",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20210116A"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "SCATTERING_OR_GALACTIC_CONFOUNDED",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20210216A"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "AMBIGUOUS_INCOMPLETE_DATA",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20210222B"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "SCATTERING_OR_GALACTIC_CONFOUNDED",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20210307C"
+    },
+    {
+      "c2m1_source_state": "KNOWN_REPEATER_BURST",
+      "c2m3_label": "SCATTERING_OR_GALACTIC_CONFOUNDED",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20210409B"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "AMBIGUOUS_INCOMPLETE_DATA",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20210428C"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "SCATTERING_OR_GALACTIC_CONFOUNDED",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20210619A"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "MORPHOLOGY_CONSISTENT_LEAD",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20210710A"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "SCATTERING_OR_GALACTIC_CONFOUNDED",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20210722B"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "SCATTERING_OR_GALACTIC_CONFOUNDED",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20210829A"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "AMBIGUOUS_INCOMPLETE_DATA",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20210831A"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "SCATTERING_OR_GALACTIC_CONFOUNDED",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20210930C"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "AMBIGUOUS_INCOMPLETE_DATA",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20211003C"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "SCATTERING_OR_GALACTIC_CONFOUNDED",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20211006B"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "AMBIGUOUS_INCOMPLETE_DATA",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20211116C"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "SCATTERING_OR_GALACTIC_CONFOUNDED",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20211125D"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "MORPHOLOGY_CONSISTENT_LEAD",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20211127E"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "AMBIGUOUS_INCOMPLETE_DATA",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20211128E"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "AMBIGUOUS_INCOMPLETE_DATA",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20211129A"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "AMBIGUOUS_INCOMPLETE_DATA",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": false,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20211205D"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "SCATTERING_OR_GALACTIC_CONFOUNDED",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": true,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20220228D"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "AMBIGUOUS_INCOMPLETE_DATA",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": true,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20220308D"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "AMBIGUOUS_INCOMPLETE_DATA",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": true,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20220309B"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "SCATTERING_OR_GALACTIC_CONFOUNDED",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": true,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20220417A"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "AMBIGUOUS_INCOMPLETE_DATA",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": true,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20220517C"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "NONREPEATER_LIKE_REJECTED",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": true,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20220607C"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "AMBIGUOUS_INCOMPLETE_DATA",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": true,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20220621D"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "SCATTERING_OR_GALACTIC_CONFOUNDED",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": true,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20220623D"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "MORPHOLOGY_CONSISTENT_LEAD",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": true,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20220901C"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "AMBIGUOUS_INCOMPLETE_DATA",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": true,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20220902A"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "AMBIGUOUS_INCOMPLETE_DATA",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": true,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20220911A"
+    },
+    {
+      "c2m1_source_state": "KNOWN_REPEATER_BURST",
+      "c2m3_label": "SCATTERING_OR_GALACTIC_CONFOUNDED",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": true,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20220912A"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "AMBIGUOUS_INCOMPLETE_DATA",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": true,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20221220F"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "SCATTERING_OR_GALACTIC_CONFOUNDED",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": true,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20230324B"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "NONREPEATER_LIKE_REJECTED",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": true,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20230504K"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "SCATTERING_OR_GALACTIC_CONFOUNDED",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": true,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20230629J"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "NONREPEATER_LIKE_REJECTED",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": true,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20230814G"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "AMBIGUOUS_INCOMPLETE_DATA",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": true,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20230825D"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "SCATTERING_OR_GALACTIC_CONFOUNDED",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": true,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20230825E"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "SCATTERING_OR_GALACTIC_CONFOUNDED",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": true,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20230825F"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "MORPHOLOGY_CONSISTENT_LEAD",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": true,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20230825G"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "SCATTERING_OR_GALACTIC_CONFOUNDED",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": true,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20230825H"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "AMBIGUOUS_INCOMPLETE_DATA",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": true,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20230825I"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "SCATTERING_OR_GALACTIC_CONFOUNDED",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": true,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20230906B"
+    },
+    {
+      "c2m1_source_state": "APPARENT_ONE_OFF_CLEAN",
+      "c2m3_label": "AMBIGUOUS_INCOMPLETE_DATA",
+      "coverage_class": "NOT_IN_PUBLIC_CATALOG",
+      "coverage_note": "ABSENT_NO_COVERAGE_METADATA",
+      "external_evidence": {},
+      "host_association_basis": null,
+      "host_proof": null,
+      "in_window_basecat": false,
+      "in_window_outriggers": true,
+      "matched_catalog": null,
+      "repeater_verdict": null,
+      "tns_name": "FRB20230913D"
+    }
+  ],
+  "module": "C2M4",
+  "mutant_codes": [
+    "NULL-FIELD-COERCION",
+    "POLARIZATION-VERDICT-OVERCLAIM",
+    "HOST-ASSOCIATION-OVERCLAIM",
+    "UNMATCHED-COVERAGE-CONFLATION"
+  ],
+  "oracle": "src/gates_c2m4.py",
+  "sentinel_policy": {
+    "basecat_limit_string_cells": 109,
+    "basecat_minus9999_cells": 640,
+    "limit_strings": {
+      "never_float": true,
+      "signs": [
+        "<",
+        ">",
+        "~"
+      ],
+      "stored_as": "object {limit, value} pair"
+    },
+    "missing_to_none": [
+      "empty string",
+      "null",
+      "-9999",
+      "-9999.0",
+      "non-numeric",
+      "non-finite"
+    ],
+    "outrigger_empty_cells": 669,
+    "outrigger_limit_string_cells": 15,
+    "zero_substitution": "never"
+  },
+  "source": {
+    "authority": "chime-frb.ca API v1 (same authority chain as C2M1); basecat1 is JSON-only, outriggers1 CSV is canonical and cross-checked against its JSON twin",
+    "download_receipt": {
+      "path": "run/preflight/download_receipts_c2m4.json",
+      "sha256": "8fcb7d4282d73957d5953bf5acefdef8b2ba046f6d4d12a89988a4b755341527"
+    },
+    "files": {
+      "data/chime_cat2/chime_catalog2_api_meta.json": {
+        "role": "cat2-schema-authority",
+        "sha256": "180f717edea280555b23098a658922f5331b444a1314df4cb4a66dc318ccc54c",
+        "sha256_16": "180f717edea28055"
+      },
+      "data/chime_outrigger_baseband/basecat1_api_meta.json": {
+        "role": "schema-authority",
+        "sha256": "a8b5d6ff4dba75cac9911698f025fe55c92e64f592a8812e3a0ff6a251253467",
+        "sha256_16": "a8b5d6ff4dba75ca"
+      },
+      "data/chime_outrigger_baseband/basecat1_catalog.json": {
+        "role": "catalog-data",
+        "sha256": "499b5f13e6fd1ece31e67c21c12b54c5ef4eab7b5b3c0db2a48c7ca8cd91c9e4",
+        "sha256_16": "499b5f13e6fd1ece"
+      },
+      "data/chime_outrigger_baseband/outriggers1.csv": {
+        "role": "catalog-data",
+        "sha256": "4b068b53b1223b93a74790814d0e66fbc4ef1f76e2a1d7660ea8b0a1ef25fe1a",
+        "sha256_16": "4b068b53b1223b93"
+      },
+      "data/chime_outrigger_baseband/outriggers1.json": {
+        "role": "catalog-data-cross-check",
+        "sha256": "57e2d443987adb035580480703e5e68b3c33b725a77c0ab21dbcdb6753dac85b",
+        "sha256_16": "57e2d443987adb03"
+      },
+      "data/chime_outrigger_baseband/outriggers1_api_meta.json": {
+        "role": "schema-authority",
+        "sha256": "5c805c729cc671ccfe9a905c25e78574d790e2cd7443fa4cbe7ae9a698c04348",
+        "sha256_16": "5c805c729cc671cc"
+      },
+      "data/raw/chimefrbcat2.csv": {
+        "role": "cat2-catalog-data",
+        "sha256": "5108ada779d279a2547d9f9e73ae25bfdd40d8496d6ba7255ec29c6629057a48",
+        "sha256_16": "5108ada779d279a2"
+      }
+    },
+    "upstream_receipts": {
+      "run/receipts/c2m1_catalog_receipt.json": "1c3ff828bc13f220704d6df44f8650b9ea84fe5a58b9a4b1b8a9b6da27f6a283",
+      "run/receipts/c2m2_repeater_receipt.json": "0d65da9451c363fa9549693b72ab6be6ac4addd0531cd7a58f75fc0c7f55285c",
+      "run/receipts/c2m3_morphology_receipt.json": "d363837fdf0a791d3dfefd3a40be7c8d0bb07af99c897042e9fb1ca8bfa81607"
+    }
+  },
+  "unit_policy": {
+    "basecat_position_error_units": "UNPUBLISHED in api metadata; declared non-quantitative",
+    "cat2_position_error_unit": "degrees",
+    "conversion_performed": false,
+    "mixed_unit_rule": "outriggers a_err/b_err arcmin vs Cat2 ra_err/dec_err degrees: never mixed, never converted (name-only join)",
+    "outriggers_column_units": {
+      "a_err": "arcmin",
+      "b_err": "arcmin",
+      "dec": "degrees",
+      "dm": "pc cm^-3",
+      "prs_lum": "erg s^-1 Hz^-1",
+      "ra": "degrees"
+    }
+  }
+}

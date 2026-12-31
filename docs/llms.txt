@@ -122,3 +122,8 @@
 - [21-cm HI kinematics and the BTFR, in plain english](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/hi21cm-dwarf-kinematics-audit.html): funnel, flat BTFR fit, attribution
 - [HI kinematics and BTFR audit - engineering report](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/hi21cm-dwarf-kinematics-audit.html): state tables, error budget, scorecard
 <!-- END GENERATED: hi21cm-index -->
+
+<!-- BEGIN GENERATED: c2p-index -->
+- [Hunting hidden repeaters in the CHIME/FRB Category 2 catalog, in plain english](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/chime-frb-cat2-repeater-audit.html): four-stage story - freeze, hunt, forensics, coverage check
+- [CHIME/FRB Cat2 repeater audit - engineering report](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/chime-frb-cat2-repeater-audit.html): unit contract, sentinel policy, join census, gate scorecard
+<!-- END GENERATED: c2p-index -->

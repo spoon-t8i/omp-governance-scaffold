@@ -1,0 +1,310 @@
+{
+  "artifact": "C2M1-CATALOG-RECEIPT",
+  "counts": {
+    "known_repeater_sources": 83,
+    "oneoff_candidate_sources": 3258,
+    "subburst_rows": 5045,
+    "unique_bursts": 4539,
+    "unique_sources": 3641
+  },
+  "counts_note": "unique_bursts deduplicated by tns_name; a source is a repeater_name when published, else the burst's own tns_name (positive-unlabeled)",
+  "evidence_states": {
+    "burst": {
+      "APPARENT_ONE_OFF_CLEAN": 3258,
+      "EXCLUDED_ARTIFACT": 369,
+      "KNOWN_REPEATER_BURST": 889,
+      "SIDELOBE_SUSPECT": 23
+    },
+    "precedence": "EXCLUDED_ARTIFACT > SIDELOBE_SUSPECT > KNOWN_REPEATER_BURST > APPARENT_ONE_OFF_CLEAN"
+  },
+  "invariants": {
+    "forbidden_label_absent": true,
+    "no_duplicate_subnum_within_burst": true,
+    "states_sum_eq_unique_bursts": true,
+    "unique_bursts_lt_subburst_rows": true
+  },
+  "populations": {
+    "APPARENT_ONE_OFF_CLEAN": {
+      "exposure_features_present": [
+        "exp_up",
+        "exp_low"
+      ],
+      "features": {
+        "bandwidth": {
+          "kind": "observed",
+          "median": 288.3056640625,
+          "n": 3187,
+          "q1": 173.10791015625,
+          "q3": 399.9755859375,
+          "unit": "MHz"
+        },
+        "bc_width": {
+          "kind": "observed",
+          "median": 0.00393215985968709,
+          "n": 3187,
+          "q1": 0.001966080046258867,
+          "q3": 0.008847359160427004,
+          "unit": "ms"
+        },
+        "bonsai_dm": {
+          "kind": "observed",
+          "median": 594.62329101565,
+          "n": 3258,
+          "q1": 391.4342956543,
+          "q3": 880.808105468725,
+          "unit": "pc cm^-3"
+        },
+        "dm_fitb": {
+          "kind": "derived_fit",
+          "median": 591.1285167748503,
+          "n": 3187,
+          "q1": 389.11742071537225,
+          "q3": 867.5640501996825,
+          "unit": "pc cm^-3"
+        },
+        "exp_low": {
+          "kind": "modeled",
+          "median": 0.0,
+          "n": 3257,
+          "q1": 0.0,
+          "q3": 0.0,
+          "unit": "s deg^-2"
+        },
+        "exp_up": {
+          "kind": "modeled",
+          "median": 116.44465345796584,
+          "n": 3257,
+          "q1": 86.78450711807156,
+          "q3": 204.21697554851102,
+          "unit": "s deg^-2"
+        },
+        "fluence": {
+          "kind": "observed",
+          "median": 3.1785654930763685,
+          "n": 2942,
+          "q1": 1.8357331024300452,
+          "q3": 6.1568279807443,
+          "unit": "Jy ms"
+        },
+        "sp_run": {
+          "kind": "observed",
+          "median": -13.947191909995842,
+          "n": 3187,
+          "q1": -64.20952662506471,
+          "q3": -5.577080583575756,
+          "unit": "Hz ms^-1"
+        },
+        "width_fitb": {
+          "kind": "derived_fit",
+          "median": 0.0006018092883446936,
+          "n": 3187,
+          "q1": 0.0003197945394771436,
+          "q3": 0.00118825124627979,
+          "unit": "ms"
+        }
+      },
+      "n_bursts": 3258
+    },
+    "KNOWN_REPEATER_BURST": {
+      "exposure_features_present": [
+        "exp_up",
+        "exp_low"
+      ],
+      "features": {
+        "bandwidth": {
+          "kind": "observed",
+          "median": 134.70458984375,
+          "n": 882,
+          "q1": 103.912353515625,
+          "q3": 183.4564208984375,
+          "unit": "MHz"
+        },
+        "bc_width": {
+          "kind": "observed",
+          "median": 0.010813438333570957,
+          "n": 882,
+          "q1": 0.0049152004066854715,
+          "q3": 0.02064384140248876,
+          "unit": "ms"
+        },
+        "bonsai_dm": {
+          "kind": "observed",
+          "median": 287.5101013184,
+          "n": 889,
+          "q1": 221.5971069336,
+          "q3": 398.7130432129,
+          "unit": "pc cm^-3"
+        },
+        "dm_fitb": {
+          "kind": "derived_fit",
+          "median": 288.0435976185321,
+          "n": 882,
+          "q1": 221.37780326590405,
+          "q3": 397.1855792105573,
+          "unit": "pc cm^-3"
+        },
+        "exp_low": {
+          "kind": "modeled",
+          "median": 0.0,
+          "n": 889,
+          "q1": 0.0,
+          "q3": 0.0,
+          "unit": "s deg^-2"
+        },
+        "exp_up": {
+          "kind": "modeled",
+          "median": 116.25188503709474,
+          "n": 889,
+          "q1": 103.83654875312445,
+          "q3": 182.08879028989355,
+          "unit": "s deg^-2"
+        },
+        "fluence": {
+          "kind": "observed",
+          "median": 3.5142495217756062,
+          "n": 813,
+          "q1": 2.1178407522726057,
+          "q3": 6.032363164592331,
+          "unit": "Jy ms"
+        },
+        "sp_run": {
+          "kind": "observed",
+          "median": -128.64833352182183,
+          "n": 882,
+          "q1": -195.8213707657257,
+          "q3": -70.32204019917074,
+          "unit": "Hz ms^-1"
+        },
+        "width_fitb": {
+          "kind": "derived_fit",
+          "median": 0.002370843960012385,
+          "n": 882,
+          "q1": 0.0011882024423540642,
+          "q3": 0.00483196912479826,
+          "unit": "ms"
+        }
+      },
+      "n_bursts": 889
+    }
+  },
+  "pu_honesty": {
+    "claim": "apparent one-offs are limits on repeat detection under the exposure map, not confirmed non-repeaters",
+    "exposure_features_present": true,
+    "one_off_label": "APPARENT_ONE_OFF_CLEAN"
+  },
+  "row_flags": {
+    "excluded_flag_1": 409,
+    "repeater_rows": 1282,
+    "sidelobe_flag_1": 37
+  },
+  "schema_version": 1,
+  "source": {
+    "bytes": 4057396,
+    "downloaded": "2026-12-29",
+    "path": "data/raw/chimefrbcat2.csv",
+    "release": "20251231",
+    "sha256": "5108ada779d279a2547d9f9e73ae25bfdd40d8496d6ba7255ec29c6629057a48",
+    "url": "https://assets.chime-frb.ca/catalogs/catalog2/releases/20251231/data/chimefrbcat2.csv"
+  },
+  "tests": {
+    "bandwidth": {
+      "kind": "observed",
+      "ks_D": 0.47269391323621773,
+      "ks_p": 6.501454448710362e-169,
+      "mwu_U": 789177.0,
+      "mwu_p": 3.460029408637548e-203,
+      "n_oneoff": 3372,
+      "n_repeater": 1156,
+      "rank_biserial": -0.5950895220973045,
+      "unit": "MHz"
+    },
+    "bc_width": {
+      "kind": "observed",
+      "ks_D": 0.3952907518460598,
+      "ks_p": 2.983391669539309e-118,
+      "mwu_U": 2896921.5,
+      "mwu_p": 5.951363689648382e-135,
+      "n_oneoff": 3372,
+      "n_repeater": 1156,
+      "rank_biserial": 0.48635080471376324,
+      "unit": "ms"
+    },
+    "bonsai_dm": {
+      "kind": "observed",
+      "ks_D": 0.5115844352779788,
+      "ks_p": 1.0326760155096507e-199,
+      "mwu_U": 775869.5,
+      "mwu_p": 1.0158242069016307e-214,
+      "n_oneoff": 3443,
+      "n_repeater": 1163,
+      "rank_biserial": -0.612473025259171,
+      "unit": "pc cm^-3"
+    },
+    "dm_fitb": {
+      "kind": "derived_fit",
+      "ks_D": 0.5135986569633086,
+      "ks_p": 2.4601570179482895e-199,
+      "mwu_U": 756017.0,
+      "mwu_p": 2.172343026166108e-212,
+      "n_oneoff": 3372,
+      "n_repeater": 1156,
+      "rank_biserial": -0.612103235684058,
+      "unit": "pc cm^-3"
+    },
+    "exp_low": {
+      "kind": "modeled",
+      "ks_D": 0.5846880100803238,
+      "ks_p": 1.0205834862293283e-260,
+      "mwu_U": 1772379.5,
+      "mwu_p": 6.603727194652584e-17,
+      "n_oneoff": 3442,
+      "n_repeater": 1163,
+      "rank_biserial": -0.11448456999994505,
+      "unit": "s deg^-2"
+    },
+    "exp_up": {
+      "kind": "modeled",
+      "ks_D": 0.17884331081881144,
+      "ks_p": 8.865667940272167e-25,
+      "mwu_U": 2043540.0,
+      "mwu_p": 0.2837660604791666,
+      "n_oneoff": 3442,
+      "n_repeater": 1163,
+      "rank_biserial": 0.020992514200436352,
+      "unit": "s deg^-2"
+    },
+    "fluence": {
+      "kind": "observed",
+      "ks_D": 0.11463128187620653,
+      "ks_p": 1.7331716820646837e-09,
+      "mwu_U": 1827641.0,
+      "mwu_p": 1.650214164323896e-08,
+      "n_oneoff": 3107,
+      "n_repeater": 1054,
+      "rank_biserial": 0.11619230372257294,
+      "unit": "Jy ms"
+    },
+    "sp_run": {
+      "kind": "observed",
+      "ks_D": 0.546340307108818,
+      "ks_p": 1.6663415961589782e-225,
+      "mwu_U": 581204.0,
+      "mwu_p": 1.5936682839685918e-278,
+      "n_oneoff": 3372,
+      "n_repeater": 1156,
+      "rank_biserial": -0.7017961884356003,
+      "unit": "Hz ms^-1"
+    },
+    "width_fitb": {
+      "kind": "derived_fit",
+      "ks_D": 0.4822094841704737,
+      "ks_p": 9.146024097206785e-176,
+      "mwu_U": 3138694.0,
+      "mwu_p": 3.2069724985754385e-211,
+      "n_oneoff": 3372,
+      "n_repeater": 1156,
+      "rank_biserial": 0.6103992989282796,
+      "unit": "ms"
+    }
+  }
+}

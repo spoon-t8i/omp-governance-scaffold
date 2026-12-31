@@ -440,6 +440,9 @@ NBPPLAIN="plain-english/bl-narrowband-120ly-feasibility.md"
 HIPROOT="${HI21CM_SRC:-$HOME/Projects/hi21cm-dwarf-kinematics-audit}"
 HIPENG="engineering/hi21cm-dwarf-kinematics-audit.md"
 HIPPLAIN="plain-english/hi21cm-dwarf-kinematics-audit.md"
+C2PROOT="${CHIME_CAT2_SRC:-$HOME/Projects/chime-frb-cat2-repeater-audit}"
+C2PENG="engineering/chime-frb-cat2-repeater-audit.md"
+C2PPLAIN="plain-english/chime-frb-cat2-repeater-audit.md"
 chime_fact_ok(){ python3 "$CVTOOL" --facts --root "$1"; }
 SPVEND=harness/vendor/spherex_ice_pilot
 SPLIVE="${SPHEREX_LIVE:-$HOME/tmp/spherex_ice_pilot}"
@@ -4879,6 +4882,47 @@ PYH
 )"
 yes_ 'all six dwarf kinematics figure embeds are live on both served tracks with zero raw <img> tags' \
      "$(n=0; for g in hi_kinematics_hygiene_funnel.png hi_btfr_plane_matched_80.png hi_error_budget_attribution_scorecard.png; do for p in "$HIPENG" "$HIPPLAIN"; do grep -q "$g" "$DOCS/$p" && n=$((n + 1)); done; done; m=$(grep -c '<img' "$DOCS/$HIPENG" "$DOCS/$HIPPLAIN" | awk -F: '{s+=$2} END {print s}'); [ "$n" -eq 6 ] && [ "${m:-0}" -eq 0 ] && printf yes || printf no)"
+# CHIME/FRB Cat2 repeater audit: the external C2PG gate runs from the audit repo with
+# --json-out pointed at $TMP, so it never writes into harness/vendor/chime-frb-cat2-repeater-audit
+# here; its two paired mutants (NUMERAL-DRIFT, DECISION-FLIP) execute against sandbox copies in
+# an ephemeral .c2pg-* directory inside the audit repo that the gate removes on exit. The digest
+# below proves the vendored receipts, figure manifest and SHA256SUMS are byte-identical across
+# the gate run.
+c2pv_before="$(find harness/vendor/chime-frb-cat2-repeater-audit -type f -exec sha256sum {} + | sort | sha256sum)"
+yes_ 'C2PG passes every check: publish parity, receipt-to-page numeral universe, vendor parity, preflight pins, paired numeral-drift and decision-flip mutants' \
+     "$(yesrc python3 "$C2PROOT/src/gates_c2p.py" --json-out "$TMP/c2pg_verdict.json")"
+yes_ 'the C2PG verdict reports PASS with zero failed checks, both paired mutants caught, both controls ok and zero path leaks' \
+     "$(yesrc python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); sys.exit(0 if d["verdict"]=="PASS" and d["rc"]==0 and d["checks_failed"]==0 and d["artifact"]=="C2PG" and d["n_mutants"]==2 and len(d["mutants_caught"])==2 and all(c["ok"] for c in d["controls"]) and d["path_leaks"]==0 else 1)' "$TMP/c2pg_verdict.json")"
+yes_ 'C2PG leaves harness/vendor/chime-frb-cat2-repeater-audit byte-identical (external --json-out guard)' \
+     "$([ "$(find harness/vendor/chime-frb-cat2-repeater-audit -type f -exec sha256sum {} + | sort | sha256sum)" = "$c2pv_before" ] && printf yes || printf no)"
+yes_ 'the C2PG vendor holds exactly four receipts, the figure manifest and SHA256SUMS: no verdict JSON is published' \
+     "$(python3 - <<'PYC'
+import pathlib
+vend = pathlib.Path("harness/vendor/chime-frb-cat2-repeater-audit")
+names = sorted(p.name for p in vend.iterdir() if p.is_file())
+want = sorted(["c2m1_catalog_receipt.json", "c2m2_repeater_receipt.json",
+               "c2m3_morphology_receipt.json", "c2m4_external_receipt.json",
+               "c2p_fig_manifest.json", "SHA256SUMS"])
+print("yes" if names == want and not [n for n in names if "verdict" in n] else "no")
+PYC
+)"
+yes_ 'the C2PG index card and llms.txt entry wire both repeater-audit tracks' \
+     "$(n=0; for h in "${C2PPLAIN%.md}.html" "${C2PENG%.md}.html"; do for f in "$DOCS/index.html" "$DOCS/llms.txt"; do grep -q "$h" "$f" && n=$((n + 1)); done; done; [ "$n" -eq 4 ] && printf yes || printf no)"
+yes_ 'llms-full.txt carries both served repeater-audit page bodies' \
+     "$(python3 - <<'PYC'
+import pathlib
+full = pathlib.Path("docs/llms-full.txt").read_text(encoding="utf-8")
+ok = all(pathlib.Path("docs/" + p).read_text(encoding="utf-8") in full
+         for p in ("plain-english/chime-frb-cat2-repeater-audit.md",
+                   "engineering/chime-frb-cat2-repeater-audit.md"))
+print("yes" if ok else "no")
+PYC
+)"
+yes_ 'all six repeater-audit figure embeds are live on both served tracks with zero raw <img> tags' \
+     "$(n=0; for g in c2p_fig1_hygiene_funnel.png c2p_fig2_spectral_scattering.png c2p_fig3_coverage_selection.png; do for p in "$C2PENG" "$C2PPLAIN"; do grep -q "$g" "$DOCS/$p" && n=$((n + 1)); done; done; m=$(grep -c '<img' "$DOCS/$C2PENG" "$DOCS/$C2PPLAIN" | awk -F: '{s+=$2} END {print s}'); [ "$n" -eq 6 ] && [ "${m:-0}" -eq 0 ] && printf yes || printf no)"
+yes_ 'the C2PG sandbox leaves zero .c2pg-* strays in the audit repo after the gate run' \
+     "$([ -z "$(find "$C2PROOT" -maxdepth 1 -name '.c2pg-*' 2>/dev/null)" ] && printf yes || printf no)"
+
 
 
 echo "passed: $PASS failed: $FAIL"
