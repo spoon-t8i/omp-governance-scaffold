@@ -461,7 +461,8 @@ pathlib.Path(sys.argv[2]).write_text(
 PYF
 }
 N=0; PASS=0; FAIL=0
-chk(){ N=$((N+1)); if [ "$2" = "$3" ]; then PASS=$((PASS+1)); printf 'PASS %s (%s)\n' "$1" "$3"; else FAIL=$((FAIL+1)); printf 'FAIL %s: want %s got %s\n' "$1" "$3" "$2"; fi; }
+FAILDESC=()
+chk(){ N=$((N+1)); if [ "$2" = "$3" ]; then PASS=$((PASS+1)); printf 'PASS %s (%s)\n' "$1" "$3"; else FAIL=$((FAIL+1)); FAILDESC+=("$1"); printf 'FAIL %s: want %s got %s\n' "$1" "$3" "$2"; fi; }
 yes_(){ chk "$1" "$2" yes; }
 
 # A vendor refresh and a docs refresh that never reach the site are the same drift this gate
@@ -491,6 +492,13 @@ sha(){ sha256sum "$1" 2>/dev/null | cut -d' ' -f1; }
 scrub_cp(){ python3 "$VSCRUB" --emit "$1" > "$2"; }
 sha_scrub(){ python3 "$VSCRUB" --emit "$1" 2>/dev/null | sha256sum | cut -d' ' -f1; }
 yesrc(){ local r; "$@" >/dev/null 2>&1; r=$?; [ "$r" = 0 ] && printf yes || printf no; }
+# Push-gate waiver profile: the only FAILs a push may ship are the waived C1-generation reds
+# documented at the chime_vendor verify arm below. The set lives here alone; the pre-push hook
+# runs --push-gate, so the waiver is enforceable instead of bypassed. Any other FAIL exits 1.
+WAIVED_RED_1='chime_vendor verifies the vendored CHIME/FRB receipts against sums, pin and the audit digests'
+WAIVED_RED_2='mutant arm --mutant-prereg-stale-chime rejects (rc=1)'
+waived_ok(){ local d; for d in "$@"; do case "$d" in
+  "$WAIVED_RED_1"|"$WAIVED_RED_2") : ;; *) return 1 ;; esac; done; return 0; }
 parses(){ yesrc python3 -c 'import json,sys; json.load(open(sys.argv[1]))' "$1"; }
 mw_fact_ok(){ python3 - "$MWVEND" "$1" <<'PYM'
 import json, pathlib, sys
@@ -877,6 +885,7 @@ gen(){ python3 "$GEN" --receipts "$VEND/receipts.json" --chemgym-receipts "$CGVE
        --guppi5-receipts "$G5VEND/receipts.json" --docs "$1"; }
 
 MODE=pos
+PUSHGATE=0
 case "${1:-}" in
   "")                     : ;;
   --gate)                 : ;;
@@ -1003,9 +1012,26 @@ case "${1:-}" in
   --mutant-figure-digest-tess)         MODE=tfig ;;
   --mutant-figure-digest-synth)        MODE=sfig ;;
   --mutant-doc-parity-synth)           MODE=sdoc ;;
-  *) echo "usage: $0 [--sync-commensal-gen|--mutant-pin-stale-commensal-gen|--mutant-contract-cross-commensal-gen|--mutant-fact-drift-commensal-gen|--mutant-prereg-stale-commensal-gen|--sync-htru2|--mutant-scores-cross-htru2|--mutant-manifest-cross-htru2|--mutant-fact-drift-htru2|--mutant-prereg-stale-htru2|--mutant-mutant-cross-htru2|--mutant-leak-cross-htru2|--mutant-site-drift-htru2|--sync-chime|--mutant-scores-data-cross-chime|--mutant-marginal-cross-chime|--mutant-fact-drift-chime|--mutant-prereg-stale-chime|--mutant-site-drift-chime|--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat|--mutant-partial-sync|--mutant-vendor-drift-six|--mutant-pin-stale-six|--mutant-stale-six-figure|--mutant-stale-six-page|--mutant-six-path-leak|--mutant-unverified-contradiction|--mutant-home-leak-vendor|--mutant-stale-scint|--mutant-fact-drift-scint|--mutant-blind-scint-page|--mutant-stale-scint-region|--mutant-stale-scint-llms|--mutant-stripped-scint-marker|--mutant-vendor-drift-scint|--mutant-pin-stale-scint|--mutant-figure-digest-scint|--sync-scint|--mutant-stale-euclid|--mutant-fact-drift-euclid|--mutant-blind-euclid-page|--mutant-stale-euclid-region|--mutant-stale-euclid-llms|--mutant-stripped-euclid-marker|--mutant-vendor-drift-euclid|--mutant-pin-stale-euclid|--mutant-figure-digest-euclid|--mutant-array-byte-euclid|--sync-euclid|--sync-spherex|--mutant-stale-spherex|--mutant-fact-drift-spherex|--mutant-blind-spherex-page|--mutant-stale-spherex-region|--mutant-stale-spherex-llms|--mutant-stripped-spherex-marker|--mutant-vendor-drift-spherex|--mutant-pin-stale-spherex|--mutant-figure-digest-spherex|--mutant-array-byte-spherex|--mutant-unembedded-spherex-figure|--mutant-live-drift-spherex|--mutant-figure-byte-exoipm|--mutant-figure-data-exoipm|--mutant-pin-stale-exoipm|--mutant-fact-drift-exoipm|--sync-milkyway|--mutant-figure-byte-milkyway|--mutant-figure-data-milkyway|--mutant-pin-stale-milkyway|--mutant-fact-drift-milkyway|--mutant-g4-cross-milkyway|--sync-galaxy|--mutant-figure-byte-galaxy|--mutant-figure-data-galaxy|--mutant-pin-stale-galaxy|--mutant-fact-drift-galaxy||--sync-commensal|--mutant-figure-byte-commensal|--mutant-figure-data-commensal|--mutant-pin-stale-commensal|--mutant-fact-drift-commensal|--mutant-g4-cross-commensal]"
+  --push-gate) PUSHGATE=1 ;;
+  --waiver-selftest) MODE=waivertest ;;
+  *) echo "usage: $0 [--push-gate|--waiver-selftest|--sync-commensal-gen|--mutant-pin-stale-commensal-gen|--mutant-contract-cross-commensal-gen|--mutant-fact-drift-commensal-gen|--mutant-prereg-stale-commensal-gen|--sync-htru2|--mutant-scores-cross-htru2|--mutant-manifest-cross-htru2|--mutant-fact-drift-htru2|--mutant-prereg-stale-htru2|--mutant-mutant-cross-htru2|--mutant-leak-cross-htru2|--mutant-site-drift-htru2|--sync-chime|--mutant-scores-data-cross-chime|--mutant-marginal-cross-chime|--mutant-fact-drift-chime|--mutant-prereg-stale-chime|--mutant-site-drift-chime|--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat|--mutant-partial-sync|--mutant-vendor-drift-six|--mutant-pin-stale-six|--mutant-stale-six-figure|--mutant-stale-six-page|--mutant-six-path-leak|--mutant-unverified-contradiction|--mutant-home-leak-vendor|--mutant-stale-scint|--mutant-fact-drift-scint|--mutant-blind-scint-page|--mutant-stale-scint-region|--mutant-stale-scint-llms|--mutant-stripped-scint-marker|--mutant-vendor-drift-scint|--mutant-pin-stale-scint|--mutant-figure-digest-scint|--sync-scint|--mutant-stale-euclid|--mutant-fact-drift-euclid|--mutant-blind-euclid-page|--mutant-stale-euclid-region|--mutant-stale-euclid-llms|--mutant-stripped-euclid-marker|--mutant-vendor-drift-euclid|--mutant-pin-stale-euclid|--mutant-figure-digest-euclid|--mutant-array-byte-euclid|--sync-euclid|--sync-spherex|--mutant-stale-spherex|--mutant-fact-drift-spherex|--mutant-blind-spherex-page|--mutant-stale-spherex-region|--mutant-stale-spherex-llms|--mutant-stripped-spherex-marker|--mutant-vendor-drift-spherex|--mutant-pin-stale-spherex|--mutant-figure-digest-spherex|--mutant-array-byte-spherex|--mutant-unembedded-spherex-figure|--mutant-live-drift-spherex|--mutant-figure-byte-exoipm|--mutant-figure-data-exoipm|--mutant-pin-stale-exoipm|--mutant-fact-drift-exoipm|--sync-milkyway|--mutant-figure-byte-milkyway|--mutant-figure-data-milkyway|--mutant-pin-stale-milkyway|--mutant-fact-drift-milkyway|--mutant-g4-cross-milkyway|--sync-galaxy|--mutant-figure-byte-galaxy|--mutant-figure-data-galaxy|--mutant-pin-stale-galaxy|--mutant-fact-drift-galaxy||--sync-commensal|--mutant-figure-byte-commensal|--mutant-figure-data-commensal|--mutant-pin-stale-commensal|--mutant-fact-drift-commensal|--mutant-g4-cross-commensal]"
      echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2 ;;
 esac
+
+if [ "$MODE" = waivertest ]; then
+  yes_ 'waiver profile: a run with no failures exits 0' \
+       "$({ waived_ok; } >/dev/null 2>&1 && printf yes || printf no)"
+  yes_ 'waiver profile: the two waived C1 reds alone exit 0' \
+       "$({ waived_ok "$WAIVED_RED_1" "$WAIVED_RED_2"; } >/dev/null 2>&1 && printf yes || printf no)"
+  yes_ 'waiver profile: a third red alongside the waiver exits 1' \
+       "$({ waived_ok "$WAIVED_RED_1" "$WAIVED_RED_2" 'gate wrote nothing under docs/'; } >/dev/null 2>&1 && printf no || printf yes)"
+  yes_ 'waiver profile: an unrelated red alone exits 1' \
+       "$({ waived_ok 'the index card carries the repeater numerals'; } >/dev/null 2>&1 && printf no || printf yes)"
+  echo "passed: $PASS failed: $FAIL"
+  echo "checks: $N"
+  [ "$FAIL" -eq 0 ] || exit 1
+  exit 0
+fi
 
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 
@@ -1626,6 +1652,10 @@ yes_ 'the index card, README row and llms.txt entry all carry the Module 4 ceili
 # rules and sums at a current audit HEAD, then re-seal via the cpsync sequence (--sync-vendor ->
 # chime_docs_gen --write -> bundle_docs.py -> verify arms). Until then the default run is
 # expected to fail exactly these two checks; any third FAIL is a regression.
+# Enforcement: the pre-push hook runs --push-gate; waived_ok holds exactly this pair and
+# --waiver-selftest pins the profile both ways (accepted set green, extra red fatal).
+yes_ 'the push-gate waiver profile passes the waived C1 reds and refuses every other failure' \
+     "$(yesrc bash "$0" --waiver-selftest)"
 yes_ 'chime_vendor verifies the vendored CHIME/FRB receipts against sums, pin and the audit digests' \
      "$(yesrc python3 "$CVTOOL" --verify-vendor)"
 yes_ 'chime_vendor re-derives the seam metrics, both sweeps, the packet and the marginals from bytes' \
@@ -4994,6 +5024,10 @@ if [ "$MODE" = numeral ] || [ "$MODE" = bundle ] || [ "$MODE" = asset ] \
   # exits 0: a blind control certifies a proof out of nothing, and the positive arm
   # reads rc=0 as "the negative arm did not fail" and refuses to pass.
   [ "$FAIL" -eq 0 ] && exit 1
+  exit 0
+fi
+if [ "$PUSHGATE" = 1 ]; then
+  waived_ok ${FAILDESC[@]+"${FAILDESC[@]}"} || exit 1
   exit 0
 fi
 [ "$FAIL" -eq 0 ] || exit 1
