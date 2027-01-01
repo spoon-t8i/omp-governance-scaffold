@@ -21,7 +21,7 @@ import argparse
 import pathlib
 import sys
 
-ORDER = ['engineering/bl-narrowband-120ly-feasibility.md', 'plain-english/bl-narrowband-120ly-feasibility.md', 'engineering/earth-radio-observability-manifest.md', 'plain-english/earth-radio-observability-manifest.md', 'engineering/hi21cm-dwarf-kinematics-audit.md', 'plain-english/hi21cm-dwarf-kinematics-audit.md', 'engineering/chime-frb-cat2-repeater-audit.md', 'plain-english/chime-frb-cat2-repeater-audit.md', 'architecture.md', 'compaction-sieve.md', 'attractors.md', 'workstation.md',
+ORDER = ['engineering/bl-narrowband-120ly-feasibility.md', 'plain-english/bl-narrowband-120ly-feasibility.md', 'engineering/askap-stokesv-a1-preflight.md', 'plain-english/askap-stokesv-a1-preflight.md', 'engineering/earth-radio-observability-manifest.md', 'plain-english/earth-radio-observability-manifest.md', 'engineering/hi21cm-dwarf-kinematics-audit.md', 'plain-english/hi21cm-dwarf-kinematics-audit.md', 'engineering/chime-frb-cat2-repeater-audit.md', 'plain-english/chime-frb-cat2-repeater-audit.md', 'architecture.md', 'compaction-sieve.md', 'attractors.md', 'workstation.md',
          'projects.md', 'theory.md', 'influences.md', 'omp-governance.md', 'gate-contracts.md',
 'mutant-gates.md',
          'cfs-gate4.md', 'chemgym-v2.md', 'cfs-g5.md', 'cfs-g6.md', 'cfs-g9.md', 'radio-guppi.md', 'radio-rrat.md', 'radio-mdwarf.md', 'radio-scint.md',

@@ -1,0 +1,7 @@
+{
+  "artifact": "ASKAP-STOKESV-A1-PREFLIGHT-PIN",
+  "files": 6,
+  "manifest_sha256": "b311821343ca50a09519d55f9d49f1982b834566e47298cba8c8a57b17d6966d",
+  "source_head": "2be0044",
+  "source_head_full": "2be004488664a4c4680229cc1e511d24affeb683"
+}

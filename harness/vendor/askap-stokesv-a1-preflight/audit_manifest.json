@@ -1,0 +1,41 @@
+{
+  "artifact": "ASKAP-STOKESV-A1-PREFLIGHT-MANIFEST",
+  "files": {
+    "PREFLIGHT_A1.md": {
+      "bytes": 28248,
+      "scrubbed": true,
+      "source_sha256": "1db2c339aafe5b12e32ba9d40d046620e1ce3d666871ca6e2a9d300b2aa0e843",
+      "vendored_sha256": "86e94bfb57532b14df1eec9ca8488dac15eb570d8a001482f7f155395a9409d9"
+    },
+    "SHA256SUMS": {
+      "bytes": 3080,
+      "scrubbed": false,
+      "source_sha256": "d4c3ae7fff803c8ec4f5e0ce7d1ee47d5026650bf14abd971ce5360c7e1de082",
+      "vendored_sha256": "d4c3ae7fff803c8ec4f5e0ce7d1ee47d5026650bf14abd971ce5360c7e1de082"
+    },
+    "a1_census_full.csv": {
+      "bytes": 26032,
+      "scrubbed": false,
+      "source_sha256": "f66f59a2963a465b3039ab18340500cf14263fc55280b1bb1c55ad622a713d03",
+      "vendored_sha256": "f66f59a2963a465b3039ab18340500cf14263fc55280b1bb1c55ad622a713d03"
+    },
+    "a1_forensics_summary.json": {
+      "bytes": 735,
+      "scrubbed": false,
+      "source_sha256": "e88b919ac32e4e9c5c4827f4b4dc65578dd8b3ed66665f6ec7de4c9eff9dca42",
+      "vendored_sha256": "e88b919ac32e4e9c5c4827f4b4dc65578dd8b3ed66665f6ec7de4c9eff9dca42"
+    },
+    "a1_null_model_results.json": {
+      "bytes": 23288,
+      "scrubbed": false,
+      "source_sha256": "2d8f482f19f4d7da55857eff781d04b5c7d68b2ac736148687856b324ff01f70",
+      "vendored_sha256": "2d8f482f19f4d7da55857eff781d04b5c7d68b2ac736148687856b324ff01f70"
+    },
+    "download_receipts_a1.json": {
+      "bytes": 377741,
+      "scrubbed": true,
+      "source_sha256": "59b2c3b4aa94a93b16e2e6cc0b3af7ee907b840fd1e3dd323d4b698f80fe6956",
+      "vendored_sha256": "de1a8dc0ba9b3494f45e690890d47ee7d4e70c7f6a4747b1755dfe551a565dc8"
+    }
+  }
+}

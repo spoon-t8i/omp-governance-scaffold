@@ -127,3 +127,7 @@
 - [Hunting hidden repeaters in the CHIME/FRB Category 2 catalog, in plain english](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/chime-frb-cat2-repeater-audit.html): four-stage story - freeze, hunt, forensics, coverage check
 - [CHIME/FRB Cat2 repeater audit - engineering report](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/chime-frb-cat2-repeater-audit.html): unit contract, sentinel policy, join census, gate scorecard
 <!-- END GENERATED: c2p-index -->
+<!-- BEGIN GENERATED: a1p-index -->
+- [Thirty circular-polarization leads near 120 light years, in plain english](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/askap-stokesv-a1-preflight.html): a PREFLIGHT evidence census of 30 Tier-1 ASKAP Stokes-V leads - 24 nearby Gaia stars against a 16.15% median chance-alignment floor, ruwe-flagged astrometry that voids the star test, 21/30 empty coverage cones from service outages; PREFLIGHT COMPLETE, ENGINE ON HOLD, every lead LEAD_NOT_VERDICT
+- [ASKAP Stokes V Tier-1 leads A1-PREFLIGHT - engineering ledger](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/askap-stokesv-a1-preflight.html): six vendored receipts (VENDOR-NO-HEAD), 310/270 query records with outage attribution, 18-cell chance-floor sensitivity grid, 8-gate contract with a 4-arm mutant suite; zero hand-typed numerals
+<!-- END GENERATED: a1p-index -->

@@ -221,6 +221,8 @@
 #   --mutant-figure-byte-seti-far (rc=1) : a served SETI broadband PNG off its pinned bytes
 #   --mutant-figure-data-seti-far (rc=1) : the figure manifest pinned to different bake-off receipt bytes
 #   --mutant-pin-stale-seti-far   (rc=1) : a vendored FAR receipt off its pinned digest
+#   --mutant-fact-drift-a1        (rc=1) : an A1-PREFLIGHT page numeral re-pinned to a value the
+#                                          vendored receipts no longer yield (regeneration mismatch)
 #   --mutant-fact-drift-seti-far  (rc=1) : a quoted FAR numeral the receipt no longer yields
 #   --mutant-g4-cross-seti-far    (rc=1) : a manifest G4 binding G4 itself denies
 #   --mutant-partial-sync (rc=1) : in a throwaway clone, commit only the vendored half of a
@@ -443,6 +445,11 @@ HIPPLAIN="plain-english/hi21cm-dwarf-kinematics-audit.md"
 C2PROOT="${CHIME_CAT2_SRC:-$HOME/Projects/chime-frb-cat2-repeater-audit}"
 C2PENG="engineering/chime-frb-cat2-repeater-audit.md"
 C2PPLAIN="plain-english/chime-frb-cat2-repeater-audit.md"
+A1ROOT="${ASKAP_STOKESV_SRC:-$HOME/Projects/askap-gaia-dr4-120ly-anomaly-audit}"
+A1VTOOL=src/tools/a1p_vendor.py
+A1DOCGEN=src/tools/a1p_docs_gen.py
+A1ENG="engineering/askap-stokesv-a1-preflight.md"
+A1PLAIN="plain-english/askap-stokesv-a1-preflight.md"
 chime_fact_ok(){ python3 "$CVTOOL" --facts --root "$1"; }
 SPVEND=harness/vendor/spherex_ice_pilot
 SPLIVE="${SPHEREX_LIVE:-$HOME/tmp/spherex_ice_pilot}"
@@ -928,6 +935,7 @@ case "${1:-}" in
   --sync-scint)                 MODE=scintsync ;;
   --mutant-stale-euclid)        MODE=euc ;;
   --mutant-fact-drift-euclid)   MODE=eucfact ;;
+  --mutant-fact-drift-a1)       MODE=a1fact ;;
   --mutant-blind-euclid-page)   MODE=eucblind ;;
   --mutant-stale-euclid-region) MODE=eucregion ;;
   --mutant-stale-euclid-llms)   MODE=eucllms ;;
@@ -1850,6 +1858,28 @@ yes_ 'the index card, README row and llms.txt entry all carry the ASKAP audit' \
      "$(grep -q 'ASKAP RACS-low2' docs/index.html && grep -q 'ASKAP RACS-low2' README.md \
          && [ "$(grep -c 'askap-racs-low2-stokesv-governance.html' docs/llms.txt)" -eq 2 ] \
          && [ "$(grep -c 'askap-racs-low2-stokesv-governance.html' docs/index.html)" -ge 2 ] \
+       && printf yes || printf no)"
+yes_ 'a1p_vendor verifies every vendored A1-PREFLIGHT receipt against the pin manifest' \
+     "$(yesrc python3 "$A1VTOOL" --verify)"
+yes_ 'a1p_docs_gen regenerates both served A1-PREFLIGHT pages byte-for-byte' \
+     "$(yesrc python3 "$A1DOCGEN" --check)"
+yes_ 'every numeral on both A1-PREFLIGHT pages traces to a vendored receipt value' \
+     "$(yesrc python3 "$A1DOCGEN" --numeral-audit)"
+yes_ 'the A1-PREFLIGHT pages carry no git id and no ref, the pin lives only in pin.json' \
+     "$(yesrc python3 "$A1DOCGEN" --headfree)"
+yes_ 'the A1-PREFLIGHT index card and llms entry are spliced exactly once each' \
+     "$(yesrc python3 "$A1DOCGEN" --site-check)"
+yes_ 'both A1-PREFLIGHT pages carry the preflight and lead-not-verdict markers' \
+     "$(grep -qF 'PREFLIGHT' "$DOCS/$A1ENG" && grep -qF 'LEAD_NOT_VERDICT' "$DOCS/$A1ENG" \
+       && grep -qF 'PREFLIGHT' "$DOCS/$A1PLAIN" && grep -qF 'LEAD_NOT_VERDICT' "$DOCS/$A1PLAIN" \
+       && printf yes || printf no)"
+yes_ 'the index card, README row and llms.txt entry all carry the A1-PREFLIGHT module' \
+     "$(grep -q 'A1-PREFLIGHT' docs/index.html && grep -q 'A1-PREFLIGHT' README.md \
+         && [ "$(grep -c 'askap-stokesv-a1-preflight.html' docs/llms.txt)" -ge 2 ] \
+         && [ "$(grep -c 'askap-stokesv-a1-preflight.html' docs/index.html)" -ge 2 ] \
+       && printf yes || printf no)"
+yes_ 'both A1-PREFLIGHT pages are byte-present in the served llms-full bundle' \
+     "$( [ "$(grep -c 'ASKAP-STOKESV-A1-PREFLIGHT' docs/llms-full.txt)" -ge 2 ] \
        && printf yes || printf no)"
 yes_ 'printed_form_check accepts the vendored printed-form claim' \
        "$(yesrc python3 "$PDFCHK" --check harness/vendor/seti_plasma_pilot)"
@@ -2776,6 +2806,24 @@ if [ "$MODE" = eucfact ]; then
   out="$(python3 "$EGEN" --check 2>&1)"; rc=$?
   [ $rc -eq 0 ] && [[ "$out" == *"CHECK PASS"* ]] && yes=yes || yes=no
   yes_ 'control: the committed table facts match their receipt bindings' "$yes"
+fi
+if [ "$MODE" = a1fact ]; then
+  [ -d "$DOCS" ] || { echo "no docs dir to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  python3 - "$TMPS/r/$A1PLAIN" <<'PYA1M' || { echo "a1p mutant: no page numeral to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import pathlib, sys
+f = pathlib.Path(sys.argv[1]); t = f.read_text()
+if "16.15" not in t:
+    raise SystemExit(1)
+f.write_text(t.replace("16.15", "16.16", 1))
+PYA1M
+  yes=no
+  out="$(python3 "$A1DOCGEN" --check --docs "$TMPS/r" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"askap-stokesv-a1-preflight.md does not match"* ]] && yes=yes || yes=no
+  yes_ 'a1p_docs_gen refuses a page numeral re-pinned to a value the receipts do not yield' "$yes"
+  yes=no
+  out="$(python3 "$A1DOCGEN" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK PASS"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed A1-PREFLIGHT pages match regeneration from the vendored receipts' "$yes"
 fi
 if [ "$MODE" = eucblind ]; then
   euguard
@@ -4988,6 +5036,7 @@ if [ "$MODE" = numeral ] || [ "$MODE" = bundle ] || [ "$MODE" = asset ] \
    || [ "$MODE" = eucregion ] || [ "$MODE" = eucllms ] || [ "$MODE" = eucmarker ] \
    || [ "$MODE" = eucvendor ] || [ "$MODE" = eucpin ] \
    || [ "$MODE" = eucfig ] || [ "$MODE" = eucarr ] \
+   || [ "$MODE" = a1fact ] \
    || [ "$MODE" = sp ] || [ "$MODE" = spfact ] || [ "$MODE" = spblind ] \
    || [ "$MODE" = spregion ] || [ "$MODE" = spllms ] || [ "$MODE" = spmarker ] \
    || [ "$MODE" = spvendor ] || [ "$MODE" = sppin ] || [ "$MODE" = spfig ] \
