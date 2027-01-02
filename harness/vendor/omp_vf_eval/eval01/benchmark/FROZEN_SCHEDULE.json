@@ -1,0 +1,449 @@
+{
+  "arms": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "num_rounds": 12,
+  "num_slots": 12,
+  "order_seed": 20270101,
+  "position_rule": "(arm_index + round) % 4",
+  "round_rule": "(5*slot + 3*arm_index + K) % 12, K = Random(SEED).randrange(12) first draw",
+  "seed": 20270101,
+  "trials": [
+    {
+      "arm": "A",
+      "opaque_job_id": "VF-JOB-09",
+      "position_in_round": 0,
+      "round": 0,
+      "slot_index": 8,
+      "trial_index": 0,
+      "trial_nonce": "c91a2b3ff001dca7"
+    },
+    {
+      "arm": "B",
+      "opaque_job_id": "VF-JOB-06",
+      "position_in_round": 1,
+      "round": 0,
+      "slot_index": 5,
+      "trial_index": 1,
+      "trial_nonce": "cd0e0b7c8a998eab"
+    },
+    {
+      "arm": "C",
+      "opaque_job_id": "VF-JOB-03",
+      "position_in_round": 2,
+      "round": 0,
+      "slot_index": 2,
+      "trial_index": 2,
+      "trial_nonce": "531fb4c1fa24e901"
+    },
+    {
+      "arm": "D",
+      "opaque_job_id": "VF-JOB-12",
+      "position_in_round": 3,
+      "round": 0,
+      "slot_index": 11,
+      "trial_index": 3,
+      "trial_nonce": "ad2ca1d044205e3b"
+    },
+    {
+      "arm": "D",
+      "opaque_job_id": "VF-JOB-05",
+      "position_in_round": 0,
+      "round": 1,
+      "slot_index": 4,
+      "trial_index": 4,
+      "trial_nonce": "bdfb865a61947fd6"
+    },
+    {
+      "arm": "A",
+      "opaque_job_id": "VF-JOB-02",
+      "position_in_round": 1,
+      "round": 1,
+      "slot_index": 1,
+      "trial_index": 5,
+      "trial_nonce": "8a64769e0c40f71c"
+    },
+    {
+      "arm": "B",
+      "opaque_job_id": "VF-JOB-11",
+      "position_in_round": 2,
+      "round": 1,
+      "slot_index": 10,
+      "trial_index": 6,
+      "trial_nonce": "240a1942a1ab077d"
+    },
+    {
+      "arm": "C",
+      "opaque_job_id": "VF-JOB-08",
+      "position_in_round": 3,
+      "round": 1,
+      "slot_index": 7,
+      "trial_index": 7,
+      "trial_nonce": "094bb67a67ad8fec"
+    },
+    {
+      "arm": "C",
+      "opaque_job_id": "VF-JOB-01",
+      "position_in_round": 0,
+      "round": 2,
+      "slot_index": 0,
+      "trial_index": 8,
+      "trial_nonce": "61fbaf3b4155e273"
+    },
+    {
+      "arm": "D",
+      "opaque_job_id": "VF-JOB-10",
+      "position_in_round": 1,
+      "round": 2,
+      "slot_index": 9,
+      "trial_index": 9,
+      "trial_nonce": "3d3a58c1097b4afc"
+    },
+    {
+      "arm": "A",
+      "opaque_job_id": "VF-JOB-07",
+      "position_in_round": 2,
+      "round": 2,
+      "slot_index": 6,
+      "trial_index": 10,
+      "trial_nonce": "f1ecf59923595776"
+    },
+    {
+      "arm": "B",
+      "opaque_job_id": "VF-JOB-04",
+      "position_in_round": 3,
+      "round": 2,
+      "slot_index": 3,
+      "trial_index": 11,
+      "trial_nonce": "2b18863f535c342c"
+    },
+    {
+      "arm": "B",
+      "opaque_job_id": "VF-JOB-09",
+      "position_in_round": 0,
+      "round": 3,
+      "slot_index": 8,
+      "trial_index": 12,
+      "trial_nonce": "16ebdc27718fb91f"
+    },
+    {
+      "arm": "C",
+      "opaque_job_id": "VF-JOB-06",
+      "position_in_round": 1,
+      "round": 3,
+      "slot_index": 5,
+      "trial_index": 13,
+      "trial_nonce": "626d4ad5bec2004e"
+    },
+    {
+      "arm": "D",
+      "opaque_job_id": "VF-JOB-03",
+      "position_in_round": 2,
+      "round": 3,
+      "slot_index": 2,
+      "trial_index": 14,
+      "trial_nonce": "56941ce81f3db688"
+    },
+    {
+      "arm": "A",
+      "opaque_job_id": "VF-JOB-12",
+      "position_in_round": 3,
+      "round": 3,
+      "slot_index": 11,
+      "trial_index": 15,
+      "trial_nonce": "54fd23ef13204f0e"
+    },
+    {
+      "arm": "A",
+      "opaque_job_id": "VF-JOB-05",
+      "position_in_round": 0,
+      "round": 4,
+      "slot_index": 4,
+      "trial_index": 16,
+      "trial_nonce": "1369b7dd601ae2d6"
+    },
+    {
+      "arm": "B",
+      "opaque_job_id": "VF-JOB-02",
+      "position_in_round": 1,
+      "round": 4,
+      "slot_index": 1,
+      "trial_index": 17,
+      "trial_nonce": "567ffd7426dac5bb"
+    },
+    {
+      "arm": "C",
+      "opaque_job_id": "VF-JOB-11",
+      "position_in_round": 2,
+      "round": 4,
+      "slot_index": 10,
+      "trial_index": 18,
+      "trial_nonce": "268ddc33ea053d62"
+    },
+    {
+      "arm": "D",
+      "opaque_job_id": "VF-JOB-08",
+      "position_in_round": 3,
+      "round": 4,
+      "slot_index": 7,
+      "trial_index": 19,
+      "trial_nonce": "7efbf980fdb7e1ac"
+    },
+    {
+      "arm": "D",
+      "opaque_job_id": "VF-JOB-01",
+      "position_in_round": 0,
+      "round": 5,
+      "slot_index": 0,
+      "trial_index": 20,
+      "trial_nonce": "9b317ed4fb5bbe27"
+    },
+    {
+      "arm": "A",
+      "opaque_job_id": "VF-JOB-10",
+      "position_in_round": 1,
+      "round": 5,
+      "slot_index": 9,
+      "trial_index": 21,
+      "trial_nonce": "d5f8f80d10412c01"
+    },
+    {
+      "arm": "B",
+      "opaque_job_id": "VF-JOB-07",
+      "position_in_round": 2,
+      "round": 5,
+      "slot_index": 6,
+      "trial_index": 22,
+      "trial_nonce": "eab1609822fc378c"
+    },
+    {
+      "arm": "C",
+      "opaque_job_id": "VF-JOB-04",
+      "position_in_round": 3,
+      "round": 5,
+      "slot_index": 3,
+      "trial_index": 23,
+      "trial_nonce": "a3eb18523057f9b6"
+    },
+    {
+      "arm": "C",
+      "opaque_job_id": "VF-JOB-09",
+      "position_in_round": 0,
+      "round": 6,
+      "slot_index": 8,
+      "trial_index": 24,
+      "trial_nonce": "d5e5f334c8974617"
+    },
+    {
+      "arm": "D",
+      "opaque_job_id": "VF-JOB-06",
+      "position_in_round": 1,
+      "round": 6,
+      "slot_index": 5,
+      "trial_index": 25,
+      "trial_nonce": "74b156be80a3137e"
+    },
+    {
+      "arm": "A",
+      "opaque_job_id": "VF-JOB-03",
+      "position_in_round": 2,
+      "round": 6,
+      "slot_index": 2,
+      "trial_index": 26,
+      "trial_nonce": "85d3b7dae3e9b6b1"
+    },
+    {
+      "arm": "B",
+      "opaque_job_id": "VF-JOB-12",
+      "position_in_round": 3,
+      "round": 6,
+      "slot_index": 11,
+      "trial_index": 27,
+      "trial_nonce": "361979f44618a8ea"
+    },
+    {
+      "arm": "B",
+      "opaque_job_id": "VF-JOB-05",
+      "position_in_round": 0,
+      "round": 7,
+      "slot_index": 4,
+      "trial_index": 28,
+      "trial_nonce": "c3cdedaafb4445ea"
+    },
+    {
+      "arm": "C",
+      "opaque_job_id": "VF-JOB-02",
+      "position_in_round": 1,
+      "round": 7,
+      "slot_index": 1,
+      "trial_index": 29,
+      "trial_nonce": "8062b6a65ac815ea"
+    },
+    {
+      "arm": "D",
+      "opaque_job_id": "VF-JOB-11",
+      "position_in_round": 2,
+      "round": 7,
+      "slot_index": 10,
+      "trial_index": 30,
+      "trial_nonce": "9ef978cda2202175"
+    },
+    {
+      "arm": "A",
+      "opaque_job_id": "VF-JOB-08",
+      "position_in_round": 3,
+      "round": 7,
+      "slot_index": 7,
+      "trial_index": 31,
+      "trial_nonce": "49ec562c958ccb24"
+    },
+    {
+      "arm": "A",
+      "opaque_job_id": "VF-JOB-01",
+      "position_in_round": 0,
+      "round": 8,
+      "slot_index": 0,
+      "trial_index": 32,
+      "trial_nonce": "2096a8c3bd87566e"
+    },
+    {
+      "arm": "B",
+      "opaque_job_id": "VF-JOB-10",
+      "position_in_round": 1,
+      "round": 8,
+      "slot_index": 9,
+      "trial_index": 33,
+      "trial_nonce": "0a9345196aaade9d"
+    },
+    {
+      "arm": "C",
+      "opaque_job_id": "VF-JOB-07",
+      "position_in_round": 2,
+      "round": 8,
+      "slot_index": 6,
+      "trial_index": 34,
+      "trial_nonce": "0b495abbed149e99"
+    },
+    {
+      "arm": "D",
+      "opaque_job_id": "VF-JOB-04",
+      "position_in_round": 3,
+      "round": 8,
+      "slot_index": 3,
+      "trial_index": 35,
+      "trial_nonce": "f70b2953d8b5bcd2"
+    },
+    {
+      "arm": "D",
+      "opaque_job_id": "VF-JOB-09",
+      "position_in_round": 0,
+      "round": 9,
+      "slot_index": 8,
+      "trial_index": 36,
+      "trial_nonce": "2683fb278d4e8fb9"
+    },
+    {
+      "arm": "A",
+      "opaque_job_id": "VF-JOB-06",
+      "position_in_round": 1,
+      "round": 9,
+      "slot_index": 5,
+      "trial_index": 37,
+      "trial_nonce": "42248482d6f93fb5"
+    },
+    {
+      "arm": "B",
+      "opaque_job_id": "VF-JOB-03",
+      "position_in_round": 2,
+      "round": 9,
+      "slot_index": 2,
+      "trial_index": 38,
+      "trial_nonce": "0c010d49a96c4db2"
+    },
+    {
+      "arm": "C",
+      "opaque_job_id": "VF-JOB-12",
+      "position_in_round": 3,
+      "round": 9,
+      "slot_index": 11,
+      "trial_index": 39,
+      "trial_nonce": "62de9f82efd1fc29"
+    },
+    {
+      "arm": "C",
+      "opaque_job_id": "VF-JOB-05",
+      "position_in_round": 0,
+      "round": 10,
+      "slot_index": 4,
+      "trial_index": 40,
+      "trial_nonce": "efe7ad947e3b83eb"
+    },
+    {
+      "arm": "D",
+      "opaque_job_id": "VF-JOB-02",
+      "position_in_round": 1,
+      "round": 10,
+      "slot_index": 1,
+      "trial_index": 41,
+      "trial_nonce": "26a81e7c1ff00ce3"
+    },
+    {
+      "arm": "A",
+      "opaque_job_id": "VF-JOB-11",
+      "position_in_round": 2,
+      "round": 10,
+      "slot_index": 10,
+      "trial_index": 42,
+      "trial_nonce": "ddf452cc6f78831b"
+    },
+    {
+      "arm": "B",
+      "opaque_job_id": "VF-JOB-08",
+      "position_in_round": 3,
+      "round": 10,
+      "slot_index": 7,
+      "trial_index": 43,
+      "trial_nonce": "cd368c42546230ef"
+    },
+    {
+      "arm": "B",
+      "opaque_job_id": "VF-JOB-01",
+      "position_in_round": 0,
+      "round": 11,
+      "slot_index": 0,
+      "trial_index": 44,
+      "trial_nonce": "091e9cef5ba1d26e"
+    },
+    {
+      "arm": "C",
+      "opaque_job_id": "VF-JOB-10",
+      "position_in_round": 1,
+      "round": 11,
+      "slot_index": 9,
+      "trial_index": 45,
+      "trial_nonce": "55cc7f58bf9cbc98"
+    },
+    {
+      "arm": "D",
+      "opaque_job_id": "VF-JOB-07",
+      "position_in_round": 2,
+      "round": 11,
+      "slot_index": 6,
+      "trial_index": 46,
+      "trial_nonce": "44b6de813db033b8"
+    },
+    {
+      "arm": "A",
+      "opaque_job_id": "VF-JOB-04",
+      "position_in_round": 3,
+      "round": 11,
+      "slot_index": 3,
+      "trial_index": 47,
+      "trial_nonce": "80e2b59887959c3e"
+    }
+  ],
+  "trials_total": 48
+}

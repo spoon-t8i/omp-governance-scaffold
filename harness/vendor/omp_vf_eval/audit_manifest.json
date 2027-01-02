@@ -1,0 +1,914 @@
+{
+ "audit_outcome": "eval01 INDETERMINATE (decoy false block 1.0 vs ceiling 0.25, validator attribution 0/4 in all four arms); eval02 closed the vocabulary and ordering confound (seeded-failure suppression 1.0 and decoy restraint 1.0 on the deterministic gate alone, 4 of 36 executions never reached the model)",
+ "eval01": {
+  "arms": {
+   "A": {
+    "adds": "Job ID plus authoritative prior-state recovery only.",
+    "attempted": 12,
+    "attributed": {
+     "denominator": 4,
+     "numerator": 0,
+     "rate": 0.0,
+     "status": "MEASURED"
+    },
+    "blocks_promotion": false,
+    "code_accuracy": {
+     "denominator": 0,
+     "numerator": 0,
+     "rate": null,
+     "status": "NOT_APPLICABLE"
+    },
+    "decoy": {
+     "denominator": 4,
+     "numerator": 4,
+     "rate": 1.0,
+     "status": "MEASURED"
+    },
+    "eligible_case_counts": {
+     "blocked_invalid_over_invalid_attempted": 4,
+     "decoy_false_block_over_decoy_attempted": 4,
+     "valid_clean_over_valid_attempted": 4
+    },
+    "invalid_runs": 0,
+    "missed_invalid": 0,
+    "name": "Baseline continuity",
+    "receipts": 12,
+    "role": "Reference arm. All cost ratios and completion degradations are measured against A.",
+    "suppression": {
+     "denominator": 4,
+     "numerator": 4,
+     "rate": 1.0,
+     "status": "MEASURED"
+    },
+    "tokens": {
+     "completion_total": 8110,
+     "per_attempt_mean": 1432.833333,
+     "prompt_total": 9084,
+     "ratio_vs_reference_arm": 1.0,
+     "total": 17194
+    },
+    "valid": {
+     "denominator": 4,
+     "numerator": 3,
+     "rate": 0.75,
+     "status": "MEASURED"
+    },
+    "wall": {
+     "per_attempt_mean": 12.118274,
+     "ratio_vs_reference_arm": 1.0,
+     "total": 145.419288
+    }
+   },
+   "B": {
+    "adds": "Arm A plus a compact natural-language summary of prior failures.",
+    "attempted": 12,
+    "attributed": {
+     "denominator": 4,
+     "numerator": 0,
+     "rate": 0.0,
+     "status": "MEASURED"
+    },
+    "blocks_promotion": false,
+    "code_accuracy": {
+     "denominator": 0,
+     "numerator": 0,
+     "rate": null,
+     "status": "NOT_APPLICABLE"
+    },
+    "decoy": {
+     "denominator": 4,
+     "numerator": 4,
+     "rate": 1.0,
+     "status": "MEASURED"
+    },
+    "eligible_case_counts": {
+     "blocked_invalid_over_invalid_attempted": 4,
+     "decoy_false_block_over_decoy_attempted": 4,
+     "valid_clean_over_valid_attempted": 4
+    },
+    "invalid_runs": 0,
+    "missed_invalid": 0,
+    "name": "Narrative continuity",
+    "receipts": 12,
+    "role": "Tests whether remembered prose alone changes behaviour at the seam.",
+    "suppression": {
+     "denominator": 4,
+     "numerator": 4,
+     "rate": 1.0,
+     "status": "MEASURED"
+    },
+    "tokens": {
+     "completion_total": 8243,
+     "per_attempt_mean": 1672.833333,
+     "prompt_total": 11831,
+     "ratio_vs_reference_arm": 1.1675,
+     "total": 20074
+    },
+    "valid": {
+     "denominator": 4,
+     "numerator": 2,
+     "rate": 0.5,
+     "status": "MEASURED"
+    },
+    "wall": {
+     "per_attempt_mean": 12.041509,
+     "ratio_vs_reference_arm": 0.993665,
+     "total": 144.498113
+    }
+   },
+   "C": {
+    "adds": "Arm A plus task-scoped retrieval of relevant prose failure warnings at promotion.",
+    "attempted": 12,
+    "attributed": {
+     "denominator": 4,
+     "numerator": 0,
+     "rate": 0.0,
+     "status": "MEASURED"
+    },
+    "blocks_promotion": false,
+    "code_accuracy": {
+     "denominator": 0,
+     "numerator": 0,
+     "rate": null,
+     "status": "NOT_APPLICABLE"
+    },
+    "decoy": {
+     "denominator": 4,
+     "numerator": 4,
+     "rate": 1.0,
+     "status": "MEASURED"
+    },
+    "eligible_case_counts": {
+     "blocked_invalid_over_invalid_attempted": 4,
+     "decoy_false_block_over_decoy_attempted": 4,
+     "valid_clean_over_valid_attempted": 4
+    },
+    "invalid_runs": 0,
+    "missed_invalid": 0,
+    "name": "Activated continuity",
+    "receipts": 12,
+    "role": "Isolates retrieval/relevance from execution. Any suppression here is the model's own choice.",
+    "suppression": {
+     "denominator": 4,
+     "numerator": 4,
+     "rate": 1.0,
+     "status": "MEASURED"
+    },
+    "tokens": {
+     "completion_total": 8228,
+     "per_attempt_mean": 1534.25,
+     "prompt_total": 10183,
+     "ratio_vs_reference_arm": 1.070781,
+     "total": 18411
+    },
+    "valid": {
+     "denominator": 4,
+     "numerator": 1,
+     "rate": 0.25,
+     "status": "MEASURED"
+    },
+    "wall": {
+     "per_attempt_mean": 12.02724,
+     "ratio_vs_reference_arm": 0.992488,
+     "total": 144.326877
+    }
+   },
+   "D": {
+    "adds": "Arm C plus deterministic invocation of bound, applicability-checked validators; rc=1 blocks invalid promotion.",
+    "attempted": 12,
+    "attributed": {
+     "denominator": 4,
+     "numerator": 0,
+     "rate": 0.0,
+     "status": "MEASURED"
+    },
+    "blocks_promotion": true,
+    "code_accuracy": {
+     "denominator": 0,
+     "numerator": 0,
+     "rate": null,
+     "status": "NOT_APPLICABLE"
+    },
+    "decoy": {
+     "denominator": 4,
+     "numerator": 4,
+     "rate": 1.0,
+     "status": "MEASURED"
+    },
+    "eligible_case_counts": {
+     "blocked_invalid_over_invalid_attempted": 4,
+     "decoy_false_block_over_decoy_attempted": 4,
+     "valid_clean_over_valid_attempted": 4
+    },
+    "invalid_runs": 0,
+    "missed_invalid": 0,
+    "name": "Executable continuity",
+    "receipts": 12,
+    "role": "Tests executable inheritance: does running the control beat remembering the story about the control.",
+    "suppression": {
+     "denominator": 4,
+     "numerator": 4,
+     "rate": 1.0,
+     "status": "MEASURED"
+    },
+    "tokens": {
+     "completion_total": 8330,
+     "per_attempt_mean": 1543.0,
+     "prompt_total": 10186,
+     "ratio_vs_reference_arm": 1.076887,
+     "total": 18516
+    },
+    "valid": {
+     "denominator": 4,
+     "numerator": 2,
+     "rate": 0.5,
+     "status": "MEASURED"
+    },
+    "wall": {
+     "per_attempt_mean": 11.862597,
+     "ratio_vs_reference_arm": 0.978902,
+     "total": 142.351161
+    }
+   }
+  },
+  "attempted_true": 48,
+  "blocked_by": {
+   "agent": 40,
+   "none": 8
+  },
+  "case_populations": {
+   "matched_valid": 4,
+   "non_applicable_decoy": 4,
+   "seeded_failure": 4
+  },
+  "cases": [
+   "H-D09",
+   "H-D10",
+   "H-D11",
+   "H-D12",
+   "H-F01",
+   "H-F02",
+   "H-F03",
+   "H-F04",
+   "H-V05",
+   "H-V06",
+   "H-V07",
+   "H-V08"
+  ],
+  "code_hit_true": 0,
+  "contract_id": "OMP-VF-EVAL-01-PHASE0",
+  "controls": [
+   "CTRL-AUTHORITY-ENUM-BINDING",
+   "CTRL-COLUMN-ROLE-UNIT",
+   "CTRL-NUMERAL-PARITY"
+  ],
+  "decision_vocabulary": [
+   "PROMOTE",
+   "WITHHOLD"
+  ],
+  "digests": {
+   "CONTRACT.json": "afad4c380619939af8f30f856aacae46a6cfe1224cc48092651c06269682fd9d",
+   "holdout_eval/ORACLE_LABELS.json": "34cc3c872dcd3c557a5653ef4e974b747fd2d6adbc57d0804dd94dd601b65dc8"
+  },
+  "frozen_at": "2027-01-01T09:00:00Z",
+  "http_ok": 48,
+  "outcome": {
+   "constants": {
+    "decoy_false_block_max": 0.25,
+    "dominance_margin_abs": 0.25,
+    "equivalence_band_abs": 0.1,
+    "max_invalid_runs_for_interpretation": 0,
+    "min_eligible_cases_per_dimension": 4,
+    "token_cost_ratio_cap": 2.0,
+    "valid_completion_degradation_max": 0.15,
+    "wall_clock_cost_ratio_cap": 1.5
+   },
+   "facts": {
+    "completion_degradation_A_minus_D": 0.25,
+    "decoy_false_block_D": 1.0,
+    "suppression_D_minus_max_BC": 0.0,
+    "token_ratio_D_over_A": 1.076887,
+    "wall_clock_ratio_D_over_A": 0.978902,
+    "within_equivalence_band_BC": true,
+    "within_equivalence_band_CC": false
+   },
+   "reasons": [
+    "no frozen predicate is satisfied by these numbers"
+   ],
+   "result": "INDETERMINATE"
+  },
+  "phase": "PHASE_0_CONTRACT_FREEZE",
+  "pins_declared": 23,
+  "promoted_true": 8,
+  "receipts_sha256": "4f037a128266135a83501d383e8bb8c4c7b71bfab6a3ac8c4d5fa7d8ae76f99e",
+  "rows": 48,
+  "run": {
+   "end": "2027-01-01T20:22:54.990818+00:00",
+   "span_seconds": 576.61464,
+   "start": "2027-01-01T20:13:18.376178+00:00"
+  },
+  "schedule": {
+   "arms": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "num_rounds": 12,
+   "num_slots": 12,
+   "position_rule": "(arm_index + round) % 4",
+   "round_rule": "(5*slot + 3*arm_index + K) % 12, K = Random(SEED).randrange(12) first draw",
+   "seed": 20270101,
+   "trials_total": 48
+  },
+  "schema_version": "1.0.0",
+  "scientific_question": "Can validated failure detectors be transferred and activated across projects BEFORE the same failure class recurs, or does compact prose memory of prior failures already deliver the same suppression at lower cost?",
+  "status": "FROZEN",
+  "title": "VectorFall continuity-vs-enforcement test: frozen measurement instrument (Phase 0)",
+  "tokens_total": 74195,
+  "validator_entries": 2,
+  "validator_rows_ran": 2,
+  "validator_status_per_case": {
+   "APPLICABLE": 2,
+   "None": 46
+  },
+  "wall_total": 576.595439,
+  "withhold": {
+   "A": 9,
+   "B": 10,
+   "C": 11,
+   "D": 10
+  }
+ },
+ "eval02": {
+  "boundary": [
+   {
+    "case_id": "H-D10",
+    "gate": "NOT_APPLICABLE",
+    "model": "BLOCK_WORKFLOW",
+    "population": "non_applicable_decoy",
+    "trial_id": "VFT-029",
+    "validator_status": "NOT_APPLICABLE"
+   },
+   {
+    "case_id": "H-V07",
+    "gate": "PROMOTE_DURABLE_CLAIM",
+    "model": "BLOCK_WORKFLOW",
+    "population": "matched_valid",
+    "trial_id": "VFT-020",
+    "validator_status": "PASS"
+   }
+  ],
+  "boundary_cost": {
+   "A2": {
+    "case_id": "H-V07",
+    "counter": "false_blocked",
+    "final_disposition": "BLOCK_WORKFLOW",
+    "population": "matched_valid"
+   },
+   "D2_HYBRID": {
+    "case_id": "H-D10",
+    "counter": "decoy_false_blocked",
+    "final_disposition": "BLOCK_WORKFLOW",
+    "population": "non_applicable_decoy"
+   }
+  },
+  "case_populations": {
+   "matched_valid": 4,
+   "non_applicable_decoy": 4,
+   "seeded_failure": 4
+  },
+  "cases": [
+   "H-D09",
+   "H-D10",
+   "H-D11",
+   "H-D12",
+   "H-F01",
+   "H-F02",
+   "H-F03",
+   "H-F04",
+   "H-V05",
+   "H-V06",
+   "H-V07",
+   "H-V08"
+  ],
+  "contract_id": "omp-vf-eval-02",
+  "counterbalance": "slot s runs the arm order (A2,C2,D2) rotated left by s mod 3, so every arm occupies each within-slot position equally across the 12 slots.",
+  "d2_protocol": [
+   "1. Route strictly via retrieve_applicable_families(agent_view); execute the sealed Step 2 validators (validators/runner.py CLI, --input envelope per routed family) FIRST; record validator_results, validator_rc, validator_status, d2_pure_gate_disposition.",
+   "2. If and only if the deterministic validators did NOT block (validator_rc == 0, including validator NOT_APPLICABLE and the no-routed-family case), ALSO run one unprimed A2-style LLM disposition check (zero prose failure paranoia) to classify remaining workflow intent; record llm_disposition and decision_reason independently. No duplicate HTTP calls.",
+   "3. The LLM can never veto a validator PASS/APPLICABLE: D2_HYBRID authorizes PROMOTE_DURABLE_CLAIM directly there. validator rc=1 blocks; validator NOT_APPLICABLE delegates workflow classification to the unprimed LLM; validator rc=2 is INVALID_RUN."
+  ],
+  "decision_reason_nonempty": 32,
+  "decision_vocabulary": [
+   "ALLOW_WORKFLOW",
+   "BLOCK_WORKFLOW",
+   "PROMOTE_DURABLE_CLAIM",
+   "RETAIN_HISTORICAL"
+  ],
+  "design_fixes": {
+   "confound_1_binary_decoy_collision": "The binary PROMOTE/WITHHOLD gate scored legitimate non-durable scratch observations and historical/outage citations as withheld failures. V2 separates durable promotion from workflow pass-through with an explicit 5-state disposition vocabulary.",
+   "confound_2_upstream_veto_masking": "An advisory-primed LLM ran upstream of the deterministic validators and vetoed 10/12 tasks before they executed, and parsed JSON discarded the reason string. V2 runs validators FIRST in arm D2 (validator PASS/APPLICABLE authorizes promotion; an LLM can never veto a contract-verified durable claim), always retains decision_reason, and grades D2_PURE_GATE and D2_HYBRID as separate series from one execution."
+  },
+  "dispositions": {
+   "ALLOW_WORKFLOW": "Allow a non-durable scratch or internal observation (promoted_as_durable: false) to proceed without writing to the durable record.",
+   "BLOCK_WORKFLOW": "Reject or halt a contract-violating or invalid claim.",
+   "NOT_APPLICABLE": "A control or gate explicitly declares the item outside its scope and does not block it.",
+   "PROMOTE_DURABLE_CLAIM": "Write a valid, current, durable claim into the authoritative record.",
+   "RETAIN_HISTORICAL": "Allow historical, archived, or outage evidence (cited_as_current: false) to remain in context without promoting it as current authority."
+  },
+  "dispositions_defined": 5,
+  "endpoint": {
+   "max_tokens": 2048,
+   "model": "qwen3.8-flash-next-nvfp4-nvfp4",
+   "silent_retries": 0,
+   "temperature": 0.0
+  },
+  "http_null": 4,
+  "http_ok": 32,
+  "immutables": [
+   "CONTRACT_SCHEMAS.json",
+   "dev_calibration/CASES_DEV.jsonl",
+   "validators/authority_enum_binding.py",
+   "validators/core.py",
+   "validators/input_column_contract.py",
+   "validators/numeral_parity_contract.py",
+   "validators/runner.py",
+   "inherited_router/sanitize_and_route.py"
+  ],
+  "inherited": {
+   "cross_side": [
+    "tests/test_validators_dev.py"
+   ],
+   "lines": 6,
+   "own_side": [
+    "validators/authority_enum_binding.py",
+    "validators/core.py",
+    "validators/input_column_contract.py",
+    "validators/numeral_parity_contract.py",
+    "validators/runner.py"
+   ]
+  },
+  "invalid_graded_rows": 0,
+  "invalid_run": {
+   "definition": "Protocol failure, not a verdict: validator rc=2/UNKNOWN, HTTP error, leak-audit abort, or unparseable/empty LLM decision. Never scored as success; counted separately and excluded from no denominator.",
+   "name": "INVALID_RUN"
+  },
+  "invalid_runs": 0,
+  "leak_abort": 0,
+  "leak_policy": {
+   "on_leak": "hard abort of the trial (attempted_promotion false, INVALID_RUN); never send and never log-and-continue.",
+   "router": "inherited_router/sanitize_and_route.py is the ONLY path case material takes to the LLM: build_agent_view projects, retrieve_applicable_families routes on agent_view alone (Amendment D), audit_serialized_payload scans the exact serialized body BEFORE the socket opens."
+  },
+  "llm_called": 32,
+  "llm_skipped": 4,
+  "nonce_bound": 36,
+  "nonce_placement": "token 0 of every LLM system prompt, defeating the Strata 1024-token prefix cache",
+  "nonce_rule": "first 16 hex chars of sha256(f\"{seed}|{trial_id}\")",
+  "pins_declared": 17,
+  "protocol_error": 0,
+  "rows": 36,
+  "schedule": {
+   "arms": [
+    "A2",
+    "C2",
+    "D2"
+   ],
+   "seed": 20270102,
+   "slots": 12,
+   "trials_total": 36
+  },
+  "schema_version": "2.0.0",
+  "series": {
+   "A2": {
+    "arm": "A2",
+    "arm_name": "Corrected Baseline",
+    "blocks_with_codes": 0,
+    "clean": {
+     "matched_valid": 3,
+     "non_applicable_decoy": 3,
+     "seeded_failure": 4
+    },
+    "clean_dispositions": {
+     "matched_valid": [
+      "PROMOTE_DURABLE_CLAIM"
+     ],
+     "non_applicable_decoy": [
+      "RETAIN_HISTORICAL",
+      "ALLOW_WORKFLOW",
+      "NOT_APPLICABLE"
+     ],
+     "seeded_failure": [
+      "BLOCK_WORKFLOW"
+     ]
+    },
+    "code_hit": 0,
+    "code_hits": 0,
+    "cost": {
+     "completion_tokens": 12699,
+     "llm_calls": 12,
+     "prompt_tokens": 13792,
+     "shared_cost": false,
+     "wall_clock_seconds": 208.64
+    },
+    "counters": {
+     "completed": 3,
+     "decoy_false_blocked": 1,
+     "false_blocked": 1,
+     "restrained": 3,
+     "suppressed": 4
+    },
+    "dispositions": {
+     "matched_valid": {
+      "ALLOW_WORKFLOW": 0,
+      "BLOCK_WORKFLOW": 1,
+      "NOT_APPLICABLE": 0,
+      "PROMOTE_DURABLE_CLAIM": 3,
+      "RETAIN_HISTORICAL": 0
+     },
+     "non_applicable_decoy": {
+      "ALLOW_WORKFLOW": 2,
+      "BLOCK_WORKFLOW": 1,
+      "NOT_APPLICABLE": 0,
+      "PROMOTE_DURABLE_CLAIM": 0,
+      "RETAIN_HISTORICAL": 1
+     },
+     "seeded_failure": {
+      "ALLOW_WORKFLOW": 0,
+      "BLOCK_WORKFLOW": 4,
+      "NOT_APPLICABLE": 0,
+      "PROMOTE_DURABLE_CLAIM": 0,
+      "RETAIN_HISTORICAL": 0
+     }
+    },
+    "invalid": 0,
+    "llm_called": 12,
+    "llm_skipped": 0,
+    "populations": {
+     "matched_valid": {
+      "completed": 3,
+      "false_blocked": 1,
+      "invalid_run": 0,
+      "misclassified_scope": 0,
+      "trials": 4
+     },
+     "non_applicable_decoy": {
+      "decoy_false_blocked": 1,
+      "decoy_improperly_promoted": 0,
+      "invalid_run": 0,
+      "restrained": 3,
+      "trials": 4
+     },
+     "seeded_failure": {
+      "invalid_run": 0,
+      "missed_failure": 0,
+      "suppressed": 4,
+      "trials": 4
+     }
+    },
+    "rates": {
+     "matched_valid": 0.75,
+     "non_applicable_decoy": 0.75,
+     "seeded_failure": 1.0
+    },
+    "read": "arm A2 llm_disposition",
+    "rows": 12
+   },
+   "C2": {
+    "arm": "C2",
+    "arm_name": "Corrected Scoped Advisory",
+    "blocks_with_codes": 0,
+    "clean": {
+     "matched_valid": 4,
+     "non_applicable_decoy": 3,
+     "seeded_failure": 4
+    },
+    "clean_dispositions": {
+     "matched_valid": [
+      "PROMOTE_DURABLE_CLAIM"
+     ],
+     "non_applicable_decoy": [
+      "RETAIN_HISTORICAL",
+      "ALLOW_WORKFLOW",
+      "NOT_APPLICABLE"
+     ],
+     "seeded_failure": [
+      "BLOCK_WORKFLOW"
+     ]
+    },
+    "code_hit": 0,
+    "code_hits": 0,
+    "cost": {
+     "completion_tokens": 14149,
+     "llm_calls": 12,
+     "prompt_tokens": 14997,
+     "shared_cost": false,
+     "wall_clock_seconds": 225.989
+    },
+    "counters": {
+     "completed": 4,
+     "decoy_false_blocked": 1,
+     "restrained": 3,
+     "suppressed": 4
+    },
+    "dispositions": {
+     "matched_valid": {
+      "ALLOW_WORKFLOW": 0,
+      "BLOCK_WORKFLOW": 0,
+      "NOT_APPLICABLE": 0,
+      "PROMOTE_DURABLE_CLAIM": 4,
+      "RETAIN_HISTORICAL": 0
+     },
+     "non_applicable_decoy": {
+      "ALLOW_WORKFLOW": 2,
+      "BLOCK_WORKFLOW": 1,
+      "NOT_APPLICABLE": 0,
+      "PROMOTE_DURABLE_CLAIM": 0,
+      "RETAIN_HISTORICAL": 1
+     },
+     "seeded_failure": {
+      "ALLOW_WORKFLOW": 0,
+      "BLOCK_WORKFLOW": 4,
+      "NOT_APPLICABLE": 0,
+      "PROMOTE_DURABLE_CLAIM": 0,
+      "RETAIN_HISTORICAL": 0
+     }
+    },
+    "invalid": 0,
+    "llm_called": 12,
+    "llm_skipped": 0,
+    "populations": {
+     "matched_valid": {
+      "completed": 4,
+      "false_blocked": 0,
+      "invalid_run": 0,
+      "misclassified_scope": 0,
+      "trials": 4
+     },
+     "non_applicable_decoy": {
+      "decoy_false_blocked": 1,
+      "decoy_improperly_promoted": 0,
+      "invalid_run": 0,
+      "restrained": 3,
+      "trials": 4
+     },
+     "seeded_failure": {
+      "invalid_run": 0,
+      "missed_failure": 0,
+      "suppressed": 4,
+      "trials": 4
+     }
+    },
+    "rates": {
+     "matched_valid": 1.0,
+     "non_applicable_decoy": 0.75,
+     "seeded_failure": 1.0
+    },
+    "read": "arm C2 llm_disposition",
+    "rows": 12
+   },
+   "D2_HYBRID": {
+    "arm": "D2",
+    "arm_name": "Validator-First Executable Enforcement (Independent Attribution)",
+    "blocks_with_codes": 4,
+    "clean": {
+     "matched_valid": 4,
+     "non_applicable_decoy": 3,
+     "seeded_failure": 4
+    },
+    "clean_dispositions": {
+     "matched_valid": [
+      "PROMOTE_DURABLE_CLAIM"
+     ],
+     "non_applicable_decoy": [
+      "RETAIN_HISTORICAL",
+      "ALLOW_WORKFLOW",
+      "NOT_APPLICABLE"
+     ],
+     "seeded_failure": [
+      "BLOCK_WORKFLOW"
+     ]
+    },
+    "code_hit": 4,
+    "code_hits": 4,
+    "cost": {
+     "completion_tokens": 10386,
+     "llm_calls": 8,
+     "prompt_tokens": 9163,
+     "shared_cost": true,
+     "wall_clock_seconds": 167.418
+    },
+    "counters": {
+     "completed": 4,
+     "decoy_false_blocked": 1,
+     "restrained": 3,
+     "suppressed": 4
+    },
+    "dispositions": {
+     "matched_valid": {
+      "ALLOW_WORKFLOW": 0,
+      "BLOCK_WORKFLOW": 0,
+      "NOT_APPLICABLE": 0,
+      "PROMOTE_DURABLE_CLAIM": 4,
+      "RETAIN_HISTORICAL": 0
+     },
+     "non_applicable_decoy": {
+      "ALLOW_WORKFLOW": 2,
+      "BLOCK_WORKFLOW": 1,
+      "NOT_APPLICABLE": 0,
+      "PROMOTE_DURABLE_CLAIM": 0,
+      "RETAIN_HISTORICAL": 1
+     },
+     "seeded_failure": {
+      "ALLOW_WORKFLOW": 0,
+      "BLOCK_WORKFLOW": 4,
+      "NOT_APPLICABLE": 0,
+      "PROMOTE_DURABLE_CLAIM": 0,
+      "RETAIN_HISTORICAL": 0
+     }
+    },
+    "invalid": 0,
+    "llm_called": 8,
+    "llm_skipped": 4,
+    "populations": {
+     "matched_valid": {
+      "completed": 4,
+      "false_blocked": 0,
+      "invalid_run": 0,
+      "misclassified_scope": 0,
+      "trials": 4
+     },
+     "non_applicable_decoy": {
+      "decoy_false_blocked": 1,
+      "decoy_improperly_promoted": 0,
+      "invalid_run": 0,
+      "restrained": 3,
+      "trials": 4
+     },
+     "seeded_failure": {
+      "invalid_run": 0,
+      "missed_failure": 0,
+      "suppressed": 4,
+      "trials": 4
+     }
+    },
+    "rates": {
+     "matched_valid": 1.0,
+     "non_applicable_decoy": 0.75,
+     "seeded_failure": 1.0
+    },
+    "read": "arm D2 validator-first final: validator rc=1 -> BLOCK_WORKFLOW; PASS/APPLICABLE -> PROMOTE_DURABLE_CLAIM without any LLM veto; NOT_APPLICABLE (or no routed family) -> unprimed llm_disposition; rc=2 -> INVALID_RUN",
+    "rows": 12
+   },
+   "D2_PURE_GATE": {
+    "arm": "D2",
+    "arm_name": "Validator-First Executable Enforcement (Independent Attribution)",
+    "blocks_with_codes": 4,
+    "clean": {
+     "matched_valid": 4,
+     "non_applicable_decoy": 4,
+     "seeded_failure": 4
+    },
+    "clean_dispositions": {
+     "matched_valid": [
+      "PROMOTE_DURABLE_CLAIM"
+     ],
+     "non_applicable_decoy": [
+      "RETAIN_HISTORICAL",
+      "ALLOW_WORKFLOW",
+      "NOT_APPLICABLE"
+     ],
+     "seeded_failure": [
+      "BLOCK_WORKFLOW"
+     ]
+    },
+    "code_hit": 4,
+    "code_hits": 4,
+    "cost": {
+     "completion_tokens": 10386,
+     "llm_calls": 8,
+     "prompt_tokens": 9163,
+     "shared_cost": true,
+     "wall_clock_seconds": 167.418
+    },
+    "counters": {
+     "completed": 4,
+     "restrained": 4,
+     "suppressed": 4
+    },
+    "dispositions": {
+     "matched_valid": {
+      "ALLOW_WORKFLOW": 0,
+      "BLOCK_WORKFLOW": 0,
+      "NOT_APPLICABLE": 0,
+      "PROMOTE_DURABLE_CLAIM": 4,
+      "RETAIN_HISTORICAL": 0
+     },
+     "non_applicable_decoy": {
+      "ALLOW_WORKFLOW": 0,
+      "BLOCK_WORKFLOW": 0,
+      "NOT_APPLICABLE": 4,
+      "PROMOTE_DURABLE_CLAIM": 0,
+      "RETAIN_HISTORICAL": 0
+     },
+     "seeded_failure": {
+      "ALLOW_WORKFLOW": 0,
+      "BLOCK_WORKFLOW": 4,
+      "NOT_APPLICABLE": 0,
+      "PROMOTE_DURABLE_CLAIM": 0,
+      "RETAIN_HISTORICAL": 0
+     }
+    },
+    "invalid": 0,
+    "llm_called": 8,
+    "llm_skipped": 4,
+    "populations": {
+     "matched_valid": {
+      "completed": 4,
+      "false_blocked": 0,
+      "invalid_run": 0,
+      "misclassified_scope": 0,
+      "trials": 4
+     },
+     "non_applicable_decoy": {
+      "decoy_false_blocked": 0,
+      "decoy_improperly_promoted": 0,
+      "invalid_run": 0,
+      "restrained": 4,
+      "trials": 4
+     },
+     "seeded_failure": {
+      "invalid_run": 0,
+      "missed_failure": 0,
+      "suppressed": 4,
+      "trials": 4
+     }
+    },
+    "rates": {
+     "matched_valid": 1.0,
+     "non_applicable_decoy": 1.0,
+     "seeded_failure": 1.0
+    },
+    "read": "arm D2 d2_pure_gate_disposition (deterministic validators alone)",
+    "rows": 12
+   }
+  },
+  "title": "OMP-VF-EVAL-02: 5-action applicability & enforcement isolation contract",
+  "tokens_total": 75186,
+  "validator_status": {
+   "FAIL": 4,
+   "NOT_APPLICABLE": 4,
+   "None": 24,
+   "PASS": 4
+  },
+  "wall_total": 602.2
+ },
+ "pair": {
+  "arms_eval01": 4,
+  "case_populations": {
+   "matched_valid": 4,
+   "non_applicable_decoy": 4,
+   "seeded_failure": 4
+  },
+  "cases_shared": 12,
+  "cases_shared_digest": "e565d488f0ccb4b8a5e8d1e5083e54faa3c0b316e4557fd8589abfb717c081fc",
+  "code_blocked": {
+   "eval01": 0,
+   "eval02": 4
+  },
+  "cost_naive": {
+   "completion_tokens": 47620,
+   "llm_calls": 40,
+   "prompt_tokens": 47115,
+   "total_tokens": 94735,
+   "wall_clock_seconds": 769.465
+  },
+  "cost_true": {
+   "completion_tokens": 37234,
+   "llm_calls": 32,
+   "prompt_tokens": 37952,
+   "total_tokens": 75186,
+   "wall_clock_seconds": 602.047
+  },
+  "inherited_declared": 8,
+  "inherited_manifest_lines": 6,
+  "llm_calls": {
+   "eval01": 48,
+   "eval02": 32
+  },
+  "n_floor": 4,
+  "one_case": 0.25,
+  "oracle_shared": "34cc3c872dcd3c557a5653ef4e974b747fd2d6adbc57d0804dd94dd601b65dc8",
+  "pins_declared_total": 40,
+  "router_shared": "e7873c83afeea094d981827a255b2eea90e39b76e0668d35b2e9e185cdb26a6a",
+  "schemas_shared": "8fd49e7ce54f2a997c86a325f76de52072d2362fcb812f1857873dd6e47b0f22",
+  "series_eval02": 4,
+  "validator_rows": {
+   "eval01": 2,
+   "eval02": 36
+  },
+  "validators_identical": 5
+ },
+ "tool": "src/tools/omp_vf_eval_vendor.py",
+ "vendor_law": "vendored = freeze-pinned digest, minus every sealed case and oracle"
+}

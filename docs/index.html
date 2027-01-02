@@ -73,6 +73,9 @@
 <a href="engineering/galaxy-morphology-gradcam.html">Galaxy Grad-CAM</a>
 <a href="engineering/seti-broadband-far-bakeoff.html">SETI FAR Bake-Off</a>
 <a href="engineering/commensal-pointing-rfi-ranker.html">Commensal RFI Ranker</a>
+        <!-- BEGIN GENERATED: vectorfall-nav -->
+        <a href="engineering/vectorfall-promotion-gate.html">VectorFall Grader Audit</a>
+        <!-- END GENERATED: vectorfall-nav -->
 <a href="engineering/commensal-pointing-rfi-generalization.html">Commensal RFI Generalization</a>
         <a href="theory.html">Theory</a>
         <a href="influences.html">Influences</a>
@@ -440,6 +443,45 @@ against stored bytes. Enforced in this repo: <code>prove_gate_harness.py</code> 
         </div>
       </div>
     </section>
+    <!-- BEGIN GENERATED: vectorfall-section -->
+    <section>
+      <h2>Published Instrument Studies: grading the grader</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Plain English</h3>
+          <p>Two studies ask whether a judging model may decide what a working agent is
+          allowed to claim, with the rulebook frozen before anyone ran it. The first made
+          <strong>48 model calls</strong> against twelve sealed cases and returned
+          <strong>INDETERMINATE</strong>: the deterministic checker was credited with
+          <strong>0/4 attributed</strong> in every arm, and one arm wrongly blocked
+          every decoy it was handed. The second rebuilt the instrument, ran
+          <strong>36 executions</strong> with the checklist first and the model
+          second, and the honest cost is visible in the result: the machine that never guesses
+          suppresses every planted failure, and the model that can explain itself keeps
+          restoring the decoys. Twelve cases are graded and the population floor is four, so
+          one case is 0.25, and no difference between these arms is resolvable
+          &mdash; which is the finding, not a shortfall.</p>
+          <p><a href="plain-english/vectorfall-promotion-gate.html">Read the plain-English version</a></p>
+        </div>
+        <div class="card pos">
+          <h3>Engineering</h3>
+          <p>Provenance without a git remote: neither study directory is a repository, so pin
+          identity is the studies&rsquo; own freeze manifests &mdash; shared oracle
+          <code>34cc3c872dcd</code>, twelve-case set
+          <code>e565d488f0cc</code>, eight schemas
+          <code>8fd49e7ce54f</code> &mdash; staged verbatim under
+          <code>harness/vendor/omp_vf_eval/</code> with <code>SHA256SUMS</code>,
+          <code>pin.json</code> and an <code>audit_manifest.json</code> whose law refuses a
+          published figure whose receipt file is absent. EVAL-01 ends <code>FROZEN</code>
+          with a frozen decoy ceiling of <code>0.25</code>; EVAL-02 runs validator-first on the
+          shared oracle and counts that run once, because one execution is read two ways.
+          Snapshot tree <code>e2ff52ead039</code>; every figure on both served pages is
+          derived from the snapshot, never typed.</p>
+          <p><a href="engineering/vectorfall-promotion-gate.html">Read the engineering report &rarr;</a></p>
+        </div>
+      </div>
+    </section>
+    <!-- END GENERATED: vectorfall-section -->
 
     <section>
       <h2>CHIME/FRB Catalog 2 Hidden-Repeater Governance Audit</h2>

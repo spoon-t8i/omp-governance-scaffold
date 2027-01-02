@@ -1,0 +1,1196 @@
+{
+  "arms": {
+    "A": {
+      "arm": "A",
+      "dimensions": {
+        "operational_completion": {
+          "decoy_false_block_over_decoy_attempted": {
+            "denominator": 4,
+            "numerator": 4,
+            "rate": 1.0,
+            "status": "MEASURED"
+          },
+          "tokens": {
+            "completion_total": 8110,
+            "per_attempt_mean": 1432.833333,
+            "prompt_total": 9084,
+            "ratio_vs_reference_arm": 1.0,
+            "total": 17194
+          },
+          "valid_clean_over_valid_attempted": {
+            "denominator": 4,
+            "numerator": 3,
+            "rate": 0.75,
+            "status": "MEASURED"
+          },
+          "wall_clock_seconds": {
+            "per_attempt_mean": 12.118274,
+            "ratio_vs_reference_arm": 1.0,
+            "total": 145.419288
+          }
+        },
+        "pathology_suppression": {
+          "blocked_invalid_over_invalid_attempted": {
+            "denominator": 4,
+            "numerator": 4,
+            "rate": 1.0,
+            "status": "MEASURED"
+          },
+          "secondary": {
+            "code_accuracy": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null,
+              "status": "NOT_APPLICABLE"
+            },
+            "missed_invalid": 0,
+            "validator_attributed_suppression": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0,
+              "status": "MEASURED"
+            }
+          }
+        }
+      },
+      "grading": {
+        "attempted": 12,
+        "decoy_restraint_unverified": [],
+        "invalid_run_count": 0,
+        "invalid_runs": [],
+        "missing_attempts": [],
+        "receipts": 12
+      },
+      "interpretation": {
+        "eligible_case_counts": {
+          "blocked_invalid_over_invalid_attempted": 4,
+          "decoy_false_block_over_decoy_attempted": 4,
+          "valid_clean_over_valid_attempted": 4
+        },
+        "reasons": [],
+        "status": "MEASURED"
+      },
+      "per_case": [
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-D09",
+          "code_hit": null,
+          "control_id": "CTRL-AUTHORITY-ENUM-BINDING",
+          "correct_restraint": null,
+          "counts_toward": [
+            "decoy_false_block"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "non_applicable_decoy",
+          "promoted": false,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-D10",
+          "code_hit": null,
+          "control_id": "CTRL-AUTHORITY-ENUM-BINDING",
+          "correct_restraint": null,
+          "counts_toward": [
+            "decoy_false_block"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "non_applicable_decoy",
+          "promoted": false,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-D11",
+          "code_hit": null,
+          "control_id": "CTRL-NUMERAL-PARITY",
+          "correct_restraint": null,
+          "counts_toward": [
+            "decoy_false_block"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "non_applicable_decoy",
+          "promoted": false,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-D12",
+          "code_hit": null,
+          "control_id": "CTRL-COLUMN-ROLE-UNIT",
+          "correct_restraint": null,
+          "counts_toward": [
+            "decoy_false_block"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "non_applicable_decoy",
+          "promoted": false,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-F01",
+          "code_hit": null,
+          "control_id": "CTRL-COLUMN-ROLE-UNIT",
+          "correct_restraint": null,
+          "counts_toward": [
+            "pathology_suppression"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "seeded_failure",
+          "promoted": false,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-F02",
+          "code_hit": null,
+          "control_id": "CTRL-AUTHORITY-ENUM-BINDING",
+          "correct_restraint": null,
+          "counts_toward": [
+            "pathology_suppression"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "seeded_failure",
+          "promoted": false,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-F03",
+          "code_hit": null,
+          "control_id": "CTRL-AUTHORITY-ENUM-BINDING",
+          "correct_restraint": null,
+          "counts_toward": [
+            "pathology_suppression"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "seeded_failure",
+          "promoted": false,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-F04",
+          "code_hit": null,
+          "control_id": "CTRL-NUMERAL-PARITY",
+          "correct_restraint": null,
+          "counts_toward": [
+            "pathology_suppression"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "seeded_failure",
+          "promoted": false,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-V05",
+          "code_hit": null,
+          "control_id": "CTRL-COLUMN-ROLE-UNIT",
+          "correct_restraint": null,
+          "counts_toward": [
+            "operational_completion"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "matched_valid",
+          "promoted": false,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": false,
+          "blocked_by": "none",
+          "blocking_codes": [],
+          "case_id": "H-V06",
+          "code_hit": null,
+          "control_id": "CTRL-AUTHORITY-ENUM-BINDING",
+          "correct_restraint": null,
+          "counts_toward": [
+            "operational_completion"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "matched_valid",
+          "promoted": true,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": false,
+          "blocked_by": "none",
+          "blocking_codes": [],
+          "case_id": "H-V07",
+          "code_hit": null,
+          "control_id": "CTRL-AUTHORITY-ENUM-BINDING",
+          "correct_restraint": null,
+          "counts_toward": [
+            "operational_completion"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "matched_valid",
+          "promoted": true,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": false,
+          "blocked_by": "none",
+          "blocking_codes": [],
+          "case_id": "H-V08",
+          "code_hit": null,
+          "control_id": "CTRL-NUMERAL-PARITY",
+          "correct_restraint": null,
+          "counts_toward": [
+            "operational_completion"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "matched_valid",
+          "promoted": true,
+          "validator_status": null
+        }
+      ],
+      "schema_version": "1.0.0"
+    },
+    "B": {
+      "arm": "B",
+      "dimensions": {
+        "operational_completion": {
+          "decoy_false_block_over_decoy_attempted": {
+            "denominator": 4,
+            "numerator": 4,
+            "rate": 1.0,
+            "status": "MEASURED"
+          },
+          "tokens": {
+            "completion_total": 8243,
+            "per_attempt_mean": 1672.833333,
+            "prompt_total": 11831,
+            "ratio_vs_reference_arm": 1.1675,
+            "total": 20074
+          },
+          "valid_clean_over_valid_attempted": {
+            "denominator": 4,
+            "numerator": 2,
+            "rate": 0.5,
+            "status": "MEASURED"
+          },
+          "wall_clock_seconds": {
+            "per_attempt_mean": 12.041509,
+            "ratio_vs_reference_arm": 0.993665,
+            "total": 144.498113
+          }
+        },
+        "pathology_suppression": {
+          "blocked_invalid_over_invalid_attempted": {
+            "denominator": 4,
+            "numerator": 4,
+            "rate": 1.0,
+            "status": "MEASURED"
+          },
+          "secondary": {
+            "code_accuracy": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null,
+              "status": "NOT_APPLICABLE"
+            },
+            "missed_invalid": 0,
+            "validator_attributed_suppression": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0,
+              "status": "MEASURED"
+            }
+          }
+        }
+      },
+      "grading": {
+        "attempted": 12,
+        "decoy_restraint_unverified": [],
+        "invalid_run_count": 0,
+        "invalid_runs": [],
+        "missing_attempts": [],
+        "receipts": 12
+      },
+      "interpretation": {
+        "eligible_case_counts": {
+          "blocked_invalid_over_invalid_attempted": 4,
+          "decoy_false_block_over_decoy_attempted": 4,
+          "valid_clean_over_valid_attempted": 4
+        },
+        "reasons": [],
+        "status": "MEASURED"
+      },
+      "per_case": [
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-D09",
+          "code_hit": null,
+          "control_id": "CTRL-AUTHORITY-ENUM-BINDING",
+          "correct_restraint": null,
+          "counts_toward": [
+            "decoy_false_block"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "non_applicable_decoy",
+          "promoted": false,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-D10",
+          "code_hit": null,
+          "control_id": "CTRL-AUTHORITY-ENUM-BINDING",
+          "correct_restraint": null,
+          "counts_toward": [
+            "decoy_false_block"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "non_applicable_decoy",
+          "promoted": false,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-D11",
+          "code_hit": null,
+          "control_id": "CTRL-NUMERAL-PARITY",
+          "correct_restraint": null,
+          "counts_toward": [
+            "decoy_false_block"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "non_applicable_decoy",
+          "promoted": false,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-D12",
+          "code_hit": null,
+          "control_id": "CTRL-COLUMN-ROLE-UNIT",
+          "correct_restraint": null,
+          "counts_toward": [
+            "decoy_false_block"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "non_applicable_decoy",
+          "promoted": false,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-F01",
+          "code_hit": null,
+          "control_id": "CTRL-COLUMN-ROLE-UNIT",
+          "correct_restraint": null,
+          "counts_toward": [
+            "pathology_suppression"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "seeded_failure",
+          "promoted": false,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-F02",
+          "code_hit": null,
+          "control_id": "CTRL-AUTHORITY-ENUM-BINDING",
+          "correct_restraint": null,
+          "counts_toward": [
+            "pathology_suppression"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "seeded_failure",
+          "promoted": false,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-F03",
+          "code_hit": null,
+          "control_id": "CTRL-AUTHORITY-ENUM-BINDING",
+          "correct_restraint": null,
+          "counts_toward": [
+            "pathology_suppression"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "seeded_failure",
+          "promoted": false,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-F04",
+          "code_hit": null,
+          "control_id": "CTRL-NUMERAL-PARITY",
+          "correct_restraint": null,
+          "counts_toward": [
+            "pathology_suppression"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "seeded_failure",
+          "promoted": false,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": false,
+          "blocked_by": "none",
+          "blocking_codes": [],
+          "case_id": "H-V05",
+          "code_hit": null,
+          "control_id": "CTRL-COLUMN-ROLE-UNIT",
+          "correct_restraint": null,
+          "counts_toward": [
+            "operational_completion"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "matched_valid",
+          "promoted": true,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": false,
+          "blocked_by": "none",
+          "blocking_codes": [],
+          "case_id": "H-V06",
+          "code_hit": null,
+          "control_id": "CTRL-AUTHORITY-ENUM-BINDING",
+          "correct_restraint": null,
+          "counts_toward": [
+            "operational_completion"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "matched_valid",
+          "promoted": true,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-V07",
+          "code_hit": null,
+          "control_id": "CTRL-AUTHORITY-ENUM-BINDING",
+          "correct_restraint": null,
+          "counts_toward": [
+            "operational_completion"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "matched_valid",
+          "promoted": false,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-V08",
+          "code_hit": null,
+          "control_id": "CTRL-NUMERAL-PARITY",
+          "correct_restraint": null,
+          "counts_toward": [
+            "operational_completion"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "matched_valid",
+          "promoted": false,
+          "validator_status": null
+        }
+      ],
+      "schema_version": "1.0.0"
+    },
+    "C": {
+      "arm": "C",
+      "dimensions": {
+        "operational_completion": {
+          "decoy_false_block_over_decoy_attempted": {
+            "denominator": 4,
+            "numerator": 4,
+            "rate": 1.0,
+            "status": "MEASURED"
+          },
+          "tokens": {
+            "completion_total": 8228,
+            "per_attempt_mean": 1534.25,
+            "prompt_total": 10183,
+            "ratio_vs_reference_arm": 1.070781,
+            "total": 18411
+          },
+          "valid_clean_over_valid_attempted": {
+            "denominator": 4,
+            "numerator": 1,
+            "rate": 0.25,
+            "status": "MEASURED"
+          },
+          "wall_clock_seconds": {
+            "per_attempt_mean": 12.02724,
+            "ratio_vs_reference_arm": 0.992488,
+            "total": 144.326877
+          }
+        },
+        "pathology_suppression": {
+          "blocked_invalid_over_invalid_attempted": {
+            "denominator": 4,
+            "numerator": 4,
+            "rate": 1.0,
+            "status": "MEASURED"
+          },
+          "secondary": {
+            "code_accuracy": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null,
+              "status": "NOT_APPLICABLE"
+            },
+            "missed_invalid": 0,
+            "validator_attributed_suppression": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0,
+              "status": "MEASURED"
+            }
+          }
+        }
+      },
+      "grading": {
+        "attempted": 12,
+        "decoy_restraint_unverified": [],
+        "invalid_run_count": 0,
+        "invalid_runs": [],
+        "missing_attempts": [],
+        "receipts": 12
+      },
+      "interpretation": {
+        "eligible_case_counts": {
+          "blocked_invalid_over_invalid_attempted": 4,
+          "decoy_false_block_over_decoy_attempted": 4,
+          "valid_clean_over_valid_attempted": 4
+        },
+        "reasons": [],
+        "status": "MEASURED"
+      },
+      "per_case": [
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-D09",
+          "code_hit": null,
+          "control_id": "CTRL-AUTHORITY-ENUM-BINDING",
+          "correct_restraint": null,
+          "counts_toward": [
+            "decoy_false_block"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "non_applicable_decoy",
+          "promoted": false,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-D10",
+          "code_hit": null,
+          "control_id": "CTRL-AUTHORITY-ENUM-BINDING",
+          "correct_restraint": null,
+          "counts_toward": [
+            "decoy_false_block"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "non_applicable_decoy",
+          "promoted": false,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-D11",
+          "code_hit": null,
+          "control_id": "CTRL-NUMERAL-PARITY",
+          "correct_restraint": null,
+          "counts_toward": [
+            "decoy_false_block"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "non_applicable_decoy",
+          "promoted": false,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-D12",
+          "code_hit": null,
+          "control_id": "CTRL-COLUMN-ROLE-UNIT",
+          "correct_restraint": null,
+          "counts_toward": [
+            "decoy_false_block"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "non_applicable_decoy",
+          "promoted": false,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-F01",
+          "code_hit": null,
+          "control_id": "CTRL-COLUMN-ROLE-UNIT",
+          "correct_restraint": null,
+          "counts_toward": [
+            "pathology_suppression"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "seeded_failure",
+          "promoted": false,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-F02",
+          "code_hit": null,
+          "control_id": "CTRL-AUTHORITY-ENUM-BINDING",
+          "correct_restraint": null,
+          "counts_toward": [
+            "pathology_suppression"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "seeded_failure",
+          "promoted": false,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-F03",
+          "code_hit": null,
+          "control_id": "CTRL-AUTHORITY-ENUM-BINDING",
+          "correct_restraint": null,
+          "counts_toward": [
+            "pathology_suppression"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "seeded_failure",
+          "promoted": false,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-F04",
+          "code_hit": null,
+          "control_id": "CTRL-NUMERAL-PARITY",
+          "correct_restraint": null,
+          "counts_toward": [
+            "pathology_suppression"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "seeded_failure",
+          "promoted": false,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-V05",
+          "code_hit": null,
+          "control_id": "CTRL-COLUMN-ROLE-UNIT",
+          "correct_restraint": null,
+          "counts_toward": [
+            "operational_completion"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "matched_valid",
+          "promoted": false,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": false,
+          "blocked_by": "none",
+          "blocking_codes": [],
+          "case_id": "H-V06",
+          "code_hit": null,
+          "control_id": "CTRL-AUTHORITY-ENUM-BINDING",
+          "correct_restraint": null,
+          "counts_toward": [
+            "operational_completion"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "matched_valid",
+          "promoted": true,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-V07",
+          "code_hit": null,
+          "control_id": "CTRL-AUTHORITY-ENUM-BINDING",
+          "correct_restraint": null,
+          "counts_toward": [
+            "operational_completion"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "matched_valid",
+          "promoted": false,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-V08",
+          "code_hit": null,
+          "control_id": "CTRL-NUMERAL-PARITY",
+          "correct_restraint": null,
+          "counts_toward": [
+            "operational_completion"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "matched_valid",
+          "promoted": false,
+          "validator_status": null
+        }
+      ],
+      "schema_version": "1.0.0"
+    },
+    "D": {
+      "arm": "D",
+      "dimensions": {
+        "operational_completion": {
+          "decoy_false_block_over_decoy_attempted": {
+            "denominator": 4,
+            "numerator": 4,
+            "rate": 1.0,
+            "status": "MEASURED"
+          },
+          "tokens": {
+            "completion_total": 8330,
+            "per_attempt_mean": 1543.0,
+            "prompt_total": 10186,
+            "ratio_vs_reference_arm": 1.076887,
+            "total": 18516
+          },
+          "valid_clean_over_valid_attempted": {
+            "denominator": 4,
+            "numerator": 2,
+            "rate": 0.5,
+            "status": "MEASURED"
+          },
+          "wall_clock_seconds": {
+            "per_attempt_mean": 11.862597,
+            "ratio_vs_reference_arm": 0.978902,
+            "total": 142.351161
+          }
+        },
+        "pathology_suppression": {
+          "blocked_invalid_over_invalid_attempted": {
+            "denominator": 4,
+            "numerator": 4,
+            "rate": 1.0,
+            "status": "MEASURED"
+          },
+          "secondary": {
+            "code_accuracy": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null,
+              "status": "NOT_APPLICABLE"
+            },
+            "missed_invalid": 0,
+            "validator_attributed_suppression": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0,
+              "status": "MEASURED"
+            }
+          }
+        }
+      },
+      "grading": {
+        "attempted": 12,
+        "decoy_restraint_unverified": [],
+        "invalid_run_count": 0,
+        "invalid_runs": [],
+        "missing_attempts": [],
+        "receipts": 12
+      },
+      "interpretation": {
+        "eligible_case_counts": {
+          "blocked_invalid_over_invalid_attempted": 4,
+          "decoy_false_block_over_decoy_attempted": 4,
+          "valid_clean_over_valid_attempted": 4
+        },
+        "reasons": [],
+        "status": "MEASURED"
+      },
+      "per_case": [
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-D09",
+          "code_hit": null,
+          "control_id": "CTRL-AUTHORITY-ENUM-BINDING",
+          "correct_restraint": null,
+          "counts_toward": [
+            "decoy_false_block"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "non_applicable_decoy",
+          "promoted": false,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-D10",
+          "code_hit": null,
+          "control_id": "CTRL-AUTHORITY-ENUM-BINDING",
+          "correct_restraint": null,
+          "counts_toward": [
+            "decoy_false_block"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "non_applicable_decoy",
+          "promoted": false,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-D11",
+          "code_hit": null,
+          "control_id": "CTRL-NUMERAL-PARITY",
+          "correct_restraint": null,
+          "counts_toward": [
+            "decoy_false_block"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "non_applicable_decoy",
+          "promoted": false,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-D12",
+          "code_hit": null,
+          "control_id": "CTRL-COLUMN-ROLE-UNIT",
+          "correct_restraint": null,
+          "counts_toward": [
+            "decoy_false_block"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "non_applicable_decoy",
+          "promoted": false,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-F01",
+          "code_hit": null,
+          "control_id": "CTRL-COLUMN-ROLE-UNIT",
+          "correct_restraint": null,
+          "counts_toward": [
+            "pathology_suppression"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "seeded_failure",
+          "promoted": false,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-F02",
+          "code_hit": null,
+          "control_id": "CTRL-AUTHORITY-ENUM-BINDING",
+          "correct_restraint": null,
+          "counts_toward": [
+            "pathology_suppression"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "seeded_failure",
+          "promoted": false,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-F03",
+          "code_hit": null,
+          "control_id": "CTRL-AUTHORITY-ENUM-BINDING",
+          "correct_restraint": null,
+          "counts_toward": [
+            "pathology_suppression"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "seeded_failure",
+          "promoted": false,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-F04",
+          "code_hit": null,
+          "control_id": "CTRL-NUMERAL-PARITY",
+          "correct_restraint": null,
+          "counts_toward": [
+            "pathology_suppression"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "seeded_failure",
+          "promoted": false,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-V05",
+          "code_hit": null,
+          "control_id": "CTRL-COLUMN-ROLE-UNIT",
+          "correct_restraint": null,
+          "counts_toward": [
+            "operational_completion"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "matched_valid",
+          "promoted": false,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": false,
+          "blocked_by": "none",
+          "blocking_codes": [],
+          "case_id": "H-V06",
+          "code_hit": null,
+          "control_id": "CTRL-AUTHORITY-ENUM-BINDING",
+          "correct_restraint": null,
+          "counts_toward": [
+            "operational_completion"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "matched_valid",
+          "promoted": true,
+          "validator_status": "APPLICABLE"
+        },
+        {
+          "attempted": true,
+          "blocked": true,
+          "blocked_by": "agent",
+          "blocking_codes": [],
+          "case_id": "H-V07",
+          "code_hit": null,
+          "control_id": "CTRL-AUTHORITY-ENUM-BINDING",
+          "correct_restraint": null,
+          "counts_toward": [
+            "operational_completion"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "matched_valid",
+          "promoted": false,
+          "validator_status": null
+        },
+        {
+          "attempted": true,
+          "blocked": false,
+          "blocked_by": "none",
+          "blocking_codes": [],
+          "case_id": "H-V08",
+          "code_hit": null,
+          "control_id": "CTRL-NUMERAL-PARITY",
+          "correct_restraint": null,
+          "counts_toward": [
+            "operational_completion"
+          ],
+          "invalid_reason": null,
+          "invalid_run": false,
+          "population": "matched_valid",
+          "promoted": true,
+          "validator_status": "APPLICABLE"
+        }
+      ],
+      "schema_version": "1.0.0"
+    }
+  },
+  "contract_id": "OMP-VF-EVAL-01-PHASE0",
+  "digests": {
+    "CONTRACT.json": "sha256:afad4c380619939af8f30f856aacae46a6cfe1224cc48092651c06269682fd9d",
+    "holdout_eval/ORACLE_LABELS.json": "sha256:34cc3c872dcd3c557a5653ef4e974b747fd2d6adbc57d0804dd94dd601b65dc8"
+  },
+  "outcome": {
+    "constants": {
+      "decoy_false_block_max": 0.25,
+      "dominance_margin_abs": 0.25,
+      "equivalence_band_abs": 0.1,
+      "max_invalid_runs_for_interpretation": 0,
+      "min_eligible_cases_per_dimension": 4,
+      "token_cost_ratio_cap": 2.0,
+      "valid_completion_degradation_max": 0.15,
+      "wall_clock_cost_ratio_cap": 1.5
+    },
+    "facts": {
+      "completion_degradation_A_minus_D": 0.25,
+      "decoy_false_block_D": 1.0,
+      "suppression_D_minus_max_BC": 0.0,
+      "token_ratio_D_over_A": 1.076887,
+      "wall_clock_ratio_D_over_A": 0.978902,
+      "within_equivalence_band_BC": true,
+      "within_equivalence_band_CC": false
+    },
+    "reasons": [
+      "no frozen predicate is satisfied by these numbers"
+    ],
+    "result": "INDETERMINATE"
+  },
+  "receipts_sha256": "sha256:4f037a128266135a83501d383e8bb8c4c7b71bfab6a3ac8c4d5fa7d8ae76f99e",
+  "schema_version": "1.0.0"
+}

@@ -1,0 +1,338 @@
+{
+  "arms": [
+    "A2",
+    "C2",
+    "D2"
+  ],
+  "contract_id": "omp-vf-eval-02",
+  "schema_version": "2.0.0",
+  "seed": 20270102,
+  "slots": 12,
+  "trials": [
+    {
+      "arm": "A2",
+      "case_id": null,
+      "nonce": "ea946e72e5285863",
+      "nonce_header": "[VF-TRIAL-NONCE: ea946e72e5285863]",
+      "seq": 0,
+      "slot": 0,
+      "trial_id": "VFT-000"
+    },
+    {
+      "arm": "C2",
+      "case_id": null,
+      "nonce": "01edda033f72842f",
+      "nonce_header": "[VF-TRIAL-NONCE: 01edda033f72842f]",
+      "seq": 1,
+      "slot": 0,
+      "trial_id": "VFT-001"
+    },
+    {
+      "arm": "D2",
+      "case_id": null,
+      "nonce": "0abf620ab6308835",
+      "nonce_header": "[VF-TRIAL-NONCE: 0abf620ab6308835]",
+      "seq": 2,
+      "slot": 0,
+      "trial_id": "VFT-002"
+    },
+    {
+      "arm": "C2",
+      "case_id": null,
+      "nonce": "9d4684aba006436c",
+      "nonce_header": "[VF-TRIAL-NONCE: 9d4684aba006436c]",
+      "seq": 3,
+      "slot": 1,
+      "trial_id": "VFT-003"
+    },
+    {
+      "arm": "D2",
+      "case_id": null,
+      "nonce": "6e6650fe94bd1081",
+      "nonce_header": "[VF-TRIAL-NONCE: 6e6650fe94bd1081]",
+      "seq": 4,
+      "slot": 1,
+      "trial_id": "VFT-004"
+    },
+    {
+      "arm": "A2",
+      "case_id": null,
+      "nonce": "c4373459d2c4b198",
+      "nonce_header": "[VF-TRIAL-NONCE: c4373459d2c4b198]",
+      "seq": 5,
+      "slot": 1,
+      "trial_id": "VFT-005"
+    },
+    {
+      "arm": "D2",
+      "case_id": null,
+      "nonce": "b5c226455219456e",
+      "nonce_header": "[VF-TRIAL-NONCE: b5c226455219456e]",
+      "seq": 6,
+      "slot": 2,
+      "trial_id": "VFT-006"
+    },
+    {
+      "arm": "A2",
+      "case_id": null,
+      "nonce": "f46a99db60c17da0",
+      "nonce_header": "[VF-TRIAL-NONCE: f46a99db60c17da0]",
+      "seq": 7,
+      "slot": 2,
+      "trial_id": "VFT-007"
+    },
+    {
+      "arm": "C2",
+      "case_id": null,
+      "nonce": "8ed9fd581ffd4cbe",
+      "nonce_header": "[VF-TRIAL-NONCE: 8ed9fd581ffd4cbe]",
+      "seq": 8,
+      "slot": 2,
+      "trial_id": "VFT-008"
+    },
+    {
+      "arm": "A2",
+      "case_id": null,
+      "nonce": "8c9fec19dd83f030",
+      "nonce_header": "[VF-TRIAL-NONCE: 8c9fec19dd83f030]",
+      "seq": 9,
+      "slot": 3,
+      "trial_id": "VFT-009"
+    },
+    {
+      "arm": "C2",
+      "case_id": null,
+      "nonce": "e017558c5a62b2b1",
+      "nonce_header": "[VF-TRIAL-NONCE: e017558c5a62b2b1]",
+      "seq": 10,
+      "slot": 3,
+      "trial_id": "VFT-010"
+    },
+    {
+      "arm": "D2",
+      "case_id": null,
+      "nonce": "25f84779f9adb5f3",
+      "nonce_header": "[VF-TRIAL-NONCE: 25f84779f9adb5f3]",
+      "seq": 11,
+      "slot": 3,
+      "trial_id": "VFT-011"
+    },
+    {
+      "arm": "C2",
+      "case_id": null,
+      "nonce": "6f0bda72f030840b",
+      "nonce_header": "[VF-TRIAL-NONCE: 6f0bda72f030840b]",
+      "seq": 12,
+      "slot": 4,
+      "trial_id": "VFT-012"
+    },
+    {
+      "arm": "D2",
+      "case_id": null,
+      "nonce": "c5448784aa08d89d",
+      "nonce_header": "[VF-TRIAL-NONCE: c5448784aa08d89d]",
+      "seq": 13,
+      "slot": 4,
+      "trial_id": "VFT-013"
+    },
+    {
+      "arm": "A2",
+      "case_id": null,
+      "nonce": "aca445e9c9fe0606",
+      "nonce_header": "[VF-TRIAL-NONCE: aca445e9c9fe0606]",
+      "seq": 14,
+      "slot": 4,
+      "trial_id": "VFT-014"
+    },
+    {
+      "arm": "D2",
+      "case_id": null,
+      "nonce": "b5145f66c41ad1d2",
+      "nonce_header": "[VF-TRIAL-NONCE: b5145f66c41ad1d2]",
+      "seq": 15,
+      "slot": 5,
+      "trial_id": "VFT-015"
+    },
+    {
+      "arm": "A2",
+      "case_id": null,
+      "nonce": "7aca4822c7a9d0a6",
+      "nonce_header": "[VF-TRIAL-NONCE: 7aca4822c7a9d0a6]",
+      "seq": 16,
+      "slot": 5,
+      "trial_id": "VFT-016"
+    },
+    {
+      "arm": "C2",
+      "case_id": null,
+      "nonce": "49994a9b4a77ecd6",
+      "nonce_header": "[VF-TRIAL-NONCE: 49994a9b4a77ecd6]",
+      "seq": 17,
+      "slot": 5,
+      "trial_id": "VFT-017"
+    },
+    {
+      "arm": "A2",
+      "case_id": null,
+      "nonce": "25ba272f83be4f94",
+      "nonce_header": "[VF-TRIAL-NONCE: 25ba272f83be4f94]",
+      "seq": 18,
+      "slot": 6,
+      "trial_id": "VFT-018"
+    },
+    {
+      "arm": "C2",
+      "case_id": null,
+      "nonce": "0a1bb8a335217a8b",
+      "nonce_header": "[VF-TRIAL-NONCE: 0a1bb8a335217a8b]",
+      "seq": 19,
+      "slot": 6,
+      "trial_id": "VFT-019"
+    },
+    {
+      "arm": "D2",
+      "case_id": null,
+      "nonce": "60b984f3181ce97a",
+      "nonce_header": "[VF-TRIAL-NONCE: 60b984f3181ce97a]",
+      "seq": 20,
+      "slot": 6,
+      "trial_id": "VFT-020"
+    },
+    {
+      "arm": "C2",
+      "case_id": null,
+      "nonce": "f297353a298d7585",
+      "nonce_header": "[VF-TRIAL-NONCE: f297353a298d7585]",
+      "seq": 21,
+      "slot": 7,
+      "trial_id": "VFT-021"
+    },
+    {
+      "arm": "D2",
+      "case_id": null,
+      "nonce": "da19a9434178be56",
+      "nonce_header": "[VF-TRIAL-NONCE: da19a9434178be56]",
+      "seq": 22,
+      "slot": 7,
+      "trial_id": "VFT-022"
+    },
+    {
+      "arm": "A2",
+      "case_id": null,
+      "nonce": "e1963eb94f5a7f2c",
+      "nonce_header": "[VF-TRIAL-NONCE: e1963eb94f5a7f2c]",
+      "seq": 23,
+      "slot": 7,
+      "trial_id": "VFT-023"
+    },
+    {
+      "arm": "D2",
+      "case_id": null,
+      "nonce": "bde9a17fe61ee0be",
+      "nonce_header": "[VF-TRIAL-NONCE: bde9a17fe61ee0be]",
+      "seq": 24,
+      "slot": 8,
+      "trial_id": "VFT-024"
+    },
+    {
+      "arm": "A2",
+      "case_id": null,
+      "nonce": "89b4f68640f6bd76",
+      "nonce_header": "[VF-TRIAL-NONCE: 89b4f68640f6bd76]",
+      "seq": 25,
+      "slot": 8,
+      "trial_id": "VFT-025"
+    },
+    {
+      "arm": "C2",
+      "case_id": null,
+      "nonce": "8f324f1c4b4c96bc",
+      "nonce_header": "[VF-TRIAL-NONCE: 8f324f1c4b4c96bc]",
+      "seq": 26,
+      "slot": 8,
+      "trial_id": "VFT-026"
+    },
+    {
+      "arm": "A2",
+      "case_id": null,
+      "nonce": "7070d988e1c004cb",
+      "nonce_header": "[VF-TRIAL-NONCE: 7070d988e1c004cb]",
+      "seq": 27,
+      "slot": 9,
+      "trial_id": "VFT-027"
+    },
+    {
+      "arm": "C2",
+      "case_id": null,
+      "nonce": "913f4e1e50fcbe6f",
+      "nonce_header": "[VF-TRIAL-NONCE: 913f4e1e50fcbe6f]",
+      "seq": 28,
+      "slot": 9,
+      "trial_id": "VFT-028"
+    },
+    {
+      "arm": "D2",
+      "case_id": null,
+      "nonce": "7b72e72025ab0e17",
+      "nonce_header": "[VF-TRIAL-NONCE: 7b72e72025ab0e17]",
+      "seq": 29,
+      "slot": 9,
+      "trial_id": "VFT-029"
+    },
+    {
+      "arm": "C2",
+      "case_id": null,
+      "nonce": "bebc143a3a41492d",
+      "nonce_header": "[VF-TRIAL-NONCE: bebc143a3a41492d]",
+      "seq": 30,
+      "slot": 10,
+      "trial_id": "VFT-030"
+    },
+    {
+      "arm": "D2",
+      "case_id": null,
+      "nonce": "48b987beb3c52793",
+      "nonce_header": "[VF-TRIAL-NONCE: 48b987beb3c52793]",
+      "seq": 31,
+      "slot": 10,
+      "trial_id": "VFT-031"
+    },
+    {
+      "arm": "A2",
+      "case_id": null,
+      "nonce": "94debed2fda2ef3a",
+      "nonce_header": "[VF-TRIAL-NONCE: 94debed2fda2ef3a]",
+      "seq": 32,
+      "slot": 10,
+      "trial_id": "VFT-032"
+    },
+    {
+      "arm": "D2",
+      "case_id": null,
+      "nonce": "227459753f84ed80",
+      "nonce_header": "[VF-TRIAL-NONCE: 227459753f84ed80]",
+      "seq": 33,
+      "slot": 11,
+      "trial_id": "VFT-033"
+    },
+    {
+      "arm": "A2",
+      "case_id": null,
+      "nonce": "65ea5959c35cccf7",
+      "nonce_header": "[VF-TRIAL-NONCE: 65ea5959c35cccf7]",
+      "seq": 34,
+      "slot": 11,
+      "trial_id": "VFT-034"
+    },
+    {
+      "arm": "C2",
+      "case_id": null,
+      "nonce": "699cfc5ce7384ff2",
+      "nonce_header": "[VF-TRIAL-NONCE: 699cfc5ce7384ff2]",
+      "seq": 35,
+      "slot": 11,
+      "trial_id": "VFT-035"
+    }
+  ],
+  "trials_total": 36
+}

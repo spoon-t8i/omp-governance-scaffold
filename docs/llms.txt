@@ -58,6 +58,25 @@
 
 - [HTRU2 Pulsar Search Governance Audit, Plain English](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/htru2-pulsar-governance.html): A pulsar search over `17,898` public stars run with its rulebook frozen before a model was fit &mdash; one held-out test slice, a false-alarm rate locked at `33/3252` on validation negatives (recounted from the stored scores, never trusted from a ratio field), `11` model arms: the strongest recovers `0.8689` of real pulsars (ROC-AUC `0.9732`) where the baseline recovers `0.0091` (`0.8839`), and all `6` planted sabotages were caught, including `10` label-shuffle draws averaging `0.4857`-`0.5798` and a leaked feature reaching `1.0000` only by bypassing the locked rule; the audit repository is local-only with `0` git remotes. Module 4 then turns the same dial down to 0.1%: each ceiling is a whole number of noise signals, k_max = floor(α × 3,252), over 77 published operating points, and the extra dispersion information rescues 56 vs 1 pulsars at 0.1% (p = 8.0e-16) but only 9 vs 3 at 10% (p = 1.5e-01) — reported as a tight-ceiling effect, not a law.
 - [HTRU2 Pulsar Search Governance Audit Engineering](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/htru2-pulsar-governance.html): Full provenance for the frozen-rulebook pulsar audit in a local-only repo (0 git remotes): preregistration `e60a09d8fe19` sealed at source HEAD `b4f1d33` before scoring, tree digest `3b2a60f01ec9` over `23` staged artifacts with `44` SHA-256 lines cross-graded, stratified 70/15/15 split, false-alarm lock `33/3252` recomputed from raw float64 streams, `11` cells across `A1/A2/A3/A4` in `3` feature groups, test recall `0.8689` down to `0.0091`, M1G/M2G/M2C green (`13` receipt checks), M1-M6 mutant table with M4 `K=10` means `0.4857`-`0.5798` and M5 `11/11` drifted thresholds. Module 4 sweeps the ceiling to 0.1% with the strict integer floor k_max = floor(α × 3,252) (7 ceilings × 11 cells = 77 operating points, 63 exact McNemar ablations, gate M4G 15 checks, 9 further SHA-256 pins): A4 full-vs-profile 56 vs 1 at 0.1% (p = 8.0e-16) against 9 vs 3 at 10% (p = 1.5e-01), and every strict-ceiling non-dmsnr row overshoots to 0.19%-0.40% test FPR.
+<!-- BEGIN GENERATED: vectorfall-index -->
+## VectorFall Promotion-Gate Instrument Studies
+
+- [VectorFall Promotion-Gate Instrument Studies, Plain English](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/vectorfall-promotion-gate.html): Two
+  frozen studies of the thing that grades an agent's judgement, run before the grader was
+  trusted: the first made 48 model calls against twelve sealed cases and returned
+  INDETERMINATE, with 0/4 attributed credited to the deterministic
+  checker and a decoy arm that wrongly blocked every case it was handed; the rebuilt
+  instrument made 36 executions and ended 8/12 populations clean,
+  yet the machine that never guesses still suppresses every planted failure and twelve graded
+  cases means no rate difference is resolvable.
+- [VectorFall Promotion-Gate Instrument Studies Engineering](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/vectorfall-promotion-gate.html): Full
+  provenance for two local-only study directories with no git remote, pinned by their own
+  freeze manifests (34cc3c872dcd oracle, e565d488f0cc cases,
+  8fd49e7ce54f schemas) and 40 declared SHA-256 lines, staged verbatim with a
+  receipt law that fails on any published figure whose file is absent: 48 model calls
+  and INDETERMINATE on the first, 36 executions validator-first on the
+  second, the shared run costed once, snapshot tree e2ff52ead039, all numerals derived.
+<!-- END GENERATED: vectorfall-index -->
 ## CHIME/FRB Catalog 2 Hidden-Repeater Governance Audit
 
 - [CHIME/FRB Catalog 2 Hidden-Repeater Governance Audit, Plain English](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/chime-frb-cat2-repeater-governance.html): A frozen-rulebook search for repeaters hiding among `3,558` single-burst sources in `5,045` public CHIME/FRB Catalog 2 rows: morphology `0.7177` PR-AUC and `73.3%` recall at a 10% false-alarm ceiling vs exposure-only `0.5900` and `52.6%`, combined seam `82.9%`, `4` consensus candidates framed as prioritization leads under the PU and side-lobe caveats, and the shared-threshold bug the audit published against itself.

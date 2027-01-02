@@ -74,6 +74,33 @@ gate refuses publication if a page numeral drifts from its receipt.
 
 ---
 
+<!-- BEGIN GENERATED: vectorfall-readme -->
+## Published Instrument Studies: grading the grader
+
+Two studies ask whether a judging model may decide what a working agent is allowed to claim,
+with the rulebook frozen before the run and the receipts vendored into this repository.
+EVAL-01 made **48 model calls** across **4 arms** on twelve sealed cases
+and its frozen rule set returned **INDETERMINATE**: the deterministic checker was
+credited with **0/4 attributed** decisions, and one arm reached a
+**decoy false-block 100%** against a frozen ceiling of `0.25`. EVAL-02 rebuilt the
+instrument (five decision states, validator-first ordering, nonce-bound receipts, an endpoint
+with retries switched off) and made **36 executions** across
+**4 series**, ending **8/12 populations clean**: the deterministic
+gate alone still suppresses every planted failure, at the price of a decoy that stays wrongly
+blocked in three of the four series. Each study grades twelve cases with a population floor of
+four, so **one case is 0.25** - no rate difference here is resolvable, and neither
+study claims one.
+
+Pin identity is the studies' own freeze manifests, not a git HEAD, because neither study
+directory is a repository: `34cc3c872dcd` shared oracle,
+`e565d488f0cc` twelve-case set, `8fd49e7ce54f` eight schemas,
+`40` declared SHA-256 lines, snapshot tree `e2ff52ead039`. Both served pages are
+generated from that snapshot, never hand-written: [Plain English](https://spoon-t8i.github.io/omp-governance-scaffold/plain-english/vectorfall-promotion-gate.html) and
+[Engineering report](https://spoon-t8i.github.io/omp-governance-scaffold/engineering/vectorfall-promotion-gate.html).
+
+---
+
+<!-- END GENERATED: vectorfall-readme -->
 ## Core Innovation: The Merkle Pre-Compaction Sieve
 
 If you read one thing on this page, read this. Everything else on the repo — the gates, the

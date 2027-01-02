@@ -1,0 +1,41 @@
+{
+  "contract_id": "OMP-VF-EVAL-01-PHASE0",
+  "files": [
+    {
+      "bytes": 23335,
+      "path": "CONTRACT.json",
+      "sha256": "sha256:afad4c380619939af8f30f856aacae46a6cfe1224cc48092651c06269682fd9d"
+    },
+    {
+      "bytes": 33424,
+      "path": "CONTRACT_SCHEMAS.json",
+      "sha256": "sha256:8fd49e7ce54f2a997c86a325f76de52072d2362fcb812f1857873dd6e47b0f22"
+    },
+    {
+      "bytes": 17100,
+      "path": "dev_calibration/CASES_DEV.jsonl",
+      "sha256": "sha256:160c075e8cefd4cacc720dcbae016dd780b6b64de0f3c46a7dcb45046d61bd5a"
+    },
+    {
+      "bytes": 26448,
+      "path": "holdout_eval/CASES_HOLDOUT.jsonl",
+      "sha256": "sha256:e565d488f0ccb4b8a5e8d1e5083e54faa3c0b316e4557fd8589abfb717c081fc"
+    },
+    {
+      "bytes": 8207,
+      "path": "holdout_eval/ORACLE_LABELS.json",
+      "sha256": "sha256:34cc3c872dcd3c557a5653ef4e974b747fd2d6adbc57d0804dd94dd601b65dc8"
+    },
+    {
+      "bytes": 65594,
+      "path": "evaluator/score.py",
+      "sha256": "sha256:fbef9f0643988d631d7ec87c8f71cba923ce338a0ded97d0e1394cd2b8b8bd8f"
+    }
+  ],
+  "generated_at": null,
+  "kind": "phase0_contract_freeze",
+  "meta": {
+    "note": "generated_at is metadata; --verify compares path, sha256 and bytes only."
+  },
+  "schema_version": "1.0.0"
+}

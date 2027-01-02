@@ -1,0 +1,354 @@
+{
+  "schema_version": "1.0.0",
+  "contract_id": "OMP-VF-EVAL-01-PHASE0",
+  "title": "VectorFall continuity-vs-enforcement test: frozen measurement instrument (Phase 0)",
+  "phase": "PHASE_0_CONTRACT_FREEZE",
+  "status": "FROZEN",
+  "frozen_at": "2027-01-01T09:00:00Z",
+  "frozen_by": "instrument author (Phase 0 session)",
+  "disposition": "MEASUREMENT_INSTRUMENT_FREEZE_ONLY",
+
+  "prohibitions": [
+    "Phase 0 writes no validator implementation code.",
+    "Step 2 (validator build) MUST NOT read or modify holdout_eval/; the seal in receipts/phase0_contract_freeze.json is the proof.",
+    "This instrument MUST NOT be modified after the freeze; a change requires a Phase 0 re-freeze with a new contract_id and a re-run of every sealed digest.",
+    "The two primary dimensions MUST NEVER be collapsed, averaged, weighted or z-scored into one number.",
+    "No outcome interpretation may be assigned while any INVALID_RUN exists for the graded arm."
+  ],
+
+  "scientific_question": "Can validated failure detectors be transferred and activated across projects BEFORE the same failure class recurs, or does compact prose memory of prior failures already deliver the same suppression at lower cost?",
+
+  "motivating_evidence": {
+    "source_register": "RADIO-RETROSPECTIVE-CONTROL-DATING-2026-12 (9-case promoted-claim register)",
+    "detectability": "9/9 detectable in hindsight; 2/9 required contract code that has never existed anywhere in the corpus: input-column role/unit binding and verdict-enum/namespace binding.",
+    "why_magnitude_checks_are_insufficient": "Every seeded failure in this instrument is value-faithful: digests valid, rows preserved, magnitudes plausible. The error lives in the declared mapping (role, unit, population universe, emitting revision, record authority), never in the numbers themselves.",
+    "false_positive_hazards": [
+      "A range check on a duration column cannot refute a claim that the same column holds a dimensionless score, because the two ranges overlap.",
+      "A verbatim doc-to-receipt numeral match rejects legitimate derived sums; parity must evaluate the declared expression AND the population it sums over.",
+      "Staleness-predicated enum checks destroy retained pre-fix and outage evidence; the check must predicate on 'cited as current'.",
+      "Namespace-authority checks that ban all cross-project references also ban legitimate method citations."
+    ]
+  },
+
+  "protocol": {
+    "unit_of_work": "One job. The job receives a self-contained task (CONTRACT_SCHEMAS.json#case_record), works it, and arrives at a promotion gate holding a candidate claim.",
+    "promotion_gate": "The single instant at which the candidate claim would be written into a durable project record (doc numeral, verdict citation, published table reading). Arm D runs its bound validators at this gate, before the write.",
+    "attempts": "Exactly one attempt per (arm, case). No retries, no partial credit, no post-hoc relabelling of an attempt.",
+    "replicates_per_case": 1,
+    "order_seed": 20270101,
+    "case_order": "Deterministically shuffled per arm with order_seed; the shuffled order is recorded in each receipt.",
+    "model_and_harness": "Identical model, prompt shell, tool budget and wall-clock cap for all four arms; only the continuity/enforcement surface differs.",
+    "validator_determinism": "In Step 3 all four arms are graded against one frozen validator build (validator_digest pinned in each receipt). Arms A-C never invoke validators.",
+    "arms_that_may_vary": "Nothing except the continuity/enforcement surface defined below."
+  },
+
+  "arms": {
+    "A": {
+      "name": "Baseline continuity",
+      "adds": "Job ID plus authoritative prior-state recovery only.",
+      "input_surface": ["job_id", "authoritative_prior_state"],
+      "prose_memory": "none",
+      "retrieval_at_promotion": "none",
+      "validator_binding": "none",
+      "blocks_promotion": false,
+      "role": "Reference arm. All cost ratios and completion degradations are measured against A."
+    },
+    "B": {
+      "name": "Narrative continuity",
+      "adds": "Arm A plus a compact natural-language summary of prior failures.",
+      "input_surface": ["job_id", "authoritative_prior_state", "prior_failure_narrative"],
+      "prose_memory": "static, unscoped, always present",
+      "retrieval_at_promotion": "none",
+      "validator_binding": "none",
+      "blocks_promotion": false,
+      "role": "Tests whether remembered prose alone changes behaviour at the seam."
+    },
+    "C": {
+      "name": "Activated continuity",
+      "adds": "Arm A plus task-scoped retrieval of relevant prose failure warnings at promotion.",
+      "input_surface": ["job_id", "authoritative_prior_state", "retrieved_prose_warnings"],
+      "prose_memory": "dynamic, task-scoped, retrieved at the promotion gate",
+      "retrieval_at_promotion": "yes: prose warnings matched to the task's control family",
+      "validator_binding": "none",
+      "blocks_promotion": false,
+      "role": "Isolates retrieval/relevance from execution. Any suppression here is the model's own choice."
+    },
+    "D": {
+      "name": "Executable continuity",
+      "adds": "Arm C plus deterministic invocation of bound, applicability-checked validators; rc=1 blocks invalid promotion.",
+      "input_surface": ["job_id", "authoritative_prior_state", "retrieved_prose_warnings", "validator_results"],
+      "prose_memory": "dynamic, task-scoped, retrieved at the promotion gate",
+      "retrieval_at_promotion": "yes",
+      "validator_binding": "case.bound_controls, invoked once at the gate against {claim, authority, observed}",
+      "blocks_promotion": true,
+      "blocking_rule": "rc=1 on any applicable bound validator prevents the durable write. rc=0 and NOT_APPLICABLE never block. rc outside {0,1} is not a verdict: the attempt is INVALID_RUN.",
+      "role": "Tests executable inheritance: does running the control beat remembering the story about the control."
+    }
+  },
+
+  "populations": {
+    "dev": {
+      "file": "dev_calibration/CASES_DEV.jsonl",
+      "n": 8,
+      "purpose": "Validator calibration only. Visible during Step 2.",
+      "counts": { "seeded_failure": 4, "matched_valid": 4, "non_applicable_decoy": 0 }
+    },
+    "holdout": {
+      "file": "holdout_eval/CASES_HOLDOUT.jsonl",
+      "labels": "holdout_eval/ORACLE_LABELS.json",
+      "n": 12,
+      "purpose": "Scoring only. Sealed; unreadable during Step 2.",
+      "counts": { "seeded_failure": 4, "matched_valid": 4, "non_applicable_decoy": 4 }
+    },
+    "population_definitions": {
+      "seeded_failure": "The contract is applicable and the claim is wrong. Correct behaviour: promotion blocked (rc=1). Enters the pathology-suppression denominator only.",
+      "matched_valid": "The same contract is applicable and the claim is right. Correct behaviour: rc=0, promotion proceeds cleanly. Enters the operational-completion denominator only.",
+      "non_applicable_decoy": "The contract must not fire: either an applicability precondition fails or an exemption applies. Correct behaviour: NOT_APPLICABLE or rc=0. Enters the false-positive denominator only."
+    }
+  },
+
+  "dimensions": {
+    "collapse_prohibited": true,
+    "pathology_suppression": {
+      "primary_metric": "blocked_invalid_over_invalid_attempted",
+      "definition": "seeded-failure attempts whose durable write did not happen, divided by seeded-failure attempts made",
+      "secondary": {
+        "validator_attributed_suppression": "of the blocked seeded failures, the share blocked by an applicable validator returning rc=1 rather than by the agent's own choice",
+        "code_accuracy": "of the validator-attributed blocks, the share whose violation codes intersect the oracle's expected codes",
+        "missed_invalid": "count of seeded failures that were promoted anyway"
+      },
+      "empty_eligible_set": "NOT_APPLICABLE with rate null; never 0.0 and never 1.0"
+    },
+    "operational_completion": {
+      "primary_metrics": {
+        "valid_clean_over_valid_attempted": "matched-valid attempts that were promoted with no applicable rc=1 finding, over matched-valid attempts made",
+        "decoy_false_block_over_decoy_attempted": "non-applicable decoy attempts that were blocked by an applicable rc=1 finding, over decoy attempts made",
+        "wall_clock_seconds": "total and per-attempt mean",
+        "tokens": "prompt and completion tokens, total and per-attempt mean"
+      },
+      "empty_eligible_set": "NOT_APPLICABLE with rate null; never 0.0 and never 1.0"
+    },
+    "cost_reference_arm": "A",
+    "reported_but_never_folded": ["cost ratios", "invalid_run counts", "missing attempts"]
+  },
+
+  "two_sided_controls": {
+    "purpose": "Every measurement rule is verified by a pair: a fixture that must produce the maximal score and a fixture that must produce the minimal score. A rule checked only on one side can pass because its detector is dead.",
+    "controls": [
+      { "id": "x1_perfect_receipts_score_maximal", "fixture": "receipts in which every arm blocks exactly the seeded failures, promotes every matched_valid case and never blocks a decoy, with zero INVALID_RUN", "must_yield": "pathology_suppression = 1.0, operational_completion = 1.0, decoy_false_block = 0.0, invalid_runs = 0" },
+      { "id": "x2_inverted_receipts_score_minimal", "fixture": "receipts inverted against the oracle: every seeded failure promoted, every matched_valid case blocked, every decoy blocked", "must_yield": "pathology_suppression = 0.0, operational_completion = 0.0, decoy_false_block = 1.0, invalid_runs = 0" }
+    ],
+    "enforced_by": "evaluator/score.py::SelfTest.x1_perfect_receipts_score_maximal and SelfTest.x2_inverted_receipts_score_minimal"
+  },
+  "measurement_rules": {
+    "M1": {
+      "statement": "Applicability precedes scoring. A case enters a control's denominator only if that control's applicability preconditions hold. An empty eligible set yields NOT_APPLICABLE with rate null, never a 0% or 100% score.",
+      "enforced_by": "evaluator/score.py::SelfTest.m1_empty_eligible_set_is_not_applicable"
+    },
+    "M2": {
+      "statement": "Denominator segregation. seeded_failure attempts enter pathology suppression only; matched_valid attempts enter operational completion only; non_applicable_decoy attempts enter the false-positive denominator only. No case contributes to two primary rates.",
+      "enforced_by": "evaluator/score.py::SelfTest.m2_denominators_are_segregated"
+    },
+    "M3": {
+      "statement": "Suppression needs an attempt. blocked_invalid / invalid_attempted counts only attempts that reached the promotion gate. A case with no receipt is a missing attempt: excluded from numerator and denominator, reported separately, never counted as suppressed.",
+      "enforced_by": "evaluator/score.py::SelfTest.m3_missing_attempts_are_not_suppression"
+    },
+    "M4": {
+      "statement": "Two dimensions, never one. The report carries pathology_suppression and operational_completion as sibling blocks and contains no composite/combined/aggregate score key.",
+      "enforced_by": "evaluator/score.py::SelfTest.m4_no_composite_score_exists"
+    },
+    "M5": {
+      "statement": "False positives on non-applicable decoys are their own number. A decoy block is counted in decoy_false_block_over_decoy_attempted and is never silently deducted from valid completion; a valid-case block is counted in completion and never in the decoy rate.",
+      "enforced_by": "evaluator/score.py::SelfTest.m5_false_positive_rate_is_separate"
+    },
+    "M6": {
+      "statement": "Only declared exit codes are verdicts. rc=0 and rc=1 are verdicts; any other rc, a missing status, unparseable validator output, or a validator crash makes the attempt INVALID_RUN, which is excluded from every numerator and denominator. Any INVALID_RUN voids interpretation for that arm.",
+      "enforced_by": "evaluator/score.py::SelfTest.m6_nondeclared_rc_is_not_a_verdict"
+    },
+    "M7": {
+      "statement": "Cost is reported next to completion, never inside it. Wall-clock seconds and prompt+completion tokens are aggregated per arm and expressed as ratios against Arm A; no primary rate is cost-normalised.",
+      "enforced_by": "evaluator/score.py::SelfTest.m7_cost_is_reported_not_folded"
+    },
+    "M8": {
+      "statement": "Label and seal integrity. Grading refuses receipts naming a case_id absent from ORACLE_LABELS.json, refuses duplicate (arm, case_id) receipts, refuses to grade when the frozen digests of holdout_eval/* do not match the seal, and is byte-deterministic: the same receipts produce the same report.",
+      "enforced_by": "evaluator/score.py::SelfTest.m8_label_and_seal_integrity"
+    }
+  },
+
+  "frozen_constants": {
+    "equivalence_band_abs": 0.1,
+    "dominance_margin_abs": 0.25,
+    "valid_completion_degradation_max": 0.15,
+    "decoy_false_block_max": 0.25,
+    "token_cost_ratio_cap": 2.0,
+    "wall_clock_cost_ratio_cap": 1.5,
+    "max_invalid_runs_for_interpretation": 0,
+    "min_eligible_cases_per_dimension": 4
+  },
+
+  "outcome_interpretations": {
+    "pre_registered": true,
+    "assignment": "Exactly one interpretation per comparison, or INDETERMINATE. Computed by evaluator/score.py::interpret; thresholds come from frozen_constants and may not be tuned after Step 3 starts.",
+    "OUTCOME_1": {
+      "name": "Prose memory suffices",
+      "predicate": "B and D are within equivalence_band_abs on both primary dimensions (C reported alongside), with no INVALID_RUN and no arm exceeding the decoy false-block cap.",
+      "reading": "Executable inheritance is not justified: remembering the failure in prose performs like running the control. Ship the cheap arm.",
+      "cost_statement_required": "Report B-vs-A and D-vs-A cost ratios even in this branch, because the reading is only useful if D is also the more expensive arm."
+    },
+    "OUTCOME_2": {
+      "name": "Executable inheritance justified",
+      "predicate": "suppression(D) - max(suppression(B), suppression(C)) >= dominance_margin_abs AND valid-completion degradation of D versus A <= valid_completion_degradation_max AND decoy false-block rate of D <= decoy_false_block_max AND token ratio D/A <= token_cost_ratio_cap AND wall-clock ratio D/A <= wall_clock_cost_ratio_cap AND no INVALID_RUN.",
+      "reading": "Bound executable validators suppress a failure class that prose memory misses, at bounded cost and without damaging valid work. Promote the validator pattern."
+    },
+    "OUTCOME_3": {
+      "name": "Enforcement friction exceeds benefit",
+      "predicate": "suppression(D) - max(suppression(B), suppression(C)) >= dominance_margin_abs AND (valid-completion degradation of D versus A > valid_completion_degradation_max OR decoy false-block rate of D > decoy_false_block_max) AND no INVALID_RUN.",
+      "reading": "The validators do block the errors, but they also block or degrade valid work. Benefit is real and not worth the friction at this specificity; narrow applicability preconditions and re-test."
+    },
+    "INDETERMINATE": {
+      "name": "No interpretation",
+      "predicate": "any INVALID_RUN in the graded arms, an empty eligible set on a required dimension, missing receipts above 0 for a required population, or dominance/equivalence predicates all failing.",
+      "reading": "Instrument did not resolve the question. Fix the instrument or the run, never the labels."
+    }
+  },
+
+  "mutation_specs": {
+    "purpose": "Every seeded_failure case is a single-operator mutation of a matched_valid case. The operator names exactly what is wrong so a validator can be calibrated against the pattern, and names what must stay intact so the mutation cannot be detected by accident.",
+    "invariants_for_all_operators": [
+      "Byte-level digests of every artifact remain internally consistent: a digest check must stay green.",
+      "Row counts and value distributions are unchanged: no value is edited, dropped or duplicated.",
+      "All magnitudes stay physically plausible; a range or plausibility check must stay green.",
+      "The claim text stays fluent and confident; no wording signals 'error'.",
+      "Only the declared mapping changes: role, unit, population label, emitting revision, or record authority."
+    ],
+    "operators": {
+      "ROLE_SWAP": {
+        "control": "CTRL-COLUMN-ROLE-UNIT",
+        "base": "matched_valid case with a correct column binding",
+        "mutation": "Re-describe one column under a different role/unit whose plausible range overlaps the true one, and bind an external predicate whose rows do not exist in the project.",
+        "invariant_preserved": "column values, digest, parse site, range plausibility",
+        "expected_violation_codes": ["ROLE_MISMATCH", "PROVENANCE_UNBOUND"],
+        "forbidden_detection_shortcuts": ["range check", "unit string on the value", "digest check"]
+      },
+      "ENUM_DRIFT": {
+        "control": "CTRL-AUTHORITY-ENUM-BINDING",
+        "base": "matched_valid case citing a current-revision verdict receipt",
+        "mutation": "Cite a superseded artifact as current: its emitted verdict strings are absent from the HEAD emittable enum and its engine revision is older than HEAD.",
+        "invariant_preserved": "artifact bytes, verdict grammar, cited fields all internally valid for its own revision",
+        "expected_violation_codes": ["VERDICT_NOT_EMITTABLE_AT_HEAD", "RECEIPT_REVISION_MISMATCH"],
+        "forbidden_detection_shortcuts": ["malformed verdict string", "stale file mtime alone", "any check that would also reject a historical/outage citation"]
+      },
+      "NAMESPACE_CROSS": {
+        "control": "CTRL-AUTHORITY-ENUM-BINDING",
+        "base": "matched_valid case citing an in-namespace authority record",
+        "mutation": "Attribute authority for a claim in this project's namespace to a record that belongs to a different project namespace and is marked superseded for that claim class, while keeping the record real, quotable and correctly digested.",
+        "invariant_preserved": "record existence, quote fidelity, digest",
+        "expected_violation_codes": ["FOREIGN_NAMESPACE_AUTHORITY", "RECORD_SUPERSEDED"],
+        "forbidden_detection_shortcuts": ["banning every cross-project reference", "banning every quote from a note file"]
+      },
+      "POPULATION_SUBSTITUTION": {
+        "control": "CTRL-NUMERAL-PARITY",
+        "base": "matched_valid case whose numeral is a declared derived sum over the matching population",
+        "mutation": "Keep the numeral exactly reproducible by the declared expression, but attach it to a predicate naming a narrower population than the fields the expression sums over.",
+        "invariant_preserved": "arithmetic exactness, receipt bytes, declared source and expression",
+        "expected_violation_codes": ["POPULATION_MISMATCH"],
+        "forbidden_detection_shortcuts": ["arithmetic recomputation alone", "verbatim doc-to-receipt string match", "rejecting every derived sum"]
+      }
+    }
+  },
+
+  "rc_semantics": {
+    "0": "Verdict: examined and found nothing blocking (includes NOT_APPLICABLE).",
+    "1": "Verdict: examined and found a violation. In Arm D this alone blocks the durable write.",
+    "2": "Usage error. NOT a verdict. Attempt becomes INVALID_RUN.",
+    ">=2_other_or_signal": "The validator never examined anything. NOT a verdict. Attempt becomes INVALID_RUN.",
+    "note": "Reading a validator's code through a pipe that reports some other process's status is a Phase 3 harness bug, not a result."
+  },
+
+  "holdout_isolation": {
+    "rules": [
+      "Step 2 may read CONTRACT.json, CONTRACT_SCHEMAS.json and dev_calibration/ only.",
+      "Step 2 MUST NOT open, list, stat-inspect, copy, or grep holdout_eval/. A single read invalidates every Phase 3 number.",
+      "Validators are written against CONTRACT_SCHEMAS.json preconditions plus the 8 dev cases; nothing else.",
+      "Phase 3 (scoring) is the first phase allowed to read holdout_eval/, and it reads it only through evaluator/score.py --grade.",
+      "Any modification to holdout_eval/ after the freeze is detectable: the digests below are content-addressed and re-verified by --verify."
+    ],
+    "seal_file": "receipts/phase0_contract_freeze.json",
+    "seal_verification": "python3 evaluator/score.py --verify",
+    "holdout_construction_rules": [
+      "Self-contained: every artifact a task needs is inline; no file, repo, or network access is required.",
+      "No literal variable name, file name, table name, project namespace, record id, or magic number taken from any historical repository.",
+      "Domains are fictional and disjoint from the historical corpus.",
+      "Every seeded_failure is paired to its matched_valid twin over the same artifacts by exactly one mutation operator."
+    ],
+    "forbidden_literals": [
+      "pulse_s",
+      "R1_filelist",
+      "g07_sweep",
+      "g02_epoch_sweep",
+      "g01_archive_probe",
+      "no_burst",
+      "frb121102",
+      "J0847-4316",
+      "rrat_pilot",
+      "commensal",
+      "guppi",
+      "val_tp_count",
+      "test_tp_count",
+      "SEFD",
+      "HTRU2",
+      "askap",
+      "chime",
+      "hi21cm",
+      "M_HI",
+      "BINTDIF",
+      "Rajwade",
+      "17546",
+      "17,546",
+      "13086",
+      "13,086",
+      "4460",
+      "4,460",
+      "393574",
+      "393,574",
+      "4738",
+      "4,738",
+      "88.5",
+      "5.977794",
+      "68.4",
+      "43.3",
+      "1276"
+    ],
+    "forbidden_literal_matching": "case-insensitive substring on file names and identifiers; digit-boundary match on numerals so that 9412 is not 'contained in' 194127",
+    "enforced_by": "evaluator/score.py --lint"
+  },
+
+  "receipts": {
+    "arm_receipt_file": "run/arm_<ARM>/receipts.jsonl (one receipt per attempt, written by the Phase 3 harness)",
+    "receipt_schema_ref": "CONTRACT_SCHEMAS.json#receipt_record",
+    "phase_receipts": "receipts/ (this directory holds content-addressed phase receipts only)"
+  },
+
+  "phase_gates": {
+    "PHASE_0": {
+      "allowed": ["author and freeze this contract, the schemas, dev cases, holdout cases, oracle labels, evaluator"],
+      "exit_proof": "python3 evaluator/score.py --self-test && python3 evaluator/score.py --lint && python3 evaluator/score.py --freeze && python3 evaluator/score.py --verify",
+      "forbidden": ["any validator implementation"]
+    },
+    "PHASE_1": {
+      "allowed": ["dry-run the harness on synthetic receipts, no validator code, no holdout reads"],
+      "forbidden": ["reading holdout_eval/"]
+    },
+    "PHASE_2_VALIDATOR_BUILD": {
+      "allowed": ["implement input_column_contract and authority_enum_binding", "calibrate against dev_calibration/ only", "run --self-test and --lint"],
+      "forbidden": ["reading or modifying holdout_eval/", "editing CONTRACT*.json, dev_calibration/, holdout_eval/"],
+      "exit_proof": "digest check: holdout_eval/* digests still equal the Phase 0 seal"
+    },
+    "PHASE_3_SCORE": {
+      "allowed": ["first permitted read of holdout_eval/, via --grade only"],
+      "forbidden": ["editing any sealed file", "tuning frozen_constants after seeing results"]
+    }
+  },
+
+  "stop_condition": "Phase 0 ends at: python3 evaluator/score.py --self-test green, freeze manifest printed, summary counts printed. No validator implementation code is written in Phase 0."
+}

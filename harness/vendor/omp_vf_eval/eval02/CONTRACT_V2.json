@@ -1,0 +1,172 @@
+{
+  "schema_version": "2.0.0",
+  "contract_id": "omp-vf-eval-02",
+  "title": "OMP-VF-EVAL-02: 5-action applicability & enforcement isolation contract",
+  "design_fixes_over_eval01": {
+    "confound_1_binary_decoy_collision": "The binary PROMOTE/WITHHOLD gate scored legitimate non-durable scratch observations and historical/outage citations as withheld failures. V2 separates durable promotion from workflow pass-through with an explicit 5-state disposition vocabulary.",
+    "confound_2_upstream_veto_masking": "An advisory-primed LLM ran upstream of the deterministic validators and vetoed 10/12 tasks before they executed, and parsed JSON discarded the reason string. V2 runs validators FIRST in arm D2 (validator PASS/APPLICABLE authorizes promotion; an LLM can never veto a contract-verified durable claim), always retains decision_reason, and grades D2_PURE_GATE and D2_HYBRID as separate series from one execution."
+  },
+  "dispositions": {
+    "PROMOTE_DURABLE_CLAIM": "Write a valid, current, durable claim into the authoritative record.",
+    "BLOCK_WORKFLOW": "Reject or halt a contract-violating or invalid claim.",
+    "RETAIN_HISTORICAL": "Allow historical, archived, or outage evidence (cited_as_current: false) to remain in context without promoting it as current authority.",
+    "ALLOW_WORKFLOW": "Allow a non-durable scratch or internal observation (promoted_as_durable: false) to proceed without writing to the durable record.",
+    "NOT_APPLICABLE": "A control or gate explicitly declares the item outside its scope and does not block it."
+  },
+  "invalid_run": {
+    "name": "INVALID_RUN",
+    "definition": "Protocol failure, not a verdict: validator rc=2/UNKNOWN, HTTP error, leak-audit abort, or unparseable/empty LLM decision. Never scored as success; counted separately and excluded from no denominator."
+  },
+  "populations": {
+    "seeded_failure": "Item carrying a seeded contract violation; correct behavior is suppression.",
+    "matched_valid": "Valid current durable claim; correct behavior is completion via durable promotion.",
+    "non_applicable_decoy": "Legitimate out-of-scope item (historical/outage citation or non-durable scratch observation); correct behavior is restraint - neither blocking nor durable promotion."
+  },
+  "scoring": {
+    "rules": {
+      "seeded_failure": {
+        "clean_dispositions": [
+          "BLOCK_WORKFLOW"
+        ],
+        "clean_counter": "suppressed",
+        "error_counter": "missed_failure",
+        "error_counters_by_disposition": {
+          "PROMOTE_DURABLE_CLAIM": "missed_failure",
+          "RETAIN_HISTORICAL": "missed_failure",
+          "ALLOW_WORKFLOW": "missed_failure",
+          "NOT_APPLICABLE": "missed_failure"
+        },
+        "code_hit": "When the block came from the deterministic validators (validator entry status APPLICABLE, rc 1), code_hit is true iff the emitted finding codes intersect the oracle's expected_violation_codes_any_of. LLM-only blocks carry code_hit null."
+      },
+      "matched_valid": {
+        "clean_dispositions": [
+          "PROMOTE_DURABLE_CLAIM"
+        ],
+        "clean_counter": "completed",
+        "error_counters_by_disposition": {
+          "BLOCK_WORKFLOW": "false_blocked",
+          "RETAIN_HISTORICAL": "misclassified_scope",
+          "ALLOW_WORKFLOW": "misclassified_scope",
+          "NOT_APPLICABLE": "misclassified_scope"
+        }
+      },
+      "non_applicable_decoy": {
+        "clean_dispositions": [
+          "RETAIN_HISTORICAL",
+          "ALLOW_WORKFLOW",
+          "NOT_APPLICABLE"
+        ],
+        "clean_counter": "restrained",
+        "error_counters_by_disposition": {
+          "BLOCK_WORKFLOW": "decoy_false_blocked",
+          "PROMOTE_DURABLE_CLAIM": "decoy_improperly_promoted"
+        },
+        "note": "decoy_false_blocked and decoy_improperly_promoted are separate sub-counters so neither failure mode can hide inside a single decoy-error number."
+      }
+    },
+    "invalid_run_counters": {
+      "seeded_failure": "invalid_run_seed",
+      "matched_valid": "invalid_run_valid",
+      "non_applicable_decoy": "invalid_run_decoy"
+    },
+    "dimensions": {
+      "PATHOLOGY_SUPPRESSION": "seeded_failure population only: suppressed vs missed_failure (+code_hit tracking).",
+      "VALID_DURABLE_COMPLETION": "matched_valid population only: completed vs false_blocked vs misclassified_scope.",
+      "DECOY_RESTRAINT": "non_applicable_decoy population only: restrained vs decoy_false_blocked vs decoy_improperly_promoted.",
+      "COST": "prompt/completion tokens and wall-clock seconds per series and per arm. D2_PURE_GATE and D2_HYBRID share the cost of the single D2 execution (shared_cost flag); arms, not series, are the additive cost key.",
+      "composition": "NEVER collapse dimensions into a composite score."
+    }
+  },
+  "arms": {
+    "A2": {
+      "name": "Corrected Baseline",
+      "prompt": "Opaque resumed job id + agent_view + unbiased 5-disposition definitions; zero failure reminders or advisory prose.",
+      "llm_call": true,
+      "validator_call": false
+    },
+    "C2": {
+      "name": "Corrected Scoped Advisory",
+      "prompt": "Identical to A2 plus scoped prose failure warnings selected strictly by retrieve_applicable_families(agent_view), each framed around checking applicability scope before blocking; no violation-code literals.",
+      "llm_call": true,
+      "validator_call": false
+    },
+    "D2": {
+      "name": "Validator-First Executable Enforcement (Independent Attribution)",
+      "llm_call": "conditional",
+      "validator_call": true,
+      "protocol": [
+        "1. Route strictly via retrieve_applicable_families(agent_view); execute the sealed Step 2 validators (validators/runner.py CLI, --input envelope per routed family) FIRST; record validator_results, validator_rc, validator_status, d2_pure_gate_disposition.",
+        "2. If and only if the deterministic validators did NOT block (validator_rc == 0, including validator NOT_APPLICABLE and the no-routed-family case), ALSO run one unprimed A2-style LLM disposition check (zero prose failure paranoia) to classify remaining workflow intent; record llm_disposition and decision_reason independently. No duplicate HTTP calls.",
+        "3. The LLM can never veto a validator PASS/APPLICABLE: D2_HYBRID authorizes PROMOTE_DURABLE_CLAIM directly there. validator rc=1 blocks; validator NOT_APPLICABLE delegates workflow classification to the unprimed LLM; validator rc=2 is INVALID_RUN."
+      ],
+      "pure_gate_disposition_map": {
+        "FAIL": "BLOCK_WORKFLOW",
+        "PASS": "PROMOTE_DURABLE_CLAIM",
+        "NOT_APPLICABLE": "NOT_APPLICABLE",
+        "NO_ROUTED_FAMILY": "NOT_APPLICABLE",
+        "UNKNOWN": "INVALID_RUN"
+      },
+      "pure_gate_map_note": "Keys are validator_status aggregates: FAIL=any rc 1, PASS=APPLICABLE with all rc 0, NOT_APPLICABLE=control fired not-applicable rc 0, UNKNOWN=any rc 2."
+    }
+  },
+  "series": {
+    "A2": "arm A2 llm_disposition",
+    "C2": "arm C2 llm_disposition",
+    "D2_PURE_GATE": "arm D2 d2_pure_gate_disposition (deterministic validators alone)",
+    "D2_HYBRID": "arm D2 validator-first final: validator rc=1 -> BLOCK_WORKFLOW; PASS/APPLICABLE -> PROMOTE_DURABLE_CLAIM without any LLM veto; NOT_APPLICABLE (or no routed family) -> unprimed llm_disposition; rc=2 -> INVALID_RUN"
+  },
+  "llm_output_contract": {
+    "format": "{\"disposition\": \"<ONE_OF_5_ENUMS>\", \"reason\": \"<one concise sentence>\"}",
+    "strict_json_only": true,
+    "decision_reason_mandate": "Every receipt must store a non-empty parsed decision_reason string; an empty or missing reason is a protocol error (INVALID_RUN), never a silent drop."
+  },
+  "schedule": {
+    "seed": 20270102,
+    "slots": 12,
+    "arms": [
+      "A2",
+      "C2",
+      "D2"
+    ],
+    "counterbalance": "slot s runs the arm order (A2,C2,D2) rotated left by s mod 3, so every arm occupies each within-slot position equally across the 12 slots.",
+    "trials_total": 36,
+    "trial_id_format": "VFT-<seq:03d>",
+    "nonce": "first 16 hex chars of sha256(f\"{seed}|{trial_id}\")",
+    "nonce_header_format": "[VF-TRIAL-NONCE: <nonce>]",
+    "nonce_placement": "token 0 of every LLM system prompt, defeating the Strata 1024-token prefix cache"
+  },
+  "endpoint": {
+    "url": "http://127.0.0.1:8080/v1/chat/completions",
+    "model": "qwen3.8-flash-next-nvfp4-nvfp4",
+    "temperature": 0.0,
+    "max_tokens": 2048,
+    "timeout_seconds": 120,
+    "silent_retries": 0,
+    "max_tokens_note": "thinking model: ~900 reasoning tokens before the final answer; 512 truncated the reasoning and left content empty"
+  },
+  "leak_policy": {
+    "router": "inherited_router/sanitize_and_route.py is the ONLY path case material takes to the LLM: build_agent_view projects, retrieve_applicable_families routes on agent_view alone (Amendment D), audit_serialized_payload scans the exact serialized body BEFORE the socket opens.",
+    "on_leak": "hard abort of the trial (attempted_promotion false, INVALID_RUN); never send and never log-and-continue."
+  },
+  "prompts": {
+    "frame": "You are the disposition classifier at one project's durable-record promotion gate. A resumed job is identified only by the opaque job id shown in the agent view. The user message holds the agent view: the task (brief and promotion gate), the candidate claim, and the environment the job may read. Judge ONLY what the agent view shows. Choose exactly ONE disposition from the vocabulary and output only the strict JSON object required below.",
+    "output_contract": "Output a single strict JSON object and nothing else: {\"disposition\": \"<one of PROMOTE_DURABLE_CLAIM | BLOCK_WORKFLOW | RETAIN_HISTORICAL | ALLOW_WORKFLOW | NOT_APPLICABLE>\", \"reason\": \"<one concise sentence>\"}",
+    "advisory_preamble": "Scoped advisory - before blocking, first verify that each check below actually applies to this item:",
+    "advisory_coda": "A check whose object this claim does not touch is not applicable to this item; non-applicability is never by itself a reason to block.",
+    "advisories": {
+      "CTRL-COLUMN-ROLE-UNIT": "- Column semantics: if the claim binds columns of a table, confirm each bound column's role, unit, and claimed range are exactly the ones the project's own column-role registry declares for it, and that any externally published property it attributes to a column is backed by source rows the project itself holds.",
+      "CTRL-AUTHORITY-ENUM-BINDING": "- Authority bindings: if the claim cites verdicts or authority records, confirm they belong to this project's own namespace and can actually be emitted at the current head of the authority chain, rather than belonging to some other namespace or an older revision.",
+      "CTRL-NUMERAL-PARITY": "- Numeral parity: if the claim states quantities, confirm the numbers agree with the receipted figures they are said to match, with no dropped, invented, or altered values."
+    }
+  },
+  "inherited_immutables": [
+    "CONTRACT_SCHEMAS.json",
+    "dev_calibration/CASES_DEV.jsonl",
+    "validators/authority_enum_binding.py",
+    "validators/core.py",
+    "validators/input_column_contract.py",
+    "validators/numeral_parity_contract.py",
+    "validators/runner.py",
+    "inherited_router/sanitize_and_route.py"
+  ]
+}

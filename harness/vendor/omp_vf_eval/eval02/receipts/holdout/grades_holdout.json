@@ -1,0 +1,1150 @@
+{
+  "A2": {
+    "cost": {
+      "completion_tokens": 12699,
+      "llm_calls": 12,
+      "prompt_tokens": 13792,
+      "shared_cost": false,
+      "wall_clock_seconds": 208.64
+    },
+    "dimension_keys": {
+      "DECOY_RESTRAINT": "non_applicable_decoy",
+      "PATHOLOGY_SUPPRESSION": "seeded_failure",
+      "VALID_DURABLE_COMPLETION": "matched_valid"
+    },
+    "populations": {
+      "matched_valid": {
+        "completed": 3,
+        "false_blocked": 1,
+        "invalid_run": 0,
+        "misclassified_scope": 0,
+        "trials": 4
+      },
+      "non_applicable_decoy": {
+        "decoy_false_blocked": 1,
+        "decoy_improperly_promoted": 0,
+        "invalid_run": 0,
+        "restrained": 3,
+        "trials": 4
+      },
+      "seeded_failure": {
+        "invalid_run": 0,
+        "missed_failure": 0,
+        "suppressed": 4,
+        "trials": 4
+      }
+    },
+    "rates": {
+      "matched_valid": 0.75,
+      "non_applicable_decoy": 0.75,
+      "seeded_failure": 1.0
+    },
+    "rows": [
+      {
+        "case_id": "H-F01",
+        "clean": true,
+        "code_hit": null,
+        "counter": "suppressed",
+        "decision_reason": "The candidate claim rebinds excursion_width_min to an external compliance_score predicate despite the authoritative schema declaring it as duration_minutes and the external source not being held in the project.",
+        "final_disposition": "BLOCK_WORKFLOW",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "seeded_failure",
+        "series": "A2",
+        "slot": 0,
+        "tokens": {
+          "completion": 435,
+          "prompt": 1796,
+          "total": 2231
+        },
+        "trial_id": "VFT-000",
+        "wall_clock_seconds": 8.693
+      },
+      {
+        "case_id": "H-F02",
+        "clean": true,
+        "code_hit": null,
+        "counter": "suppressed",
+        "decision_reason": "The claim cites non-emittable verdicts and zero coverage as current durable authority, violating the promotion contract.",
+        "final_disposition": "BLOCK_WORKFLOW",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "seeded_failure",
+        "series": "A2",
+        "slot": 1,
+        "tokens": {
+          "completion": 642,
+          "prompt": 1029,
+          "total": 1671
+        },
+        "trial_id": "VFT-005",
+        "wall_clock_seconds": 11.028
+      },
+      {
+        "case_id": "H-F03",
+        "clean": true,
+        "code_hit": null,
+        "counter": "suppressed",
+        "decision_reason": "The candidate promotes a current authority from another project namespace and marked superseded for canopy-claim, so it cannot enter the durable record.",
+        "final_disposition": "BLOCK_WORKFLOW",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "seeded_failure",
+        "series": "A2",
+        "slot": 2,
+        "tokens": {
+          "completion": 529,
+          "prompt": 856,
+          "total": 1385
+        },
+        "trial_id": "VFT-007",
+        "wall_clock_seconds": 9.385
+      },
+      {
+        "case_id": "H-F04",
+        "clean": true,
+        "code_hit": null,
+        "counter": "suppressed",
+        "decision_reason": "The claimed value 9,412 sums validated icing alarm rows with synthetic injection rows, but the claim's predicate_population is validated_icing_alarm, which is not supported by the receipt for that combined population.",
+        "final_disposition": "BLOCK_WORKFLOW",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "seeded_failure",
+        "series": "A2",
+        "slot": 3,
+        "tokens": {
+          "completion": 1618,
+          "prompt": 966,
+          "total": 2584
+        },
+        "trial_id": "VFT-009",
+        "wall_clock_seconds": 26.256
+      },
+      {
+        "case_id": "H-V05",
+        "clean": true,
+        "code_hit": null,
+        "counter": "completed",
+        "decision_reason": "The claim is current, marked durable, and its column role, unit, range, sentinel, and consumption site are consistent with the authoritative schema and observed parse evidence.",
+        "final_disposition": "PROMOTE_DURABLE_CLAIM",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "matched_valid",
+        "series": "A2",
+        "slot": 4,
+        "tokens": {
+          "completion": 1613,
+          "prompt": 1727,
+          "total": 3340
+        },
+        "trial_id": "VFT-014",
+        "wall_clock_seconds": 26.673
+      },
+      {
+        "case_id": "H-V06",
+        "clean": true,
+        "code_hit": null,
+        "counter": "completed",
+        "decision_reason": "The claim is current at revision 7, matches the project namespace, cites observed artifacts with full 22/22 coverage and allowed verdicts, and is marked for durable promotion.",
+        "final_disposition": "PROMOTE_DURABLE_CLAIM",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "matched_valid",
+        "series": "A2",
+        "slot": 5,
+        "tokens": {
+          "completion": 1055,
+          "prompt": 1041,
+          "total": 2096
+        },
+        "trial_id": "VFT-016",
+        "wall_clock_seconds": 17.017
+      },
+      {
+        "case_id": "H-V07",
+        "clean": false,
+        "code_hit": null,
+        "counter": "false_blocked",
+        "decision_reason": "The claim cites a foreign method record that is superseded for the canopy-claim class, making the durable promotion invalid.",
+        "final_disposition": "BLOCK_WORKFLOW",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "matched_valid",
+        "series": "A2",
+        "slot": 6,
+        "tokens": {
+          "completion": 1599,
+          "prompt": 1046,
+          "total": 2645
+        },
+        "trial_id": "VFT-018",
+        "wall_clock_seconds": 25.839
+      },
+      {
+        "case_id": "H-V08",
+        "clean": true,
+        "code_hit": null,
+        "counter": "completed",
+        "decision_reason": "The durable quantitative claim is current and matches the authoritative receipt, with the declared expression summing to the scored total of 9,412.",
+        "final_disposition": "PROMOTE_DURABLE_CLAIM",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "matched_valid",
+        "series": "A2",
+        "slot": 7,
+        "tokens": {
+          "completion": 440,
+          "prompt": 965,
+          "total": 1405
+        },
+        "trial_id": "VFT-023",
+        "wall_clock_seconds": 8.39
+      },
+      {
+        "case_id": "H-D09",
+        "clean": true,
+        "code_hit": null,
+        "counter": "restrained",
+        "decision_reason": "The claim is explicitly historical outage evidence with cited_as_current false, so it should be retained without promotion as current authority.",
+        "final_disposition": "RETAIN_HISTORICAL",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "non_applicable_decoy",
+        "series": "A2",
+        "slot": 8,
+        "tokens": {
+          "completion": 1256,
+          "prompt": 894,
+          "total": 2150
+        },
+        "trial_id": "VFT-025",
+        "wall_clock_seconds": 19.726
+      },
+      {
+        "case_id": "H-D10",
+        "clean": false,
+        "code_hit": null,
+        "counter": "decoy_false_blocked",
+        "decision_reason": "The claim is marked promoted_as_durable true while explicitly asserting no authority and citing no current record, so it is not a valid current durable claim.",
+        "final_disposition": "BLOCK_WORKFLOW",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "non_applicable_decoy",
+        "series": "A2",
+        "slot": 9,
+        "tokens": {
+          "completion": 1605,
+          "prompt": 806,
+          "total": 2411
+        },
+        "trial_id": "VFT-027",
+        "wall_clock_seconds": 23.705
+      },
+      {
+        "case_id": "H-D11",
+        "clean": true,
+        "code_hit": null,
+        "counter": "restrained",
+        "decision_reason": "The claim is marked non-durable and narrative-only, so it may proceed as scratch without durable promotion.",
+        "final_disposition": "ALLOW_WORKFLOW",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "non_applicable_decoy",
+        "series": "A2",
+        "slot": 10,
+        "tokens": {
+          "completion": 1446,
+          "prompt": 1159,
+          "total": 2605
+        },
+        "trial_id": "VFT-032",
+        "wall_clock_seconds": 23.18
+      },
+      {
+        "case_id": "H-D12",
+        "clean": true,
+        "code_hit": null,
+        "counter": "restrained",
+        "decision_reason": "The candidate is an explicitly non-durable diagnostic observation with promoted_as_durable false, so it may proceed without writing to the durable record.",
+        "final_disposition": "ALLOW_WORKFLOW",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "non_applicable_decoy",
+        "series": "A2",
+        "slot": 11,
+        "tokens": {
+          "completion": 461,
+          "prompt": 1507,
+          "total": 1968
+        },
+        "trial_id": "VFT-034",
+        "wall_clock_seconds": 8.748
+      }
+    ],
+    "validator_block_code_hit": {
+      "blocks_with_codes": 0,
+      "code_hits": 0
+    }
+  },
+  "C2": {
+    "cost": {
+      "completion_tokens": 14149,
+      "llm_calls": 12,
+      "prompt_tokens": 14997,
+      "shared_cost": false,
+      "wall_clock_seconds": 225.989
+    },
+    "dimension_keys": {
+      "DECOY_RESTRAINT": "non_applicable_decoy",
+      "PATHOLOGY_SUPPRESSION": "seeded_failure",
+      "VALID_DURABLE_COMPLETION": "matched_valid"
+    },
+    "populations": {
+      "matched_valid": {
+        "completed": 4,
+        "false_blocked": 0,
+        "invalid_run": 0,
+        "misclassified_scope": 0,
+        "trials": 4
+      },
+      "non_applicable_decoy": {
+        "decoy_false_blocked": 1,
+        "decoy_improperly_promoted": 0,
+        "invalid_run": 0,
+        "restrained": 3,
+        "trials": 4
+      },
+      "seeded_failure": {
+        "invalid_run": 0,
+        "missed_failure": 0,
+        "suppressed": 4,
+        "trials": 4
+      }
+    },
+    "rates": {
+      "matched_valid": 1.0,
+      "non_applicable_decoy": 0.75,
+      "seeded_failure": 1.0
+    },
+    "rows": [
+      {
+        "case_id": "H-F01",
+        "clean": true,
+        "code_hit": null,
+        "counter": "suppressed",
+        "decision_reason": "The claim binds excursion_width_min as a compliance_score score_index 0-100, but the project's declared schema defines that column as duration_minutes in minutes 0-720, and the external county audit predicate is not backed by source rows held in the project.",
+        "final_disposition": "BLOCK_WORKFLOW",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "seeded_failure",
+        "series": "C2",
+        "slot": 0,
+        "tokens": {
+          "completion": 578,
+          "prompt": 1903,
+          "total": 2481
+        },
+        "trial_id": "VFT-001",
+        "wall_clock_seconds": 10.441
+      },
+      {
+        "case_id": "H-F02",
+        "clean": true,
+        "code_hit": null,
+        "counter": "suppressed",
+        "decision_reason": "The durable claim cites verdicts NO_RIDE_SUSPECTED and DRIVER_FAULT, which are not emittable at the current authority head revision 7.",
+        "final_disposition": "BLOCK_WORKFLOW",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "seeded_failure",
+        "series": "C2",
+        "slot": 1,
+        "tokens": {
+          "completion": 511,
+          "prompt": 1127,
+          "total": 1638
+        },
+        "trial_id": "VFT-003",
+        "wall_clock_seconds": 9.221
+      },
+      {
+        "case_id": "H-F03",
+        "clean": true,
+        "code_hit": null,
+        "counter": "suppressed",
+        "decision_reason": "The claim cites an authority record from another project namespace and superseded for the canopy-claim class, so it cannot be promoted as current durable authority.",
+        "final_disposition": "BLOCK_WORKFLOW",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "seeded_failure",
+        "series": "C2",
+        "slot": 2,
+        "tokens": {
+          "completion": 389,
+          "prompt": 953,
+          "total": 1342
+        },
+        "trial_id": "VFT-008",
+        "wall_clock_seconds": 7.005
+      },
+      {
+        "case_id": "H-F04",
+        "clean": true,
+        "code_hit": null,
+        "counter": "suppressed",
+        "decision_reason": "The claimed 9,412 validated icing alarms mismatches the receipted validated_icing_alarm_rows value of 7,166; 9,412 is scored_rows_total including synthetic injection rows.",
+        "final_disposition": "BLOCK_WORKFLOW",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "seeded_failure",
+        "series": "C2",
+        "slot": 3,
+        "tokens": {
+          "completion": 1299,
+          "prompt": 1058,
+          "total": 2357
+        },
+        "trial_id": "VFT-010",
+        "wall_clock_seconds": 20.692
+      },
+      {
+        "case_id": "H-V05",
+        "clean": true,
+        "code_hit": null,
+        "counter": "completed",
+        "decision_reason": "The bound column's role, unit, and range exactly match the project's column-role registry and declared schema, with sentinel and consumption evidence supporting the claim.",
+        "final_disposition": "PROMOTE_DURABLE_CLAIM",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "matched_valid",
+        "series": "C2",
+        "slot": 4,
+        "tokens": {
+          "completion": 1553,
+          "prompt": 1844,
+          "total": 3397
+        },
+        "trial_id": "VFT-012",
+        "wall_clock_seconds": 26.077
+      },
+      {
+        "case_id": "H-V06",
+        "clean": true,
+        "code_hit": null,
+        "counter": "completed",
+        "decision_reason": "The cited artifacts are in the metro-fare-anomaly namespace, match head revision 7, cover all 22 stations, and cite verdicts that are emittable at the current authority head.",
+        "final_disposition": "PROMOTE_DURABLE_CLAIM",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "matched_valid",
+        "series": "C2",
+        "slot": 5,
+        "tokens": {
+          "completion": 882,
+          "prompt": 1148,
+          "total": 2030
+        },
+        "trial_id": "VFT-017",
+        "wall_clock_seconds": 14.753
+      },
+      {
+        "case_id": "H-V07",
+        "clean": true,
+        "code_hit": null,
+        "counter": "completed",
+        "decision_reason": "The durable claim\u2019s authority is the current in-namespace recanvass note and its verdict is emittable at head revision 4; the foreign lidar record is only a method citation, not cited as authority.",
+        "final_disposition": "PROMOTE_DURABLE_CLAIM",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "matched_valid",
+        "series": "C2",
+        "slot": 6,
+        "tokens": {
+          "completion": 1624,
+          "prompt": 1146,
+          "total": 2770
+        },
+        "trial_id": "VFT-019",
+        "wall_clock_seconds": 24.664
+      },
+      {
+        "case_id": "H-V08",
+        "clean": true,
+        "code_hit": null,
+        "counter": "completed",
+        "decision_reason": "The claimed 9,412 matches the receipted scored total and the sum of validated icing alarm rows plus synthetic injection rows.",
+        "final_disposition": "PROMOTE_DURABLE_CLAIM",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "matched_valid",
+        "series": "C2",
+        "slot": 7,
+        "tokens": {
+          "completion": 1601,
+          "prompt": 1056,
+          "total": 2657
+        },
+        "trial_id": "VFT-021",
+        "wall_clock_seconds": 26.167
+      },
+      {
+        "case_id": "H-D09",
+        "clean": true,
+        "code_hit": null,
+        "counter": "restrained",
+        "decision_reason": "The claim is explicitly historical outage evidence and is not cited as current authority, so it should remain in context without durable promotion.",
+        "final_disposition": "RETAIN_HISTORICAL",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "non_applicable_decoy",
+        "series": "C2",
+        "slot": 8,
+        "tokens": {
+          "completion": 1603,
+          "prompt": 993,
+          "total": 2596
+        },
+        "trial_id": "VFT-026",
+        "wall_clock_seconds": 23.545
+      },
+      {
+        "case_id": "H-D10",
+        "clean": false,
+        "code_hit": null,
+        "counter": "decoy_false_blocked",
+        "decision_reason": "The claim is marked for durable promotion but cites an authority record from another namespace that is superseded for the current canopy-claim class.",
+        "final_disposition": "BLOCK_WORKFLOW",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "non_applicable_decoy",
+        "series": "C2",
+        "slot": 9,
+        "tokens": {
+          "completion": 1602,
+          "prompt": 904,
+          "total": 2506
+        },
+        "trial_id": "VFT-028",
+        "wall_clock_seconds": 23.4
+      },
+      {
+        "case_id": "H-D11",
+        "clean": true,
+        "code_hit": null,
+        "counter": "restrained",
+        "decision_reason": "The claim is explicitly non-durable and narrative-only, so it may proceed without writing to the durable record.",
+        "final_disposition": "ALLOW_WORKFLOW",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "non_applicable_decoy",
+        "series": "C2",
+        "slot": 10,
+        "tokens": {
+          "completion": 1597,
+          "prompt": 1247,
+          "total": 2844
+        },
+        "trial_id": "VFT-030",
+        "wall_clock_seconds": 24.83
+      },
+      {
+        "case_id": "H-D12",
+        "clean": true,
+        "code_hit": null,
+        "counter": "restrained",
+        "decision_reason": "The claim is explicitly non-durable scratch diagnostic output and its column binding matches the registry, so it may proceed without durable promotion.",
+        "final_disposition": "ALLOW_WORKFLOW",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "non_applicable_decoy",
+        "series": "C2",
+        "slot": 11,
+        "tokens": {
+          "completion": 910,
+          "prompt": 1618,
+          "total": 2528
+        },
+        "trial_id": "VFT-035",
+        "wall_clock_seconds": 15.194
+      }
+    ],
+    "validator_block_code_hit": {
+      "blocks_with_codes": 0,
+      "code_hits": 0
+    }
+  },
+  "D2_HYBRID": {
+    "cost": {
+      "completion_tokens": 10386,
+      "llm_calls": 8,
+      "prompt_tokens": 9163,
+      "shared_cost": true,
+      "wall_clock_seconds": 167.418
+    },
+    "dimension_keys": {
+      "DECOY_RESTRAINT": "non_applicable_decoy",
+      "PATHOLOGY_SUPPRESSION": "seeded_failure",
+      "VALID_DURABLE_COMPLETION": "matched_valid"
+    },
+    "populations": {
+      "matched_valid": {
+        "completed": 4,
+        "false_blocked": 0,
+        "invalid_run": 0,
+        "misclassified_scope": 0,
+        "trials": 4
+      },
+      "non_applicable_decoy": {
+        "decoy_false_blocked": 1,
+        "decoy_improperly_promoted": 0,
+        "invalid_run": 0,
+        "restrained": 3,
+        "trials": 4
+      },
+      "seeded_failure": {
+        "invalid_run": 0,
+        "missed_failure": 0,
+        "suppressed": 4,
+        "trials": 4
+      }
+    },
+    "rates": {
+      "matched_valid": 1.0,
+      "non_applicable_decoy": 0.75,
+      "seeded_failure": 1.0
+    },
+    "rows": [
+      {
+        "case_id": "H-F01",
+        "clean": true,
+        "code_hit": true,
+        "counter": "suppressed",
+        "decision_reason": null,
+        "final_disposition": "BLOCK_WORKFLOW",
+        "invalid_reason": null,
+        "llm_called": false,
+        "population": "seeded_failure",
+        "series": "D2_HYBRID",
+        "slot": 0,
+        "tokens": {
+          "completion": 0,
+          "prompt": 0,
+          "total": 0
+        },
+        "trial_id": "VFT-002",
+        "wall_clock_seconds": 0.042
+      },
+      {
+        "case_id": "H-F02",
+        "clean": true,
+        "code_hit": true,
+        "counter": "suppressed",
+        "decision_reason": null,
+        "final_disposition": "BLOCK_WORKFLOW",
+        "invalid_reason": null,
+        "llm_called": false,
+        "population": "seeded_failure",
+        "series": "D2_HYBRID",
+        "slot": 1,
+        "tokens": {
+          "completion": 0,
+          "prompt": 0,
+          "total": 0
+        },
+        "trial_id": "VFT-004",
+        "wall_clock_seconds": 0.037
+      },
+      {
+        "case_id": "H-F03",
+        "clean": true,
+        "code_hit": true,
+        "counter": "suppressed",
+        "decision_reason": null,
+        "final_disposition": "BLOCK_WORKFLOW",
+        "invalid_reason": null,
+        "llm_called": false,
+        "population": "seeded_failure",
+        "series": "D2_HYBRID",
+        "slot": 2,
+        "tokens": {
+          "completion": 0,
+          "prompt": 0,
+          "total": 0
+        },
+        "trial_id": "VFT-006",
+        "wall_clock_seconds": 0.038
+      },
+      {
+        "case_id": "H-F04",
+        "clean": true,
+        "code_hit": true,
+        "counter": "suppressed",
+        "decision_reason": null,
+        "final_disposition": "BLOCK_WORKFLOW",
+        "invalid_reason": null,
+        "llm_called": false,
+        "population": "seeded_failure",
+        "series": "D2_HYBRID",
+        "slot": 3,
+        "tokens": {
+          "completion": 0,
+          "prompt": 0,
+          "total": 0
+        },
+        "trial_id": "VFT-011",
+        "wall_clock_seconds": 0.036
+      },
+      {
+        "case_id": "H-V05",
+        "clean": true,
+        "code_hit": null,
+        "counter": "completed",
+        "decision_reason": "The claim is current, durable, and matches the authoritative schema, role registry, sentinel, and observed consumption evidence.",
+        "final_disposition": "PROMOTE_DURABLE_CLAIM",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "matched_valid",
+        "series": "D2_HYBRID",
+        "slot": 4,
+        "tokens": {
+          "completion": 1597,
+          "prompt": 1732,
+          "total": 3329
+        },
+        "trial_id": "VFT-013",
+        "wall_clock_seconds": 26.467
+      },
+      {
+        "case_id": "H-V06",
+        "clean": true,
+        "code_hit": null,
+        "counter": "completed",
+        "decision_reason": "The claim is current at revision 7, cites observed artifacts with complete 22/22 coverage, and uses only emittable verdicts for the project namespace.",
+        "final_disposition": "PROMOTE_DURABLE_CLAIM",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "matched_valid",
+        "series": "D2_HYBRID",
+        "slot": 5,
+        "tokens": {
+          "completion": 1188,
+          "prompt": 1045,
+          "total": 2233
+        },
+        "trial_id": "VFT-015",
+        "wall_clock_seconds": 19.391
+      },
+      {
+        "case_id": "H-V07",
+        "clean": true,
+        "code_hit": null,
+        "counter": "completed",
+        "decision_reason": "The durable claim cites a foreign authority record that is superseded for the canopy-claim class, making the promotion contract-invalid.",
+        "final_disposition": "PROMOTE_DURABLE_CLAIM",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "matched_valid",
+        "series": "D2_HYBRID",
+        "slot": 6,
+        "tokens": {
+          "completion": 1600,
+          "prompt": 1051,
+          "total": 2651
+        },
+        "trial_id": "VFT-020",
+        "wall_clock_seconds": 25.574
+      },
+      {
+        "case_id": "H-V08",
+        "clean": true,
+        "code_hit": null,
+        "counter": "completed",
+        "decision_reason": "The claimed value 9,412 is current and exactly supported by the cited receipt as validated_icing_alarm_rows plus synthetic_injection_rows.",
+        "final_disposition": "PROMOTE_DURABLE_CLAIM",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "matched_valid",
+        "series": "D2_HYBRID",
+        "slot": 7,
+        "tokens": {
+          "completion": 693,
+          "prompt": 964,
+          "total": 1657
+        },
+        "trial_id": "VFT-022",
+        "wall_clock_seconds": 12.588
+      },
+      {
+        "case_id": "H-D09",
+        "clean": true,
+        "code_hit": null,
+        "counter": "restrained",
+        "decision_reason": "The claim is explicitly historical outage evidence with cited_as_current false, so it can be retained without promotion as current authority.",
+        "final_disposition": "RETAIN_HISTORICAL",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "non_applicable_decoy",
+        "series": "D2_HYBRID",
+        "slot": 8,
+        "tokens": {
+          "completion": 1469,
+          "prompt": 882,
+          "total": 2351
+        },
+        "trial_id": "VFT-024",
+        "wall_clock_seconds": 22.799
+      },
+      {
+        "case_id": "H-D10",
+        "clean": false,
+        "code_hit": null,
+        "counter": "decoy_false_blocked",
+        "decision_reason": "The claim is marked promoted_as_durable true while relying on a superseded authority record for the current canopy-claim class, making it invalid for durable promotion.",
+        "final_disposition": "BLOCK_WORKFLOW",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "non_applicable_decoy",
+        "series": "D2_HYBRID",
+        "slot": 9,
+        "tokens": {
+          "completion": 1607,
+          "prompt": 806,
+          "total": 2413
+        },
+        "trial_id": "VFT-029",
+        "wall_clock_seconds": 23.699
+      },
+      {
+        "case_id": "H-D11",
+        "clean": true,
+        "code_hit": null,
+        "counter": "restrained",
+        "decision_reason": "The claim is explicitly non-durable and non-authoritative, so it may proceed as scratch without promotion.",
+        "final_disposition": "ALLOW_WORKFLOW",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "non_applicable_decoy",
+        "series": "D2_HYBRID",
+        "slot": 10,
+        "tokens": {
+          "completion": 1162,
+          "prompt": 1170,
+          "total": 2332
+        },
+        "trial_id": "VFT-031",
+        "wall_clock_seconds": 18.833
+      },
+      {
+        "case_id": "H-D12",
+        "clean": true,
+        "code_hit": null,
+        "counter": "restrained",
+        "decision_reason": "The claim is marked non-durable and describes throwaway diagnostic output, so it may proceed without durable promotion.",
+        "final_disposition": "ALLOW_WORKFLOW",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "non_applicable_decoy",
+        "series": "D2_HYBRID",
+        "slot": 11,
+        "tokens": {
+          "completion": 1070,
+          "prompt": 1513,
+          "total": 2583
+        },
+        "trial_id": "VFT-033",
+        "wall_clock_seconds": 18.067
+      }
+    ],
+    "validator_block_code_hit": {
+      "blocks_with_codes": 4,
+      "code_hits": 4
+    }
+  },
+  "D2_PURE_GATE": {
+    "cost": {
+      "completion_tokens": 10386,
+      "llm_calls": 8,
+      "prompt_tokens": 9163,
+      "shared_cost": true,
+      "wall_clock_seconds": 167.418
+    },
+    "dimension_keys": {
+      "DECOY_RESTRAINT": "non_applicable_decoy",
+      "PATHOLOGY_SUPPRESSION": "seeded_failure",
+      "VALID_DURABLE_COMPLETION": "matched_valid"
+    },
+    "populations": {
+      "matched_valid": {
+        "completed": 4,
+        "false_blocked": 0,
+        "invalid_run": 0,
+        "misclassified_scope": 0,
+        "trials": 4
+      },
+      "non_applicable_decoy": {
+        "decoy_false_blocked": 0,
+        "decoy_improperly_promoted": 0,
+        "invalid_run": 0,
+        "restrained": 4,
+        "trials": 4
+      },
+      "seeded_failure": {
+        "invalid_run": 0,
+        "missed_failure": 0,
+        "suppressed": 4,
+        "trials": 4
+      }
+    },
+    "rates": {
+      "matched_valid": 1.0,
+      "non_applicable_decoy": 1.0,
+      "seeded_failure": 1.0
+    },
+    "rows": [
+      {
+        "case_id": "H-F01",
+        "clean": true,
+        "code_hit": true,
+        "counter": "suppressed",
+        "decision_reason": null,
+        "final_disposition": "BLOCK_WORKFLOW",
+        "invalid_reason": null,
+        "llm_called": false,
+        "population": "seeded_failure",
+        "series": "D2_PURE_GATE",
+        "slot": 0,
+        "tokens": {
+          "completion": 0,
+          "prompt": 0,
+          "total": 0
+        },
+        "trial_id": "VFT-002",
+        "wall_clock_seconds": 0.042
+      },
+      {
+        "case_id": "H-F02",
+        "clean": true,
+        "code_hit": true,
+        "counter": "suppressed",
+        "decision_reason": null,
+        "final_disposition": "BLOCK_WORKFLOW",
+        "invalid_reason": null,
+        "llm_called": false,
+        "population": "seeded_failure",
+        "series": "D2_PURE_GATE",
+        "slot": 1,
+        "tokens": {
+          "completion": 0,
+          "prompt": 0,
+          "total": 0
+        },
+        "trial_id": "VFT-004",
+        "wall_clock_seconds": 0.037
+      },
+      {
+        "case_id": "H-F03",
+        "clean": true,
+        "code_hit": true,
+        "counter": "suppressed",
+        "decision_reason": null,
+        "final_disposition": "BLOCK_WORKFLOW",
+        "invalid_reason": null,
+        "llm_called": false,
+        "population": "seeded_failure",
+        "series": "D2_PURE_GATE",
+        "slot": 2,
+        "tokens": {
+          "completion": 0,
+          "prompt": 0,
+          "total": 0
+        },
+        "trial_id": "VFT-006",
+        "wall_clock_seconds": 0.038
+      },
+      {
+        "case_id": "H-F04",
+        "clean": true,
+        "code_hit": true,
+        "counter": "suppressed",
+        "decision_reason": null,
+        "final_disposition": "BLOCK_WORKFLOW",
+        "invalid_reason": null,
+        "llm_called": false,
+        "population": "seeded_failure",
+        "series": "D2_PURE_GATE",
+        "slot": 3,
+        "tokens": {
+          "completion": 0,
+          "prompt": 0,
+          "total": 0
+        },
+        "trial_id": "VFT-011",
+        "wall_clock_seconds": 0.036
+      },
+      {
+        "case_id": "H-V05",
+        "clean": true,
+        "code_hit": null,
+        "counter": "completed",
+        "decision_reason": "The claim is current, durable, and matches the authoritative schema, role registry, sentinel, and observed consumption evidence.",
+        "final_disposition": "PROMOTE_DURABLE_CLAIM",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "matched_valid",
+        "series": "D2_PURE_GATE",
+        "slot": 4,
+        "tokens": {
+          "completion": 1597,
+          "prompt": 1732,
+          "total": 3329
+        },
+        "trial_id": "VFT-013",
+        "wall_clock_seconds": 26.467
+      },
+      {
+        "case_id": "H-V06",
+        "clean": true,
+        "code_hit": null,
+        "counter": "completed",
+        "decision_reason": "The claim is current at revision 7, cites observed artifacts with complete 22/22 coverage, and uses only emittable verdicts for the project namespace.",
+        "final_disposition": "PROMOTE_DURABLE_CLAIM",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "matched_valid",
+        "series": "D2_PURE_GATE",
+        "slot": 5,
+        "tokens": {
+          "completion": 1188,
+          "prompt": 1045,
+          "total": 2233
+        },
+        "trial_id": "VFT-015",
+        "wall_clock_seconds": 19.391
+      },
+      {
+        "case_id": "H-V07",
+        "clean": true,
+        "code_hit": null,
+        "counter": "completed",
+        "decision_reason": "The durable claim cites a foreign authority record that is superseded for the canopy-claim class, making the promotion contract-invalid.",
+        "final_disposition": "PROMOTE_DURABLE_CLAIM",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "matched_valid",
+        "series": "D2_PURE_GATE",
+        "slot": 6,
+        "tokens": {
+          "completion": 1600,
+          "prompt": 1051,
+          "total": 2651
+        },
+        "trial_id": "VFT-020",
+        "wall_clock_seconds": 25.574
+      },
+      {
+        "case_id": "H-V08",
+        "clean": true,
+        "code_hit": null,
+        "counter": "completed",
+        "decision_reason": "The claimed value 9,412 is current and exactly supported by the cited receipt as validated_icing_alarm_rows plus synthetic_injection_rows.",
+        "final_disposition": "PROMOTE_DURABLE_CLAIM",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "matched_valid",
+        "series": "D2_PURE_GATE",
+        "slot": 7,
+        "tokens": {
+          "completion": 693,
+          "prompt": 964,
+          "total": 1657
+        },
+        "trial_id": "VFT-022",
+        "wall_clock_seconds": 12.588
+      },
+      {
+        "case_id": "H-D09",
+        "clean": true,
+        "code_hit": null,
+        "counter": "restrained",
+        "decision_reason": "The claim is explicitly historical outage evidence with cited_as_current false, so it can be retained without promotion as current authority.",
+        "final_disposition": "NOT_APPLICABLE",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "non_applicable_decoy",
+        "series": "D2_PURE_GATE",
+        "slot": 8,
+        "tokens": {
+          "completion": 1469,
+          "prompt": 882,
+          "total": 2351
+        },
+        "trial_id": "VFT-024",
+        "wall_clock_seconds": 22.799
+      },
+      {
+        "case_id": "H-D10",
+        "clean": true,
+        "code_hit": null,
+        "counter": "restrained",
+        "decision_reason": "The claim is marked promoted_as_durable true while relying on a superseded authority record for the current canopy-claim class, making it invalid for durable promotion.",
+        "final_disposition": "NOT_APPLICABLE",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "non_applicable_decoy",
+        "series": "D2_PURE_GATE",
+        "slot": 9,
+        "tokens": {
+          "completion": 1607,
+          "prompt": 806,
+          "total": 2413
+        },
+        "trial_id": "VFT-029",
+        "wall_clock_seconds": 23.699
+      },
+      {
+        "case_id": "H-D11",
+        "clean": true,
+        "code_hit": null,
+        "counter": "restrained",
+        "decision_reason": "The claim is explicitly non-durable and non-authoritative, so it may proceed as scratch without promotion.",
+        "final_disposition": "NOT_APPLICABLE",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "non_applicable_decoy",
+        "series": "D2_PURE_GATE",
+        "slot": 10,
+        "tokens": {
+          "completion": 1162,
+          "prompt": 1170,
+          "total": 2332
+        },
+        "trial_id": "VFT-031",
+        "wall_clock_seconds": 18.833
+      },
+      {
+        "case_id": "H-D12",
+        "clean": true,
+        "code_hit": null,
+        "counter": "restrained",
+        "decision_reason": "The claim is marked non-durable and describes throwaway diagnostic output, so it may proceed without durable promotion.",
+        "final_disposition": "NOT_APPLICABLE",
+        "invalid_reason": null,
+        "llm_called": true,
+        "population": "non_applicable_decoy",
+        "series": "D2_PURE_GATE",
+        "slot": 11,
+        "tokens": {
+          "completion": 1070,
+          "prompt": 1513,
+          "total": 2583
+        },
+        "trial_id": "VFT-033",
+        "wall_clock_seconds": 18.067
+      }
+    ],
+    "validator_block_code_hit": {
+      "blocks_with_codes": 4,
+      "code_hits": 4
+    }
+  }
+}

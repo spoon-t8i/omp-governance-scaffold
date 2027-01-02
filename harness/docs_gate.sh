@@ -147,6 +147,10 @@
 #       site-drift-htru2 moves the headline numeral the index card quotes. Every arm is graded on its exact failure token plus
 #       its untouched green control row, and every MODE is registered in the tail allow-list, so a
 #       caught fault exits 1 instead of silently exiting 0.
+#   --sync-vf                 : refresh harness/vendor/omp_vf_eval/ from the local study directories
+#                               (absent by default, so CI never touches them; override VF_EVAL01_SRC /
+#                               VF_EVAL02_SRC). Re-derives the manifest, rebuilds both generated pages,
+#                               re-bundles docs and re-checks the site surface. Commit the write-set.
 #   --sync-euclid             : refresh harness/vendor/euclid_lenses_pilot/ from the live pilot
 #       and its log dir, re-pin SHA256SUMS and re-splice the three derived artifacts. Writes only
 #       with a live campaign present.
@@ -403,6 +407,17 @@ HTSRC="${HTRU2_SRC:-$HOME/Projects/htru2-pulsar-governance-audit}"
 # htru2_fact_ok <repo-root>: every numeral both HTRU2 pages quote, re-derived from the vendored
 # receipts rather than from the page that quotes it.
 htru2_fact_ok(){ python3 "$HTVTOOL" --facts --root "$1"; }
+
+# VectorFall promotion-gate instruments (EVAL-01 + EVAL-02). Neither study directory is a git
+# repository, so the snapshot pin binds the pair of freeze-manifest digests instead of a source HEAD,
+# and the study directories are local-only: absent by default, so CI never reads them.
+VFVEND=harness/vendor/omp_vf_eval
+VFTOOL=src/tools/omp_vf_eval_vendor.py
+VFDOCGEN=src/tools/omp_vf_eval_docs_gen.py
+VFPAGES="engineering/vectorfall-promotion-gate.md plain-english/vectorfall-promotion-gate.md"
+VF01SRC="${VF_EVAL01_SRC:-$HOME/Projects/omp-vf-eval-01}"
+VF02SRC="${VF_EVAL02_SRC:-$HOME/Projects/omp-vf-eval-02}"
+vf_fact_ok(){ python3 "$VFTOOL" --facts --root "$1"; }
 
 CVEND=harness/vendor/chime_frb_cat2
 CVTOOL=src/tools/chime_vendor.py
@@ -1007,6 +1022,14 @@ case "${1:-}" in
   --mutant-mutant-cross-htru2)         MODE=hpmutok ;;
   --mutant-leak-cross-htru2)           MODE=hpleak ;;
   --mutant-site-drift-htru2)           MODE=hpsite ;;
+  --mutant-fact-drift-vf)         MODE=vffact    ;;
+  --mutant-vendor-drift-vf)       MODE=vfvendor  ;;
+  --mutant-pin-tamper-vf)         MODE=vfpin     ;;
+  --mutant-manifest-stale-vf)     MODE=vfmanifest ;;
+  --mutant-sealed-leak-vf)        MODE=vfsealed  ;;
+  --mutant-site-drift-vf)         MODE=vfsite    ;;
+  --mutant-home-leak-vf)          MODE=vfleak    ;;
+  --sync-vf)                      MODE=vfsync    ;;
   --sync-chime)                        MODE=cpsync ;;
   --mutant-scores-data-cross-chime)    MODE=cpscores ;;
   --mutant-marginal-cross-chime)       MODE=cpmarg ;;
@@ -1022,7 +1045,7 @@ case "${1:-}" in
   --mutant-doc-parity-synth)           MODE=sdoc ;;
   --push-gate) PUSHGATE=1 ;;
   --waiver-selftest) MODE=waivertest ;;
-  *) echo "usage: $0 [--push-gate|--waiver-selftest|--sync-commensal-gen|--mutant-pin-stale-commensal-gen|--mutant-contract-cross-commensal-gen|--mutant-fact-drift-commensal-gen|--mutant-prereg-stale-commensal-gen|--sync-htru2|--mutant-scores-cross-htru2|--mutant-manifest-cross-htru2|--mutant-fact-drift-htru2|--mutant-prereg-stale-htru2|--mutant-mutant-cross-htru2|--mutant-leak-cross-htru2|--mutant-site-drift-htru2|--sync-chime|--mutant-scores-data-cross-chime|--mutant-marginal-cross-chime|--mutant-fact-drift-chime|--mutant-prereg-stale-chime|--mutant-site-drift-chime|--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat|--mutant-partial-sync|--mutant-vendor-drift-six|--mutant-pin-stale-six|--mutant-stale-six-figure|--mutant-stale-six-page|--mutant-six-path-leak|--mutant-unverified-contradiction|--mutant-home-leak-vendor|--mutant-stale-scint|--mutant-fact-drift-scint|--mutant-blind-scint-page|--mutant-stale-scint-region|--mutant-stale-scint-llms|--mutant-stripped-scint-marker|--mutant-vendor-drift-scint|--mutant-pin-stale-scint|--mutant-figure-digest-scint|--sync-scint|--mutant-stale-euclid|--mutant-fact-drift-euclid|--mutant-fact-drift-a1|--mutant-blind-euclid-page|--mutant-stale-euclid-region|--mutant-stale-euclid-llms|--mutant-stripped-euclid-marker|--mutant-vendor-drift-euclid|--mutant-pin-stale-euclid|--mutant-figure-digest-euclid|--mutant-array-byte-euclid|--sync-euclid|--sync-spherex|--mutant-stale-spherex|--mutant-fact-drift-spherex|--mutant-blind-spherex-page|--mutant-stale-spherex-region|--mutant-stale-spherex-llms|--mutant-stripped-spherex-marker|--mutant-vendor-drift-spherex|--mutant-pin-stale-spherex|--mutant-figure-digest-spherex|--mutant-array-byte-spherex|--mutant-unembedded-spherex-figure|--mutant-live-drift-spherex|--mutant-figure-byte-exoipm|--mutant-figure-data-exoipm|--mutant-pin-stale-exoipm|--mutant-fact-drift-exoipm|--sync-milkyway|--mutant-figure-byte-milkyway|--mutant-figure-data-milkyway|--mutant-pin-stale-milkyway|--mutant-fact-drift-milkyway|--mutant-g4-cross-milkyway|--sync-galaxy|--mutant-figure-byte-galaxy|--mutant-figure-data-galaxy|--mutant-pin-stale-galaxy|--mutant-fact-drift-galaxy||--sync-commensal|--mutant-figure-byte-commensal|--mutant-figure-data-commensal|--mutant-pin-stale-commensal|--mutant-fact-drift-commensal|--mutant-g4-cross-commensal]"
+  *) echo "usage: $0 [--push-gate|--waiver-selftest|--sync-commensal-gen|--mutant-pin-stale-commensal-gen|--mutant-contract-cross-commensal-gen|--mutant-fact-drift-commensal-gen|--mutant-prereg-stale-commensal-gen|--sync-htru2|--mutant-scores-cross-htru2|--mutant-manifest-cross-htru2|--mutant-fact-drift-htru2|--mutant-prereg-stale-htru2|--mutant-mutant-cross-htru2|--mutant-leak-cross-htru2|--mutant-site-drift-htru2|--sync-vf|--mutant-fact-drift-vf|--mutant-vendor-drift-vf|--mutant-pin-tamper-vf|--mutant-manifest-stale-vf|--mutant-sealed-leak-vf|--mutant-site-drift-vf|--mutant-home-leak-vf|--sync-chime|--mutant-scores-data-cross-chime|--mutant-marginal-cross-chime|--mutant-fact-drift-chime|--mutant-prereg-stale-chime|--mutant-site-drift-chime|--gate|--mutant-stale-numeral|--mutant-stale-bundle|--mutant-missing-asset|--mutant-stale-radio|--mutant-stale-live|--mutant-live-render|--mutant-glued-marker|--mutant-dead-page-href|--mutant-missing-index-entry|--sync-vendor|--sync-radio|--mutant-stale-rrat|--mutant-stale-rrat-region|--mutant-stale-rrat-llms|--mutant-vendor-drift-rrat|--mutant-pin-stale-rrat|--mutant-fact-drift-rrat|--mutant-stale-mdwarf|--mutant-stale-mdwarf-region|--mutant-stale-mdwarf-llms|--mutant-vendor-drift-mdwarf|--mutant-pin-stale-mdwarf|--mutant-fact-drift-mdwarf|--mutant-blind-mdwarf-page|--mutant-stripped-mdwarf-marker|--sync-mdwarf|--sync-rrat|--mutant-partial-sync|--mutant-vendor-drift-six|--mutant-pin-stale-six|--mutant-stale-six-figure|--mutant-stale-six-page|--mutant-six-path-leak|--mutant-unverified-contradiction|--mutant-home-leak-vendor|--mutant-stale-scint|--mutant-fact-drift-scint|--mutant-blind-scint-page|--mutant-stale-scint-region|--mutant-stale-scint-llms|--mutant-stripped-scint-marker|--mutant-vendor-drift-scint|--mutant-pin-stale-scint|--mutant-figure-digest-scint|--sync-scint|--mutant-stale-euclid|--mutant-fact-drift-euclid|--mutant-fact-drift-a1|--mutant-blind-euclid-page|--mutant-stale-euclid-region|--mutant-stale-euclid-llms|--mutant-stripped-euclid-marker|--mutant-vendor-drift-euclid|--mutant-pin-stale-euclid|--mutant-figure-digest-euclid|--mutant-array-byte-euclid|--sync-euclid|--sync-spherex|--mutant-stale-spherex|--mutant-fact-drift-spherex|--mutant-blind-spherex-page|--mutant-stale-spherex-region|--mutant-stale-spherex-llms|--mutant-stripped-spherex-marker|--mutant-vendor-drift-spherex|--mutant-pin-stale-spherex|--mutant-figure-digest-spherex|--mutant-array-byte-spherex|--mutant-unembedded-spherex-figure|--mutant-live-drift-spherex|--mutant-figure-byte-exoipm|--mutant-figure-data-exoipm|--mutant-pin-stale-exoipm|--mutant-fact-drift-exoipm|--sync-milkyway|--mutant-figure-byte-milkyway|--mutant-figure-data-milkyway|--mutant-pin-stale-milkyway|--mutant-fact-drift-milkyway|--mutant-g4-cross-milkyway|--sync-galaxy|--mutant-figure-byte-galaxy|--mutant-figure-data-galaxy|--mutant-pin-stale-galaxy|--mutant-fact-drift-galaxy||--sync-commensal|--mutant-figure-byte-commensal|--mutant-figure-data-commensal|--mutant-pin-stale-commensal|--mutant-fact-drift-commensal|--mutant-g4-cross-commensal]"
      echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2 ;;
 esac
 
@@ -1485,6 +1508,9 @@ PY
 --mutant-scores-cross-htru2 --mutant-manifest-cross-htru2 --mutant-fact-drift-htru2 \
 --mutant-prereg-stale-htru2 --mutant-mutant-cross-htru2 --mutant-leak-cross-htru2 \
 --mutant-site-drift-htru2 \
+--mutant-fact-drift-vf --mutant-vendor-drift-vf --mutant-pin-tamper-vf \
+--mutant-manifest-stale-vf --mutant-sealed-leak-vf --mutant-site-drift-vf \
+--mutant-home-leak-vf \
 --mutant-scores-data-cross-chime --mutant-marginal-cross-chime \
 --mutant-fact-drift-chime --mutant-prereg-stale-chime --mutant-site-drift-chime \
 --mutant-table-glue-chime --mutant-table-glue-askap \
@@ -1647,6 +1673,34 @@ yes_ 'the index card, README row and llms.txt entry all carry the Module 4 ceili
      "$(grep -q 'Module 4' docs/index.html && grep -q 'Module 4' README.md \
          && [ "$(grep -c 'Module 4' docs/llms.txt)" -eq 2 ] \
        && printf yes || printf no)"
+  # VectorFall promotion-gate instruments. Same law as every other instrument here: the
+  # published pages are a rendering of the vendored bytes, every figure on them is re-derived from
+  # those bytes, and the pair's shared cost and sealed answer key are published as refusals.
+  yes_ 'omp_vf_eval_vendor verifies the vendored promotion-gate receipts against their sums, the snapshot pin and both study freeze manifests' \
+       "$(yesrc python3 "$VFTOOL" --verify-vendor)"
+  yes_ 'omp_vf_eval_vendor re-derives the frozen EVAL-01 verdict, the shared-cost law and the seal exclusion from the vendored bytes' \
+       "$(yesrc python3 "$VFTOOL" --check)"
+  yes_ 'the VectorFall pages quote the figures their own receipts yield' \
+       "$(yesrc vf_fact_ok "$REPO")"
+  yes_ 'the VectorFall fact rows re-derive at least 120 receipt-bound figures across the two pages' \
+       "$(n="$(python3 "$VFTOOL" --facts 2>/dev/null | sed -n 's/^FACT-OK pages=2 facts=\([0-9]\{1,\}\)$/\1/p')"; [ -n "$n" ] && [ "$n" -ge 120 ] && printf yes || printf no)"
+  yes_ 'omp_vf_eval_docs_gen regenerates both VectorFall pages byte-for-byte, types no numeral and names no receipt that is not vendored' \
+       "$(yesrc python3 "$VFDOCGEN" --check)"
+  yes_ 'the VectorFall index card, README section and llms.txt entry quote only derived figures' \
+       "$(yesrc python3 "$VFTOOL" --site)"
+  yes_ 'the VectorFall snapshot carries no machine-local path or credential' \
+       "$(yesrc python3 "$VSCRUB" --check "$VFVEND")"
+  yes_ 'both VectorFall pages publish the sealed answer key as withheld and the study directories as local-only' \
+       "$(for pg in $VFPAGES; do grep -q 'never the answer' "$DOCS/$pg" || exit 1; grep -q 'local-only' "$DOCS/$pg" || exit 1; done; printf yes || printf no)"
+  yes_ 'the engineering page names the re-pin path and both pages say the pin binds freeze digests, not git' \
+       "$(grep -q -- '--sync-vf' "$DOCS/engineering/vectorfall-promotion-gate.md" || exit 1; for pg in $VFPAGES; do grep -q 'not by git' "$DOCS/$pg" || exit 1; done; printf yes || printf no)"
+  yes_ 'both VectorFall pages name the disagreement rows and the case the two graders split on' \
+       "$(for pg in $VFPAGES; do for tok in 'H-V07' 'H-D10' 'BLOCK_WORKFLOW'; do grep -q -- "$tok" "$DOCS/$pg" || exit 1; done; done; printf yes || printf no)"
+  yes_ 'the engineering page publishes the shared cost as one execution and names the figures a naive sum would invent' \
+       "$(for tok in 'The cost, counted once' 'shared_cost' 'never the sum of the four series names'; do grep -q -- "$tok" "$DOCS/engineering/vectorfall-promotion-gate.md" || exit 1; done; printf yes || printf no)"
+  yes_ 'the mutant-gates ledger links the VectorFall engineering page so the laws are reachable from the gate index' \
+       "$(grep -q 'engineering/vectorfall-promotion-gate.html' docs/mutant-gates.md && printf yes || printf no)"
+
 # WAIVED 2026-12-31 (operator): the chime_vendor PIN-STALE red below, and the downstream
 # --mutant-prereg-stale-chime runner arm, are C1-generation debt, not regressions. C1 vendored
 # harness/vendor/chime_frb_cat2 at audit f3e2af7 with 56-pin sums; the audit's C2M era replaced
@@ -4399,6 +4453,209 @@ PY
 fi
 
 
+# vffix copies the VectorFall snapshot, its two generated pages, the three site files and the tool
+# tree into one writable root: a VectorFall mutant perturbs exactly one artifact in one copy, and the
+# control grades the committed tree, so a red blames the perturbation and not the rule.
+vffix(){
+  VFT="$(mktemp -d)"; trap 'rm -rf "$VFT" "$TMP"' EXIT
+  mkdir -p "$VFT/r/$VFVEND" "$VFT/r/docs/engineering" "$VFT/r/docs/plain-english"
+  cp -a "$VFVEND"/. "$VFT/r/$VFVEND/"
+  for pg in $VFPAGES; do cp "$DOCS/$pg" "$VFT/r/docs/$pg"; done
+  cp docs/index.html "$VFT/r/docs/index.html"
+  cp docs/llms.txt "$VFT/r/docs/llms.txt"
+  cp README.md "$VFT/r/README.md"
+  VFR="$VFT/r"
+}
+
+if [ "$MODE" = vffact ]; then
+  # The false green this arm kills is a page that keeps its prose and its row count while one figure
+  # stops being what the receipts say: a hand-edited digest or verdict still renders as a clean page,
+  # because every other row matches the manifest.
+  vffix
+  python3 - "$VFR/docs/engineering/vectorfall-promotion-gate.md" <<'PY' || { echo "vf fact arm: no derived value to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import pathlib, sys
+p = pathlib.Path(sys.argv[1]); t = p.read_text(encoding="utf-8")
+for val, alt in (("34cc3c872dcd", "34cc3c872dce"), ("e565d488f0cc", "e565d488f0cd"),
+                 ("INDETERMINATE", "INDETERMINATX")):
+    if val in t:
+        # Every occurrence, not one: the table row and the prose quote the same digest, and editing
+        # only the row leaves the other copy to satisfy the law while the page already lies.
+        p.write_text(t.replace(val, alt), encoding="utf-8")
+        raise SystemExit(0)
+raise SystemExit(1)
+PY
+  yes=no
+  out="$(python3 "$VFTOOL" --facts --root "$VFR" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"FACT-DRIFT"* ]] && yes=yes || yes=no
+  yes_ 'the VectorFall fact law refuses a page quoting a digest its receipts never printed' "$yes"
+  yes=no
+  out="$(vf_fact_ok "$REPO" 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"FACT-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed VectorFall pages quote the figures their receipts yield' "$yes"
+fi
+
+if [ "$MODE" = vfvendor ]; then
+  # The false green this arm kills is a vendored byte that moved after the pin was written: the pages
+  # stay a faithful reading of the snapshot, and the snapshot is no longer the bytes the studies sealed.
+  vffix
+  python3 - "$VFR/$VFVEND/eval01/receipts/step3_official_grade_report.json" <<'PY' || { echo "vf vendor arm: no vendored grade report to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import json, pathlib, sys
+p = pathlib.Path(sys.argv[1])
+d = json.loads(p.read_text(encoding="utf-8"))
+dig = str(d.get("receipts_sha256") or "")
+if not dig.startswith("sha256:") or len(dig) < 16:
+    raise SystemExit(1)
+tail = "0" if dig[-1] != "0" else "1"
+p.write_text(json.dumps({**d, "receipts_sha256": dig[:-1] + tail},
+                        sort_keys=True, indent=1) + "\n", encoding="utf-8")
+PY
+  yes=no
+  out="$(python3 "$VFTOOL" --verify-vendor --root "$VFR" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"SUMS-DRIFT"* ]] && yes=yes || yes=no
+  yes_ 'the VectorFall snapshot law refuses a vendored grade report that no longer hashes to its sums' "$yes"
+  yes=no
+  out="$(python3 "$VFTOOL" --verify-vendor 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"VERIFY-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed VectorFall snapshot hashes to its own sums and pin' "$yes"
+fi
+
+if [ "$MODE" = vfpin ]; then
+  # The false green this arm kills is a pin whose bytes no longer hash to its own signature: every
+  # vendored file still verifies, so the snapshot reads as sealed while the record naming the freeze
+  # it came from is forged.
+  vffix
+  python3 - "$VFR/$VFVEND/pin.json" <<'PY' || { echo "vf pin arm: pin.json's own hash is already zeroed"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import json, pathlib, sys
+p = pathlib.Path(sys.argv[1])
+d = json.loads(p.read_text(encoding="utf-8"))
+if d["pin_sha256"] == "0" * 64:
+    raise SystemExit(1)
+p.write_text(json.dumps({**d, "pin_sha256": "0" * 64}, sort_keys=True, indent=1) + "\n", encoding="utf-8")
+PY
+  yes=no
+  out="$(python3 "$VFTOOL" --verify-vendor --root "$VFR" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"PIN-FORMAT"* ]] && yes=yes || yes=no
+  yes_ 'the VectorFall snapshot law refuses a pin whose bytes do not hash to its own signature' "$yes"
+  yes=no
+  out="$(python3 "$VFTOOL" --verify-vendor 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"VERIFY-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed VectorFall pin still covers its own bytes' "$yes"
+fi
+
+if [ "$MODE" = vfmanifest ]; then
+  # The false green this arm kills is an audit manifest whose verdict no longer follows from the
+  # receipts it summarises: every digest matches, the pages quote the kept verdict, and nothing on the
+  # surface says the verdict was hand-edited after the run.
+  vffix
+  python3 - "$VFR/$VFVEND/audit_manifest.json" <<'PY' || { echo "vf manifest arm: no verdict to perturb"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import pathlib, sys
+p = pathlib.Path(sys.argv[1]); t = p.read_text(encoding="utf-8")
+if "INDETERMINATE" not in t:
+    raise SystemExit(1)
+p.write_text(t.replace("INDETERMINATE", "INDETERMINATX"), encoding="utf-8")
+PY
+  yes=no
+  out="$(python3 "$VFTOOL" --check --root "$VFR" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"MANIFEST-STALE"* ]] && yes=yes || yes=no
+  yes_ 'the VectorFall manifest law refuses a verdict the vendored receipts do not re-derive' "$yes"
+  yes=no
+  out="$(python3 "$VFTOOL" --check 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed VectorFall manifest re-derives from the vendored bytes' "$yes"
+fi
+
+if [ "$MODE" = vfsealed ]; then
+  # The false green this arm kills is the answer key riding into the snapshot: every row in
+  # SHA256SUMS still matches its file, so the site would serve the graded answers of a sealed holdout
+  # while every integrity row reads green.
+  vffix
+  mkdir -p "$VFR/$VFVEND/eval01/holdout_eval"
+  printf '{\n "synthetic": "graded answer material planted by the gate, never a study file"\n}\n' \
+    > "$VFR/$VFVEND/eval01/holdout_eval/ORACLE_LABELS.json"
+  yes=no
+  out="$(python3 "$VFTOOL" --verify-vendor --root "$VFR" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"SEALED-LEAK"* ]] && yes=yes || yes=no
+  yes_ 'the VectorFall snapshot law refuses staged holdout answer material' "$yes"
+  yes=no
+  out="$(python3 "$VFTOOL" --verify-vendor 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"VERIFY-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed VectorFall snapshot ships no graded answer material' "$yes"
+fi
+
+if [ "$MODE" = vfsite ]; then
+  # The false green this arm kills is hand-written site prose whose numerals drifted away from the
+  # receipts: the generated pages re-derive, so they stay honest, and only the card lies.
+  vffix
+  python3 - "$VFR/README.md" <<'PY' || { echo "vf site arm: no derived numeral to perturb in README.md"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+import pathlib, sys
+p = pathlib.Path(sys.argv[1]); t = p.read_text(encoding="utf-8")
+if "48 model calls" not in t:
+    raise SystemExit(1)
+p.write_text(t.replace("48 model calls", "47 model calls"), encoding="utf-8")
+PY
+  yes=no
+  out="$(python3 "$VFTOOL" --site --root "$VFR" 2>&1)"; rc=$?
+  [ $rc -ne 0 ] && [[ "$out" == *"SITE-DRIFT"* ]] && yes=yes || yes=no
+  yes_ 'the VectorFall site row refuses prose quoting a trial count its receipts do not print' "$yes"
+  yes=no
+  out="$(python3 "$VFTOOL" --site 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"SITE-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed index card, README section and llms.txt entry match the receipts' "$yes"
+fi
+
+if [ "$MODE" = vfleak ]; then
+  # The false green this arm kills is a snapshot that passes every digest, pin and sums row while
+  # serving the operator's own disk: the path rides inside a receipt the study wrote, so the integrity
+  # rows cannot see it and only the leak law can.
+  mkdir -p "$TMP/vf"
+  cp -a "$VFVEND"/. "$TMP/vf/" || { echo "vf leak arm: cannot copy the VectorFall snapshot"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  victim="$(awk '$2 ~ /\.json$/ {print $2; exit}' "$VFVEND/SHA256SUMS")"
+  [ -n "$victim" ] || { echo "vf leak arm: SHA256SUMS lists no JSON file to carry the host path"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  mkdir -p "$TMP/vf/$(dirname "$victim")"
+  PLANT="$(mktemp)"
+  awk -v tag='"leak": "/home/snoop/ghost/instr.cfg",' '
+    { print }
+    NR==1 && /^[[:space:]]*\{/ { print "  " tag }
+  ' "$VFVEND/$victim" > "$PLANT" && mv "$PLANT" "$TMP/vf/$victim"
+  grep -q '/home/snoop/' "$TMP/vf/$victim" \
+    || { echo "vf leak arm: the planted host path did not survive into the copy of $victim"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  yes=no
+  out="$(python3 "$VSCRUB" --check "$TMP/vf" 2>&1)"; rc=$?
+  [ $rc -eq 5 ] && [[ "$out" == *"HOME-LEAK"* ]] && yes=yes || yes=no
+  yes_ 'vendor_scrub refuses a VectorFall receipt carrying the operator home directory' "$yes"
+  yes=no
+  out="$(python3 "$VSCRUB" --check docs harness/vendor 2>&1)"; rc=$?
+  [ $rc -eq 0 ] && [[ "$out" == *"CHECK-OK"* ]] && yes=yes || yes=no
+  yes_ 'control: the committed docs and every vendored snapshot carry no machine-local path' "$yes"
+fi
+
+if [ "$MODE" = vfsync ]; then
+  # --sync-vf is the only sanctioned writer for this snapshot. Both study directories are local-only,
+  # so refuse when either is absent instead of re-pinning a partial pair.
+  [ -d "$VF01SRC" ] && [ -d "$VF02SRC" ] \
+    || { echo "sync-vf: no live study directories at $VF01SRC and $VF02SRC (set VF_EVAL01_SRC / VF_EVAL02_SRC)"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  python3 "$VFTOOL" --sync --root "$REPO" --eval01 "$VF01SRC" --eval02 "$VF02SRC" >/dev/null \
+    || { echo "sync-vf: sync refused"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  python3 "$VFDOCGEN" --write --root "$REPO" >/dev/null \
+    || { echo "sync-vf: page regeneration refused"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  python3 src/tools/bundle_docs.py >/dev/null \
+    || { echo "sync-vf: bundle rebuild failed"; echo "passed: 0 failed: 1"; echo "checks: 1"; exit 2; }
+  yes_ 'freshly vendored VectorFall snapshot verifies against sums, pin and both study freeze digests' \
+       "$(yesrc python3 "$VFTOOL" --verify-vendor --eval01 "$VF01SRC" --eval02 "$VF02SRC")"
+  yes_ 'the re-vendored VectorFall manifest re-derives the frozen verdict and the shared-cost law' \
+       "$(yesrc python3 "$VFTOOL" --check)"
+  yes_ 'the served VectorFall pages match the re-vendored receipts byte-for-byte' \
+       "$(yesrc python3 "$VFDOCGEN" --check)"
+  yes_ 'the re-vendored VectorFall pages still quote the receipt figures' \
+       "$(yesrc vf_fact_ok "$REPO")"
+  yes_ 'the re-vendored VectorFall site surface still quotes only derived figures' \
+       "$(yesrc python3 "$VFTOOL" --site)"
+  yes_ 'the re-vendored VectorFall snapshot carries no machine-local path' \
+       "$(yesrc python3 "$VSCRUB" --check "$VFVEND")"
+  site_currency
+  echo " commit harness/vendor/omp_vf_eval and the re-spliced docs/ artifacts"
+fi
+
 # chimefix sets CPR to a writable copy of everything the CHIME checks read: the vendored snapshot,
 # both pages and the three site files. Called as a plain statement, never in a command
 # substitution, so the cleanup trap lands on the main shell and the fixture outlives the call.
@@ -5064,12 +5321,16 @@ if [ "$MODE" = numeral ] || [ "$MODE" = bundle ] || [ "$MODE" = asset ] \
    || [ "$MODE" = hpfact ] || [ "$MODE" = hpprereg ] \
    || [ "$MODE" = hpmutok ] || [ "$MODE" = hpleak ] \
    || [ "$MODE" = hpsite ] \
+   || [ "$MODE" = vffact ] || [ "$MODE" = vfvendor ] || [ "$MODE" = vfpin ] \
+   || [ "$MODE" = vfmanifest ] || [ "$MODE" = vfsealed ] || [ "$MODE" = vfsite ] \
+   || [ "$MODE" = vfleak ] \
    || [ "$MODE" = cpsync ] || [ "$MODE" = cpscores ] || [ "$MODE" = cpmarg ] \
    || [ "$MODE" = cpfact ] || [ "$MODE" = cpprereg ] || [ "$MODE" = cpsite ] \
    || [ "$MODE" = cptable ] \
    || [ "$MODE" = atable ] \
    || [ "$MODE" = ttable ] || [ "$MODE" = tfig ] \
    || [ "$MODE" = sfig ] || [ "$MODE" = sdoc ] \
+   || [ "$MODE" = vfsync ] \
    || [ "$MODE" = homeleak ] \
    || [ "$MODE" = sixclaim ] \
    || [ "$MODE" = partialsync ]; then

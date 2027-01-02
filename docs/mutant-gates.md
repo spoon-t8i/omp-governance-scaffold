@@ -316,6 +316,7 @@ node advanced. Any other combination means the control, not the sky, is the thin
 | `47` / `61` | prove-gate contract checks / docs gate checks | harness last lines, &sect;9 commands |
 | `3` | sabotage arms a null outcome gate must refuse | `guppi_gate8` `harness/g08_s4_gate.py` |
 | `7.9880` / `25.0` / `583.0657` | best real-sky SNR / frozen bar / synthetic recovery | `guppi_gate9` receipts; [CFS Gate 9](cfs-g9.html) |
+| `BLOCK_WORKFLOW` on a row the checker already cleared | the promotion gate that the gate itself fails: some graded rows are validator-clear and model-blocked at once, which no aggregate rate shows, so the boundary rows are listed one by one | [VectorFall promotion gates](engineering/vectorfall-promotion-gate.html) |
 
 ---
 
